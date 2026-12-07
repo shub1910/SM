@@ -1,0 +1,105 @@
+.custom-card {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.custom-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    background-color: #ececec;
+    padding: 12px;
+}
+
+.title-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.title-with-icon h2 {
+    color: #666;
+    font-weight: normal;
+    font-size: 1.125rem;
+}
+
+.upload-btn {
+    background-color: #0d6efd;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    border: none;
+    font-size: 0.875rem;
+}
+
+.disclaimer {
+    text-align: right;
+    color: #ff6b35;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table th {
+    background-color: #0d71c1;
+    color: white;
+    font-weight: bold;
+    text-align: left;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.custom-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.doc-number {
+    color: #0d6efd;
+}
+
+.check-icon-container {
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: #20c997;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.5rem;
+}
+
+.check-icon {
+    color: white;
+    width: 1rem;
+    height: 1rem;
+}
+
+.upload-zone {
+    border: 1px dashed #ccc;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.upload-text {
+    color: #0d6efd;
+    font-size: 0.875rem;
+}
+
+.drop-text {
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.preview-icon {
+    color: #666;
+}

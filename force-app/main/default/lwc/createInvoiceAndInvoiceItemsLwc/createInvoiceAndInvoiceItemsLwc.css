@@ -1,0 +1,14 @@
+.custom-width-vat {
+    width: 100px;
+  }
+
+  .custom-width-installment-amount {
+    width: 220px;
+  }
+  .custom-width-description {
+    width: 250px;
+  }
+
+  .no-wrap-label{
+    white-space: nowrap;
+  }

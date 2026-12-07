@@ -1,0 +1,41 @@
+.slds-box ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.slds-box li {
+    cursor: pointer;
+    padding: 5px;
+}
+
+.slds-box li:hover {
+    background-color: #f4f6f9;
+}
+
+.lookup-dropdown {
+    background: white;
+    border: 1px solid #ccc;
+    position: absolute;
+    z-index: 10;
+    width: 200px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.lookup-item {
+    padding: 4px;
+    cursor: pointer;
+}
+
+.lookup-item:hover {
+    background: #f2f2f2;
+}
+.custom-error {
+    color: #d0021b; /* Salesforce red */
+    font-weight: 700; /* bold */
+    font-size: 0.95rem; /* optional */
+    display: block;
+    margin-top: 0.25rem;
+	text-align: center;  
+}

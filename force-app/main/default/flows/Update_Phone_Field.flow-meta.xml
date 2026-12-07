@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Duplicate_Queue</name>
+        <label>Assign Duplicate Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Duplicate_Lead_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Queue</name>
+        <label>Assign Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Lead_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Next_Follow_Up_Date</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Concatanate_Phone_Number</name>
+        <label>Concatanate Phone Number</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Ziwo_Phone__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ZiwoPhone</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_API_Integration_Profile</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Next_Follow_Up_Date</name>
+        <label>Set Next Follow Up Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Next_Follow_Up_Date_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FollowUpDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Duplicate_Lead</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Bypass_Logic</name>
+        <label>Bypass Logic?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Mobile_country_code_set</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Bypass_true</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Label.Bypass_Lead_Trigger</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>true</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Bypass true</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Duplicate_Lead</name>
+        <label>Check Duplicate Lead</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Duplicate</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Duplicate_Lead__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Owner:User.ProfileId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Get_API_Integration_Profile.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Duplicate_Lead_Queue</targetReference>
+            </connector>
+            <label>Duplicate</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Mobile_country_code_set</name>
+        <label>Mobile + country code set ?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_API_Integration_Profile</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Mobile_Country_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MobilePhone</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Concatanate_Phone_Number</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Queue</name>
+        <label>Validate Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Next_Follow_Up_Date</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Queue_Available</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Lead_Queue</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Owner:User.ProfileId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Get_API_Integration_Profile.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Queue</targetReference>
+            </connector>
+            <label>Queue Available</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Status</name>
+        <label>Validate Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_Duplicate_Lead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Lead_Queue</targetReference>
+            </connector>
+            <label>Not null</label>
+        </rules>
+    </decisions>
+    <description>Added bypass logic</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FollowUpDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>CASE(
+    TEXT($Record.Status),
+
+    &quot;In Progress&quot;,
+        $Flow.CurrentDateTime + 1,
+
+    &quot;Future Opportunity&quot;,
+        CASE(
+            TEXT($Record.Lead_Sub_Status__c),
+
+            &quot;Contact after a month&quot;,
+                $Flow.CurrentDateTime + 30,
+
+            &quot;Contact after a 3 months&quot;,
+                $Flow.CurrentDateTime + 90,
+
+            &quot;Contact after a 6 months&quot;,
+                $Flow.CurrentDateTime + 180,
+
+            &quot;Contact after a year&quot;,
+                $Flow.CurrentDateTime + 365,
+
+            NULL
+        ),
+
+    NULL
+)</expression>
+    </formulas>
+    <formulas>
+        <name>QueueDevName</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Status},
+&quot;New&quot;, &quot;TeleSales_Other_Queue&quot;,
+&quot;Not a Lead&quot;, &quot;Not_a_Lead_Queue&quot;,
+&quot;Do Not Disturb&quot;, &quot;DND_Queue&quot;,
+&quot;Future Opportunity&quot;, &quot;Future_Queue&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>ZiwoPhone</name>
+        <dataType>String</dataType>
+        <expression>&quot;+&quot; &amp; 
+TRIM(
+   RIGHT(
+      TEXT({!$Record.Mobile_Country_Code__c}),
+      LEN(TEXT({!$Record.Mobile_Country_Code__c})) - FIND(&quot;:&quot;, TEXT({!$Record.Mobile_Country_Code__c}))
+   )
+) &amp;
+{!$Record.MobilePhone}</expression>
+    </formulas>
+    <interviewLabel>Update Phone Field {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Phone Field</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_API_Integration_Profile</name>
+        <label>Get API Integration Profile</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>API Integration Profile</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Profile</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Duplicate_Lead_Queue</name>
+        <label>Get Duplicate Lead Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Duplicate_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Duplicate_Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Lead_Queue</name>
+        <label>Get Lead Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>QueueDevName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Bypass_Logic</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>currentItem_Copy_1_of_Get_New_Lead_Queue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>Phone</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

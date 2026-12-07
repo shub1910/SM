@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trxn_Type_Compact_Page</fullName>
+    <fields>AR_Transaction_Type_Name__c</fields>
+    <fields>Project__c</fields>
+    <fields>SF_Transaction_Type_Name__c</fields>
+    <fields>Name</fields>
+    <label>Trxn Type Compact Page</label>
+</CompactLayout>

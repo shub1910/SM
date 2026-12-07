@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forbidden_characters_on_alternativephone</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISBLANK( Alternate_Mobile_Number__c )),
+
+NOT(ISNUMBER(Alternate_Mobile_Number__c  ))
+
+)</errorConditionFormula>
+    <errorDisplayField>Alternate_Mobile_Number__c</errorDisplayField>
+    <errorMessage>Phone number can only have numbers</errorMessage>
+</ValidationRule>

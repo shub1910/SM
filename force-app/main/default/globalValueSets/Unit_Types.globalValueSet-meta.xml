@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>1 Bedroom</fullName>
+        <default>false</default>
+        <label>1 Bedroom</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + Duplex/Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + Duplex/Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + M + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + M + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + Pool - Duplex</fullName>
+        <default>false</default>
+        <label>1 Bedroom + Pool - Duplex</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + S</fullName>
+        <default>false</default>
+        <label>1 Bedroom + S</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + S + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom</fullName>
+        <default>false</default>
+        <label>2 Bedroom</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + Duplex/Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + Duplex/Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + M + Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + M + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + Pool - Duplex</fullName>
+        <default>false</default>
+        <label>2 Bedroom + Pool - Duplex</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + Pool - Sky Villa</fullName>
+        <default>false</default>
+        <label>2 Bedroom + Pool - Sky Villa</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + S + Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom</fullName>
+        <default>false</default>
+        <label>3 Bedroom</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + Duplex/Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + Duplex/Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + L/S + Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + L/S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + L + S + Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + L + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + M + S + Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + M + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + Pool - Duplex</fullName>
+        <default>false</default>
+        <label>3 Bedroom + Pool - Duplex</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + S + Pool</fullName>
+        <default>false</default>
+        <label>3 Bedroom + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>3 Bedroom + S + Pool - Sky Villa</fullName>
+        <default>false</default>
+        <label>3 Bedroom + S + Pool - Sky Villa</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom</fullName>
+        <default>false</default>
+        <label>4 Bedroom</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + Duplex/Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + Duplex/Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + L + S + Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + L + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + M + Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + M + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + M + S + Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + M + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + Pool - Duplex</fullName>
+        <default>false</default>
+        <label>4 Bedroom + Pool - Duplex</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + Pool - Sky Villa</fullName>
+        <default>false</default>
+        <label>4 Bedroom + Pool - Sky Villa</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + S + Pool</fullName>
+        <default>false</default>
+        <label>4 Bedroom + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>4 Bedroom + S + Pool - Sky Villa</fullName>
+        <default>false</default>
+        <label>4 Bedroom + S + Pool - Sky Villa</label>
+    </customValue>
+    <customValue>
+        <fullName>Apartment</fullName>
+        <default>false</default>
+        <label>Apartment</label>
+    </customValue>
+    <customValue>
+        <fullName>Duplex</fullName>
+        <default>false</default>
+        <label>Duplex</label>
+    </customValue>
+    <customValue>
+        <fullName>Hotel</fullName>
+        <default>false</default>
+        <label>Hotel</label>
+    </customValue>
+    <customValue>
+        <fullName>Penthouse</fullName>
+        <default>false</default>
+        <label>Penthouse</label>
+    </customValue>
+    <customValue>
+        <fullName>Plot</fullName>
+        <default>false</default>
+        <label>Plot</label>
+    </customValue>
+    <customValue>
+        <fullName>Shop</fullName>
+        <default>false</default>
+        <label>Shop</label>
+    </customValue>
+    <customValue>
+        <fullName>Store</fullName>
+        <default>false</default>
+        <label>Store</label>
+    </customValue>
+    <customValue>
+        <fullName>Studio</fullName>
+        <default>false</default>
+        <label>Studio</label>
+    </customValue>
+    <customValue>
+        <fullName>Studio + Pool</fullName>
+        <default>false</default>
+        <label>Studio + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>Villa</fullName>
+        <default>false</default>
+        <label>Villa</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + L + S + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + L + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + M + S + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + M + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + Plunge Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + Plunge Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + L + S + Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + L + S + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + Pool - Study</fullName>
+        <default>false</default>
+        <label>2 Bedroom + Pool - Study</label>
+    </customValue>
+    <customValue>
+        <fullName>1 Bedroom + L + Pool</fullName>
+        <default>false</default>
+        <label>1 Bedroom + L + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>2 Bedroom + L + Pool</fullName>
+        <default>false</default>
+        <label>2 Bedroom + L + Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>Studio + Plunge Pool</fullName>
+        <default>false</default>
+        <label>Studio + Plunge Pool</label>
+    </customValue>
+    <customValue>
+        <fullName>Commercial</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Commercial</label>
+    </customValue>
+    <customValue>
+        <fullName>Retail</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Retail</label>
+    </customValue>
+    <masterLabel>Unit Types</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

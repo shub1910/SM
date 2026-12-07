@@ -1,0 +1,7 @@
+.custom-card {
+    min-width: 500px;
+    min-height: 300px;
+    max-width: 100%; /* Allow it to stretch flexibly */
+    max-height: 100%;
+   
+}

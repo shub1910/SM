@@ -1,0 +1,18 @@
+.unit-table .slds-table_col-fixed th:nth-child(1),
+.unit-table .slds-table_col-fixed td:nth-child(1) {
+    width: 20%; /* Set width for the first column */
+}
+
+.unit-table .slds-table_col-fixed th:nth-child(2),
+.unit-table .slds-table_col-fixed td:nth-child(2) {
+    width: 80%; /* Set width for the second column */
+}
+
+
+.slds-table th, .slds-table td {
+    padding: 20px; /* Adjust as needed */
+}
+
+.unit-table .highlight-row {
+    background-color: #fef4f4; /* Light red background for the row */
+}

@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={isdataLoaded}>
+        <div class="bodyclassmain">
+            <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_xxx-small">
+                    <div style="border: 1px solid #ececec;">
+                        <div class="headerApproval">
+                            <lightning-icon icon-name="standard:payment_gateway" size="medium"
+                            class="custom-icon"></lightning-icon>
+                            <h1 class="header-textSB">Payment Plans</h1>
+                        </div>
+                        
+                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                            <div class="slds-size_12-of-12 slds-p-around_small">
+                                <c-aggregated-line-items-modification-component scheduled-aggregated-line-items={revisedAggregatedPPs} is-editable={isEditableFirstTable} booking-id={bookingId} onaggregatedppchange={updatedAggregatedPlansHandler}></c-aggregated-line-items-modification-component>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                <div class="slds-col slds-size_12-of-12 slds-p-right_medium">
+                    <lightning-button variant="brand" label="Submit" data-name="Submit"  onclick={submitHandler} class="slds-m-left_x-small slds-float_right"></lightning-button>
+                    <!-- <lightning-button variant="neutral" label="Previous"  onclick={_2ndScreenPreviousHandler} class="slds-m-left_x-small slds-float_right"></lightning-button> -->
+                </div>
+            </div>
+        </div>
+    </template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+            <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+                loading..
+            </div>
+        </div>
+    </template>
+</template>

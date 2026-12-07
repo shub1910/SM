@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>City Center Residences03</label>
+    <protected>false</protected>
+    <values>
+        <field>Building_Code__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Buyer_Type__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Default_Template__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Deployment_Id__c</field>
+        <value xsi:type="xsd:string">a1Z260000034TqGEAU</value>
+    </values>
+    <values>
+        <field>Doc_gen_package_name__c</field>
+        <value xsi:type="xsd:string">City Center Residences03</value>
+    </values>
+    <values>
+        <field>Draft__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>PackageId__c</field>
+        <value xsi:type="xsd:string">a1b26000005uQTeAAM</value>
+    </values>
+    <values>
+        <field>Project_Code__c</field>
+        <value xsi:type="xsd:string">City Center Residences03</value>
+    </values>
+    <values>
+        <field>Type_of_Document__c</field>
+        <value xsi:type="xsd:string">SPA</value>
+    </values>
+    <values>
+        <field>Unit_Type__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

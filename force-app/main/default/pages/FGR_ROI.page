@@ -1,0 +1,314 @@
+<apex:page controller="SalesBookingPDFController" renderAs="PDF"  showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" >
+    <html>
+        <head>
+            <style>
+                /* Adopted the same layout and list numbering styles as the reference VF */
+                ol.main-list {
+                    counter-reset: main;
+                    padding-left: 0;
+                    margin-left: 0;
+                    list-style: none;
+                }
+                ol.main-list > li {
+                    counter-increment: main;
+                    margin-bottom: 15px;
+                    display: table;
+                }
+                ol.main-list > li::before {
+                    content: counter(main) ". ";
+                    font-weight: bold;
+                    display: table-cell;
+                    width: 2.2em;
+                }
+                ol.sub-list {
+                    counter-reset: sub;
+                    list-style: none;
+                    padding-left: 0;
+                    margin-left:-15px;
+                }
+                ol.sub-list > li {
+                    counter-increment: sub;
+                    margin-bottom: 10px;
+                    display: table;
+                }
+                ol.sub-list > li::before {
+                    content: counter(main) "." counter(sub) " ";
+                    display: table-cell;
+                    font-weight: normal;
+                    width: 2.5em;
+                    flex-shrink: 0;
+                }
+                ol.sub-sub-list {
+                    counter-reset: subsub;
+                    list-style: none;
+                    padding-left: 0;
+                    margin-left: 0;
+                }
+                ol.sub-sub-list > li {
+                    counter-increment: subsub;
+                    margin-bottom: 10px;
+                    display: table;
+                }
+                ol.sub-sub-list > li::before {
+                    content: counter(main) "." counter(sub) "." counter(subsub) " ";
+                    display: table-cell;
+                    width: 3.5em;
+                    flex-shrink: 0;
+                }
+
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 11pt;
+                    line-height: 1.6;
+                    margin: 40px;
+                    color: #000;
+                }
+
+                ol.main-list li,
+                ol.sub-list li,
+                ol.sub-sub-list li {
+                    text-align: justify;
+                }
+
+                h2 {
+                    text-align: center;
+                }
+
+                p, td, div { margin: 10px 0; }
+
+                .section-title {
+                    font-weight: bold;
+                    margin-top: 20px;
+                }
+
+                @page {
+                    size: A4;
+                    margin: 100px 40px 250px 40px;
+
+                    @top-left { content: element(header); }
+                    @bottom-center { content: element(footer); }
+                }
+
+                div.header { position: running(header); margin-right: 10px; width: 100%; }
+                div.footer { position: running(footer); font-size: 10pt; text-align: center; margin-top: 1px; }
+
+                .sign-section { text-align: left; margin-top: 20px; }
+                .page-break { page-break-after: always; }
+                .pagenumber:before { content: counter(page); }
+                .totalpages:before { content: counter(pages); }
+
+                /* small responsive fallback for long lines inside PDF */
+                a { color: #1b75bb; text-decoration: none; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <table style="width:100%;">
+                    <tr>
+                        <td width="65%" valign="centre">
+                            <div style="font-size: 18px; font-weight: bold; color: #1b75bb">
+                                {!sb.Project__r.Operating_Unit__r.Name}
+                            </div>
+                        </td>
+                        <td width="35%" valign="top" style="text-align: left; font-size: 10px; color: #000; line-height: 14px; direction: ltr;">
+                            4th Floor, Building 7-Bay Square Business Bay,<br/>
+                            Dubai - United Arab Emirates<br/>
+                            Email: <a href="mailto:{!SignatureEmail}">{!SignatureEmail}</a><br/>
+                            Website: <a href="http://www.samanadevelopers.com">www.samanadevelopers.com</a><br/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="footer">
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:50%; vertical-align:middle; text-align:left;">
+                            <div class="sign-section">
+                                <b>Purchaser Signature</b><br/><br/>
+                                <div style="position:relative; width:250px; margin-top:12px;">
+                                    <p style="position:absolute; top:-12px; left:30px;color:white;  margin:0;">client_sign</p>
+                                    <p style="margin-top:15px;">___________________________</p>
+                                </div>
+
+                                <br/>
+
+                                <b>Seller's Signature</b><br/><br/>
+                                <div style="position:relative; width:250px; margin-top:12px;">
+                                    <p style="position:absolute; top:-12px; left:30px;color:white;  margin:0;">samana_sign</p>
+                                    <p style="margin-top:15px;">___________________________</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width:50%; vertical-align:middle; text-align:center;">
+                            <div style="margin-top:10px;color:white;">samana_approvalbutton</div>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="color: gray; margin-top: 5px; text-align:center;">Page <span class="pagenumber"/> of <span class="totalpages"/></p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="text-decoration: underline; font-weight: bold;">Sale &amp; Purchase Supplemental Agreement</h2>
+            </div>
+
+            <p><b>This Sale &amp; Purchase Supplemental Agreement (this “Agreement”)</b> is made and executed on
+                <strong>{!TEXT(fgr.Agreement_Start_Date__c)}</strong> in Dubai, UAE.</p>
+
+            <p class="section-title">BETWEEN</p>
+            <table style="width:100%; font-size:11pt;">
+                <tr>
+                    <td style="width:3%; vertical-align:top;">•</td>
+                    <td style="text-align:justify;">
+                        <b>{!sb.Project__r.Operating_Unit__r.Name}</b>,<b> a DED License No. {!fgr.DED_License_Number__c}, Address</b> 4th Floor, Building 7-Bay Square, Business Bay Emirate of Dubai, United Arab Emirates. (Hereinafter referred to as the "Seller") which expression shall mean and include his heirs, successors, executors, administrators, legal representatives, attorneys and assigns
+                    </td>
+                </tr>
+            </table>
+
+            <p class="section-title">AND</p>
+            <table style="width:100%; font-size:11pt;">
+                <tr>
+                    <td style="width:3%; vertical-align:top;">•</td>
+                    <td style="text-align:justify;">
+                        <b>{!buyer.Buyer_Name__c}, located in United Arab Emirates, holding trade license no:{!buyer.Trade_License_Number__c}</b>
+                        (Hereinafter referred to as the <b>"Purchaser"</b>)<b> which</b> expression shall mean and include his heirs,
+                        successors, executors, administrators, legal representatives, attorneys and assigns.
+                    </td>
+                </tr>
+            </table>
+
+            <p class="section-title">Preamble</p>
+            <table style="width: 100%; font-size: 11pt;">
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">(A)</td>
+                    <td style="text-align: justify;">
+                        Whereas the Seller and the Purchaser has executed Sale and Purchase Agreement which is annexed here to as
+                        Schedule 1 (the “SPA”), for the Purchaser of the {!sb.Inventory__r.Usage_Type__c} unit<b> no.
+                        {!sb.List_of_Units__c}</b>, Located in <b>{!sb.Project__r.Name}</b> (the <b>“Unit”</b>) for the agreed price of AED
+                        <b><apex:outputText value="{0, number, ###,###,###.00}">
+                            <apex:param value="{!sb.Selling_Price__c}" />
+                            </apex:outputText></b>/ - (the <b>“Price”</b>), whereby the Purchaser has paid the full price of the Unit.
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">(B) </td>
+                    <td style="text-align: justify;">
+                        Whereas the Parties have agreed to enter into this Agreement to set-out the terms and conditions
+                        pursuant to which the Seller shall manage the renting out of the Property for the benefit of the Purchaser
+                        for a period of {!fgr.No_Of_Years__c} year(s) (the <b>“Rental Period”</b>).
+                    </td>
+                </tr>
+            </table>
+
+            <h3 style="text-align: left;margin-top:90px"><b>NOW THE PARTIES AGREE AS FOLLOWS:</b></h3>
+
+            <!-- Main numbered list to match original VF -->
+            <ol class="main-list">
+                <li>
+                    <b>Definitions and Interpretation</b>
+                    <ol class="sub-list">
+                        <li>For the purpose of this Agreement, capitalized terms used herein and not otherwise defined shall have the same meaning given to them in the SPA.</li>
+                        <li>Unless the context otherwise requires, words in the singular shall be construed as including references to such words in the plural, and vice versa.</li>
+                        <li>The headings in this Agreement are for convenience and reference purposes only and do not affect its interpretation.</li>
+                        <li>The Preamble and all appendices and schedules to this Agreement, including any exhibits to the appendices and schedules form integral parts of this Agreement.</li>
+                        <li>For the computation of periods of time defined in days or Business Days, both the First and the last day from the receipt of 100% investment amount shall be included.</li>
+                        <li>Rental amount is<b> AED.
+                            <apex:outputText value="{0, number, ###,###,###.##}">
+                                <apex:param value="{!fgr.Annual_FGR_Amount__c}" />
+                            </apex:outputText>
+                            </b> /- per annum (“Guaranteed Rent”) to be paid quarterly for the Rental Period.
+                        </li>
+                        <li>If the purchaser wishes to opt out of this agreement before the handover of the unit to the Purchaser, the Purchaser shall give a written notice of one month to the Seller for the termination of this Agreement shall be terminated without any court order or the arbitrator award and the Purchaser shall be handed over the possession of the Unit. Without prejudice to the aforementioned, in case of termination before the expiry of term of this Agreement, the rents shall be calculated on pro-rata basis till the handover of the Unit to the Purchaser.
+                            <ol class="sub-sub-list">
+                                <li>In case the Seller has not received a notice of termination from the Purchaser prior to signing a lease agreement with a third party, the Purchaser may only terminate this Agreement after the expiry of the prevailing lease Agreement of the unit signed by the Seller and the Tenant for the Unit. </li>
+                            </ol>
+                        </li>
+                        <li>The Seller shall have the right to terminate this Agreement if the Purchaser fails to fulfill any of the obligations pursuant to the terms of this Agreement, Initial Sales Agreement or the SPA of the Unit and if the Purchaser fails to take possession of the unit as and when notified by the Seller. </li>
+                        <li>The Purchaser hereby provides an exclusive power of attorney for managing the Unit to Seller or any of its nominated company or individual including but not limited to collecting the rent amount, signing, executing and registering RENTAL/LEASE AGREEMENT and any other powers related to or ancillary to manage and renting the Unit, the Seller may request from the Purchase to affect such power of attorney before the Notary Public, and if the Purchase refuses to sign such power of attorney for the right to rent/lease the Unit during the Rental Period, the Seller shall have the right to terminate this Agreement Immediately without a court order and handover the Unit to the Purchaser</li>
+                    </ol>
+                </li>
+
+                <!-- The remaining clauses preserved but using same list structure for alignment -->
+                <li>
+                    <b>Rental of the Unit by the Seller and Assignment of the Rental Proceed for the period of 3 years from the date of receipt of 100% payment in Seller’s account, in addition to the Oqood registration (4% of the Price of the Unit) and 4200 administration fees.</b>
+                    <ol class="sub-list">
+                        <li>Subject to the terms and conditions of this Agreement,the Parties hereby acknowledge and  agree  that the  Seller shall, for  a  period of 3 years under  the SPA unless  suspended earlier pursuant to Clause  8 (Default and Termination) of this  Agreement maintain possession of  the  Unit for  the  purpose of  renting it out  to  third party tenants pursuant to  and  in  accordance with  one  or more   tenancy contract(s)  to  be  entered into   with   such  third   party tenant(s) (the "Rental Contracts" and  each  a "Rental  Contract" ) from   time  to  time  during the Rental Period.</li>
+                        <li>For the purpose of Clause 2.1, and for the avoidance of any doubt, the Parties hereby agree that any and all provisions under the SPA relating to or allowing a handover of the Property to the Purchaser prior to the Full Payment Date shall be override by this Agreement and shall be of no effect unless the termination of this Agreement.</li>
+                        <li>Pursuant to and without limiting the generality of Clause 2.2 of this Agreement, the Purchaser agrees and undertakes to waive, postpone and put-off, throughout the Rental Period, the exercise of any and all rights and/or claims, the Purchaser may have in connection with the handover, possession, occupancy, quiet enjoyment, or commercial exploitation of the Property by virtue of the SPA.</li>
+                    </ol>
+                </li>
+
+                <li>
+                    <b>The Purchaser’s Covenant to Pay and Perform</b>
+                    <ol class="sub-list">
+                        <li>In consideration for the Seller arranging for the rental of the Property and the assignment and transfer of the proceeds generated therefrom pursuant to Clause 2 of this Agreement, the Purchaser shall duly and punctually pay, discharge and satisfy the Purchaser's Obligations pursuant to clause 2.1 of this Agreement and to indemnify the Seller against any losses, costs, charges, expenses and liabilities arising from any breach or failure to pay, discharge and satisfy the Purchaser's Obligations.</li>
+                        <li>Without limiting the generality of any other right and/or measure available to the Seller under the SPA and/or the applicable laws, the Parties acknowledge and agree that no Rental Proceeds shall be due by the Seller to the Purchaser, and no Rental Proceeds shall be transferred by the Seller to the Purchaser in the event the Purchaser fails to satisfy the Purchaser's Obligations or any part thereof whether in accordance with this Agreement or as per the SPA.</li>
+                    </ol>
+                </li>
+
+                <li>
+                    <b>The Seller’s covenant and Guarantee in relation to the Rental Contracts</b>
+                    <ol class="sub-list">
+                        <li>As an incentive for the Purchaser to agree and undertake the arrangements made pursuant to Clause 1.6 of this Agreement, and subject to the terms and conditions of this Agreement, the Seller, on the date of execution of the SPA 
+                            <ol class="sub-sub-list">
+                                <li>Guarantees the Purchaser that the Rental Amount shall be calculated per annum (the “Guaranteed Rent") to make the net amount assigned to the Purchaser pursuant to Clause 2 above (the "Net Amount").</li>
+                                <li>Undertakes the Purchaser to pay Net Amount equal to the Guaranteed Rent. For the avoidance of any doubt, the Purchaser shall not be entitled to and shall not benefit from the Seller’s guarantee under Clause 4.1 above if the Purchaser fails to provide a written request to exercise such option.</li>
+                            </ol>
+                        </li>
+                    </ol>
+                </li>
+
+                <li>
+                    <b>Handover after the Rental Period</b>
+                    <ol class="sub-list">
+                        <li>Until the fulfillment and satisfactory performance in full of the Purchaser's Obligations pursuant to terms and conditions of this Agreement, the Seller shall maintain full rights over the Unit in accordance with this Agreement and the SPA.</li>
+                        <li>Upon the satisfactory discharge of the Purchaser's Obligations pursuant to this Agreement, and if the Unit is not, at that time, occupied by a third-party tenant pursuant to an effective Rental Contract, the Seller shall hand-over the Unit to the Purchaser pursuant in accordance with the terms and conditions of this SPA. In the event the Unit at the time of handover is occupied by a third party tenant pursuant to an effective Rental Contract, the Seller shall use its reasonable efforts to assist the Purchaser in any and all required procedure to transfer, assign the Rental Contract in favor of the Purchaser, in concordance with the transfer of the Property's Title pursuant to and in accordance with Clause 6 (Transfer and Title) of the SPA.</li>
+                    </ol>
+                </li>
+
+                <li>
+                    <b>Relationship with the SPA and Precedence</b>
+                    <ol class="sub-list">
+                        <li>The Parties agree that, subject to Clause 2.2 above, this Agreement does not obstruct or limit the effect of the SPA, and the rights and obligations of the Parties thereunder, it being understood that this Agreement supplements, adds to and complements the terms and conditions of the SPA, and the provisions of this Agreement are deemed incorporated to and read in accordance with the SPA.</li>
+                        <li>Subject to Clause 2.2 of this Agreement, in the event of conflict of interpretation between the provisions of this Agreement and the SPA, the provisions of the SPA shall prevail.</li>
+                    </ol>
+                </li>
+
+                <li><b>Waiver</b>
+                    <ol class="sub-list">
+                        <li>No delay or omission by the Seller to exercise any right, power or remedy vested in it under this Agreement shall impair such right, power or remedy, or be construed as a waiver of, or as an acquiescence in, any default by the Purchaser.</li>
+                    </ol>
+                </li>
+
+                <li><b>Default and Termination</b>
+                    <ol class="sub-list">
+                        <li>This Agreement shall terminate automatically without a court order immediately upon the termination of the SPA pursuant to and in accordance with Clause 9 of the SPA (Default and Termination).</li>
+                    </ol>
+                </li>
+
+                <li><b>Notices</b>
+                    <ol class="sub-list">
+                        <li>Any communication to be made under this Agreement will only be effective if it is in writing and sent to the addresses set forth in the SPA either by courier, ordinary post and/or by Email communication.</li>
+                    </ol>
+                </li>
+
+                <li><b>Laws</b>
+                    <ol class="sub-list">
+                        <li>This Agreement shall be governed by and construed in accordance with the laws of Dubai.</li>
+                    </ol>
+                </li>
+
+                <li><b>Jurisdiction</b>
+                    <ol class="sub-list">
+                        <li>The courts of Dubai have exclusive jurisdiction to settle any dispute arising out of or in connection with this Agreement (including a dispute relating to non-contractual obligations arising out of or in connection with this Agreement or a dispute regarding the existence, validity or termination of this Agreement) (a “Dispute”). The parties agree that the Dubai Courts are the most appropriate and convenient courts to settle Disputes and accordingly no party will argue to the contrary.</li>
+                    </ol>
+                </li>
+
+            </ol>
+
+            <p>AS WITNESS the hands of the duly authorized representatives of the parties here to the day and year first before written.</p>
+
+        </body>
+    </html>
+</apex:page>

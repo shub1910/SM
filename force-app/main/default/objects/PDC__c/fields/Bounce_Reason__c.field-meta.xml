@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bounce_Reason__c</fullName>
+    <label>Bounce Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Insufficient Fund</fullName>
+                <default>false</default>
+                <label>Insufficient Fund</label>
+            </value>
+            <value>
+                <fullName>Irregular Signature</fullName>
+                <default>false</default>
+                <label>Irregular Signature</label>
+            </value>
+            <value>
+                <fullName>Incorrect / Stale Date</fullName>
+                <default>false</default>
+                <label>Incorrect / Stale Date</label>
+            </value>
+            <value>
+                <fullName>Bank Return</fullName>
+                <default>false</default>
+                <label>Bank Return</label>
+            </value>
+            <value>
+                <fullName>Frozen / Blocked Account</fullName>
+                <default>false</default>
+                <label>Frozen / Blocked Account</label>
+            </value>
+            <value>
+                <fullName>Closed Account</fullName>
+                <default>false</default>
+                <label>Closed Account</label>
+            </value>
+            <value>
+                <fullName>Alteration Done on Cheque</fullName>
+                <default>false</default>
+                <label>Alteration Done on Cheque</label>
+            </value>
+            <value>
+                <fullName>Amount in Word &amp; Number Differ / Amount Missing</fullName>
+                <default>false</default>
+                <label>Amount in Word &amp; Number Differ / Amount Missing</label>
+            </value>
+            <value>
+                <fullName>Incorrect Date</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Incorrect Date</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

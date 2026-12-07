@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bank_Account__c</fullName>
+    <description>Samana’s Bank Account Name Information</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Samana’s Bank Account Name</inlineHelpText>
+    <label>Bank Account Name</label>
+    <length>100</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

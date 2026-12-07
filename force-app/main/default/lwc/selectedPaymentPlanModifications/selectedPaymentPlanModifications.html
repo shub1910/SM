@@ -1,0 +1,223 @@
+<template>
+    
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open slds-modal_large">
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+        <div class="slds-modal__container">
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate">{title}</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                
+                <template if:true={isView}>
+                    <div class="sldsCardpadding">
+                    <lightning-card>
+                        <lightning-record-view-form record-id={recordId} object-api-name="Payment_Plan__c">
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Name"></lightning-output-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Payment_Plan_Type__c"></lightning-output-field>
+                                </div>
+                            </div>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Start_Date__c"></lightning-output-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="End_Date__c"></lightning-output-field>
+                                </div>
+                            </div>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Active__c"></lightning-output-field>
+                                </div>
+                            </div>
+                        </lightning-record-view-form>
+                    </lightning-card>
+                </div>
+                
+                <div>
+                    <template if:false={noRecordsFound}>
+                        <table
+                        class="customers slds-m-top_xx-large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <!-- <template for:each={scheduledPPHeaders} for:item="header">
+                                    <th key={header}>
+                                        {header}
+                                    </th>
+                                </template> -->
+                                <th>Installment</th>
+                                <th>Event Types</th>
+                                <th>Due Date</th>
+                                <th>Percent</th>
+                                <th style="text-align: right;">Amount</th>
+                                <th>Payment Milestone</th>
+                                <!-- <th>Milestone Arabic</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={scheduledPP} for:item="spp">
+                                <tr key={spp.index}>
+                                    <td>
+                                        {spp.SPName}
+                                    </td>
+                                    <td>
+                                        <lightning-combobox name='DueType' value={spp.DueType} 
+                                        data-id={spp.index} options={spp.listOfDueTypes}
+                                        onchange={schedulePPLineItemsChangeHandler} disabled></lightning-combobox>
+                                    </td>
+                                    <td>
+                                        <lightning-input type="date" data-id={spp.index} name='date' class="spDateClass" value={spp.SPDate} disabled onchange={schedulePPLineItemsChangeHandler} ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input type="number" data-id={spp.index} name='percentage'  value={spp.SPPercent} disabled onchange={schedulePPLineItemsChangeHandler} step="0.01"></lightning-input>
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <lightning-formatted-number data-id={spp.index} value={spp.percentAmount} format-style="decimal" minimum-fraction-digits="2"></lightning-formatted-number>
+                                        
+                                    </td>
+                                    
+                                    <td>
+                                        <template lwc:if={spp.isDateDueType}>
+                                            <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} 
+                                            data-id={spp.index} options={dueDateBasedMS}
+                                            onchange={schedulePPLineItemsChangeHandler} disabled></lightning-combobox>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} 
+                                            data-id={spp.index} options={constructionBasedMS}
+                                            onchange={schedulePPLineItemsChangeHandler} disabled></lightning-combobox>
+                                        </template>
+                                        <!-- <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} 
+                                        data-id={spp.index} options={spp.listOfMileStones}
+                                        onchange={schedulePPLineItemsChangeHandler} disabled></lightning-combobox> -->
+                                    </td>
+                                    <!-- <td><lightning-formatted-text value={spp.MilestoneArabicName}></lightning-formatted-text></td> -->
+                                    
+                                </tr>
+                            </template>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td style="font-weight: bold;">Total Percentage : {percentSum} %</td>
+                                <td style="text-align: right;font-weight: bold;">Total Amount <lightning-formatted-number value={percentAmount} format-style="decimal" minimum-fraction-digits="2"></lightning-formatted-number></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </template>
+                    <template if:true={noRecordsFound}>
+                        <div class="slds-grid slds-wrap slds-p-around_small">
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                                <h2>
+                                    <b> No Records Found</b>
+                                </h2>
+                            </div>
+                        </div>
+                    </template>
+                </div> 
+                </template>
+                <template if:false={isView}>
+                    <template if:false={noRecordsFound}>
+                        <div>
+                            <lightning-button class="slds-float_right slds-p-top_x-small slds-m-bottom_x-small" variant="brand" label="Add"
+                            icon-name="utility:add" onclick={addNewScheduleItem}></lightning-button>
+                            <table
+                                class="customers slds-m-top_xx-large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <template for:each={scheduledPPHeaderLevelHeaders} for:item="header">
+                                            <th key={header}>
+                                                {header}
+                                            </th>
+                                        </template>
+                                        <th>Edit</th>
+                                        <th>Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={scheduledPP} for:item="spp">
+                                        <tr key={spp.index}>
+                                            <td>
+                                                {spp.SPName}
+                                            </td>
+                                             <td>
+                                                <lightning-combobox name='DueType' value={spp.DueType} variant="label-hidden"
+                                                data-id={spp.index} options={spp.listOfDueTypes} class="spDueType"
+                                                onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                            </td>
+                                            <td>
+                                                <lightning-input variant="label-hidden" type="date" data-id={spp.index} name='date' class="spDateClass" value={spp.SPDate} disabled={spp.isImmediateMilestone} onchange={schedulePPLineItemsChangeHandler} ></lightning-input>
+                                            </td>
+                                            <td>
+                                                <lightning-input variant="label-hidden" type="number" data-id={spp.index} name='percentage'  value={spp.SPPercent} disabled={spp.isDisabled} onchange={schedulePPLineItemsChangeHandler} step="0.01"></lightning-input>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={spp.isDateDueType}>
+                                                    <lightning-combobox variant="label-hidden" name='milestone' value={spp.SPPayment_Milestone}
+                                                    data-id={spp.index} options={dueDateBasedMS} class="spMilestone"
+                                                    onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                                </template>
+                                                <template lwc:else>
+                                                    <lightning-combobox variant="label-hidden" name='milestone' value={spp.SPPayment_Milestone}
+                                                    data-id={spp.index} options={constructionBasedMS} class="spMilestone"
+                                                    onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                                </template>
+                                                <!-- <lightning-combobox variant="label-hidden" name='milestone' value={spp.SPPayment_Milestone}
+                                                data-id={spp.index} options={spp.listOfMileStones} class="spMilestone"
+                                                onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox> -->
+                                            </td>
+                                            <td><lightning-formatted-text value={spp.MilestoneArabicName}></lightning-formatted-text></td>
+                                            <td>
+                                                <lightning-icon data-id={spp.index} icon-name="utility:edit"
+                                                    alternative-text="edit" size="small"
+                                                    onclick={editscheduledPlanHandler}></lightning-icon>
+                                            </td>
+                                            <td>
+                                                <lightning-icon data-id={spp.index} icon-name="utility:delete"
+                                                    alternative-text="Remove" size="small"
+                                                    onclick={removescheduledPlanHandler}></lightning-icon>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td style="font-weight: bold;">Total percentage {percentSum}%</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template if:true={noRecordsFound}>
+                        <div class="slds-grid slds-wrap slds-p-around_small">
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                                <h2>
+                                    <b> No Records Found</b>
+                                </h2>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>
+            <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                    onclick={closeModal}>Close</button>
+                <template if:false={isView}>
+                    <button class="slds-button slds-button_brand slds-m-right_medium" onclick={proceedScheduledPlanHandler}>Proceed</button>
+                </template>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

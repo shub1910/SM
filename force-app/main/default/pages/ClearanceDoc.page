@@ -1,0 +1,402 @@
+<apex:page controller="ClearancePDFController" renderAs="pdf" sidebar="false" showHeader="false" applyBodyTag="false">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 10pt;
+            color: #000;
+            margin: 0.5in;
+        }
+
+        h1, h2, .section-title {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            text-align: center;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 2px 0;
+        }
+
+        h1 {
+            font-size: 14pt;
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+        }
+
+        h2 {
+            font-size: 12pt;
+            background-color: #d3ddf1;
+            border: 1px solid #000;
+            font-weight: normal;
+        }
+
+        .section-title {
+            text-align: left;
+            font-size: 11pt;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #999;
+            padding-bottom: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 10pt;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 5px 6px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        td {
+            font-weight: normal;
+        }
+
+        .header, .footer {
+            text-align: center;
+            font-size: 9pt;
+            color: #444;
+        }
+
+        .footer-text {
+            font-size: 8pt;
+            text-align: center;
+            margin-top: 30px;
+            line-height: 1.2;
+            color: #555;
+        }
+
+        .signature-section p {
+            font-size: 10pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .signature-line {
+            border-bottom: 1px solid #000;
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .small-text {
+            font-size: 8pt;
+            color: #555;
+        }
+
+        @page {
+            size: A4;
+            margin: 0.5in;
+            @bottom-right {
+                content: "Page " counter(page);
+            }
+        }
+    </style>
+    
+    <!--<div class="header">
+<!-- <img src="{!URLFOR($Resource.SamanaLogo)}" alt="Samana International Logo" class="logo"/> -->
+    <!-- <h1 >Samana International Real Estate Development</h1>
+<h2>Check list for Clearance for Title Deed</h2>
+<p>{!TODAY()}</p>
+</div>-->
+    <table style="width: 100%; border: none; margin-bottom: 15px;">
+        <tr>
+            <td style="text-align: center; border: none;">
+                <h1 style="font-size: 14pt; margin: 0; font-weight: bold; background-color: #f0f0f0;  border: 1px solid black;">Samana International Real Estate Development</h1>
+                <h2 style="font-size: 12pt; margin: 0 0 10px 0; font-weight: normal; background-color: #d3ddf1;  border: 1px solid black;">Check list for Clearance for Title Deed</h2>
+                <p style="text-align: right;">{!formattedTodayDate}</p>
+            </td>
+        </tr>
+    </table>
+    <!--<table style="width: 100%; border: none; margin-bottom: 15px;">
+        <tr>
+            <td style="text-align: center; border: none;">
+                <h1 style="font-size: 20pt; margin: 0; font-weight: bold;  border: 0px solid black;">Samana International Real Estate Development</h1>
+            </td>
+        </tr>
+        <tr></tr>
+        <tr>
+            <td style="text-align: center; border: none;">
+                <h2 style="font-size: 12pt; margin: 0 0 10px 0; font-weight: normal;  border: 0px solid black;">Check list for Clearance for Title Deed</h2>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: center; border: none;">
+                <p style="text-align: right;">Date : {!formattedTodayDate}</p>
+            </td>
+        </tr>
+    </table>-->
+
+    <!-- Customer and Project Info - Single Column Layout -->
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td style="width: 50%;"><b>Customer Name </b></td>
+            <td style="width: 50%;">: {!clearance.CustomerName}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Project </b></td>
+            <td style="width: 50%;">: {!clearance.ProjectName}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Property </b></td>
+            <td style="width: 50%;">: {!clearance.PropertyName}</td>
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Property Price </b></td>
+            <td style="width: 50%;">: 
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.PropertyPrice))}" value="{0, number, ###,###.##}">
+                <apex:param value="{!clearance.PropertyPrice}" />
+            </apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.PropertyPrice))}" value=" AED"/></td>
+            <!--<td style="width: 70%;">{!IF(NOT(ISBLANK(clearance.PropertyPrice)), TEXT(clearance.PropertyPrice), '')} AED</td>-->
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Oqood Fee </b></td>
+            <td style="width: 50%;">: 
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.OqoodFee))}" value="{0, number, ###,###.##}">
+                <apex:param value="{!clearance.OqoodFee}" />
+            </apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.OqoodFee))}" value=" AED"/></td>
+            <!--<td style="width: 70%;">{!IF(NOT(ISBLANK(clearance.OqoodFee)), TEXT(clearance.OqoodFee), '')} AED</td>-->
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Admin Fee </b></td>
+            <td style="width: 50%;">: 
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.AdminFee))}" value="{0, number, ###,###.##}">
+                <apex:param value="{!clearance.AdminFee}" />
+            </apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.AdminFee))}" value=" AED"/></td>
+            <!--<td style="width: 70%;">{!IF(NOT(ISBLANK(clearance.AdminFee)), TEXT(clearance.AdminFee), '')} AED</td>-->
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Total Booking Value </b></td>
+            <td style="width: 50%;">: 
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.TotalBookingValue))}" value="{0, number, ###,###.##}">
+                <apex:param value="{!clearance.TotalBookingValue}" />
+            </apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.TotalBookingValue))}" value=" AED"/></td>
+            <!--<td style="width: 70%;">{!IF(NOT(ISBLANK(clearance.TotalBookingValue)), TEXT(clearance.TotalBookingValue), '')} AED</td>-->
+        </tr>
+        <tr>
+            <td style="width: 50%;"><b>Unit Type </b></td>
+            <td style="width: 50%;">: {!clearance.UnitType}</td>
+        </tr>
+    </table>
+    <br/>
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: 10px;">
+        <thead>
+            <tr style="background-color: #f0f0f0; font-weight: bold; text-align: center;">
+                <th style="border: 1px solid black; text-align: center;" rowspan="2">Description</th>
+                <th style="border: 1px solid black; text-align: center;" colspan="2">Obtained</th>
+                <th style="min-width: 100px; border: 1px solid black; text-align: center; padding-right: 8px;" rowspan="2">Amount (AED)</th>
+            </tr>
+            <tr style="background-color: #f0f0f0; font-weight: bold; text-align: center;">
+                <th style="width: 30px; border: 1px solid black; text-align: center;">Yes</th>
+                <th style="width: 30px; border: 1px solid black; text-align: center;">No</th>
+                <!--<th style="border: 1px solid black;"></th>-->
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">New Buyer details VIA Email</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: center;">NA</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Orginal Old SPA to be handed over to Samana</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: center;">NA</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">New SPA to be signed</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: center;">NA</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">All outstanding to be cleared from buyer</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: center;">NA</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Accounts clearance on SOA</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.AccountsClearanceOnSOA}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">NOC Charges</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.nocCharges}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Service Charges</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.ServiceChargesReceived}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Handover Charges</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.HandOverCharges}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Penalty Paid</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.PenaltyWaived}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">PTD Charges</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.PreTitleDeedCharges}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Title Deed Charges</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.TitleDeedChargesPaid}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">Accelerated payment paid (should be 15% if not Fully Paid)</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;"> </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: right; padding-right: 20px;">
+                    <apex:outputText value="{0, number, ###,##0.00}">
+                        <apex:param value="{!clearance.acceleratedPayPlan}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; text-align: left; padding-left: 20px;">PDCs submitted for the pending collection</td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">  </td>
+                <td style="text-align: center; border: 1px solid black; text-align: center;">	</td>
+                <td style="text-align: right; border: 1px solid black; text-align: center;">NA</td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="margin-top: 20px; font-size: 12pt;">
+        <p><strong>Realized Collection  :</strong> <apex:outputText rendered="{!NOT(ISBLANK(clearance.RealizedCollection))}" value="{0, number, ###,##0.00}">
+                <apex:param value="{!clearance.RealizedCollection}" />
+            </apex:outputText>
+            <apex:outputText rendered="{!NOT(ISBLANK(clearance.PropertyPrice))}" value=" AED"/> </p>
+        <!--<p><strong>Realized Collection:</strong> {!IF(NOT(ISBLANK(clearance.RealizedCollection)), TEXT(clearance.RealizedCollection), '')} AED</p>-->
+        <p><strong>Realized Percentage  :</strong> {!IF(NOT(ISBLANK(clearance.RealizedPercentage)), TEXT(clearance.RealizedPercentage) + '%', '')}</p>
+    </div>
+    
+    <!--<div style="margin-top: 40px; font-size: 10pt; display: flex; gap: 40px;">
+    <div style="text-align: center; width: 30%;">
+    <p><strong>Prepared by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    <div style="text-align: center; width: 30%;">
+    <p><strong>Reviewed by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    <div style="text-align: center; width: 30%;">
+    <p><strong>Verified by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    </div>-->
+    
+    <table style="width: 100%; margin-top: 20px; border: none;">
+        <tr>
+            <td style="width: 33%; border: none;">
+                <p style="margin-bottom: 5px;"><strong>Prepared by</strong></p>
+                <div style="border-bottom: 1px solid black; height: 40px;"></div>
+            </td>
+            <td style="width: 33%; border: none;">
+                <p style="margin-bottom: 5px;"><strong>Verified by</strong></p>
+                <div style="border-bottom: 1px solid black; height: 40px;"></div>
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 33%; border: none;">
+                <p style="margin-bottom: 5px;"><strong>Reviewed by</strong></p>
+                <div style="border-bottom: 1px solid black; height: 40px;"></div>
+            </td>
+        </tr>
+    </table>
+    
+    <!--
+    <div>
+    
+    <div style="width:50%; margin-top: 40px; font-size: 10pt; display: flex; gap: 10px; ">
+    <div style="display: flex; flex-direction: column; width: 30%; text-align: center;">
+    <div style="margin-bottom: 20px;">
+    <p><strong>Prepared by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    <div>
+    <p><strong>Verified by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    </div>
+    </div>
+    
+    <div style="width:50%; text-align: center; display: flex; flex-direction: column; justify-content: flex-start; ">
+    <p><strong>Reviewed by</strong></p>
+    <div style="border-bottom: 1px solid black; height: 60px; margin-top: 10px;"></div>
+    </div>
+    </div> -->
+    
+    <!-- Signatures -->
+    <!-- <table style="border:none; margin-top: 20px;">
+        <tr>
+            <td style="border:none; text-align:center;"> -->
+                <!-- <img src="{!URLFOR($Resource.SignatureKaramat)}" alt="Signature of Karamat" class="signature"/><br/> -->
+                <!-- Prepared by: (Karamat) {!IF(clearance.PreparedDate != null, TEXT(clearance.PreparedDate), '')} -->
+            <!-- </td> -->
+            <!-- <td style="border:none; text-align:center;"> -->
+                <!-- <img src="{!URLFOR($Resource.SignatureAnwoor)}" alt="Signature of Mr. Anwoor" class="signature"/><br/> -->
+                <!-- Reviewed by: (MR. Anwoor) {!IF(clearance.ReviewedDate != null, TEXT(clearance.ReviewedDate), '')} -->
+            <!-- </td> -->
+            <!-- <td style="border:none; text-align:center;"> -->
+                <!-- <img src="{!URLFOR($Resource.SignatureUsman)}" alt="Signature of Mr. Usman" class="signature"/><br/> -->
+                <!-- Verified by: (MR. Usman) {!IF(clearance.VerifiedDate != null, TEXT(clearance.VerifiedDate), '')} -->
+            <!-- </td> -->
+        <!-- </tr> -->
+    <!-- </table> -->
+</apex:page>

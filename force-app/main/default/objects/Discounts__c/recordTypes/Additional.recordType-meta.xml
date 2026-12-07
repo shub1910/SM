@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Discount_Compact_Layout</compactLayoutAssignment>
+    <label>Additional</label>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - Audit CAO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - CEO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - Finance Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - Group Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - Sales Admin HOD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discount Rejected - Sales VP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - Audit CAO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - CEO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - Finance Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - Group Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - Sales Admin HOD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Approval - Sales VP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Minimum_Units__c</picklist>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Multi_unit_types__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Price_Range__c</picklist>
+        <values>
+            <fullName>3M - 5M</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3M and above</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5M and above</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

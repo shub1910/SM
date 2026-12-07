@@ -1,0 +1,557 @@
+<apex:page controller="propertyhandovernoticeController"
+           renderAs="pdf"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           contentType="application/pdf#Property_Handover_Notice.pdf">
+
+<html>
+<head>
+    <style>
+            @page {
+        size: A4;
+        margin: 110px 40px 70px 40px;
+
+        @top-right {
+            content: element(pdfHeader);
+        }
+
+        @bottom-center {
+            content: element(pdfFooter);
+        }
+    }
+           body {
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+        margin: 0;
+        padding: 0;
+        color: #000;
+        line-height: 1.45;
+    }
+    div.header {
+        position: running(pdfHeader);
+        width: 100%;
+        height: 70px;
+    }
+
+    div.footer {
+        position: running(pdfFooter);
+        width: 100%;
+        height: 30px;
+        text-align: center;
+        font-style: italic;
+        font-size: 9pt;
+        color: #555;
+    }
+
+    .header-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .header-table td {
+        border: none;
+        vertical-align: top;
+        padding: 0;
+    }
+
+    .header-left {
+        width: 70%;
+    }
+
+    .header-right {
+        width: 30%;
+        text-align: right;
+    }
+
+    .logo {
+        width: 180px;
+        height: auto;
+    }
+
+    .page-number:before {
+        content: "Page " counter(page) " of " counter(pages);
+    }
+
+        .title {
+            text-align: center;
+            font-size: 15pt;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .top-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .top-table td {
+            vertical-align: top;
+        }
+
+        .date-cell {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+            text-align: justify;
+        }
+
+        .section-heading {
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        ol.main-list {
+            margin: 0 0 12px 20px;
+            padding-left: 18px;
+        }
+
+        ol.main-list > li {
+            margin-bottom: 14px;
+        }
+
+        ul.bullet-list {
+            margin: 8px 0 8px 18px;
+            padding-left: 15px;
+        }
+
+        ul.bullet-list li {
+            margin-bottom: 5px;
+        }
+
+        .subtext {
+            margin-top: 6px;
+        }
+
+        .checklist-title {
+            margin-top: 28px;
+            margin-bottom: 15px;
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .checklist-section {
+            margin-top: 12px;
+            margin-bottom: 16px;
+        }
+
+        .checklist-section-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .alpha-list {
+            margin: 8px 0 8px 25px;
+            padding-left: 15px;
+        }
+
+        .alpha-list li {
+            margin-bottom: 6px;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+        }
+        .checklist-title {
+    text-align: center;
+    font-size: 12pt;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+}
+
+.checklist-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 10px;
+    font-size: 9pt;
+}
+
+.checklist-table td {
+    border: 1px solid #333;
+    vertical-align: top;
+    padding: 10px 12px;
+}
+
+.left-col {
+    width: 28%;
+    font-size: 10pt;
+    line-height: 1.35;
+    padding: 12px 10px;
+}
+
+.left-col .left-wrap {
+    width: 100%;
+    overflow: hidden;
+}
+
+.left-col .left-no {
+    float: left;
+    width: 12%;
+    text-align: left;
+    font-weight: normal;
+}
+
+.left-col .left-text {
+    float: left;
+    width: 82%;
+    text-align: left;
+}
+
+.right-col {
+    width: 72%;
+    text-align: left;
+    line-height: 1.45;
+}
+
+.right-col ul {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.right-col li {
+    text-align: left;
+}
+
+.bullet-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.bullet-list li {
+    margin-bottom: 6px;
+}
+
+.alpha-list {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding-left: 28px;
+}
+
+.alpha-list li {
+    margin-bottom: 6px;
+}
+.checklist-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.checklist-table tr,
+.checklist-table td {
+    page-break-inside: avoid;
+}
+
+.left-col,
+.right-col {
+    vertical-align: top;
+}
+.bullet-list {
+    margin: 8px 0 8px 28px;
+    padding-left: 18px;
+    list-style-type: disc;
+}
+
+.bullet-list li {
+    margin-bottom: 5px;
+}
+    </style>
+</head>
+
+<body>
+<div class="header">
+    <table class="header-table">
+        <tr>
+            <td class="header-left">&nbsp;</td>
+            <td class="header-right">
+                <img alt="samana_logo"
+                     src="{!URLFOR($Resource.Samana_Logo_Handover)}"
+                     class="logo"
+                      />
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="footer">
+    <span class="page-number"></span>
+</div>
+    <div class="title">PROPERTY HANDOVER NOTICE</div>
+
+    <table class="top-table">
+        <tr>
+            <td>
+                <b>Dear&nbsp;
+                        <apex:outputPanel rendered="{!isPersonAccount}">
+                            <apex:outputText value="{!firstName}" rendered="{!NOT(ISBLANK(firstName))}" />
+                            <apex:outputText value=" {!middleName}" rendered="{!NOT(ISBLANK(middleName))}" />
+                            <apex:outputText value=" {!lastName}" rendered="{!NOT(ISBLANK(lastName))}" />
+                        </apex:outputPanel>
+                        <apex:outputText value="{!accountDisplayName}" rendered="{!NOT(isPersonAccount)}" />,
+                    </b>
+                </td>
+            <td class="date-cell">
+                <b>Date: {!todayDate}</b>
+            </td>
+        </tr>
+    </table>
+
+    <p>
+        We are beyond excited to share the wonderful news of the <b>successful completion of&nbsp;
+        <apex:outputText value="{!customerUnitName}" rendered="{!NOT(ISBLANK(customerUnitName))}" /></b>!
+        It is our greatest pleasure to Officially invite you for the handover of your beautiful property, marking the start of an exciting new chapter in your life. We are delighted to have you as part of our vibrant community!
+    </p>
+
+    <p>
+        This Property Handover Notice <b>(“Notice”)</b> constitutes the formal notice of handover in accordance with the
+        Sale and Purchase Agreement (SPA) dated <b>{!spaExecutionDate}</b>
+    </p>
+
+    <p class="section-heading">Main Steps for Your Property Handover:</p>
+
+    <ol class="main-list">
+        <li>
+            <b>Payment Clearance</b>
+            <p class="subtext">
+                Our dedicated collection officer has already reached out to assist you with any outstanding payments.
+                We have provided several convenient payment options, including:
+            </p>
+            <ul class="bullet-list">
+                <li>Cash payments</li>
+                <li>Payment plans</li>
+                <li>Mortgage options</li>
+                <li>Post-dated cheques (PDCs)</li>
+            </ul>
+            <p>
+                The Developer reserves the right to withhold access, keys, and final handover until full settlement
+                of all outstanding amounts including any service charge payments. All outstanding amounts must be settled
+                within fifteen (15) days of this Notice. Failure to do so may result in late payment penalties as per the SPA.
+            </p>
+        </li>
+
+        <li>
+            <b>Home Orientation</b>
+            <p>
+                Once your payments have been settled, our handover team will contact you to arrange a <b>Home Orientation
+                Appointment </b> of your new home. This appointment is essential for ensuring your property is in top condition.
+                During this visit, you will have an opportunity to familiarize yourself with your new property,
+                surroundings and community. The Home Orientation does not constitute acceptance of the unit.
+                Acceptance will occur after the completion of handover formalities.
+            </p>
+            <p>
+                Any observations that may require attention in your property would be noted during this time.
+                Please note that snagging work may take <b>15–30 working days</b> to complete, so we kindly ask for your availability
+                on the assigned date and time. Snagging is limited strictly to defects covered under the Defect Liability Period
+                as per the SPA.
+            </p>
+        </li>
+
+        <li>
+            <b>Utility Connection</b>
+            <p>
+                To ensure your home is fully functional and comfortable, you will need to connect <b>DEWA services</b> within
+                thirty (30) days of this Notice and failure to connect DEWA services will not delay your responsibility
+                towards utility payments after this period. The link and instructions for completing this process shall be provided by us.
+            </p>
+            <p>
+                If you fail to connect DEWA within the said thirty (30) day period, you will be charged for consumption
+                at standard DEWA tariff rates plus administrative fees. The Developer bears no liability for damages
+                arising from delayed DEWA activation by you.
+            </p>
+            <p>
+                Additionally, all handover formalities must be completed within <u>thirty (30) days</u> from the date of this handover notice,
+                as this will allow us to ensure a smooth transition for you.
+            </p>
+            <p>
+                Your property’s Defects Liability Period (DLP) commencement date will be from the date of this notice,
+                giving you peace of mind as you settle into your new home.
+            </p>
+        </li>
+    </ol>
+
+    <p class="section-heading">During the Handover, You Will Receive:</p>
+    <ul class="bullet-list">
+        <li><b>Apartment keys</b> to your stunning new home</li>
+        <li><b>Homeowners’ Manual</b> with all the essential information</li>
+        <li><b>Special Handover Gift Box</b> to celebrate this joyous occasion</li>
+    </ul>
+
+    <p>
+        The validity of this Notice, completion of the handover process and release of keys shall be subject to full payment settlement,
+        signing of the Handover Certificate, completion of DEWA activation, and provision of all required documents including the
+        Key Release Form and undertaking, as applicable. The Developer bears no responsibility for loss or damage to the unit after release of keys.
+    </p>
+
+    <p>
+        Congratulations on becoming a proud homeowner at <b>{!projectName}</b>!
+        We are thrilled to welcome you to our growing community and look forward to the many wonderful memories you’ll create in your new home.
+    </p>
+
+    <div class="checklist-title">HANDOVER PROCESS CHECKLIST</div>
+
+<table class="checklist-table">
+    <tr>
+        <td class="left-col">
+    <div class="left-wrap">
+        <div class="left-no">1.</div>
+        <div class="left-text">
+            PAYMENT COMPLETION<br/>
+            CERTIFICATE
+        </div>
+    </div>
+</td>
+        <td class="right-col">
+            <ul class="bullet-list">
+                <li>Your collection officer will assist you in reviewing any outstanding payments.</li>
+                <li>
+                    The following charges are Mandatory to be settled in order to complete the handover process:
+                    <table style="margin:6px 0 6px 28px; width:95%; border-collapse:collapse; table-layout:fixed;">
+                        <tr>
+                            <td style="width:18px; border:none; vertical-align:top; text-align:left; padding:0;">A.</td>
+                            <td style="border:none; vertical-align:top; text-align:left; padding:0; word-wrap:break-word;">
+                                Service Charges:<br/>
+                                To ensure a smooth handover, we kindly ask for an advance payment of one year’s service charges. These charges are calculated at AED<b> {!serviceCharges}</b> per square foot + 5% VAT and will be based
+                                on the size of your apartment.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:18px; border:none; vertical-align:top; text-align:left; padding:6px 0 0 0;">B.</td>
+                            <td style="border:none; vertical-align:top; text-align:left; padding:6px 0 0 0;">
+                                Handover charges: AED <b>{!handOverCharges}</b>
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+                <li>
+                    After clearing up all payments, our Finance Department will issue a ‘Certificate of Completion of Payment, bringing you one step closer to moving into your new home!
+                </li>
+                <li>
+                    Please note that all charges are subject to any increase’s under applicable law.
+                </li>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="left-col">
+    <div class="left-wrap">
+        <div class="left-no">2.</div>
+        <div class="left-text">
+            ORIGINAL DEWA SECURITY<br/>
+            DEPOSIT RECEIPT<br/>
+            HOMEOWNER<br/>
+            RESPONSIBILITY
+        </div>
+    </div>
+</td>
+        <td class="right-col">
+            <ul class="bullet-list">
+                <li>
+                    DEWA must be connected within 30 days of the handover notice,
+                    with proof of connection provided. Even if not connected, any utility
+                    consumption after this period will be the owner's responsibility.
+                </li>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="left-col">
+    <div class="left-wrap">
+        <div class="left-no">3.</div>
+        <div class="left-text">
+            DOCUMENTS TO BE<br/>
+            PREPARED FOR SINGLE/<br/>
+            JOINT OWNERSHIP
+        </div>
+    </div>
+</td>
+        <td class="right-col">
+            <ul class="bullet-list">
+                <li>Valid passport for homeowner</li>
+                <li>EID for residents and national ID of home country for non-resident</li>
+                <li>DEWA (Dubai Electricity and Water Authority) connection proof</li>
+                <li>National ID of home country for non-resident buyer</li>
+                <li>
+                    Original identification document of POA holders mentioned in the POA and
+                    the original POA (from Dubai court).
+                </li>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="left-col">
+    <div class="left-wrap">
+        <div class="left-no">4.</div>
+        <div class="left-text">
+            DOCUMENTS TO BE<br/>
+            PREPARED FOR SINGLE/<br/>
+            JOINT OWNERSHIP
+        </div>
+    </div>
+</td>
+        <td class="right-col">
+            <ul class="bullet-list">
+                <li>Valid and clear passport copy of all buyers(s).</li>
+                <li>Payment Clearance Certificate.</li>
+                <li>DEWA (Dubai Electricity and Water Authority) connection proof.</li>
+                <li>National ID of home country for non-resident buyer(s).</li>
+                <li>
+                    Original identification document of POA holders mentioned in the POA and
+                    the original POA (from Dubai court).
+                </li>
+            </ul>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="left-col">
+    <div class="left-wrap">
+        <div class="left-no">5.</div>
+        <div class="left-text">
+            DOCUMENTS TO BE<br/>
+            PREPARED FOR COMPANY<br/>
+            OWNERSHIP
+        </div>
+    </div>
+</td>
+        <td class="right-col">
+            <ul class="bullet-list">
+                <li>Original Trade License (for UAE registered companies)</li>
+                <li>Memorandum and Articles of Association</li>
+                <li>Certificate of Incorporation / Business Registration</li>
+                <li>
+                    List of registered shareholders and directors of the company, along with
+                    relevant share certificates and board resolution
+                </li>
+                <li>Certificate of Good Standing</li>
+                <li>Incumbency Certificate</li>
+                <li>The authorized representative of the company should present a valid passport</li>
+                <li>Valid passport copy of authorized signatories</li>
+                <li>
+                    Notarized and attested Power of Attorney with the company stamp, signed by the
+                    authorized signatories Alternatively, an attested and notarized Board Resolution
+                    for handover is required if one of many authorized signatories is being authorized
+                    to take the handover.
+                </li>
+                <li>Payment Clearance Certificate</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
+</apex:page>

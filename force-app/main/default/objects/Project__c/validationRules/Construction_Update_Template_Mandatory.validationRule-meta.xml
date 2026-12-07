@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Construction_Update_Template_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(Construction_Update_to_Customers__c = true &amp;&amp; ISBLANK(Construction_Update_Email_Template__c),true,false)</errorConditionFormula>
+    <errorDisplayField>Construction_Update_Email_Template__c</errorDisplayField>
+    <errorMessage>Construction Update Email Template is mandatory for the email communication</errorMessage>
+</ValidationRule>

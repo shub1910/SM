@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Memo_type__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+  Oracle_Transaction_Type_Name__c ,
+  &quot;Transfer from Other Unit CN&quot;,&quot;Applicable&quot;,
+  &quot;Discount&quot;, &quot;Applicable&quot;,
+  &quot;Broker deal credit note&quot;, &quot;Applicable&quot;,
+  &quot;Investor deal credit note&quot;, &quot;Applicable&quot;,
+  &quot;FGR Units Credit Note&quot;, &quot;Applicable&quot;,
+  &quot;Early settlement Discount JV&quot;, &quot;Applicable&quot;,
+  
+  &quot;Penalty Invoice&quot;, &quot;DM Applicable&quot;,  
+  
+  &quot;Oqood Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;Admin fee Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;Payment plan Invoices&quot;, &quot;Adjustable&quot;,
+  &quot;KYC Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;Hand Over Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;Premium Finish&quot;, &quot;Adjustable&quot;,
+  &quot;Service Charges&quot;, &quot;Adjustable&quot;,
+  &quot;Furniture Pack Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;Other Charges Invoice (If any)&quot;, &quot;Adjustable&quot;,
+  &quot;NOC for Pre-title deed Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;NOC for Title Deed Invoice&quot;, &quot;Adjustable&quot;,
+  &quot;NOC for resale&quot;, &quot;Adjustable&quot;,
+  &quot;Partial/Full Credit Note&quot;, &quot;Adjustable&quot;,
+  &quot;&quot;
+)</formula>
+    <label>Credit Memo type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

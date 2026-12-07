@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DownpaymentOrTokenDueDateCannotBeReduced</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(IF((PRIORVALUE( Downpayment_Due_Date__c ) &gt;  Downpayment_Due_Date__c ), TRUE, FALSE),
+IF((PRIORVALUE( Token_deposit_due_date__c ) &gt; Token_deposit_due_date__c ), TRUE, FALSE))</errorConditionFormula>
+    <errorMessage>Down Payment due date or Token Deposit due date cannot be reduced.</errorMessage>
+</ValidationRule>

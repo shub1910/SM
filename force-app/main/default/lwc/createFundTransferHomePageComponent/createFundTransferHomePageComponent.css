@@ -1,0 +1,22 @@
+.description-text {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.25rem 1rem;
+    position: relative;
+    top: -2rem;
+    margin-bottom: 0;
+}
+
+.botton{
+    display: flex;
+}
+.modal_close_custom{
+    margin-left: auto;
+    position: relative;
+    background-color: transparent;
+}

@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complaint_Sub_Type__c</fullName>
+    <label>Problem Sub-Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Complaint_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Finance issues</fullName>
+                <default>false</default>
+                <label>Finance Issues</label>
+            </value>
+            <value>
+                <fullName>Customer support issues</fullName>
+                <default>false</default>
+                <label>Customer support issues</label>
+            </value>
+            <value>
+                <fullName>Payment issues</fullName>
+                <default>false</default>
+                <label>Payment issues</label>
+            </value>
+            <value>
+                <fullName>Invoice or receipt issues</fullName>
+                <default>false</default>
+                <label>Invoice or receipt issues</label>
+            </value>
+            <value>
+                <fullName>Handover related issues</fullName>
+                <default>false</default>
+                <label>Handover related issues</label>
+            </value>
+            <value>
+                <fullName>Billing issues</fullName>
+                <default>false</default>
+                <label>Billing issues</label>
+            </value>
+            <value>
+                <fullName>Refund issues</fullName>
+                <default>false</default>
+                <label>Refund issues</label>
+            </value>
+            <value>
+                <fullName>Contract issues</fullName>
+                <default>false</default>
+                <label>Contract issues</label>
+            </value>
+            <value>
+                <fullName>Title/ownership issues</fullName>
+                <default>false</default>
+                <label>Title/ownership issues</label>
+            </value>
+            <value>
+                <fullName>Legal documentation issues</fullName>
+                <default>false</default>
+                <label>Legal documentation issues</label>
+            </value>
+            <value>
+                <fullName>Legal Issues</fullName>
+                <default>false</default>
+                <label>Legal Issues</label>
+            </value>
+            <value>
+                <fullName>Delay in Unit Handover</fullName>
+                <default>false</default>
+                <label>Delay in Unit Handover</label>
+            </value>
+            <value>
+                <fullName>Spa</fullName>
+                <default>false</default>
+                <label>Spa</label>
+            </value>
+            <value>
+                <fullName>Title deed</fullName>
+                <default>false</default>
+                <label>Title deed</label>
+            </value>
+            <value>
+                <fullName>Oqood</fullName>
+                <default>false</default>
+                <label>Oqood</label>
+            </value>
+            <value>
+                <fullName>Receipt</fullName>
+                <default>false</default>
+                <label>Receipt</label>
+            </value>
+            <value>
+                <fullName>Soa</fullName>
+                <default>false</default>
+                <label>Soa</label>
+            </value>
+            <value>
+                <fullName>HR Verification</fullName>
+                <default>false</default>
+                <label>HR Verification</label>
+            </value>
+            <value>
+                <fullName>Job Seekers</fullName>
+                <default>false</default>
+                <label>Job Seekers</label>
+            </value>
+            <value>
+                <fullName>Timing of Cashier</fullName>
+                <default>false</default>
+                <label>Timing of Cashier</label>
+            </value>
+            <value>
+                <fullName>Timing of office</fullName>
+                <default>false</default>
+                <label>Timing of office</label>
+            </value>
+            <value>
+                <fullName>Address</fullName>
+                <default>false</default>
+                <label>Address</label>
+            </value>
+            <value>
+                <fullName>Parking information</fullName>
+                <default>false</default>
+                <label>Parking information</label>
+            </value>
+            <value>
+                <fullName>All Sales Enquiry</fullName>
+                <default>false</default>
+                <label>All Sales Enquiry</label>
+            </value>
+            <value>
+                <fullName>Contact information</fullName>
+                <default>false</default>
+                <label>Contact information</label>
+            </value>
+            <value>
+                <fullName>Early Settelment &amp; Discounts</fullName>
+                <default>false</default>
+                <label>Early Settelment &amp; Discounts</label>
+            </value>
+            <value>
+                <fullName>Escrow Accout details</fullName>
+                <default>false</default>
+                <label>Escrow Accout details</label>
+            </value>
+            <value>
+                <fullName>General Bank Details</fullName>
+                <default>false</default>
+                <label>General Bank Details</label>
+            </value>
+            <value>
+                <fullName>Call Back</fullName>
+                <default>false</default>
+                <label>Call Back</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>Crypto Wallet</fullName>
+                <default>false</default>
+                <label>Crypto Wallet</label>
+            </value>
+            <value>
+                <fullName>Payment Link</fullName>
+                <default>false</default>
+                <label>Payment Link</label>
+            </value>
+            <value>
+                <fullName>Contruction update</fullName>
+                <default>false</default>
+                <label>Contruction update</label>
+            </value>
+            <value>
+                <fullName>Handover date</fullName>
+                <default>false</default>
+                <label>Handover date</label>
+            </value>
+            <value>
+                <fullName>Leasing</fullName>
+                <default>false</default>
+                <label>Leasing</label>
+            </value>
+            <value>
+                <fullName>Furniture Package</fullName>
+                <default>false</default>
+                <label>Furniture Package</label>
+            </value>
+            <value>
+                <fullName>Business Proposal</fullName>
+                <default>false</default>
+                <label>Business Proposal</label>
+            </value>
+            <value>
+                <fullName>Registration</fullName>
+                <default>false</default>
+                <label>Registration</label>
+            </value>
+            <value>
+                <fullName>Resend DocuSign</fullName>
+                <default>false</default>
+                <label>Resend DocuSign</label>
+            </value>
+            <value>
+                <fullName>ROI Registeration</fullName>
+                <default>false</default>
+                <label>ROI Registeration</label>
+            </value>
+            <value>
+                <fullName>Joint Buyer (Add/remove)</fullName>
+                <default>false</default>
+                <label>Joint Buyer (Add/remove)</label>
+            </value>
+            <value>
+                <fullName>NOC Verification for Company</fullName>
+                <default>false</default>
+                <label>NOC Verification for Company</label>
+            </value>
+            <value>
+                <fullName>POA Verification</fullName>
+                <default>false</default>
+                <label>POA Verification</label>
+            </value>
+            <value>
+                <fullName>Document Verification</fullName>
+                <default>false</default>
+                <label>Document Verification</label>
+            </value>
+            <value>
+                <fullName>TD/PTD</fullName>
+                <default>false</default>
+                <label>TD/PTD</label>
+            </value>
+            <value>
+                <fullName>Golden Visa</fullName>
+                <default>false</default>
+                <label>Golden Visa</label>
+            </value>
+            <value>
+                <fullName>General Enquiry</fullName>
+                <default>false</default>
+                <label>General Enquiry</label>
+            </value>
+            <value>
+                <fullName>Refund Frist time</fullName>
+                <default>false</default>
+                <label>Refund Frist time</label>
+            </value>
+            <value>
+                <fullName>Change in Payment Plan</fullName>
+                <default>false</default>
+                <label>Change in Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Upgrade</fullName>
+                <default>false</default>
+                <label>Upgrade</label>
+            </value>
+            <value>
+                <fullName>Downgrade</fullName>
+                <default>false</default>
+                <label>Downgrade</label>
+            </value>
+            <value>
+                <fullName>Direct Sales</fullName>
+                <default>false</default>
+                <label>Direct Sales</label>
+            </value>
+            <value>
+                <fullName>Approvals</fullName>
+                <default>false</default>
+                <label>Approvals</label>
+            </value>
+            <value>
+                <fullName>Receipts &amp; SOA</fullName>
+                <default>false</default>
+                <label>Receipts &amp; SOA</label>
+            </value>
+            <value>
+                <fullName>Incorrect SOA</fullName>
+                <default>false</default>
+                <label>Incorrect SOA</label>
+            </value>
+            <value>
+                <fullName>PDCs Not submitted</fullName>
+                <default>false</default>
+                <label>PDC&apos;s Not submitted</label>
+            </value>
+            <value>
+                <fullName>Terminations</fullName>
+                <default>false</default>
+                <label>Terminations</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Penalty Waiver</fullName>
+                <default>false</default>
+                <label>Penalty Waiver</label>
+            </value>
+            <value>
+                <fullName>PDCs</fullName>
+                <default>false</default>
+                <label>PDC&apos;s</label>
+            </value>
+            <value>
+                <fullName>Snagging</fullName>
+                <default>false</default>
+                <label>Snagging</label>
+            </value>
+            <value>
+                <fullName>Maintenance</fullName>
+                <default>false</default>
+                <label>Maintenance</label>
+            </value>
+            <value>
+                <fullName>Contruction Delay</fullName>
+                <default>false</default>
+                <label>Contruction Delay</label>
+            </value>
+            <value>
+                <fullName>Commission Not Received</fullName>
+                <default>false</default>
+                <label>Commission Not Received</label>
+            </value>
+            <value>
+                <fullName>ROI payment delay</fullName>
+                <default>false</default>
+                <label>ROI payment delay</label>
+            </value>
+            <value>
+                <fullName>Oqood (All Issues)</fullName>
+                <default>false</default>
+                <label>Oqood (All Issues)</label>
+            </value>
+            <value>
+                <fullName>Discrepancy in Layout/Area</fullName>
+                <default>false</default>
+                <label>Discrepancy in Layout/Area</label>
+            </value>
+            <value>
+                <fullName>Docusign issues</fullName>
+                <default>false</default>
+                <label>Docusign issues</label>
+            </value>
+            <value>
+                <fullName>Termination</fullName>
+                <default>false</default>
+                <label>Termination</label>
+            </value>
+            <value>
+                <fullName>Complaints (Any)</fullName>
+                <default>false</default>
+                <label>Complaints (Any)</label>
+            </value>
+            <value>
+                <fullName>Refund Fup</fullName>
+                <default>false</default>
+                <label>Refund Fup</label>
+            </value>
+            <value>
+                <fullName>Fund Transfers</fullName>
+                <default>false</default>
+                <label>Fund Transfers</label>
+            </value>
+            <value>
+                <fullName>Delay in Visa</fullName>
+                <default>false</default>
+                <label>Delay in Visa</label>
+            </value>
+            <value>
+                <fullName>Delay in SPA</fullName>
+                <default>false</default>
+                <label>Delay in SPA</label>
+            </value>
+            <value>
+                <fullName>Resale Booking Update</fullName>
+                <default>false</default>
+                <label>Resale Booking Update</label>
+            </value>
+            <value>
+                <fullName>Delay in NOC/TD/PTD</fullName>
+                <default>false</default>
+                <label>Delay in NOC/TD/PTD</label>
+            </value>
+            <value>
+                <fullName>Legal Notice (DLD Complaints)</fullName>
+                <default>false</default>
+                <label>Legal Notice (DLD Complaints)</label>
+            </value>
+            <value>
+                <fullName>Legal Enquires</fullName>
+                <default>false</default>
+                <label>Legal Enquires</label>
+            </value>
+            <value>
+                <fullName>Refund Status</fullName>
+                <default>false</default>
+                <label>Refund Status</label>
+            </value>
+            <value>
+                <fullName>General queries (ALL)</fullName>
+                <default>false</default>
+                <label>General queries (ALL)</label>
+            </value>
+            <value>
+                <fullName>Executed SPA</fullName>
+                <default>false</default>
+                <label>Executed SPA</label>
+            </value>
+            <value>
+                <fullName>Receipts</fullName>
+                <default>false</default>
+                <label>Receipts</label>
+            </value>
+            <value>
+                <fullName>CRM issues</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CRM issues</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <controllingFieldValue>Contracts</controllingFieldValue>
+            <valueName>Spa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <controllingFieldValue>Contracts</controllingFieldValue>
+            <valueName>Oqood</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Resend DocuSign</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>ROI Registeration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Joint Buyer (Add/remove)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>ROI payment delay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Oqood (All Issues)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Discrepancy in Layout/Area</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Docusign issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Operations</controllingFieldValue>
+            <valueName>Termination</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <controllingFieldValue>Payments</controllingFieldValue>
+            <valueName>Soa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>HR Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Job Seekers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Timing of Cashier</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Timing of office</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Address</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Parking information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Call Back</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Handover date</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>TD/PTD</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Golden Visa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>General Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Refund Frist time</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Change in Payment Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Complaints (Any)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Refund Fup</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Fund Transfers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Delay in Visa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Delay in SPA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Resale Booking Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Delay in NOC/TD/PTD</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Refund Status</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>General queries (ALL)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Executed SPA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>Receipts</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <valueName>All Sales Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <valueName>Upgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <valueName>Downgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <valueName>Direct Sales</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <valueName>Approvals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Contruction update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Leasing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Furniture Package</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Snagging</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Maintenance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Handover</controllingFieldValue>
+            <valueName>Contruction Delay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance</controllingFieldValue>
+            <valueName>Billing issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance</controllingFieldValue>
+            <valueName>Refund issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance</controllingFieldValue>
+            <valueName>Refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance</controllingFieldValue>
+            <valueName>Penalty Waiver</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance</controllingFieldValue>
+            <valueName>PDCs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal Issues</controllingFieldValue>
+            <valueName>NOC Verification for Company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal Issues</controllingFieldValue>
+            <valueName>POA Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal Issues</controllingFieldValue>
+            <valueName>Document Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal Issues</controllingFieldValue>
+            <valueName>Legal Notice (DLD Complaints)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legal Issues</controllingFieldValue>
+            <valueName>Legal Enquires</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Customer support issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Early Settelment &amp; Discounts</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Escrow Accout details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>General Bank Details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Invoice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Crypto Wallet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Payment Link</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Receipts &amp; SOA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Incorrect SOA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>PDCs Not submitted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Collection</controllingFieldValue>
+            <valueName>Terminations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contracts</controllingFieldValue>
+            <valueName>Title deed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Payments</controllingFieldValue>
+            <valueName>Receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agency</controllingFieldValue>
+            <valueName>Contact information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agency</controllingFieldValue>
+            <valueName>Business Proposal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agency</controllingFieldValue>
+            <valueName>Registration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agency</controllingFieldValue>
+            <valueName>Commission Not Received</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

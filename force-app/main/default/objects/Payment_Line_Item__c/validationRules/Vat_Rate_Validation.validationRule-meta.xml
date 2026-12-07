@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vat_Rate_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>if( AND(Selected_Payment_Plan__c != null, 
+Selected_Payment_Plan__r.Customer_Unit__c != null,
+Selected_Payment_Plan__r.Customer_Unit__r.Inventory__c != null,
+ISPICKVAL(Selected_Payment_Plan__r.Customer_Unit__r.Inventory__r.Usage_Type__c,&apos;Commercial&apos;), BLANKVALUE(VAT_Rate__c , 0) != 5 ),true,false)</errorConditionFormula>
+    <errorMessage>Please make sure VAT is been accounted for commercial units</errorMessage>
+</ValidationRule>

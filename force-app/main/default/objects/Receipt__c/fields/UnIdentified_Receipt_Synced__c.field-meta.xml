@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnIdentified_Receipt_Synced__c</fullName>
+    <description>IF( Unidentified__c,IF( ISBLANK(UnIdentifed_OIC_Paas_Id__c), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;Red&quot;),
+IMAGE(&quot;/img/samples/flag_green.gif&quot;, &quot;Green&quot;) ), IF( ISBLANK(OIC_Paas_Id__c), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;Red&quot;),
+IMAGE(&quot;/img/samples/flag_green.gif&quot;, &quot;Green&quot;) ))</description>
+    <externalId>false</externalId>
+    <formula>IF(Sync_Unidentified_Receipt_to_Oracle__c = false, IMAGE(&quot;/img/func_icons/util/mailFrontEnv16.gif&quot;, &quot;Gray&quot;), IF(NOT(ISBLANK(UnIdentifed_OIC_Paas_Id__c)), IMAGE(&quot;/img/samples/flag_green.gif&quot;, &quot;Green&quot;),IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;Red&quot;) ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>UnIdentified Receipt Synced</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

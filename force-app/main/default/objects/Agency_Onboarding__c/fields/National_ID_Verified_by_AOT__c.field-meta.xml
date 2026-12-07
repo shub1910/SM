@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>National_ID_Verified_by_AOT__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Stage 1 - Marketing NOC Documents National ID Verified by AOT</description>
+    <label>National ID Verified by AOT?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

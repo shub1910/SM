@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>List_of_Units__c</columns>
+    <columns>View_Summary__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>Project__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>Agency__c</columns>
+    <columns>Status__c</columns>
+    <columns>Sales_VP__c</columns>
+    <columns>VP_Name1__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Eligible_Discount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </filters>
+    <label>All DERs</label>
+    <sharedTo>
+        <role>CEO</role>
+        <role>COO</role>
+    </sharedTo>
+</ListView>

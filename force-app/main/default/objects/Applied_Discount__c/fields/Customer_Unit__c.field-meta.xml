@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Unit__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Customer Unit</label>
+    <referenceTo>Customer_Unit__c</referenceTo>
+    <relationshipLabel>Applied Discounts</relationshipLabel>
+    <relationshipName>Applied_Discounts</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

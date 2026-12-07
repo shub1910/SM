@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Advance_Number__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISPICKVAL(Mode_of_Payment__c,&apos;Bank Transfer&apos;),Bank_Trxn__c,
+IF(ISPICKVAL(Mode_of_Payment__c,&apos;Cheque&apos;),Cheque__c,
+RIGHT(Name, LEN(Name) - FIND(&quot;-&quot;, Name))
+)
+)</formula>
+    <label>Advance Number</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

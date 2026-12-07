@@ -1,0 +1,143 @@
+<template>
+    <div style="background: white;" class="slds-var-p-around_medium">
+        <lightning-spinner if:true={showSpinner} size="medium" variant="brand"></lightning-spinner>
+        <div class="slds-var-m-bottom_medium">
+            <b><h2> My Pending Tasks</h2></b>
+        </div>
+        <div class="filter-section slds-grid slds-size_12-of-12">
+            <lightning-input label="Search" class="slds-var-m-right_large slds-size_2-of-12"
+                placeholder="Search By Booking Number/Task Name" onchange={handleSearch} value={selectedSearch}>
+            </lightning-input>
+            <lightning-combobox label="Booking Owner" class="slds-var-m-right_large slds-size_2-of-12"
+                name="bookingOwner" placeholder="Booking Owner" options={bookingOwnerList} value={selectedBookingOwner}
+                onchange={handleBookingOwnerChange}>
+            </lightning-combobox>
+            <lightning-combobox label="Project" class="slds-var-m-right_large slds-size_2-of-12" name="projectName"
+                placeholder="Project" options={projectList} value={selectedProjectName} onchange={handleChange}>
+            </lightning-combobox>
+            <lightning-combobox label="Aging (In Days)" class="slds-var-m-right_large slds-size_2-of-12"
+                placeholder="Aging" name="age" options={agingOptions} value={selectedAge} onchange={handleAgingChange}>
+            </lightning-combobox>
+            <!--K1-->
+            <lightning-combobox label="Status" class="slds-var-m-right_large slds-size_2-of-12" placeholder="Status"
+                name="Status" options={uiStatusOptions} onchange={handleStatusChange} value={selectedTaskStatus}>
+            </lightning-combobox>
+            <template if:true={isChangeStatusEnabled}>
+                <lightning-button class="slds-var-m-right_large slds-size_2-of-12 slds-m-top_large"
+                    label="Change Status" variant="brand" onclick={handleOpenBulkModal}> </lightning-button>
+            </template>
+            <!--K1-->
+        </div>
+
+        <div class="slds-scrollable scrollable-table">
+            <table class="slds-m-top_medium slds-table slds-table_cell-buffer slds-table_bordered"
+                style="table-layout: auto; width: 100%;">
+                <thead class="slds-var-p-around_medium header-blue">
+                    <tr class="slds-line-height_reset">
+                        <!--K1-->
+                        <th class="no-truncate" title="Select All" style="display: inline-flex;">
+                            <lightning-input type="checkbox" data-selectiontype="Select All" onclick={handleTaskMultiSelect}>
+                            </lightning-input>
+                            <b style="position: relative;left: -12px;top: 2px;">Select All</b>
+                        </th>
+                        <!--K1-->
+                        <th class="no-truncate" title="Request No"><b>Request Number</b>
+                            <lightning-icon class="sort-icon slds-var-m-left_medium" icon-name="utility:arrowup"
+                                size="xx-small" onclick={handleSort} name="relatedToName"></lightning-icon>
+                        </th>
+                        <th class="no-truncate" title="Process Type"><b>Process Type</b></th> 
+                        <th class="no-truncate" title="Task"><b>Task Name</b></th>
+                        <th class="no-truncate" title="Unit"><b>Customer Unit</b></th>
+                        <th class="no-truncate" title="Project Name"><b>Project Name</b></th>
+                        <th class="no-truncate" title="Customer Name"><b>Customer Name</b></th>
+                        <th class="no-truncate" title="Status"><b>Status</b>
+                            <lightning-icon class="sort-icon slds-var-m-left_medium" icon-name="utility:arrowup"
+                                size="xx-small" onclick={handleSort} name="status"></lightning-icon>
+                        </th>
+                        <th class="no-truncate" title="Assigned To"><b>Assigned To</b></th>
+                        <th class="no-truncate" title="Created Date"><b>Created Date</b>
+                            <lightning-icon class="sort-icon slds-var-m-left_medium" icon-name="utility:arrowdown"
+                                size="xx-small" onclick={handleSort} name="createdDate"></lightning-icon>
+                        </th>
+                        <th class="no-truncate" title="Aging (In Days)"><b>Aging (In Days)</b></th>
+                        <th class="no-truncate" title="Sales Executive 1"><b>Sales Executive 1</b></th>
+                        <th class="no-truncate" title="Agency Name"><b>Agency Name</b></th>
+                        <th class="no-truncate" title="Deal Type"><b>Deal Type</b></th>
+                        <th class="no-truncate" title="Reservation Date"><b>Reservation Date</b></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={filteredTaskList} for:item="task" for:index="index">
+                        <tr key={task.id}>
+                            <td class="no-truncate">
+                                <!--K1-->
+                                <lightning-input type="checkbox" data-id={task.id} data-selectiontype="Single" onclick={handleTaskMultiSelect}
+                                checked={task.isTaskSelected} >
+                                </lightning-input>
+                            </td>
+                            <!--K1-->
+                            <td class="no-truncate" title={task.relatedToName}>
+                                <a href={task.relatedTolink}>{task.relatedToName}</a>
+                            </td>
+                            <td class="no-truncate" title={task.processDisplay}> {task.processDisplay} </td>
+                            <td class="no-truncate" title={task.subject}>
+                                <a href={task.tasklink}>{task.subject}</a>
+                            </td>
+                            <td class="no-truncate" title={task.relatedToUnits}>{task.relatedToUnits}</td>
+                            <td class="no-truncate" title={task.projectName}>{task.projectName}</td>
+                            <td class="no-truncate" title={task.accountName}>{task.accountName}</td>
+                            <td class="no-truncate" title={task.status}>{task.status}</td>
+                            <td class="no-truncate" title={task.assignedToName}>{task.assignedToName}</td>
+                            <td class="no-truncate" title={task.createdDate}>{task.createdDate}</td>
+                            <td class="no-truncate" title={task.aging}>{task.aging}</td>
+                            <td class="no-truncate" title={task.SalesExecuteName}>{task.SalesExecuteName}</td>
+                            <td class="no-truncate" title={task.agencyName}>{task.agencyName}</td>
+                            <td class="no-truncate" title={task.DealType}>{task.DealType}</td>
+                            <td class="no-truncate" title={task.ReservationDate}>{task.ReservationDate}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <!--K1-->
+        <template if:true={isMassTaskUpdateModalOpen}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <lightning-spinner if:true={showSpinner} size="medium" variant="brand"></lightning-spinner>
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCancel}>
+                <lightning-icon icon-name="utility:close" alternative-text="close"  variant="inverse" onclick={handleCancel} size="small" ></lightning-icon>
+                <span class="slds-assistive-text">Close</span>
+             </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                           Bulk Update Task Page
+                        </h2>
+                    </header>
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-combobox data-name="Task Status" label="Task Status" value={bulkTaskStatus}
+                            placeholder="Select Status" options={bulkStatusOptions} onchange={handleBulkChange}>
+                        </lightning-combobox>
+                        <lightning-combobox data-name="Reason" label="Reason of status change"
+                            value={bulkReasonOfStatus} required={isReasonOfStatusChangeRequired}
+                            placeholder="Select Reason" options={reasonOfStatusOptions} onchange={handleBulkChange}>
+                        </lightning-combobox>
+                        <lightning-input data-name="Comments" type="text" label="Comments" value={bulkComments}
+                            onchange={handleBulkChange}> </lightning-input>
+                    </div>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <lightning-button onclick={handleCancel} label="Cancel"></lightning-button>&nbsp;&nbsp;
+                        <lightning-button variant="brand" onclick={handleBulkUpdate} label="Update Task">
+                        </lightning-button>
+                    </footer>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <!--K1-->
+    </div>
+</template>

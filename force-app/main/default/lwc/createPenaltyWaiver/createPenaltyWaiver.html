@@ -1,0 +1,120 @@
+<template>
+    <div class="slds-p-horizontal_medium">
+        <div>
+            <lightning-spinner if:true={isLoading} alternative-text="loading..." size="medium"></lightning-spinner>
+
+            <div class="slds-grid slds-wrap">
+
+                <!-- No Records Warning -->
+                <template if:false={hasCustomerUnits}>
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2><b>No Records Found</b></h2>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Unit Dropdown -->
+                <template lwc:if={hasCustomerUnits}>
+                    <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                        <template lwc:if={showCustomerSelection}>
+                            <lightning-combobox
+                                name="Unit"
+                                label="Unit"
+                                placeholder="Select Unit"
+                                options={customerunitOptions}
+                                onchange={handleUnitChange}
+                                value={selectedUnit}
+                                required="true">
+                            </lightning-combobox>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Penalty Sub Type Dropdown -->
+                <template lwc:if={showFullForm}>
+                    <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                        <lightning-combobox
+                            name="Penalty Sub Type"
+                            label="Penalty Sub Type"
+                            placeholder="Select Reason"
+                            options={penaltyReasonOptions}
+                            onchange={handlePenaltyReasonChange}
+                            value={penaltyReason}
+                            required="true">
+                        </lightning-combobox>
+                    </div>
+                    <!-- Spacer columns to maintain grid alignment -->
+                    <div class="slds-col slds-size_2-of-3"></div>
+                </template>
+                <template lwc:if={showFullForm}>
+                <div class="slds-size_2-of-3 slds-p-around_x-small" >
+                    <lightning-textarea
+                        class="descriptionClass"
+                        label="Notes"
+                        placeholder="Add your Notes here"
+                        value={comment}
+                        required="true"
+                        onchange={handleComments}>
+                    </lightning-textarea>
+                </div>
+                </template>
+                <!-- Penalty Table — left aligned, full width -->
+                <template lwc:if={showFullForm}>
+                    <template lwc:if={showPenaltyTable}>
+                        <div class="slds-col slds-size_12-of-12 slds-p-around_x-small">
+                            <c-penalty-l-p-f-table
+                                invoices={penaltyInvoices}
+                                is-all-checked={isAllInvoicesChecked}
+                                total-amount={penaltyAmount}
+                                onselectionchange={handleSelectionChange}>
+                            </c-penalty-l-p-f-table>
+                        </div>
+                    </template>
+                </template>
+
+            </div>
+
+            <!-- Error Message -->
+            <template if:true={showErr}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2><b>{errMsg}</b></h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Documents & Action Buttons -->
+            <template lwc:if={showFullForm}>
+                <div class="slds-p-around_medium">
+                    <lightning-card title="Documents">
+                        <c-crm_-upload-docs
+                            parent=""
+                            document-list={documentList}
+                            class="CustomerPOA"
+                            onaddtomap={handleAddToMap}
+                            onupdatetomap={handleUpdateToMap}>
+                        </c-crm_-upload-docs>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-p-around_medium slds-align_absolute-center">
+                    <lightning-button
+                        label="Cancel"
+                        class="slds-var-m-left_x-small"
+                        onclick={handleCancel}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Submit"
+                        class="slds-var-m-left_x-small"
+                        onclick={handleSubmit}>
+                    </lightning-button>
+                </div>
+            </template>
+
+        </div>
+    </div>
+</template>

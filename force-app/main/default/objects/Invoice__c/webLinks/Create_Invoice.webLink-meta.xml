@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Invoice</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Create Invoice</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/one/one.app?salesBookingId={!CASESAFEID(Sales_Booking__c.Id)}&amp;advanceId={!CASESAFEID(Advance__c.Id)}#eyJjb21wb25lbnREZWYiOiJjOmNyZWF0ZUludm9pY2VBbmRJbnZvaWNlSXRlbXNMd2MiLCJhdHRyaWJ1dGVzIjp7InJlY29yZElkIjoiYTBuRFMwMDAwMDNEUVdQWUE0In19</url>
+</WebLink>

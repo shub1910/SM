@@ -1,0 +1,139 @@
+.my-brand {
+    --slds-c-button-success-text-color: white;
+}
+:host{
+    --slds-c-modal-header-color-background : #0176d3;
+    --slds-c-modal-header-text-color : white;
+    --slds-c-modal-heading-font-weight : bold;
+    --slds-c-button-success-color-border :  50,white;
+    --slds-c-button-destructive-color-border : 50,white;
+    --slds-c-icon-color-foreground : white;
+    --slds-c-button-success-text-color : white;
+    --slds-c-card-color-border : 1,rgb(195, 195, 195);
+    --slds-c-card-color-background : rgb(243 243 243);
+}
+.sldsCardpadding{
+   /*  padding : 20px; */
+   margin-top:20px;
+    background-color: white;
+}
+.sldsCardpaddingSB{
+  /*  padding : 20px; */
+  margin-top:20px;
+  background-color: white;
+}
+.approvalTable td{
+    padding : 10px;
+    vertical-align: top;
+}
+.approvalTable2{
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+ /*  width: 100%; */
+}
+.approvalTable2 td, .approvalTable2 th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.approvalTable2 tr:nth-child(even){background-color: #f2f2f2;}
+
+.approvalTable2 tr:hover {background-color: #ddd;}
+
+.approvalTable2 th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #e7e7e7;
+  color: black;
+  font-weight: bold;
+}
+.schedulePaymentClass {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .schedulePaymentClass td, .schedulePaymentClass th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  .schedulePaymentClass tr:nth-child(even){background-color: #f2f2f2;}
+  
+  .schedulePaymentClass tr:hover {background-color: #ddd;}
+  
+  .schedulePaymentClass th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0a487a;
+    color: white;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    background-color: rgb(222, 222, 222);
+    padding: 10px;
+  }
+  .headerSB {
+    display: flex;
+    align-items: center;
+    background-color: rgb(222, 222, 222);
+   padding: 10px;
+  }
+  .headerApproval {
+    display: flex;
+    align-items: center;
+    background-color: #ececec;
+   padding: 10px;
+   border: 1px solid #ececec;
+  }
+
+  .header-textSB {
+    margin-left: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+  }
+  .header-text {
+    margin-left: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+  }
+  .actionButtons{
+    margin-left: auto;
+    order: 2;
+  }
+  .correctionBtn{
+    --slds-c-button-brand-color-background: #FFAB57;
+    --slds-c-button-brand-color-border: white;
+    --slds-c-button-brand-color-background-hover : #f48617;
+    --slds-c-button-brand-color-background-active : #f48617;
+  }
+  .correctionText{
+    color: #FFAB57;
+    font-weight: bold;
+    font-size: 15px;
+  }
+  .labelHeader{
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .nextBtn{
+    margin-left: auto;
+    order: 2;
+  }
+  .myBtnBrand{
+    --slds-c-icon-color-foreground-default: #080863;
+    cursor: pointer;
+  }
+  .slds-spinner_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}

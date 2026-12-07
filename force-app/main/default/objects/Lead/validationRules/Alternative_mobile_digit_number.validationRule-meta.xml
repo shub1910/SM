@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alternative_mobile_digit_number</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (NOT(ISBLANK ( Alternate_Mobile_Number__c )),
+
+LEN(Alternate_Mobile_Number__c) &gt; 15
+
+)</errorConditionFormula>
+    <errorDisplayField>Alternate_Mobile_Number__c</errorDisplayField>
+    <errorMessage>Mobile number cannot be greater than 15</errorMessage>
+</ValidationRule>

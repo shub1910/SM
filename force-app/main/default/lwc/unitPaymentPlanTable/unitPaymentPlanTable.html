@@ -1,0 +1,100 @@
+<template>
+    <template if:true={showTable}>
+        <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th>
+                        Unit Payment Plan Name
+                    </th>
+                    <th>
+                        Is Active ?
+                    </th>
+                    <th>
+                        Customer Unit
+                    </th>
+                    <th>
+                        Payment Plan
+                    </th>
+                    <th>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={unitPaymentData} for:item="payp">
+                    <tr key={payp.Id}>
+                        <td>
+                            {payp.Name}
+                        </td>
+                        <td>
+                            <span class={payp.statusClass}>
+                                {payp.statusText}
+                            </span>
+                        </td>
+                        <td>
+                            {payp.Customer_Unit__r.Name}
+                        </td>
+                        <td>
+                            {payp.Payment_Plan__r.Name}
+                        </td>
+                        <td>
+                            <template if:true={showpayTerm}>
+                                <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th>
+                                                Payment Term Name
+                                            </th>
+                                            <th>
+                                                Installment
+                                            </th>
+                                            <th>
+                                                Milestone
+                                            </th>
+                                            <th>
+                                                Final Amount
+                                                <template if:true={totalDueAmount}>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        Total: {totalDueAmountFormatted}
+                                                    </div>
+                                                </template>
+                                            </th>
+                                            <th>
+                                                Percentage
+                                                <template if:true={totalPercentage}>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        Total: {totalPercentageFormatted}%
+                                                    </div>
+                                                </template>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={payp.Payment_Line_Items__r} for:item="payLine">
+                                            <tr key={payLine.Id}>
+                                                <td>
+                                                    {payLine.Name}
+                                                </td>
+                                                <td>
+                                                    {payLine.Installment__c}
+                                                </td>
+                                                <td>
+                                                    {payLine.milestoneEventDisplay}
+                                                </td>
+                                                <td>
+                                                    {payLine.formattedFinalAmount}
+                                                </td>
+                                                <td>
+                                                    {payLine.percentage}%
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>    
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </template>
+</template>

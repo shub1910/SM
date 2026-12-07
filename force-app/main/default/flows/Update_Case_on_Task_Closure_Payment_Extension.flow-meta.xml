@@ -1,0 +1,2101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_CMDMANDTransactions</name>
+        <label>Create CMDMANDTransactions</label>
+        <locationX>2252</locationX>
+        <locationY>2697</locationY>
+        <actionName>MultipleAllocationController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>MultipleAllocationController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Create_Transactions</name>
+        <label>Create Transactions</label>
+        <locationX>2162</locationX>
+        <locationY>2867</locationY>
+        <actionName>CreateFTHomePageController</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>jsonData</name>
+            <value>
+                <elementReference>jsonData</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CreateFTHomePageController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>get_Unapplied_Amount_of_Receipts</name>
+        <label>get Unapplied Amount of Receipts</label>
+        <locationX>1150</locationX>
+        <locationY>1127</locationY>
+        <actionName>TaskTriggerHandler</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>If_Unapplied_Amount_To_Transfer</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>Get_Case_Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>TaskTriggerHandler</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Case_set_Penalty_Amount</name>
+        <label>Case set Penalty Amount</label>
+        <locationX>578</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Penalty_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Penalty_Amount__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_TaskType_Payment_Extension</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Case_Status_to_Rejected</name>
+        <label>Case Status to Rejected</label>
+        <locationX>3130</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Closed</name>
+        <label>Closed</label>
+        <locationX>1304</locationX>
+        <locationY>1727</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Finance_approval_Status</name>
+        <label>Copy 1 of Finance approval Status</label>
+        <locationX>2294</locationX>
+        <locationY>1427</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finance approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_1_of_Sales_Admin_Approval</name>
+        <label>Copy 1 of Sales Admin Approval</label>
+        <locationX>2558</locationX>
+        <locationY>1427</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finance Processing Pending</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>CRM_Manager_Approval_Status</name>
+        <label>CRM Manager Approval Status</label>
+        <locationX>50</locationX>
+        <locationY>1019</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending for HOD Sales Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Finance_approval_Status</name>
+        <label>Finance approval Status</label>
+        <locationX>446</locationX>
+        <locationY>1535</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finance approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Finance_approval_Status_from_Fund_Transfer</name>
+        <label>Finance approval Status from Fund Transfer</label>
+        <locationX>2426</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finance Processing Pending</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Copy_1_of_Is_TaskType_Payment_Extension</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>HOD_Sales_approval_Status_from_Fund_Transfer</name>
+        <label>HOD Sales approval Status from Fund Transfer</label>
+        <locationX>1634</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending for HOD Sales Approval</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Id_To_Case_for_Update</name>
+        <label>Set Id To Case for Update</label>
+        <locationX>2294</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Task_Status_Check</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Copy_1_of_Penalty_Amount_validation_error</name>
+        <label>Copy 1 of Penalty Amount validation error</label>
+        <locationX>2162</locationX>
+        <locationY>1127</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Is_TaskType_Payment_Extension</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Please update Penalty Amount.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Error_for_Sales_HOD_not_Present_on_SalesBooking</name>
+        <label>Error for Sales HOD not Present on SalesBooking</label>
+        <locationX>1898</locationX>
+        <locationY>1127</locationY>
+        <customErrorMessages>
+            <errorMessage>Please Enter Head of Sales User in Related Sales Booking</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Error_message_Unapplied_Amount_To_Transfer</name>
+        <label>Error message Unapplied &lt; Amount To Transfer</label>
+        <locationX>1018</locationX>
+        <locationY>1343</locationY>
+        <customErrorMessages>
+            <errorMessage>The parent document is already linked to another transaction, and the available funds are insufficient to proceed with this request</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Error_message_Unapplied_Amount_To_Transfer_0</name>
+        <label>Error message Unapplied &lt; Amount To Transfer</label>
+        <locationX>1792</locationX>
+        <locationY>1249</locationY>
+        <customErrorMessages>
+            <errorMessage>The parent document is already linked to another transaction, and the available funds are insufficient to proceed with this request</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Penalty_Amount_validation_error</name>
+        <label>Penalty Amount validation error</label>
+        <locationX>314</locationX>
+        <locationY>1127</locationY>
+        <customErrorMessages>
+            <errorMessage>Please update Penalty Amount.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>Receipt_not_Cleared_Error</name>
+        <label>Receipt not Cleared Error</label>
+        <locationX>2125</locationX>
+        <locationY>1909</locationY>
+        <customErrorMessages>
+            <errorMessage>The tagged receipt is not cleared.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Bypass_flow_check</name>
+        <label>Bypass flow check</label>
+        <locationX>2844</locationX>
+        <locationY>371</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Don_t_Bypass_flow</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.BypassFlow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_Orgwide_Email_Address</targetReference>
+            </connector>
+            <label>Don&apos;t Bypass flow</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_FT_For_Resale</name>
+        <label>Check if FT For Resale</label>
+        <locationX>1766</locationX>
+        <locationY>3083</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>is_FT_For_Resale</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Record.FT_for_Resale__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.New_Sales_Booking__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Fund_Transfer_Tasks</targetReference>
+            </connector>
+            <label>is FT For Resale</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Fund_Transfer</name>
+        <label>Check if Fund Transfer ?</label>
+        <locationX>1275</locationX>
+        <locationY>1099</locationY>
+        <defaultConnector>
+            <targetReference>Closed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Fund_Transfer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Transfer</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_Unapplied_Amount_of_Receipts</targetReference>
+            </connector>
+            <label>Fund Transfer</label>
+        </rules>
+        <rules>
+            <name>Multi_Allocation_Receipt</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Unapplied_less_than_total_amount_to_transfer</targetReference>
+            </connector>
+            <label>Multi Allocation Receipt</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Unapplied_less_than_total_amount_to_transfer</name>
+        <label>Check if Unapplied less than total amount to transfer</label>
+        <locationX>1563</locationX>
+        <locationY>1301</locationY>
+        <defaultConnector>
+            <targetReference>Closed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Unapplied_less_than_total_amount_to_transfer1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__r.Unapplied_Amount__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>Get_Case_Record.Amount__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_message_Unapplied_Amount_To_Transfer_0</targetReference>
+            </connector>
+            <label>Unapplied less than total amount to transfer</label>
+        </rules>
+        <rules>
+            <name>Is_receipt_not_Cleared</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__r.Oracle_Receipt_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CLEARED</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__r.Is_Receipt_Reversed__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__r.Receipt_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cancelled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__r.Unidentified__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Receipt_not_Cleared_Error</targetReference>
+            </connector>
+            <label>Is receipt not Cleared</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Sales_HOD_Present_On_Sales_Booking</name>
+        <label>Check Sales HOD Present On Sales Booking</label>
+        <locationX>1766</locationX>
+        <locationY>1019</locationY>
+        <defaultConnector>
+            <targetReference>Error_for_Sales_HOD_not_Present_on_SalesBooking</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Sales_HOD_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Case__r.Sales_Booking__r.Head_of_Sales__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>HOD_Sales_approval_Status_from_Fund_Transfer</targetReference>
+            </connector>
+            <label>Is Sales HOD Present</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_single_receipt</name>
+        <label>check single receipt</label>
+        <locationX>1964</locationX>
+        <locationY>2759</locationY>
+        <defaultConnector>
+            <targetReference>Create_Transactions</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>if_single_receipt</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Receipt__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.JSON_Data__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.JSON_Data__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Receipt_with_Fund_Transfer_Amount</targetReference>
+            </connector>
+            <label>if single receipt</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_If_Payment_Extension_Case</name>
+        <label>Copy 1 of If Payment Extension Case</label>
+        <locationX>2426</locationX>
+        <locationY>1019</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Is_TaskType_Payment_Extension</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_Payment_Extension_case</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Penalty_Amount_validation_error</targetReference>
+            </connector>
+            <label>Copy 1 of Payment Extension case</label>
+        </rules>
+        <rules>
+            <name>Copy_1_of_Payment_Extension_case_but_has_Penalty_Amount</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Finance_approval_Status_from_Fund_Transfer</targetReference>
+            </connector>
+            <label>Copy 1 of Payment Extension case but has Penalty Amount</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_Is_TaskType_Payment_Extension</name>
+        <label>Copy 1 of Is TaskType Payment Extension</label>
+        <locationX>2426</locationX>
+        <locationY>1319</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Sales_Admin_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_If_Payment_Extension</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Finance_approval_Status</targetReference>
+            </connector>
+            <label>Copy 1 of If Payment Extension</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Payment_Extension_Case</name>
+        <label>If Payment Extension Case</label>
+        <locationX>578</locationX>
+        <locationY>1019</locationY>
+        <defaultConnector>
+            <targetReference>Is_TaskType_Payment_Extension</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Payment_Extension_case</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Penalty_Amount_validation_error</targetReference>
+            </connector>
+            <label>Payment Extension case</label>
+        </rules>
+        <rules>
+            <name>Payment_Extension_case_but_has_Penalty_Amount</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Penalty_Amount__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Case_set_Penalty_Amount</targetReference>
+            </connector>
+            <label>Payment Extension case but has Penalty Amount</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Payment_Extension_Task</name>
+        <label>If Payment Extension Task</label>
+        <locationX>1898</locationX>
+        <locationY>2219</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Payment_Term</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+        <rules>
+            <name>If_Fund_Transfer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Transfer</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_Transaction_Type_for_Credit_Memo</targetReference>
+            </connector>
+            <label>If Fund Transfer</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_With_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Receipts_Without_Ac_0</targetReference>
+            </connector>
+            <label>Receipt under Due Diligence With Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_Without_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Receipts_Without_Ac</targetReference>
+            </connector>
+            <label>Receipt under Due Diligence Without Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_Multi_Allocation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_CMDMANDTransactions</targetReference>
+            </connector>
+            <label>Receipt Multi Allocation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Payment_Extension_Task_0</name>
+        <label>If Payment Extension Task</label>
+        <locationX>1973</locationX>
+        <locationY>2294</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Yes</label>
+        </rules>
+        <rules>
+            <name>If_Fund_Transfer_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Transfer</stringValue>
+                </rightValue>
+            </conditions>
+            <label>If Fund Transfer</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_With_Account_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt under Due Diligence With Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_Without_Account_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt under Due Diligence Without Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_Multi_Allocation_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt Multi Allocation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Payment_Extension_Task_0_0</name>
+        <label>If Payment Extension Task</label>
+        <locationX>2048</locationX>
+        <locationY>2369</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Yes</label>
+        </rules>
+        <rules>
+            <name>If_Fund_Transfer_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Transfer</stringValue>
+                </rightValue>
+            </conditions>
+            <label>If Fund Transfer</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_With_Account_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt under Due Diligence With Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_under_Due_Diligence_Without_Account_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt under Due Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Existing_Customer_Unit__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt under Due Diligence Without Account</label>
+        </rules>
+        <rules>
+            <name>Receipt_Multi_Allocation_0_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Receipt Multi Allocation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Unapplied_Amount_To_Transfer</name>
+        <label>If Unapplied &lt; Amount To Transfer ?</label>
+        <locationX>1150</locationX>
+        <locationY>1235</locationY>
+        <defaultConnector>
+            <targetReference>Closed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Unapplied_Amount_To_Transfer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Unapplied_Amount_of_Receipts.totalUnappliedAmount</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>Get_Case_Record.Amount__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_message_Unapplied_Amount_To_Transfer</targetReference>
+            </connector>
+            <label>Unapplied &lt; Amount To Transfer</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_TaskType_Payment_Extension</name>
+        <label>Is TaskType Payment Extension</label>
+        <locationX>578</locationX>
+        <locationY>1427</locationY>
+        <defaultConnector>
+            <targetReference>Update_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>If_Payment_Extension</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Payment Extension</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Finance_approval_Status</targetReference>
+            </connector>
+            <label>If Payment Extension</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Status_Check</name>
+        <label>Task Status Check</label>
+        <locationX>2294</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>Case_Status_to_Rejected</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Subject_Check</targetReference>
+            </connector>
+            <label>Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Subject_Check</name>
+        <label>Task Subject Check</label>
+        <locationX>1458</locationX>
+        <locationY>911</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Customer_POA_Validation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Customer POA Validation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assigned_Department__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Legal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CRM_Manager_Approval_Status</targetReference>
+            </connector>
+            <label>Customer POA Validation</label>
+        </rules>
+        <rules>
+            <name>Pending_for_CRM_Manager_Approval_Task</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With CRM Queue </stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assigned_Department__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CRM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>If_Payment_Extension_Case</targetReference>
+            </connector>
+            <label>Pending for CRM Manager Approval</label>
+        </rules>
+        <rules>
+            <name>Pending_for_Finance_Approval_Task</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending Finance Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assigned_Department__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finance</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Fund_Transfer</targetReference>
+            </connector>
+            <label>Pending for Finance Approval</label>
+        </rules>
+        <rules>
+            <name>Pending_with_Sales_Admin</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending with Sales Admin</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Assigned_Department__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sales Admin Department</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Sales_HOD_Present_On_Sales_Booking</targetReference>
+            </connector>
+            <label>Pending with Sales Admin</label>
+        </rules>
+        <rules>
+            <name>Pending_with_HOD_Sales_for_FT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Pending with HOD Sales Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Transfer</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_If_Payment_Extension_Case</targetReference>
+            </connector>
+            <label>Pending with HOD Sales for FT</label>
+        </rules>
+        <rules>
+            <name>Pending_Finance_Allocation_Multiple_Receipts</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending Finance Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_Fund_Transfer</targetReference>
+            </connector>
+            <label>Pending Finance Allocation Multiple Receipts</label>
+        </rules>
+        <rules>
+            <name>Receipt_Identification_under_Finance_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Identification under Finance Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt_under_Due_Diligence</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Closed</targetReference>
+            </connector>
+            <label>Receipt Identification under Finance Approval</label>
+        </rules>
+        <rules>
+            <name>Receipt_Multi_Allocation_Sales_HOD_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Task_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Multi Allocation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Pending with HOD Sales Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_If_Payment_Extension_Case</targetReference>
+            </connector>
+            <label>Receipt Multi Allocation Sales HOD Approval</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Updated_Case_is_Closed</name>
+        <label>Updated Case is Closed</label>
+        <locationX>2294</locationX>
+        <locationY>2111</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Closed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CaseToUpdate.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>If_Payment_Extension_Task</targetReference>
+            </connector>
+            <label>Yes Closed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>AmountToTransfer</name>
+        <dataType>Currency</dataType>
+        <expression>BLANKVALUE({!Get_Case_Record.Receipt__r.Fund_Transfer_Amount__c}, 0)+BLANKVALUE({!Get_Case_Record.Fund_To_Allocate__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>debitMemoDescription</name>
+        <dataType>String</dataType>
+        <expression>&quot;Debit Memo for Fund Transfer from Unit &quot;+{!Get_Case_Record.Existing_Customer_Unit__c}+&quot; to Unit &quot;+{!Get_Case_Record.New_Customer_Unit__c}+&quot;.&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectForFundTransferCompleted</name>
+        <dataType>String</dataType>
+        <expression>&apos;Service Request for &apos;+TEXT({!$Record.Task_Type__c})+&apos; with SR No. &apos;+{!$Record.Case__r.CaseNumber}+&apos; Completed.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectforFundTransferSRRejected</name>
+        <dataType>String</dataType>
+        <expression>&apos;Service Request for &apos;+TEXT({!$Record.Task_Type__c})+&apos; with SR No. &apos;+{!$Record.Case__r.CaseNumber}+&apos; Rejected.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>TodayDate</name>
+        <dataType>Date</dataType>
+        <expression>Today()</expression>
+    </formulas>
+    <interviewLabel>Update Case on Task Closure - Payment Extension {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Case on Task Closure - Payment Extension</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Credit_Memo_for_Fund_Transfer</name>
+        <label>Create Credit Memo for Fund Transfer</label>
+        <locationX>1964</locationX>
+        <locationY>2543</locationY>
+        <connector>
+            <targetReference>create_Debit_Memo_for_Fund_Transfer</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Case__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Credit_Amount_Number__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Fund_To_Allocate__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Credit_Memo_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Credit_Memo_Type__c</field>
+            <value>
+                <stringValue>Fund Transfer</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Unit__c</field>
+            <value>
+                <elementReference>Get_Case_Record.New_Customer_Unit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Exchange_Rate__c</field>
+            <value>
+                <elementReference>Exchangerate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GL_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt_Date__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__r.Receipt_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Booking__c</field>
+            <value>
+                <elementReference>Get_Case_Record.New_Customer_Unit__r.Sales_Booking__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Synch_Credit_Memo_to_Oracle__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Transaction_Type1__c</field>
+            <value>
+                <elementReference>get_Transaction_Type_for_Credit_Memo.AR_Transaction_Type_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Transaction_Type__c</field>
+            <value>
+                <elementReference>get_Transaction_Type_for_Credit_Memo.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Credit_Memo__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>create_Debit_Memo_for_Fund_Transfer</name>
+        <label>create Debit Memo for Fund Transfer</label>
+        <locationX>1964</locationX>
+        <locationY>2651</locationY>
+        <assignRecordIdToReference>DebitmemoRecordID</assignRecordIdToReference>
+        <connector>
+            <targetReference>check_single_receipt</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Applied_Amount_Number__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Fund_To_Allocate__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Unit__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Existing_Customer_Unit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Amount_Number__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Fund_To_Allocate__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Memo_Category__c</field>
+            <value>
+                <stringValue>Actual</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Memo_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Memo_Type__c</field>
+            <value>
+                <stringValue>Fund Transfer</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Exchange_Rate__c</field>
+            <value>
+                <elementReference>Exchangerate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GL_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Booking__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Existing_Customer_Unit__r.Sales_Booking__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Synch_Debit_Memo_to_Oracle__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Transaction_Type1__c</field>
+            <value>
+                <elementReference>get_Transaction_Type_for_Debit_Memo.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Transaction_Type__c</field>
+            <value>
+                <elementReference>get_Transaction_Type_for_Debit_Memo.AR_Transaction_Type_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Debit_Memo__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>create_Transaction_record_btwn_receipt_and_DN</name>
+        <label>create Transaction record btwn receipt and DN</label>
+        <locationX>1766</locationX>
+        <locationY>2975</locationY>
+        <connector>
+            <targetReference>Check_if_FT_For_Resale</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Amount_Number__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Fund_To_Allocate__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Memo__c</field>
+            <value>
+                <elementReference>DebitmemoRecordID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GL_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Trnasaction_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type__c</field>
+            <value>
+                <stringValue>Fund Transfer</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Automated_User</name>
+        <label>Get Automated User</label>
+        <locationX>1634</locationX>
+        <locationY>3299</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_as_System_User</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Username</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Label.System_User</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Case_Record</name>
+        <label>Get Case Record</label>
+        <locationX>2294</locationX>
+        <locationY>587</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Id_To_Case_for_Update</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Fund_Transfer_Tasks</name>
+        <label>Get Fund Transfer Tasks</label>
+        <locationX>1634</locationX>
+        <locationY>3191</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Automated_User</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.New_Sales_Booking__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fund Transfer In Progress</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Task_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Assignment</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Orgwide_Email_Address</name>
+        <label>get Orgwide Email Address</label>
+        <locationX>2294</locationX>
+        <locationY>479</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Case_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DisplayName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Samana No Reply</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Transaction_Type_for_Credit_Memo</name>
+        <label>get Transaction Type for Credit Memo</label>
+        <locationX>1964</locationX>
+        <locationY>2327</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_Transaction_Type_for_Debit_Memo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Project__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Case__r.New_Customer_Unit__r.Project__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Oracle_Transaction_Type_Name__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Transfer from Other Unit CN</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Transaction_Type__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Transaction_Type_for_Debit_Memo</name>
+        <label>get Transaction Type for Debit Memo</label>
+        <locationX>1964</locationX>
+        <locationY>2435</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Credit_Memo_for_Fund_Transfer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Project__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Case__r.Existing_Customer_Unit__r.Project__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Oracle_Transaction_Type_Name__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Transfer to Other Unit DN</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Transaction_Type__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Assign_as_System_User</name>
+        <label>Assign as System User</label>
+        <locationX>1634</locationX>
+        <locationY>3407</locationY>
+        <connector>
+            <targetReference>Close_Fund_Transfer_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.New_Sales_Booking__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Task_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Assignment</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fund Transfer In Progress</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Automated_User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Close_Fund_Transfer_Task</name>
+        <label>Close Fund Transfer Task</label>
+        <locationX>1634</locationX>
+        <locationY>3515</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fund Transfer In Progress</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.New_Sales_Booking__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Task_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Assignment</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Case</name>
+        <label>Update Case</label>
+        <locationX>2294</locationX>
+        <locationY>2003</locationY>
+        <connector>
+            <targetReference>Updated_Case_is_Closed</targetReference>
+        </connector>
+        <inputReference>CaseToUpdate</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Payment_Term</name>
+        <label>Update Payment Term</label>
+        <locationX>1370</locationX>
+        <locationY>2327</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.Payment_Term__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Payment_Date__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Revised_Payment_date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Payment_Line_Item__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Receipt_with_Fund_Transfer_Amount</name>
+        <label>Update Receipt with Fund Transfer Amount</label>
+        <locationX>1766</locationX>
+        <locationY>2867</locationY>
+        <connector>
+            <targetReference>create_Transaction_record_btwn_receipt_and_DN</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Amount_Refunded_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Fund_Transfer_Amount__c</field>
+            <value>
+                <elementReference>AmountToTransfer</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Refund_Approved_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Refund_Type__c</field>
+            <value>
+                <stringValue>Fund Transfer</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Receipt__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Receipts_Without_Ac</name>
+        <label>Update Receipt</label>
+        <locationX>2412</locationX>
+        <locationY>2594</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Customer_KYC_Due__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Unit__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Existing_Customer_Unit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_Converted_To_Identified__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt_Due_Deligence_Status__c</field>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Booking__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Sales_Booking__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Unidentified__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Receipt__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Receipts_Without_Ac_0</name>
+        <label>Update Receipt</label>
+        <locationX>2236</locationX>
+        <locationY>2300</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Case_Record.Receipt__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Customer_Unit__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Existing_Customer_Unit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_Converted_To_Identified__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt_Due_Deligence_Status__c</field>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Booking__c</field>
+            <value>
+                <elementReference>Get_Case_Record.Sales_Booking__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sync_Receipt_to_Oracle__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Unidentified__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Receipt__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>2718</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Bypass_flow_check</targetReference>
+        </connector>
+        <filterFormula>AND(
+    OR(
+        {!$Record.RecordType.DeveloperName} = &quot;Payment_Extension&quot;,
+        {!$Record.RecordType.DeveloperName} = &quot;Rebate&quot;,
+   {!$Record.RecordType.DeveloperName} = &quot;Receipt_under_Due_Diligence&quot;
+    ),
+    BEGINS({!$Record.WhatId}, &quot;500&quot;),
+    ISCHANGED({!$Record.Status}),
+    OR(
+        TEXT({!$Record.Status}) = &quot;Completed&quot;,
+        TEXT({!$Record.Status}) = &quot;Rejected&quot;
+    )
+)</filterFormula>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>FundTransferEmailBodyTemp</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi {!$Record.Case__r.Account.FirstName} {!$Record.Case__r.Account.LastName},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We are pleased to inform you that your service request ({!$Record.Task_Type__c} - {!$Record.Case__r.CaseNumber}) regarding &quot;{!$Record.Task_Type__c}&quot; has been successfully resolved.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Our team’s comments:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!$Record.Description}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;If you experience any further problems or need additional assistance, please don&apos;t hesitate to contact us again.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for allowing us the opportunity to assist you. Your satisfaction is important to us, and we are always here to help.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1727854195000/samana_logo&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;مرحباً {!$Record.Case__r.Account.FirstName} {!$Record.Case__r.Account.LastName}،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;يسعدنا إبلاغك بأنه تمت معالجة طلب الخدمة الخاص بك ({!$Record.Task_Type__c} - {!$Record.Case__r.CaseNumber}) بخصوص &quot;{!$Record.Task_Type__c}&quot;.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تعليقات فريقنا:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!$Record.Description}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;إذا واجهت أي مشاكل أخرى أو كنت بحاجة إلى مساعدة إضافية، فلا تتردد في التواصل معنا مجدداً.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;شكراً لإتاحة الفرصة لنا لمساعدتك. رضاك مهم لنا، ونحن دائماً هنا لمساعدتك.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>jsonData</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{
+&quot;case&quot; : &quot;{!Get_Case_Record.Id}&quot;,
+&quot;Amount_Number__c&quot; : &quot;{!Get_Case_Record.Fund_To_Allocate__c}&quot;,
+&quot;Debit_Memo__c&quot; : &quot;{!DebitmemoRecordID}&quot;,
+&quot;GL_Date__c&quot; : &quot;{!TodayDate}&quot;,
+&quot;Trnasaction_Date__c&quot; : &quot;System.Today()&quot;,
+&quot;Type__c&quot; : &quot;Fund Transfer&quot;
+}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>RejectionFundtransferBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi {!$Record.Case__r.Account.FirstName} {!$Record.Case__r.Account.LastName},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We are pleased to inform you that your service request ({!$Record.Task_Type__c} - {!$Record.Case__r.CaseNumber}) regarding &quot;{!$Record.Task_Type__c}&quot; has been canceled. We sincerely apologize for any inconvenience this may cause.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Our team’s comments:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!$Record.Description}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Should you have any questions or if there&apos;s anything further we can assist you with, please don&apos;t hesitate to reach out. We are here to help and ensure that all your needs are met.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for your understanding, and we remain at your service for any future assistance.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1727854195000/samana_logo&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!$Record.Case__r.Account.FirstName} {!$Record.Case__r.Account.LastName} لعميل]،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نود إعلامك بأنه، تم إلغاء طلب الخدمة رقم ({!$Record.Task_Type__c} - {!$Record.Case__r.CaseNumber}) بخصوص &quot;{!$Record.Task_Type__c}&quot;.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تعليقات فريقنا:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!$Record.Description}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;إذا واجهت أي مشاكل أخرى أو كنت بحاجة إلى مساعدة إضافية، فلا تتردد في التواصل معنا مجدداً.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;شكراً لإتاحة الفرصة لنا لمساعدتك. رضاك مهم لنا، ونحن دائماً هنا لمساعدتك.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>CaseToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>DebitmemoRecordID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Exchangerate</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>1.0</numberValue>
+        </value>
+    </variables>
+</Flow>

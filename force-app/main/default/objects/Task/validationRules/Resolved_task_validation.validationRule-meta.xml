@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolved_task_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED( Responsible_Departmemt__c ),
+    ISPICKVAL( Resolution_Type__c , &quot;Resolved&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Responsible_Departmemt__c</errorDisplayField>
+    <errorMessage>Cannot edit the this field when the Resolution Type is &apos;Resolved&apos;.</errorMessage>
+</ValidationRule>

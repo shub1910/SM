@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDC_Receipt_status_mapping__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+Inventory_cheque_status__c,
+&quot;Bounced&quot;, &quot;Bounced-BOUNCED&quot;,
+&quot;Cancelled&quot;, &quot;Cancelled-CANCELLED&quot;,
+&quot;Cleared and Bounced&quot;, &quot;Cleared and Bounced-REVERSED&quot;,
+&quot;Cleared and Posted&quot;, &quot;Cleared and Posted-CLEARED&quot;,
+&quot;Collected&quot;, &quot;Collected-REMITTED&quot;,
+&quot;Deposited&quot;, &quot;Deposited-REMITTED&quot;,
+&quot;Hold&quot;, &quot;Hold-REMITTED&quot;,
+&quot;Replaced&quot;, &quot;Replaced-CANCELLED&quot;,
+&quot;Returned&quot;, &quot;Returned-CANCELLED&quot;,
+&quot;Settled&quot;, &quot;Settled-CANCELLED&quot;,
+&quot;Warehoused&quot;, &quot;Warehoused-REMITTED&quot;,
+&quot;Withdrawable&quot;, &quot;Withdrawable-CANCELLED&quot;,
+&quot;Withdraw&quot;, &quot;Withdraw-CANCELLED&quot;,
+&quot;Submitted to Finance&quot;, &quot;Submitted to Finance-REMITTED&quot;,
+&quot;Submitted to Cashier&quot;, &quot;Submitted to Cashier-REMITTED&quot;,
+&quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>PDC-Receipt status mapping</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

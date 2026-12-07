@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Document__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Type of Document</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SPA</fullName>
+                <default>true</default>
+                <label>SPA</label>
+            </value>
+            <value>
+                <fullName>URRF</fullName>
+                <default>false</default>
+                <label>URRF</label>
+            </value>
+            <value>
+                <fullName>SO</fullName>
+                <default>false</default>
+                <label>SO</label>
+            </value>
+            <value>
+                <fullName>Cancellation Notice</fullName>
+                <default>false</default>
+                <label>Cancellation Notice</label>
+            </value>
+            <value>
+                <fullName>Agency_Renewal</fullName>
+                <default>false</default>
+                <label>Agency_Renewal</label>
+            </value>
+            <value>
+                <fullName>SPA Resale</fullName>
+                <default>false</default>
+                <label>SPA Resale</label>
+            </value>
+            <value>
+                <fullName>Defaulter Notice</fullName>
+                <default>false</default>
+                <label>Defaulter Notice</label>
+            </value>
+            <value>
+                <fullName>NOC</fullName>
+                <default>false</default>
+                <label>NOC</label>
+            </value>
+            <value>
+                <fullName>LOA</fullName>
+                <default>false</default>
+                <label>LOA</label>
+            </value>
+            <value>
+                <fullName>Termination Notice</fullName>
+                <default>false</default>
+                <label>Termination Notice</label>
+            </value>
+            <value>
+                <fullName>EOI</fullName>
+                <default>false</default>
+                <label>EOI</label>
+            </value>
+            <value>
+                <fullName>Letter of Undertaking</fullName>
+                <default>false</default>
+                <label>Letter of Undertaking</label>
+            </value>
+            <value>
+                <fullName>Case SPA</fullName>
+                <default>false</default>
+                <label>Case SPA</label>
+            </value>
+            <value>
+                <fullName>Case URRF</fullName>
+                <default>false</default>
+                <label>Case URRF</label>
+            </value>
+            <value>
+                <fullName>Agency Termination</fullName>
+                <default>false</default>
+                <label>Agency Termination</label>
+            </value>
+            <value>
+                <fullName>Resale NOC</fullName>
+                <default>false</default>
+                <label>Resale NOC</label>
+            </value>
+            <value>
+                <fullName>Handover Notice</fullName>
+                <default>false</default>
+                <label>Handover Notice</label>
+            </value>
+            <value>
+                <fullName>Agency_Agreement</fullName>
+                <default>false</default>
+                <label>Agency_Agreement</label>
+            </value>
+            <value>
+                <fullName>Handover Undertaking</fullName>
+                <default>false</default>
+                <label>Handover Undertaking</label>
+            </value>
+            <value>
+                <fullName>Handover Letter</fullName>
+                <default>false</default>
+                <label>Handover Letter</label>
+            </value>
+            <value>
+                <fullName>FGRAgreement</fullName>
+                <default>false</default>
+                <label>FGRAgreement</label>
+            </value>
+            <value>
+                <fullName>FGRNOC</fullName>
+                <default>false</default>
+                <label>FGRNOC</label>
+            </value>
+            <value>
+                <fullName>Handover Letter From Case</fullName>
+                <default>false</default>
+                <label>Handover Letter From Case</label>
+            </value>
+            <value>
+                <fullName>Remedy Notice</fullName>
+                <default>false</default>
+                <label>Remedy Notice</label>
+            </value>
+            <value>
+                <fullName>Developer Notice</fullName>
+                <default>false</default>
+                <label>Developer Notice</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

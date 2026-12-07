@@ -1,0 +1,925 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Afar	(aa)</fullName>
+        <default>false</default>
+        <label>Afar	(aa)</label>
+    </customValue>
+    <customValue>
+        <fullName>Abkhazian	(ab)</fullName>
+        <default>false</default>
+        <label>Abkhazian	(ab)</label>
+    </customValue>
+    <customValue>
+        <fullName>Avestan	(ae)</fullName>
+        <default>false</default>
+        <label>Avestan	(ae)</label>
+    </customValue>
+    <customValue>
+        <fullName>Afrikaans	(af)</fullName>
+        <default>false</default>
+        <label>Afrikaans	(af)</label>
+    </customValue>
+    <customValue>
+        <fullName>Akan	(ak)</fullName>
+        <default>false</default>
+        <label>Akan	(ak)</label>
+    </customValue>
+    <customValue>
+        <fullName>Amharic	(am)</fullName>
+        <default>false</default>
+        <label>Amharic	(am)</label>
+    </customValue>
+    <customValue>
+        <fullName>Aragonese	(an)</fullName>
+        <default>false</default>
+        <label>Aragonese	(an)</label>
+    </customValue>
+    <customValue>
+        <fullName>Arabic	(ar)</fullName>
+        <default>false</default>
+        <label>Arabic	(ar)</label>
+    </customValue>
+    <customValue>
+        <fullName>Assamese	(as)</fullName>
+        <default>false</default>
+        <label>Assamese	(as)</label>
+    </customValue>
+    <customValue>
+        <fullName>Avaric	(av)</fullName>
+        <default>false</default>
+        <label>Avaric	(av)</label>
+    </customValue>
+    <customValue>
+        <fullName>Aymara	(ay)</fullName>
+        <default>false</default>
+        <label>Aymara	(ay)</label>
+    </customValue>
+    <customValue>
+        <fullName>Azerbaijani	(az)</fullName>
+        <default>false</default>
+        <label>Azerbaijani	(az)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bashkir	(ba)</fullName>
+        <default>false</default>
+        <label>Bashkir	(ba)</label>
+    </customValue>
+    <customValue>
+        <fullName>Belarusian	(be)</fullName>
+        <default>false</default>
+        <label>Belarusian	(be)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bulgarian	(bg)</fullName>
+        <default>false</default>
+        <label>Bulgarian	(bg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bihari languages	(bh)</fullName>
+        <default>false</default>
+        <label>Bihari languages	(bh)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bislama	(bi)</fullName>
+        <default>false</default>
+        <label>Bislama	(bi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bambara	(bm)</fullName>
+        <default>false</default>
+        <label>Bambara	(bm)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bengali	(bn)</fullName>
+        <default>false</default>
+        <label>Bengali	(bn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tibetan	(bo)</fullName>
+        <default>false</default>
+        <label>Tibetan	(bo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Breton	(br)</fullName>
+        <default>false</default>
+        <label>Breton	(br)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bosnian	(bs)</fullName>
+        <default>false</default>
+        <label>Bosnian	(bs)</label>
+    </customValue>
+    <customValue>
+        <fullName>Catalan; Valencian	(ca)</fullName>
+        <default>false</default>
+        <label>Catalan; Valencian	(ca)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chechen	(ce)</fullName>
+        <default>false</default>
+        <label>Chechen	(ce)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chamorro	(ch)</fullName>
+        <default>false</default>
+        <label>Chamorro	(ch)</label>
+    </customValue>
+    <customValue>
+        <fullName>Corsican	(co)</fullName>
+        <default>false</default>
+        <label>Corsican	(co)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cree	(cr)</fullName>
+        <default>false</default>
+        <label>Cree	(cr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Czech	(cs)</fullName>
+        <default>false</default>
+        <label>Czech	(cs)</label>
+    </customValue>
+    <customValue>
+        <fullName>Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic	(	cu	)</fullName>
+        <default>false</default>
+        <label>Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic	(	cu	)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chuvash	(cv)</fullName>
+        <default>false</default>
+        <label>Chuvash	(cv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Welsh	(cy)</fullName>
+        <default>false</default>
+        <label>Welsh	(cy)</label>
+    </customValue>
+    <customValue>
+        <fullName>Danish	(da)</fullName>
+        <default>false</default>
+        <label>Danish	(da)</label>
+    </customValue>
+    <customValue>
+        <fullName>German	(de)</fullName>
+        <default>false</default>
+        <label>German	(de)</label>
+    </customValue>
+    <customValue>
+        <fullName>Divehi; Dhivehi; Maldivian	(dv)</fullName>
+        <default>false</default>
+        <label>Divehi; Dhivehi; Maldivian	(dv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Dzongkha	(dz)</fullName>
+        <default>false</default>
+        <label>Dzongkha	(dz)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ewe	(ee)</fullName>
+        <default>false</default>
+        <label>Ewe	(ee)</label>
+    </customValue>
+    <customValue>
+        <fullName>Greek, Modern (el)</fullName>
+        <default>false</default>
+        <label>Greek, Modern (el)</label>
+    </customValue>
+    <customValue>
+        <fullName>English	(en)</fullName>
+        <default>false</default>
+        <label>English	(en)</label>
+    </customValue>
+    <customValue>
+        <fullName>Esperanto	(eo)</fullName>
+        <default>false</default>
+        <label>Esperanto	(eo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Spanish; Castilian	(es)</fullName>
+        <default>false</default>
+        <label>Spanish; Castilian	(es)</label>
+    </customValue>
+    <customValue>
+        <fullName>Estonian	(et)</fullName>
+        <default>false</default>
+        <label>Estonian	(et)</label>
+    </customValue>
+    <customValue>
+        <fullName>Basque	(eu)</fullName>
+        <default>false</default>
+        <label>Basque	(eu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Persian	(fa)</fullName>
+        <default>false</default>
+        <label>Persian	(fa)</label>
+    </customValue>
+    <customValue>
+        <fullName>Fulah	(ff)</fullName>
+        <default>false</default>
+        <label>Fulah	(ff)</label>
+    </customValue>
+    <customValue>
+        <fullName>Finnish	(fi)</fullName>
+        <default>false</default>
+        <label>Finnish	(fi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Fijian	(fj)</fullName>
+        <default>false</default>
+        <label>Fijian	(fj)</label>
+    </customValue>
+    <customValue>
+        <fullName>Faroese	(fo)</fullName>
+        <default>false</default>
+        <label>Faroese	(fo)</label>
+    </customValue>
+    <customValue>
+        <fullName>French	(fr)</fullName>
+        <default>false</default>
+        <label>French	(fr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Western Frisian	(fy)</fullName>
+        <default>false</default>
+        <label>Western Frisian	(fy)</label>
+    </customValue>
+    <customValue>
+        <fullName>Irish	(ga)</fullName>
+        <default>false</default>
+        <label>Irish	(ga)</label>
+    </customValue>
+    <customValue>
+        <fullName>Gaelic; Scottish Gaelic	(gd)</fullName>
+        <default>false</default>
+        <label>Gaelic; Scottish Gaelic	(gd)</label>
+    </customValue>
+    <customValue>
+        <fullName>Galician	(gl)</fullName>
+        <default>false</default>
+        <label>Galician	(gl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guarani	(gn)</fullName>
+        <default>false</default>
+        <label>Guarani	(gn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Gujarati	(gu)</fullName>
+        <default>false</default>
+        <label>Gujarati	(gu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Manx	(gv)</fullName>
+        <default>false</default>
+        <label>Manx	(gv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hausa	(ha)</fullName>
+        <default>false</default>
+        <label>Hausa	(ha)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hebrew	(he)</fullName>
+        <default>false</default>
+        <label>Hebrew	(he)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hindi	(hi)</fullName>
+        <default>false</default>
+        <label>Hindi	(hi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hiri Motu	(ho)</fullName>
+        <default>false</default>
+        <label>Hiri Motu	(ho)</label>
+    </customValue>
+    <customValue>
+        <fullName>Croatian	(hr)</fullName>
+        <default>false</default>
+        <label>Croatian	(hr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Haitian; Haitian Creole	(ht)</fullName>
+        <default>false</default>
+        <label>Haitian; Haitian Creole	(ht)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hungarian	(hu)</fullName>
+        <default>false</default>
+        <label>Hungarian	(hu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Armenian	(hy)</fullName>
+        <default>false</default>
+        <label>Armenian	(hy)</label>
+    </customValue>
+    <customValue>
+        <fullName>Herero	(hz)</fullName>
+        <default>false</default>
+        <label>Herero	(hz)</label>
+    </customValue>
+    <customValue>
+        <fullName>Interlingua International Auxiliary Language Association	(ia)</fullName>
+        <default>false</default>
+        <label>Interlingua International Auxiliary Language Association	(ia)</label>
+    </customValue>
+    <customValue>
+        <fullName>Indonesian	(id)</fullName>
+        <default>false</default>
+        <label>Indonesian	(id)</label>
+    </customValue>
+    <customValue>
+        <fullName>Interlingue; Occidental	(ie)</fullName>
+        <default>false</default>
+        <label>Interlingue; Occidental	(ie)</label>
+    </customValue>
+    <customValue>
+        <fullName>Igbo	(ig)</fullName>
+        <default>false</default>
+        <label>Igbo	(ig)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sichuan Yi; Nuosu	(ii)</fullName>
+        <default>false</default>
+        <label>Sichuan Yi; Nuosu	(ii)</label>
+    </customValue>
+    <customValue>
+        <fullName>Inupiaq	(ik)</fullName>
+        <default>false</default>
+        <label>Inupiaq	(ik)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ido	(io)</fullName>
+        <default>false</default>
+        <label>Ido	(io)</label>
+    </customValue>
+    <customValue>
+        <fullName>Icelandic	(is)</fullName>
+        <default>false</default>
+        <label>Icelandic	(is)</label>
+    </customValue>
+    <customValue>
+        <fullName>Italian	(it)</fullName>
+        <default>false</default>
+        <label>Italian	(it)</label>
+    </customValue>
+    <customValue>
+        <fullName>Inuktitut	(iu)</fullName>
+        <default>false</default>
+        <label>Inuktitut	(iu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Japanese	(ja)</fullName>
+        <default>false</default>
+        <label>Japanese	(ja)</label>
+    </customValue>
+    <customValue>
+        <fullName>Javanese	(jv)</fullName>
+        <default>false</default>
+        <label>Javanese	(jv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Georgian	(ka)</fullName>
+        <default>false</default>
+        <label>Georgian	(ka)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kongo	(kg)</fullName>
+        <default>false</default>
+        <label>Kongo	(kg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kikuyu; Gikuyu	(ki)</fullName>
+        <default>false</default>
+        <label>Kikuyu; Gikuyu	(ki)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kuanyama; Kwanyama	(kj)</fullName>
+        <default>false</default>
+        <label>Kuanyama; Kwanyama	(kj)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kazakh	(kk)</fullName>
+        <default>false</default>
+        <label>Kazakh	(kk)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kalaallisut; Greenlandic	(kl)</fullName>
+        <default>false</default>
+        <label>Kalaallisut; Greenlandic	(kl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Central Khmer	(km)</fullName>
+        <default>false</default>
+        <label>Central Khmer	(km)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kannada	(kn)</fullName>
+        <default>false</default>
+        <label>Kannada	(kn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Korean	(ko)</fullName>
+        <default>false</default>
+        <label>Korean	(ko)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kanuri	(kr)</fullName>
+        <default>false</default>
+        <label>Kanuri	(kr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kashmiri	(ks)</fullName>
+        <default>false</default>
+        <label>Kashmiri	(ks)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kurdish	(ku)</fullName>
+        <default>false</default>
+        <label>Kurdish	(ku)</label>
+    </customValue>
+    <customValue>
+        <fullName>Komi	(kv)</fullName>
+        <default>false</default>
+        <label>Komi	(kv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cornish	(kw)</fullName>
+        <default>false</default>
+        <label>Cornish	(kw)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kirghiz; Kyrgyz	(ky)</fullName>
+        <default>false</default>
+        <label>Kirghiz; Kyrgyz	(ky)</label>
+    </customValue>
+    <customValue>
+        <fullName>Latin	(la)</fullName>
+        <default>false</default>
+        <label>Latin	(la)</label>
+    </customValue>
+    <customValue>
+        <fullName>Luxembourgish; Letzeburgesch	(lb)</fullName>
+        <default>false</default>
+        <label>Luxembourgish; Letzeburgesch	(lb)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ganda	(lg)</fullName>
+        <default>false</default>
+        <label>Ganda	(lg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Limburgan; Limburger; Limburgish	(li)</fullName>
+        <default>false</default>
+        <label>Limburgan; Limburger; Limburgish	(li)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lingala	(ln)</fullName>
+        <default>false</default>
+        <label>Lingala	(ln)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lao	(lo)</fullName>
+        <default>false</default>
+        <label>Lao	(lo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lithuanian	(lt)</fullName>
+        <default>false</default>
+        <label>Lithuanian	(lt)</label>
+    </customValue>
+    <customValue>
+        <fullName>Luba-Katanga	(lu)</fullName>
+        <default>false</default>
+        <label>Luba-Katanga	(lu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Latvian	(lv)</fullName>
+        <default>false</default>
+        <label>Latvian	(lv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malagasy	(mg)</fullName>
+        <default>false</default>
+        <label>Malagasy	(mg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Marshallese	(mh)</fullName>
+        <default>false</default>
+        <label>Marshallese	(mh)</label>
+    </customValue>
+    <customValue>
+        <fullName>Maori	(mi)</fullName>
+        <default>false</default>
+        <label>Maori	(mi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Macedonian	(mk)</fullName>
+        <default>false</default>
+        <label>Macedonian	(mk)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malayalam	(ml)</fullName>
+        <default>false</default>
+        <label>Malayalam	(ml)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mongolian	(mn)</fullName>
+        <default>false</default>
+        <label>Mongolian	(mn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Marathi	(mr)</fullName>
+        <default>false</default>
+        <label>Marathi	(mr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malay	(ms)</fullName>
+        <default>false</default>
+        <label>Malay	(ms)</label>
+    </customValue>
+    <customValue>
+        <fullName>Maltese	(mt)</fullName>
+        <default>false</default>
+        <label>Maltese	(mt)</label>
+    </customValue>
+    <customValue>
+        <fullName>Burmese	(my)</fullName>
+        <default>false</default>
+        <label>Burmese	(my)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nauru	(na)</fullName>
+        <default>false</default>
+        <label>Nauru	(na)</label>
+    </customValue>
+    <customValue>
+        <fullName>BokmÃ¥l, Norwegian; Norwegian BokmÃ¥l	(nb)</fullName>
+        <default>false</default>
+        <label>BokmÃ¥l, Norwegian; Norwegian BokmÃ¥l	(nb)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ndebele, North; North Ndebele	(nd)</fullName>
+        <default>false</default>
+        <label>Ndebele, North; North Ndebele	(nd)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nepali	(ne)</fullName>
+        <default>false</default>
+        <label>Nepali	(ne)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ndonga	(ng)</fullName>
+        <default>false</default>
+        <label>Ndonga	(ng)</label>
+    </customValue>
+    <customValue>
+        <fullName>Dutch; Flemish	(nl)</fullName>
+        <default>false</default>
+        <label>Dutch; Flemish	(nl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Norwegian Nynorsk; Nynorsk, Norwegian	(nn)</fullName>
+        <default>false</default>
+        <label>Norwegian Nynorsk; Nynorsk, Norwegian	(nn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Norwegian	(no)</fullName>
+        <default>false</default>
+        <label>Norwegian	(no)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ndebele, South; South Ndebele	(nr)</fullName>
+        <default>false</default>
+        <label>Ndebele, South; South Ndebele	(nr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Navajo; Navaho	(nv)</fullName>
+        <default>false</default>
+        <label>Navajo; Navaho	(nv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chichewa; Chewa; Nyanja	(ny)</fullName>
+        <default>false</default>
+        <label>Chichewa; Chewa; Nyanja	(ny)</label>
+    </customValue>
+    <customValue>
+        <fullName>Occitan (post 1500); ProvenÃ§al	(oc)</fullName>
+        <default>false</default>
+        <label>Occitan (post 1500); ProvenÃ§al	(oc)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ojibwa	(oj)</fullName>
+        <default>false</default>
+        <label>Ojibwa	(oj)</label>
+    </customValue>
+    <customValue>
+        <fullName>Oromo	(om)</fullName>
+        <default>false</default>
+        <label>Oromo	(om)</label>
+    </customValue>
+    <customValue>
+        <fullName>Oriya	(or)</fullName>
+        <default>false</default>
+        <label>Oriya	(or)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ossetian; Ossetic	(os)</fullName>
+        <default>false</default>
+        <label>Ossetian; Ossetic	(os)</label>
+    </customValue>
+    <customValue>
+        <fullName>Panjabi; Punjabi	(pa)</fullName>
+        <default>false</default>
+        <label>Panjabi; Punjabi	(pa)</label>
+    </customValue>
+    <customValue>
+        <fullName>Pali	(pi)</fullName>
+        <default>false</default>
+        <label>Pali	(pi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Polish	(pl)</fullName>
+        <default>false</default>
+        <label>Polish	(pl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Pushto; Pashto	(ps)</fullName>
+        <default>false</default>
+        <label>Pushto; Pashto	(ps)</label>
+    </customValue>
+    <customValue>
+        <fullName>Portuguese	(pt)</fullName>
+        <default>false</default>
+        <label>Portuguese	(pt)</label>
+    </customValue>
+    <customValue>
+        <fullName>Quechua	(qu)</fullName>
+        <default>false</default>
+        <label>Quechua	(qu)</label>
+    </customValue>
+    <customValue>
+        <fullName>Romansh	(rm)</fullName>
+        <default>false</default>
+        <label>Romansh	(rm)</label>
+    </customValue>
+    <customValue>
+        <fullName>Rundi	(rn)</fullName>
+        <default>false</default>
+        <label>Rundi	(rn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Romanian; Moldavian; Moldovan	(ro)</fullName>
+        <default>false</default>
+        <label>Romanian; Moldavian; Moldovan	(ro)</label>
+    </customValue>
+    <customValue>
+        <fullName>Russian	(ru)</fullName>
+        <default>false</default>
+        <label>Russian	(ru)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kinyarwanda	(rw)</fullName>
+        <default>false</default>
+        <label>Kinyarwanda	(rw)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sanskrit	(sa)</fullName>
+        <default>false</default>
+        <label>Sanskrit	(sa)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sardinian	(sc)</fullName>
+        <default>false</default>
+        <label>Sardinian	(sc)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sindhi	(sd)</fullName>
+        <default>false</default>
+        <label>Sindhi	(sd)</label>
+    </customValue>
+    <customValue>
+        <fullName>Northern Sami	(se)</fullName>
+        <default>false</default>
+        <label>Northern Sami	(se)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sango	(sg)</fullName>
+        <default>false</default>
+        <label>Sango	(sg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sinhala; Sinhalese	(si)</fullName>
+        <default>false</default>
+        <label>Sinhala; Sinhalese	(si)</label>
+    </customValue>
+    <customValue>
+        <fullName>Slovak	(sk)</fullName>
+        <default>false</default>
+        <label>Slovak	(sk)</label>
+    </customValue>
+    <customValue>
+        <fullName>Slovenian	(sl)</fullName>
+        <default>false</default>
+        <label>Slovenian	(sl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Samoan	(sm)</fullName>
+        <default>false</default>
+        <label>Samoan	(sm)</label>
+    </customValue>
+    <customValue>
+        <fullName>Shona	(sn)</fullName>
+        <default>false</default>
+        <label>Shona	(sn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Somali	(so)</fullName>
+        <default>false</default>
+        <label>Somali	(so)</label>
+    </customValue>
+    <customValue>
+        <fullName>Albanian	(sq)</fullName>
+        <default>false</default>
+        <label>Albanian	(sq)</label>
+    </customValue>
+    <customValue>
+        <fullName>Serbian	(sr)</fullName>
+        <default>false</default>
+        <label>Serbian	(sr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Swati	(ss)</fullName>
+        <default>false</default>
+        <label>Swati	(ss)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sotho, Southern	(st)</fullName>
+        <default>false</default>
+        <label>Sotho, Southern	(st)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sundanese	(su)</fullName>
+        <default>false</default>
+        <label>Sundanese	(su)</label>
+    </customValue>
+    <customValue>
+        <fullName>Swedish	(sv)</fullName>
+        <default>false</default>
+        <label>Swedish	(sv)</label>
+    </customValue>
+    <customValue>
+        <fullName>Swahili	(sw)</fullName>
+        <default>false</default>
+        <label>Swahili	(sw)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tamil	(ta)</fullName>
+        <default>false</default>
+        <label>Tamil	(ta)</label>
+    </customValue>
+    <customValue>
+        <fullName>Telugu	(te)</fullName>
+        <default>false</default>
+        <label>Telugu	(te)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tajik	(tg)</fullName>
+        <default>false</default>
+        <label>Tajik	(tg)</label>
+    </customValue>
+    <customValue>
+        <fullName>Thai	(th)</fullName>
+        <default>false</default>
+        <label>Thai	(th)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tigrinya	(ti)</fullName>
+        <default>false</default>
+        <label>Tigrinya	(ti)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turkmen	(tk)</fullName>
+        <default>false</default>
+        <label>Turkmen	(tk)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tagalog	(tl)</fullName>
+        <default>false</default>
+        <label>Tagalog	(tl)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tswana	(tn)</fullName>
+        <default>false</default>
+        <label>Tswana	(tn)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tonga Tonga Islands	(to)</fullName>
+        <default>false</default>
+        <label>Tonga Tonga Islands	(to)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turkish	(tr)</fullName>
+        <default>false</default>
+        <label>Turkish	(tr)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tsonga	(ts)</fullName>
+        <default>false</default>
+        <label>Tsonga	(ts)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tatar	(tt)</fullName>
+        <default>false</default>
+        <label>Tatar	(tt)</label>
+    </customValue>
+    <customValue>
+        <fullName>Twi	(tw)</fullName>
+        <default>false</default>
+        <label>Twi	(tw)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tahitian	(ty)</fullName>
+        <default>false</default>
+        <label>Tahitian	(ty)</label>
+    </customValue>
+    <customValue>
+        <fullName>Uighur; Uyghur	(ug)</fullName>
+        <default>false</default>
+        <label>Uighur; Uyghur	(ug)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ukrainian	(uk)</fullName>
+        <default>false</default>
+        <label>Ukrainian	(uk)</label>
+    </customValue>
+    <customValue>
+        <fullName>Urdu	(ur)</fullName>
+        <default>false</default>
+        <label>Urdu	(ur)</label>
+    </customValue>
+    <customValue>
+        <fullName>Uzbek	(uz)</fullName>
+        <default>false</default>
+        <label>Uzbek	(uz)</label>
+    </customValue>
+    <customValue>
+        <fullName>Venda	(ve)</fullName>
+        <default>false</default>
+        <label>Venda	(ve)</label>
+    </customValue>
+    <customValue>
+        <fullName>Vietnamese	(vi)</fullName>
+        <default>false</default>
+        <label>Vietnamese	(vi)</label>
+    </customValue>
+    <customValue>
+        <fullName>VolapÃ¼k	(vo)</fullName>
+        <default>false</default>
+        <label>VolapÃ¼k	(vo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Walloon	(wa)</fullName>
+        <default>false</default>
+        <label>Walloon	(wa)</label>
+    </customValue>
+    <customValue>
+        <fullName>Wolof	(wo)</fullName>
+        <default>false</default>
+        <label>Wolof	(wo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Xhosa	(xh)</fullName>
+        <default>false</default>
+        <label>Xhosa	(xh)</label>
+    </customValue>
+    <customValue>
+        <fullName>Yiddish	(yi)</fullName>
+        <default>false</default>
+        <label>Yiddish	(yi)</label>
+    </customValue>
+    <customValue>
+        <fullName>Yoruba	(yo)</fullName>
+        <default>false</default>
+        <label>Yoruba	(yo)</label>
+    </customValue>
+    <customValue>
+        <fullName>Zhuang; Chuang	(za)</fullName>
+        <default>false</default>
+        <label>Zhuang; Chuang	(za)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chinese	(zh)</fullName>
+        <default>false</default>
+        <label>Chinese	(zh)</label>
+    </customValue>
+    <customValue>
+        <fullName>Zulu	(zu)</fullName>
+        <default>false</default>
+        <label>Zulu	(zu)</label>
+    </customValue>
+    <masterLabel>Language ISO Code</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

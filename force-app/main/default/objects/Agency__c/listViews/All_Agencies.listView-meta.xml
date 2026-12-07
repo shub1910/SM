@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Agencies</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>RECORDTYPE</columns>
+    <columns>NAME</columns>
+    <columns>Agency_Onboarding__c</columns>
+    <columns>Status__c</columns>
+    <columns>Bank_Name__c</columns>
+    <columns>Company_Email__c</columns>
+    <columns>TRN__c</columns>
+    <columns>Trade_License_Number__c</columns>
+    <columns>Agreement_sent__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Agencies</label>
+    <sharedTo>
+        <group>Agency_Operations_Team</group>
+    </sharedTo>
+</ListView>

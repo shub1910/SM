@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Receipt Clone Fields To Clear</label>
+    <protected>false</protected>
+    <values>
+        <field>Long_Text_Area_Value__c</field>
+        <value xsi:type="xsd:string">Sales_Booking__c,Customer_Unit__c,Project__c,Case__c,Oracle_Number__c,GL_Date__c,Reversal_GL_Date__c,OIC_Paas_Id__c,Reason_For_Revesal__c,AML_Case_Status__c,Receipt_Due_Deligence_Status__c,Reversal_Type__c,Reversal_Date__c,Receipt_Reversal_OIC_Paas_Id__c,Receipt_Reversal_Response_Message__c,Receipt_Reversal_Response_Status__c</value>
+    </values>
+</CustomMetadata>

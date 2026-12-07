@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Sub_Type__c</fullName>
+    <label>Request Sub Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Request_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Resale</fullName>
+                <default>false</default>
+                <label>Resale</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>NOC Pre-Title Deed</fullName>
+                <default>false</default>
+                <label>NOC Pre-Title Deed</label>
+            </value>
+            <value>
+                <fullName>NOC Title Deed</fullName>
+                <default>false</default>
+                <label>NOC Title Deed</label>
+            </value>
+            <value>
+                <fullName>NOC</fullName>
+                <default>false</default>
+                <label>NOC</label>
+            </value>
+            <value>
+                <fullName>Add Joint Buyer</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Add Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>Delay in unit handover</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Delay in unit handover</label>
+            </value>
+            <value>
+                <fullName>Pre-Title Deed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pre-Title Deed</label>
+            </value>
+            <value>
+                <fullName>Remove Joint Buyer</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Remove Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>Title Deed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Title Deed</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Normal</controllingFieldValue>
+            <controllingFieldValue>Assignment</controllingFieldValue>
+            <valueName>Resale</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Successor</controllingFieldValue>
+            <controllingFieldValue>Assignment</controllingFieldValue>
+            <valueName>Deceased</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Assignment</controllingFieldValue>
+            <valueName>NOC Pre-Title Deed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Assignment</controllingFieldValue>
+            <valueName>NOC Title Deed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Assignment</controllingFieldValue>
+            <valueName>NOC</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

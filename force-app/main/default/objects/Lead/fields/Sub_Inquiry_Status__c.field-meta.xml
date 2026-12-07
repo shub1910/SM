@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Inquiry_Status__c</fullName>
+    <label>Sub Inquiry Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Inquiry_Sub_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales offer sent</fullName>
+                <default>false</default>
+                <label>Sales offer sent</label>
+            </value>
+            <value>
+                <fullName>Further meeting scheduled</fullName>
+                <default>false</default>
+                <label>Further meeting scheduled</label>
+            </value>
+            <value>
+                <fullName>Interested, but more follow up needed</fullName>
+                <default>false</default>
+                <label>Interested, but more follow up needed</label>
+            </value>
+            <value>
+                <fullName>Options given and considering</fullName>
+                <default>false</default>
+                <label>Options given and considering</label>
+            </value>
+            <value>
+                <fullName>Broker</fullName>
+                <default>false</default>
+                <label>Broker</label>
+            </value>
+            <value>
+                <fullName>Disqualified - general</fullName>
+                <default>false</default>
+                <label>Disqualified - general</label>
+            </value>
+            <value>
+                <fullName>Follow Up needed</fullName>
+                <default>false</default>
+                <label>Follow Up needed</label>
+            </value>
+            <value>
+                <fullName>Meeting rescheduled</fullName>
+                <default>false</default>
+                <label>Meeting rescheduled</label>
+            </value>
+            <value>
+                <fullName>Not interested</fullName>
+                <default>false</default>
+                <label>Not interested</label>
+            </value>
+            <value>
+                <fullName>Unreachable</fullName>
+                <default>false</default>
+                <label>Unreachable</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<template>
+    <lightning-quick-action-panel title="Generate Invoices">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <div class="slds-is-relative">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    <p class="slds-text-align_center slds-m-top_large">Processing Invoices and Applying Payments...</p>
+                </div>
+            </template>
+            <template if:false={isLoading}>
+                <p class="slds-text-align_center">{statusMessage}</p>
+            </template>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Close" onclick={closeAction}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

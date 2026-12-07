@@ -1,0 +1,397 @@
+<template>
+    <lightning-card >
+        <lightning-spinner if:true={showSpinner} alternative-text="Loading" size="medium">
+        </lightning-spinner>
+        <div class="header">
+            <lightning-icon icon-name="utility:people" size="small" alternative-text="Sync"
+                class="custom-icon"></lightning-icon>
+            <h1 class="header-text">Show Roster Records</h1>
+        </div>
+        <div class="slds-grid slds-gutters slds-p-around_small">
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="Manager" label="Manager" placeholder="search by a manager..."
+                 value={filterObj.Manager} options={managerValueSet} onchange={onChangeManager}>
+                </lightning-combobox>
+                <!--<c-custom-lookup-l-w-c-component    icon-name="standard:stage"
+                                                                        s-object-api-name="User"
+                                                                        label="Manager"
+                                                                        onlookupupdate={lookupManagerRecord}
+                                                                        placeholder="type user name here...">
+                </c-custom-lookup-l-w-c-component>-->
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="User" label="Executive" placeholder="search by a user..."
+                 value={filterObj.User} options={userValueSet} onchange={filterValueChanged}>
+                </lightning-combobox>
+
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+               <!-- <lightning-input name="Period" label="Period" 
+                    value={filterObj.Period} onchange={filterValueChanged}>
+                </lightning-input>-->
+                <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="text-input-id-47">
+                      Period
+                    </label>
+                    <div class="slds-form-element__control">
+                        <input class="slds-input" id="bday-month" type="month" name="Period" value={filterObj.Period}
+                            onchange={filterValueChanged} />
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-input type="date" name="Start_Date" label="Start Date" 
+                    value={filterObj.Start_Date} onchange={filterValueChanged}></lightning-input>
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters slds-p-around_small">
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-input type="date" name="End_Date" label="End Date" 
+                    value={filterObj.End_Date} onchange={filterValueChanged}>
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+               <!-- <lightning-input name="Country" label="Country" 
+                    value={filterObj.Country} onchange={filterValueChanged}>
+                </lightning-input>-->
+                <lightning-combobox name="Country" label="Country" placeholder="search by a country..."
+                 value={filterObj.Country} options={countryValueSet} onchange={filterValueChanged}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_medium" style="margin-top:20px;">
+                <lightning-button icon-name="utility:preview" class="slds-p-right_medium" variant="brand" label="Show Rosters" title="Show Rosters"
+                        onclick={showFilteredRosters}>
+                </lightning-button>
+                <lightning-button icon-name="utility:refresh" variant="brand-outline" label="Clear Filter" title="Clear Filter"
+                        onclick={clearAppliedFilters}>
+                </lightning-button>
+            </div>
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_medium" style="margin-top:20px;">
+                <lightning-button disabled={canCreateRoster} icon-name="utility:add" class="slds-p-right_medium slds-float_right" variant="brand" label="Add Roster" title="Add Roster"
+                        onclick={openRosterCreationModal}>
+                </lightning-button>
+            </div>
+            
+         </div>
+
+            <div class="slds-grid slds-wrap slds-p-bottom_small" if:true={showTable} >
+            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+            </div>
+            <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                <template if:true={showPaginationButtons}>
+                    <div>
+                        <div class="slds-align_absolute-center">
+                            <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                            <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                label="Previous" title="Previous" disabled={disablePrev} onclick={handlePrevious}>
+                            </lightning-button>
+                            <lightning-button icon-name="utility:forward" icon-position="right" class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                disabled={disableNext} onclick={handleNext}>
+                            </lightning-button>
+                            <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                    {rosterRecords.length}</b></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <template if:true={showTable}>
+                <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium" style="margin-top:20px;">
+                    <lightning-button class="slds-p-right_medium slds-float_right" variant="brand" label="Change Status" title="Change Status"
+                        onclick={changeStatus} disabled={disableStatusChange}>
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+
+         <template if:true={showTable}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table_striped slds-table_fixed-layout">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="leadsTable checkBoxColumn shortWidth">
+                            <lightning-input type="checkbox" variant="label-hidden"
+                                onchange={checkboxValueChanged} name="masterCheckbox"
+                                checked={masterCheckBoxChecked} label=" "></lightning-input>
+                        </th>
+                        <template for:each={columnDetails} for:item="col">
+                            <th key={col} scope="col" class={col.css} title={col.name}>
+                                {col.name}
+                            </th>
+                        </template>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={paginatedRosterList} for:item="rost">
+                        <tr class="slds-hint-parent" key={rost.Id}>
+                            <td>
+                                <lightning-input type="checkbox" variant="label-hidden" data-id={rost.Id}
+                                  name="detailCheckBox"  checked={rost.isChecked} onchange={checkboxValueChanged}>
+                                </lightning-input>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.User__r.Name} >
+                                    {rost.User__r.Name}
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.Name}>
+                                    <a href={rost.redirectToRecord} tabindex="-1">
+                                        {rost.Name}
+                                    </a>
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.User__r.Country__c}>
+                                   {rost.User__r.Country__c}
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.Start_Date__c} >
+                                    <lightning-formatted-date-time value={rost.Start_Date__c}
+                                             year="numeric" month="numeric" day="numeric"
+                                     ></lightning-formatted-date-time>
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.End_Date__c} >
+                                    <lightning-formatted-date-time value={rost.End_Date__c}
+                                             year="numeric" month="numeric" day="numeric"
+                                     ></lightning-formatted-date-time>
+                                    
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.Period__c} >
+                                    {rost.Period__c}
+                                </div>
+                            </td>
+                           
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.Status__c} >
+                                    {rost.Status__c}
+                                </div>
+                            </td>
+                            <td scope="row">
+                                <div class="slds-truncate" title={rost.Manager_Name__c} >
+                                    {rost.Manager_Name__c}
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+         </template>
+
+         <div class="slds-grid slds-wrap"  if:true={showTable} >
+            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+            </div>
+            <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                <template if:true={showPaginationButtons}>
+                    <div>
+                        <div class="slds-align_absolute-center">
+                            <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                            <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                label="Previous" title="Previous" disabled={disablePrev} onclick={handlePrevious}>
+                            </lightning-button>
+                            <lightning-button icon-name="utility:forward" icon-position="right" class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                disabled={disableNext} onclick={handleNext}>
+                            </lightning-button>
+                            <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                    {rosterRecords.length}</b></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+
+         <template if:true={showNoRecordsMessage}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records for specified criteria </b>
+                    </h2>
+                </div>
+            </div>
+        </template>
+<!-- Modal for selected rosters-->
+        <template if:true={changeStatusModalVisible} >
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Change Rosters Availability</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-grid slds-gutters slds-p-bottom_small">
+                        <div class="slds-col slds-size_1-of-4">
+                          <span class="slds-float_right slds-p-top_large">
+                            <b>Change Availablity Status to</b>
+                            </span>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox
+                                name="Availability"
+                                value={statusValue}
+                                placeholder="Select Availablity Status"
+                                options={statusValueSet}
+                                onchange={statusChanged} >
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap slds-p-bottom_small" if:true={mod_showPaginationButtons} >
+                        <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+                        </div>
+                        <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                            <template if:true={mod_showPaginationButtons}>
+                                <div>
+                                    <div class="slds-align_absolute-center">
+                                       
+                                        <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                            label="Previous" title="Previous" disabled={mod_disablePrev} onclick={mod_handlePrevious}>
+                                        </lightning-button>
+                                        <lightning-button icon-name="utility:forward" icon-position="right" class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                            disabled={mod_disableNext} onclick={mod_handleNext}>
+                                        </lightning-button>
+                                        <p class="slds-p-left_medium slds-p-top_medium"><b>{mod_startRecord} - {mod_endRecord} of
+                                                {selectedRostersRecords.length}</b></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+            
+                     <template if:true={showTable}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table_striped slds-table_fixed-layout">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    
+                                    <template for:each={columnDetails} for:item="col">
+                                        <th key={col} scope="col" class={col.css} title={col.name}>
+                                            {col.name}
+                                        </th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={mod_paginatedLeadList} for:item="rost">
+                                    <tr class="slds-hint-parent" key={rost.Id}>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.User__r.Name} >
+                                                {rost.User__r.Name}
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.Name}>
+                                                <a href={rost.redirectToRecord} tabindex="-1">
+                                                    {rost.Name}
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.User__r.Country__c}>
+                                               {rost.User__r.Country__c}
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.Start_Date__c} >
+                                                {rost.Start_Date__c}
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.End_Date__c} >
+                                                {rost.End_Date__c}
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.Period__c} >
+                                                {rost.Period__c}
+                                            </div>
+                                        </td>
+                                       
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.Status__c} >
+                                                {rost.Status__c}
+                                            </div>
+                                        </td>
+                                        <td scope="row">
+                                            <div class="slds-truncate" title={rost.Manager_Name__c} >
+                                                {rost.Manager_Name__c}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                     </template>
+
+                     <div class="slds-grid slds-wrap slds-p-bottom_small" if:true={mod_showPaginationButtons} >
+                        <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+                        </div>
+                        <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                            <template if:true={mod_showPaginationButtons}>
+                                <div>
+                                    <div class="slds-align_absolute-center">
+                                       
+                                        <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                            label="Previous" title="Previous" disabled={mod_disablePrev} onclick={mod_handlePrevious}>
+                                        </lightning-button>
+                                        <lightning-button icon-name="utility:forward" icon-position="right" class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                            disabled={mod_disableNext} onclick={mod_handleNext}>
+                                        </lightning-button>
+                                        <p class="slds-p-left_medium slds-p-top_medium"><b>{mod_startRecord} - {mod_endRecord} of
+                                                {selectedRostersRecords.length}</b></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="slds-modal__footer">
+                    <lightning-button variant="brand-outline" label="Cancel"  onclick={handleCancel} class="slds-m-left_x-small"></lightning-button>
+                    <lightning-button variant="Brand" label="Save"  onclick={handleSave} class="slds-m-left_x-small"></lightning-button>
+                </div>
+                </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+                
+        <template if:true={showRosterModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate">Create new Rosters</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+
+                    <div class="slds-grid slds-gutters slds-p-bottom_small">
+                        <div class="slds-col slds-size_1-of-4">
+                          <span class="slds-float_right slds-p-top_large">
+                            <b>Create new rosters for</b>
+                            </span>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox
+                                        name="Select User"
+                                        value={newRosterUserValue}
+                                        placeholder="Select User"
+                                        options={newRosterUserValueSet}
+                                        onchange={handleNewRosterValueCHanged} >
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button variant="brand-outline" label="Cancel"  onclick={closeRosterModal} class="slds-m-left_x-small"></lightning-button>
+                    <lightning-button variant="Brand" disabled={disableRosterCreation} label="Create Rosters"  onclick={createRosters} class="slds-m-left_x-small"></lightning-button>
+                </div>
+                </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </lightning-card>
+</template>

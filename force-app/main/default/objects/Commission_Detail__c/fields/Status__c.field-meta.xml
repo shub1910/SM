@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Pending Sales Admin Review</fullName>
+                <default>false</default>
+                <label>Pending Sales Admin Review</label>
+            </value>
+            <value>
+                <fullName>Pending Sales HOD Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Sales HOD Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Agency Admin Decision</fullName>
+                <default>false</default>
+                <label>Pending Agency Admin Decision</label>
+            </value>
+            <value>
+                <fullName>Pending HOD Agency Decision</fullName>
+                <default>false</default>
+                <label>Pending HOD Agency Decision</label>
+            </value>
+            <value>
+                <fullName>Pending Accountant Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Accountant Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Chief Accountant Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Chief Accountant Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Finance Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Finance Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Audit Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Audit Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Finance HOD Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Finance HOD Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending CFO - Decision</fullName>
+                <default>false</default>
+                <label>Pending CFO - Decision</label>
+            </value>
+            <value>
+                <fullName>Pending CCO - Decision</fullName>
+                <default>false</default>
+                <label>Pending CCO - Decision</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Paid</fullName>
+                <default>false</default>
+                <label>Paid</label>
+            </value>
+            <value>
+                <fullName>Actual</fullName>
+                <default>false</default>
+                <label>Actual</label>
+            </value>
+            <value>
+                <fullName>Proforma</fullName>
+                <default>false</default>
+                <label>Proforma</label>
+            </value>
+            <value>
+                <fullName>Pending Broker Portal Decision</fullName>
+                <default>false</default>
+                <label>Pending Broker Portal Decision</label>
+            </value>
+            <value>
+                <fullName>Invoice Submitted</fullName>
+                <default>false</default>
+                <label>Invoice Submitted</label>
+            </value>
+            <value>
+                <fullName>Invoice Rejected</fullName>
+                <default>false</default>
+                <label>Invoice Rejected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

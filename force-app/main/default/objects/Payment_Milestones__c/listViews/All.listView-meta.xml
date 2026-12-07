@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>Type__c</columns>
+    <columns>Active__c</columns>
+    <columns>Event_Type__c</columns>
+    <columns>Milestone_Event__c</columns>
+    <columns>Milestone_Event_Arabic__c</columns>
+    <columns>Months__c</columns>
+    <columns>Days__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

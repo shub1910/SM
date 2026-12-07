@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unapplied_amount_can_not_be_negative</fullName>
+    <active>true</active>
+    <errorConditionFormula>Unapplied_Amount__c &lt; 0</errorConditionFormula>
+    <errorMessage>Unapplied amount can not be negative</errorMessage>
+</ValidationRule>

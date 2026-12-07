@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Approved_By__c</fullName>
+    <label>Risk Approved By</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Approved by AMLCFT Committee</fullName>
+                <default>false</default>
+                <label>Approved by AMLCFT Committee</label>
+            </value>
+            <value>
+                <fullName>Approved by CCO</fullName>
+                <default>false</default>
+                <label>Approved by CCO</label>
+            </value>
+            <value>
+                <fullName>Approved by Compliance Team</fullName>
+                <default>false</default>
+                <label>Approved by Compliance Team</label>
+            </value>
+            <value>
+                <fullName>Approved by COO</fullName>
+                <default>false</default>
+                <label>Approved by COO</label>
+            </value>
+            <value>
+                <fullName>Rejected by AMLCFT Committee</fullName>
+                <default>false</default>
+                <label>Rejected by AMLCFT Committee</label>
+            </value>
+            <value>
+                <fullName>Rejected by CCO</fullName>
+                <default>false</default>
+                <label>Rejected by CCO</label>
+            </value>
+            <value>
+                <fullName>Rejected by COO</fullName>
+                <default>false</default>
+                <label>Rejected by COO</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

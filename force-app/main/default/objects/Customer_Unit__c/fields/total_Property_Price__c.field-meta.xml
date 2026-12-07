@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>total_Property_Price__c</fullName>
+    <description>Selling+Vat+Admin+DLD+Furniture+Other price</description>
+    <externalId>false</externalId>
+    <formula>BLANKVALUE(Selling_Price_Inclusive_VAT__c,0) + BLANKVALUE(Admin_Fee__c,0) + BLANKVALUE(DLD_Fee_Number__c ,0) + BLANKVALUE(Other_Charges_Invoiced__c,0) + BLANKVALUE( Furniture_Package__r.Price_incl_vat__c,0)</formula>
+    <inlineHelpText>Selling+Vat+Admin+DLD+Furniture+Other price</inlineHelpText>
+    <label>total Property Price</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

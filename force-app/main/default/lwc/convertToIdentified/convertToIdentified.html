@@ -1,0 +1,42 @@
+<template>
+    <lightning-card style="min-height: 300px;">
+        <h6 slot="title">
+            <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small"></lightning-icon>
+            &nbsp; &nbsp;Convert Receipt to Identified
+        </h6>
+
+        <template if:true={isWarningVisible}>
+            <div class="custom-toast warning-toast">
+                <span>{warningMessage}</span>
+                <br><lightning-button icon-name="utility:close" onclick={handleCloseWarning} alternative-text="Close" class="close-button"></lightning-button>
+            </div>
+        </template>
+
+        <lightning-button if:true={hideCancelButton} variant="neutral" label="Back" slot="actions" onclick={handleClickCancel}></lightning-button>
+
+        <div class="slds-p-around_medium" if:true={hideButtons}>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-5"></div>
+                <div class="slds-col slds-size_1-of-5">
+                    <div class="slds-box box" onclick={singleUnitHandler}>
+                        <p class="text">Single Unit</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-5"></div>
+                <div class="slds-col slds-size_1-of-5">
+                    <div class="slds-box box" onclick={multipleUnitsHandler}>
+                        <p class="text">Multiple Units</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-5"></div>
+            </div>
+        </div>
+
+        <template if:true={showSingleUnit}>
+            <c-convert-to-identified-single-unit record-id={recordId} oncolsemodal={handleSubmit}></c-convert-to-identified-single-unit>
+        </template>
+        <template if:true={showMultipleUnits}>
+            <c-convert-to-identified-multiple-units record-id={recordId} oncolsemodal={handleSubmit}></c-convert-to-identified-multiple-units>
+        </template>
+    </lightning-card>
+</template>

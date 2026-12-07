@@ -1,0 +1,198 @@
+<template>
+  <c-custom-notification></c-custom-notification>
+
+  <lightning-card title="Receipt Details" >
+    <H1>Receipt Details</H1>
+
+  </lightning-card>
+
+  <template if:true={idCheck}>
+    <div class="slds-align_absolute-center">
+      <lightning-record-edit-form object-api-name={objempdtls} record-id={recordId} density="compact"
+        onsuccess={handleSuccess} onsubmit={handleSubmit} data-id="redt">
+        <lightning-messages>
+        </lightning-messages>
+
+        <div class="setwidth">
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade">
+              <span class="slds-truncate slds-p-horizontal_small" title="Receipt Information">Receipt Information</span>
+            </h3>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_2-of-12">
+          </div>
+          <div class="slds-col slds-size_8-of-12">
+            <div class="slds-p-around_large slds-grid slds-form__row">
+              <lightning-input-field field-name="Receipt_Date__c" class="slds-col slds-size_1-of-2"
+                variant="label-stacked" required="true" onchange={handleReceiptDateChange}>
+              </lightning-input-field>
+              <lightning-input-field field-name="EOI__c" value={EOId} class="slds-col slds-size_1-of-2"
+                variant="label-stacked" disabled="true">
+              </lightning-input-field>
+              <!-- <lightning-input-field field-name="Receipt_Status__c" class="slds-col slds-size_1-of-2"
+                                       variant="label-stacked">
+                       </lightning-input-field> -->
+              <!--<lightning-input-field field-name="Description__c" class="slds-col slds-size_1-of-2"
+                                 variant="label-stacked" required={decriptin} value={descrp}>
+                       </lightning-input-field>-->
+            </div>
+
+          </div>
+        </div>
+
+        <div class="setwidth">
+          <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade">
+              <span class="slds-truncate slds-p-horizontal_small" title="Payment Details">Payment Details</span>
+            </h3>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_2-of-12">
+          </div>
+          <div class="slds-col slds-size_8-of-12">
+            <div class="slds-p-around_large slds-grid slds-form__row">
+              <!--<lightning-combobox name="mode" label="Mode of Payment" value={apprvlstatus} placeholder={modpymt}
+                              options={paymentlist} onchange={handleonPayment} required="true" class="slds-col slds-size_1-of-2">
+                                </lightning-combobox>-->
+              <lightning-input-field field-name="Mode_of_Payment__c" value={modeOfPayment}
+                class="slds-col slds-size_1-of-2" variant="label-stacked" onchange={handleonPayment} required="true">
+              </lightning-input-field>  
+
+                 <lightning-input-field field-name="Depositor_Name__c" value={EOIAccountName} class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled="true">>
+                </lightning-input-field> 
+
+                <lightning-input-field field-name="Operating_Unit__c" value={EOIopValue} class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" >
+                </lightning-input-field> 
+
+                <!-- <lightning-input-field field-name="Operating_Unit__c" class="slds-col slds-size_1-of-2" onchange={handleBUValueChange} >
+								</lightning-input-field> -->
+
+                <!-- Extra fields for Credit Card -->
+
+                <template if:true={showCreditDetails}>
+                  <lightning-input-field field-name="Authorization_Code__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblebnkfld} required={reqbnkfld} value={authcode}>
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Bank_Name__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblebnkfld} required={reqbnkfld} value={authcode}>
+                </lightning-input-field>
+
+              <lightning-input-field field-name="Credit_Card__c" class="slds-col slds-size_1-of-2"
+                variant="label-stacked" required="true">
+              </lightning-input-field>
+              
+              <lightning-input-field field-name="Card_Type__c"  class="slds-col slds-size_1-of-2"
+              variant="label-stacked">
+            </lightning-input-field>
+
+
+            </template>
+ 
+              <lightning-input-field field-name="Currency__c" value={projCurrency} class="slds-col slds-size_1-of-2"
+                variant="label-stacked" onchange={handleonCurrencyChange} required="true">
+              </lightning-input-field>
+              <!-- lightning-input-field field-name="Receipt_Amount_Number__c" value={recamnt}
+                class="slds-col slds-size_1-of-2" variant="label-stacked" onchange={handleRecamntChange} >
+              </lightning-input-field -->
+              <lightning-input label="Receipt Amount" value={newReceiptAmount} onchange={handlenewReceiptAmountChange} 
+               type="number" step="0.01" class="slds-col slds-size_1-of-2" variant="label-stacked"></lightning-input>
+              <!-- disabled={disblecshfld}
+                                <lightning-input-field field-name="Exchange_Rate_Type__c"  class="slds-col slds-size_1-of-2"
+                                       variant="label-stacked"  >
+                                </lightning-input-field>-->
+
+
+              <template if:true={ShowExchangeRateType}>
+                <div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+                  <lightning-input-field field-name="Exchange_Rate_Type__c" required={ShowExchangeRateType}
+                    onchange={handleExchangeRateTypeChange}>
+                  </lightning-input-field>
+                </div>
+              </template>
+
+              <template if:true={showExchangeRate}>
+                <div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+                  <lightning-input-field field-name="Exchange_Rate__c" required={showExchangeRate}>
+                  </lightning-input-field>
+                </div>
+              </template>
+
+              <template if:true={showChequeFields}>
+
+                <lightning-input-field field-name="Bank_Name__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblechefld} required={reqchefld}>
+                </lightning-input-field>
+
+                  <lightning-input-field field-name="Cheque_Type__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblechefld} required={reqchefld} onchange={handleChequeTypeChange}>
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Cheque_Date__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblechefld} required={reqchefld} value={cheqdt} onchange={handleChequeDateChange}>
+                </lightning-input-field>
+
+                <lightning-input-field field-name="Cheque__c" class="slds-col slds-size_1-of-2" variant="label-stacked"
+                  disabled={disblechefld} required={reqchefld} value={cheq}>
+                </lightning-input-field>
+              </template>
+
+              <template if:true={showBankTransferFields}>
+                <lightning-input-field field-name="Bank_Transfer_Date__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblebnkfld} required={reqbnkfld}
+                  onchange={handlebankTranDateChange}></lightning-input-field>
+
+                <lightning-input-field field-name="Bank_Trxn__c" class="slds-col slds-size_1-of-2"
+                  variant="label-stacked" disabled={disblebnkfld} required={reqbnkfld} value={bnktrns}>
+                </lightning-input-field>
+              </template>
+
+               <template if:true={showEPortalDetails}>
+
+                  <lightning-input-field field-name="Authorization_Code__c" class="slds-col slds-size_1-of-2"
+                      variant="label-stacked" disabled={disblebnkfld} required value={authcode}>
+                  </lightning-input-field>
+
+              </template>
+
+              <lightning-input-field field-name="Payment_Reference__c" class="slds-col slds-size_1-of-2"
+                variant="label-stacked" required={pymnt} value={paymntref}>
+              </lightning-input-field>
+              <div class="slds-col slds-size_1-of-2 slds-p-left_xx-small slds-p-top_xx-small">
+                <abbr title="required" class="slds-required">*</abbr>
+                <lightning-formatted-text class="slds-p-left_xx-small"
+                  value="Receipt Method"></lightning-formatted-text>
+                <lightning-combobox name="ReceiptMethod" label="Receipt Method" options={receiptMethodList}
+                  onchange={handleReceiptMethodChange} value={receiptMethodValue} variant="label-hidden"
+                  class="validate slds-float_right slds-p-right_xx-small slds-size_6-of-6" required="true"
+                  disabled={isReceiptMethodDisabled}>
+                </lightning-combobox>
+              </div>
+
+              <lightning-input-field field-name="Description__c" class="slds-col slds-size_1-of-2"
+                variant="label-stacked">
+              </lightning-input-field>
+
+              <!--lightning-input-field field-name="Bank_Master__c" class="slds-col slds-size_1-of-2"
+                variant="label-stacked" disabled={disblebnkfld} required={reqbnkfld} value={bnkmas}>
+              </lightning-input-field-->
+
+
+            </div>
+          </div>
+        </div>
+        <div class="slds-float_right">
+          <lightning-button variant="brand" type="submit" name="Save" label="Save">
+          </lightning-button> &nbsp;
+          <lightning-button variant="brand-outline" type="cancel" name="Cancel" label="Cancel" onclick={closepopup}>
+          </lightning-button>
+        </div>
+      </lightning-record-edit-form>
+    </div>
+  </template>
+</template>

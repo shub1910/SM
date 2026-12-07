@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Debit Memos" icon-name="standard:case">
+        <div class="card-body slds-p-horizontal_small slds-p-bottom_small">
+            <lightning-spinner if:true={isLoading} alternative-text="Loading..." size="medium">
+            </lightning-spinner>
+
+            <template lwc:if={hasInvoices}>
+                <c-penalty-l-p-f-table
+                    invoices={penaltyInvoices}
+                    is-all-checked={isAllInvoicesChecked}
+                    total-amount={penaltyAmount}
+                    onselectionchange={handleSelectionChange}>
+                </c-penalty-l-p-f-table>
+
+                <template if:true={showErr}>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_small slds-m-top_small" role="alert">
+                        <b>{errMsg}</b>
+                    </div>
+                </template>
+
+                <div class="slds-m-top_medium slds-align_absolute-center">
+                    <lightning-button variant="brand" label="Save" onclick={handleSave}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <template lwc:if={isLoading}>
+                    <!-- spinner shown above, nothing here -->
+                </template>
+                <template lwc:else>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                        <b>No Debit Memos found for the Customer Unit on this Case.</b>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

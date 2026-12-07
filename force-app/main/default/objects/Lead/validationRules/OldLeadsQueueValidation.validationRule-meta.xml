@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OldLeadsQueueValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+PRIORVALUE( Owner_Name__c ) = &quot;Old Leads&quot;,
+ISCHANGED(OwnerId),
+NOT(Owner_Name__c = &quot;Old Leads&quot;)
+)</errorConditionFormula>
+    <errorMessage>The Lead Owner couldn&apos;t be changed from Old Leads Queue</errorMessage>
+</ValidationRule>

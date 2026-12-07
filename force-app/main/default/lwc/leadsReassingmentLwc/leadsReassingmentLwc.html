@@ -1,0 +1,548 @@
+<template>
+    <lightning-card class="slds-p-around_medium">
+        <div class="header">
+            <lightning-icon icon-name="utility:sync" size="small" alternative-text="Sync"
+                class="custom-icon"></lightning-icon>
+            <h1 class="header-text">Reassign Leads</h1>
+        </div>
+
+        <lightning-spinner if:true={showSpinner} alternative-text="Loading" size="medium">
+        </lightning-spinner>
+
+        <div class="slds-grid slds-gutters slds-p-around_small">
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="Channel" label="Lead Source" value={leadSourceValue}
+                    placeholder="Select an Option" options={leadSourceValueSet} onchange={leadSourceChanged}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_x-small">
+                <c-custom-lookup-l-w-c-component label="Project" s-object-api-name="Project__c"
+                    onlookupupdate={handleProjectValue}>
+                </c-custom-lookup-l-w-c-component>
+            </div>
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_x-small">
+                <lightning-input type="text" label="Lead Id" value={leadIdValue} onchange={leadIdValueChange}>
+                </lightning-input>
+            </div>
+            <!-- Changes done by arundhati on 2/9/2024  -->
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="Nationality" label="Nationality" value={nationalityValue}
+                    placeholder="Select an Option" options={nationalityValueSet} onchange={nationalityChanged}>
+                </lightning-combobox>
+            </div>
+            <!-- Changes done by arundhati on 2/9/2024  -->
+        </div>
+
+        <div class="slds-grid slds-gutters slds-p-around_small">
+
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-combobox name="Owner Type" label="Owner Type" placeholder="Select an Option"
+                    value={ownerTypeValue} options={ownerTypeValueSet} onchange={ownerTypeChanged}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12">
+                <template if:true={showUsers}>
+                    <lightning-dual-listbox name="User" label="Users" source-label="Available Users"
+                        selected-label="Selected Users" options={userValueSet}
+                        onchange={ownerChanged} value={ownerValue}></lightning-dual-listbox>
+                </template>
+
+                <template if:false={showUsers}>
+                    <lightning-dual-listbox name="Queue" label="Queues" source-label="Available Queues"
+                        selected-label="Selected Queues" options={queueValueSet}
+                        onchange={ownerChanged} value={ownerValue}></lightning-dual-listbox>
+                </template>
+            </div>
+
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_x-small">
+                <lightning-combobox name="Preferred Language" label="Preferred Language" value={PreferredLangValue}
+                    placeholder="Select an Option" options={PreferredLangValueSet} onchange={PreferredLangValueChanged}>
+                </lightning-combobox>
+
+
+                <div class="slds-grid slds-gutters ">
+                    <div class="slds-col slds-size_1-of-1 " style="margin-top:20px;">
+                        <c-custom-lookup-l-w-c-component label="Campaign" s-object-api-name="Campaign__c"
+                            onlookupupdate={handleCampaignValue}>
+                        </c-custom-lookup-l-w-c-component>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-gutters ">
+                    <div class="slds-col slds-size_1-of-1 " style="margin-top:20px;">
+                        <lightning-combobox name="Lead Status" label="Lead Status" placeholder="Select an Option"
+                            value={leadStatusValue} options={leadStatusValueSet} onchange={leadStatusChanged}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slds-col slds-size_3-of-12 slds-p-horizontal_x-small">
+                <div class="slds-grid slds-gutters slds-p-around_small">
+                    <div class="slds-col slds-size_1-of-1 slds-p-horizontal_medium" style="margin-top:27px;">
+                        <lightning-button icon-name="utility:preview" class="slds-p-right_medium" variant="brand"
+                            label="Show Leads" title="Show Leads" onclick={showFilteredLeads}>
+                        </lightning-button>
+                        <lightning-button icon-name="utility:refresh" variant="brand-outline" label="Clear Filter"
+                            title="Clear Filter" onclick={clearAppliedFilters}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+            </div>
+            <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                <template if:true={showPaginationButtons}>
+                    <div>
+                        <div class="slds-align_absolute-center">
+                            <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                            <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium"
+                                variant="brand-outline" label="Previous" title="Previous" disabled={disablePrev}
+                                onclick={handlePrevious}>
+                            </lightning-button>
+                            <lightning-button icon-name="utility:forward" icon-position="right"
+                                class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                disabled={disableNext} onclick={handleNext}>
+                            </lightning-button>
+                            <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                    {leadList.length}</b></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <template if:true={showTable}>
+                <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium" style="margin-top:20px;">
+                    <lightning-button icon-name="utility:reassign" class="slds-float_right" variant="brand"
+                        disabled={disableReassign} label="Reassign Leads" title="Reassign Leads"
+                        onclick={reassignLeadsHandler}>
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+        <template if:true={showTable}>
+            <div class="slds-p-around_small slds-grid slds-gutters">
+
+                <div class="slds-p-vertical_medium slds-p-around_small slds-col slds-size_4-of-4">
+                    <table
+                        class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table_striped slds-table_fixed-layout">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="leadsTable checkBoxColumn">
+                                    <lightning-input type="checkbox" variant="label-hidden"
+                                        onchange={checkboxValueChanged} name="masterCheckbox"
+                                        checked={masterCheckBoxChecked} label=" "></lightning-input>
+                                </th>
+                                <template for:each={columnDetails} for:item="col">
+                                    <th key={col} scope="col" class={col.css} title={col.name}>
+                                        {col.name}
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={paginatedLeadList} for:item="lead">
+                                <tr class="slds-hint-parent" key={lead.Id}>
+                                    <td>
+                                        <lightning-input type="checkbox" variant="label-hidden" name={lead.Id}
+                                            checked={lead.isChecked} onchange={checkboxValueChanged}>
+                                        </lightning-input>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Id}>
+                                            <a href={lead.redirectToRecord} tabindex="-1">
+                                                {lead.Id}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.CreatedDate}>
+                                                    <lightning-formatted-date-time 
+                                            value={lead.CreatedDate}
+                                            year="numeric" 
+                                            month="2-digit" 
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                                    
+                                           
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <template if:true={lead.Name}>
+                                            <div class="slds-truncate" title={lead.Name}>
+                                                <a href={lead.redirectToRecord} tabindex="-1">
+                                                    {lead.Name}
+                                                </a>
+                                            </div>
+                                        </template>
+                                    </td>
+
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.LeadSource}>
+                                            {lead.LeadSource}
+                                        </div>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <td scope="row">
+                                        <template if:true={lead.Interested_Project__c}>
+                                            <div class="slds-truncate" title={lead.Interested_Project__r.Name}>
+                                                {lead.Interested_Project__r.Name}
+                                            </div>
+                                        </template>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <!-- <td scope="row">
+                                        <div class="slds-truncate" title={lead.Rating} >
+                                            {lead.Rating}
+                                        </div>
+                                    </td> -->
+
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Email_Address_Masked__c}>
+                                            {lead.Email_Address_Masked__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Mobile_Number_Masked__c}>
+                                            {lead.Mobile_Number_Masked__c}
+                                        </div>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <!-- <td scope="row">
+                                        <div class="slds-truncate" title={lead.Duplicate_Lead__c} >
+                                            {lead.Duplicate_Lead__c}
+                                        </div>
+                                    </td> -->
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <td scope="row">
+                                        <template if:true={lead.Campaign__c}>
+                                            <div class="slds-truncate" title={lead.Campaign__r.Name}>
+                                                {lead.Campaign__r.Name}
+                                            </div>
+                                        </template>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Broker}>
+                                            {lead.Broker}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Preferred_Language__c}>
+                                            {lead.Preferred_Language__c}
+                                        </div>
+                                    </td>
+                                    <!--v1. Changes added by Arundhati On 03-sep-2024status excluded -->
+                                    <!--v2. Changes added by Arundhati On 05-sep-2024 status included -->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Status}>
+                                            {lead.Status}
+                                        </div>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.Nationality__c}>
+                                            {lead.Nationality__c}
+                                        </div>
+                                    </td>
+                                    <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={lead.OwnerName}>
+                                            {lead.OwnerName}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slds-p-around_small slds-grid slds-gutters">
+                <div class="slds-p-vertical_medium slds-col slds-size_4-of-4">
+                    <template if:true={showPaginationButtons}>
+                        <div>
+                            <div class="slds-align_absolute-center">
+                                <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                    options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                                <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium"
+                                    variant="brand-outline" label="Previous" title="Previous" disabled={disablePrev}
+                                    onclick={handlePrevious}>
+                                </lightning-button>
+                                <lightning-button icon-name="utility:forward" icon-position="right"
+                                    class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                    disabled={disableNext} onclick={handleNext}>
+                                </lightning-button>
+                                <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                        {leadList.length}</b></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+        </template>
+
+        <template if:true={showNoRecordsMessage}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records for specified criteria </b>
+                    </h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- Lead Reassignment Modal-->
+        <template if:true={showReassignmentModal}>
+
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_full">
+                <div class="slds-modal__container">
+
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                            <b> Reassign Selected Leads </b>
+                        </h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div if:true={disableReassignment} style="font-weight: bold; margin-bottom: 10px;"
+                            class="slds-notify slds-notify_alert slds-alert_warning slds-p-bottom_medium" role="alert">
+                            Mobile Country Code, Mobile Number and Channel is mandatory before reassigning the leads.
+                        </div>
+                        <div class="slds-grid" if:false={disableReassignment}>
+                            <div class="slds-col slds-p-around_medium">
+                                <lightning-combobox name="New Owner Type" label="New Owner Type"
+                                    placeholder="Select an Option" value={newOwnerTypeValue} options={ownerTypeValueSet}
+                                    onchange={newOwnerTypeChanged}>
+                                </lightning-combobox>
+                            </div>
+
+                            <div class="slds-col slds-p-around_medium">
+                                <template if:true={showNewUsers}>
+                                    <lightning-combobox name="User" label="User" placeholder="Select an Option"
+                                        options={userValueSet} onchange={newOwnerSelected}>
+                                    </lightning-combobox>
+                                </template>
+
+                                <template if:false={showNewUsers}>
+                                    <lightning-combobox name="Queue" label="Queue" placeholder="Select an Option"
+                                        options={queueValueSet} onchange={newOwnerSelected}>
+                                    </lightning-combobox>
+                                </template>
+                            </div>
+
+                            <div class="slds-col slds-p-around_medium">
+                                <lightning-input type="text" required label="Reassign Reason"
+                                    message-when-value-missing="Reason is required"
+                                    onchange={handleReasonChange} value={reassignReason}>
+                                </lightning-input>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1">
+                                <template if:true={ra_showPaginationButtons}>
+                                    <div class="slds-p-around_x-small">
+                                        <div class="slds-align_absolute-center">
+                                            <lightning-button class="slds-p-right_medium" variant="brand-outline"
+                                                label="Previous" title="Previous" disabled={ra_disablePrev}
+                                                onclick={ra_handlePrevious}>
+                                            </lightning-button>
+                                            <lightning-button variant="brand" label="Next" title="Next"
+                                                disabled={ra_disableNext} onclick={ra_handleNext}>
+                                            </lightning-button>
+                                            <p class="slds-p-left_medium"><b>{ra_startRecord} - {ra_endRecord} of
+                                                    {selectedLeadsList.length}</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+                            <!-- Selected Leads Table -->
+                            <div class="slds-col">
+                                <table
+                                    class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped slds-table_fixed-layout">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <template for:each={columnDetails} for:item="col">
+                                                <th key={col.name} scope="col" title={col.name}
+                                                    class="selectedLeadsTableHeader slds-truncate">
+                                                    {col.name}
+                                                </th>
+                                            </template>
+                                            <!-- <th scope="col" class="selectedLeadsTableHeader slds-truncate"
+                                                title="Reassign reason">
+                                                Reassign reason
+                                            </th> -->
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <template for:each={ra_paginatedLeadList} for:item="lead" for:index="indx">
+                                            <tr class="slds-hint-parent" key={lead.Id}>
+                                                <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Id}>
+                                                        <a href={lead.redirectToRecord} tabindex="-1">
+                                                            {lead.Id}
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.CreatedDate}>
+                                                                <lightning-formatted-date-time 
+                                                        value={lead.CreatedDate}
+                                                        year="numeric" 
+                                                        month="2-digit" 
+                                                        day="2-digit">
+                                                    </lightning-formatted-date-time>
+                                                                
+                                                       
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Name}>
+                                                        <a href={lead.redirectToRecord} tabindex="-1">
+                                                            {lead.Name}
+                                                        </a>
+                                                    </div>
+                                                </td>
+
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.LeadSource}>
+                                                        {lead.LeadSource}
+                                                    </div>
+                                                </td>
+                                                <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                                <td scope="row">
+                                                    <template if:true={lead.Interested_Project__c}>
+                                                        <div class="slds-truncate"
+                                                            title={lead.Interested_Project__r.Name}>
+
+                                                            {lead.Interested_Project__r.Name}
+
+                                                        </div>
+                                                    </template>
+
+                                                </td>
+                                                <!-- <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Rating}>
+                                                        {lead.Rating}
+                                                    </div>
+                                                </td> -->
+
+                                                <td scope="row">
+                                                    <div class="slds-truncate selectedLeadsMaskedEmail"
+                                                        title={lead.Email_Address_Masked__c}>
+                                                        {lead.Email_Address_Masked__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate selectedLeadsMaskedMobile"
+                                                        title={lead.Mobile_Number_Masked__c}>
+                                                        {lead.Mobile_Number_Masked__c}
+                                                    </div>
+                                                </td>
+                                                <!-- <td scope="row">
+                                                    <div class="slds-truncate"  title={lead.Duplicate_Lead__c} >
+                                                        {lead.Duplicate_Lead__c}
+                                                    </div>
+                                                </td> -->
+                                                <!-- Changes added by Arundhati On 03-sep-2024 -->
+                                                <td scope="row">
+                                                    <template if:true={lead.Campaign__c}>
+                                                        <div class="slds-truncate" title={lead.Campaign__r.Name}>
+                                                            {lead.Campaign__r.Name}
+                                                        </div>
+                                                    </template>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Broker}>
+                                                        {lead.Broker}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Preferred_Language__c}>
+                                                        {lead.Preferred_Language__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Status}>
+                                                        {lead.Status}
+                                                    </div>
+                                                </td>
+                                                <!--v1. Changes added by Arundhati On 03-sep-2024 status excluded -->
+                                                <!--v2. Changes added by Arundhati On 05-sep-2024 status included-->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Nationality__c}>
+                                                        {lead.Nationality__c}
+                                                    </div>
+                                                </td>
+                                                <!-- <td scope="row">
+                                                    <div class="slds-truncate" title={lead.Assigned_Date__c} >
+                                                        <lightning-formatted-date-time value={lead.Assigned_Date__c}
+                                                            year="numeric"
+                                                            month="2-digit"
+                                                            day="2-digit">
+                                                        </lightning-formatted-date-time>
+                                                    </div>
+                                                </td>  -->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={lead.OwnerName}>
+                                                        {lead.OwnerName}
+                                                    </div>
+                                                </td>
+                                                <!-- <td scope="row">
+                                                    <div class="slds-truncate">
+                                                        <lightning-input type="text" disabled={lead.isNotReasonable}
+                                                            data-id={lead.Id} onchange={handleReasonChange}
+                                                            value={lead.reason}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </td> -->
+                                            </tr>
+                                        </template>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="slds-col">
+                                <template if:true={ra_showPaginationButtons}>
+                                    <div class="slds-p-around_x-small">
+                                        <div class="slds-align_absolute-center">
+                                            <lightning-button class="slds-p-right_medium" variant="brand-outline"
+                                                label="Previous" title="Previous" disabled={ra_disablePrev}
+                                                onclick={ra_handlePrevious}>
+                                            </lightning-button>
+                                            <lightning-button variant="brand" label="Next" title="Next"
+                                                disabled={ra_disableNext} onclick={ra_handleNext}>
+                                            </lightning-button>
+                                            <p class="slds-p-left_medium"><b>{ra_startRecord} - {ra_endRecord} of
+                                                    {selectedLeadsList.length}</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning-button class="slds-p-right_medium" variant="brand-outline" label="Cancel"
+                            title="Cancel" onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Save" disabled={disableSave} title="Save"
+                            onclick={updateLeads}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+        </template>
+    </lightning-card>
+</template>

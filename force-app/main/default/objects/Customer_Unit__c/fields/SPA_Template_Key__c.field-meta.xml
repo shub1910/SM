@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPA_Template_Key__c</fullName>
+    <description>Holds the composite key (e.g. Corporate_Commercial Office, On Completion : Individual_Residential) to conditionally render templates in Nintex.</description>
+    <externalId>false</externalId>
+    <label>SPA Template Key</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

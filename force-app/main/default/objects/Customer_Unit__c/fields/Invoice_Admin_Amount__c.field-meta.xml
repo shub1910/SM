@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Admin_Amount__c</fullName>
+    <description>Stores the sum of Due_Amount_Inclusive_VAT__c from related Invoices where the Invoice is categorised as Admin or Administration (Actual, non-cancelled, due today or earlier). Used in the Total Collectable Amount formula.</description>
+    <externalId>false</externalId>
+    <label>Invoice Admin Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

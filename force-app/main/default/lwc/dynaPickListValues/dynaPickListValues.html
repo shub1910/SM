@@ -1,0 +1,33 @@
+<template>
+   <template if:true={isReady}>
+
+       <template if:true={isControllerMode}>
+           <lightning-combobox
+               name={controllerFieldApiName}
+               label={controllerFieldLabel}
+               options={controllingPicklist}
+               value={_controllerValue}
+               required={required}
+               disabled={disabled}
+               field-level-help={hlpTxt}
+               data-field={controllerFieldApiName}
+               onchange={handleControllerChange}>
+           </lightning-combobox>
+       </template>
+
+       <template if:true={isDependentMode}>
+           <lightning-combobox
+               name={dependentFieldApiName}
+               label={dependentFieldLabel}
+               options={dependentOptions}
+               value={_dependentValue}
+               required={required}
+               disabled={isDependentDisabled}
+               field-level-help={hlpTxt}
+               data-field={dependentFieldApiName}
+               onchange={handleDependentChange}>
+           </lightning-combobox>
+       </template>
+
+   </template>
+</template>

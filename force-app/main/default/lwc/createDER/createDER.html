@@ -1,0 +1,1272 @@
+<template>
+    <div class="slds-modal slds-fade-in-open slds-modal_large" role="dialog" aria-labelledby="modal-heading-id" aria-modal="true">
+        <div class="slds-modal__container modal-container">
+        <template if:true={showMainPage}>
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-id" class="slds-text-heading_medium">Deal Exception Request</h2>
+                </header>
+                
+            <!-- whyyyy start -->
+            <!-- <template if:true={showMainPage}> -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+                        <!-- Page One Content -->
+                        <template if:true={showPageOne}>
+                            <!-- Units Info Card -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:product" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Selected Units</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <lightning-input label="Units" value={listOfUnitsStr} disabled readonly></lightning-input>
+                                </div>
+                            </div>
+
+                            <!-- Configuration Options Card -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:settings" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Configuration Options</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <!-- Payment Plan Section -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox 
+                                                label="Change Payment Plan?" 
+                                                name="isPaymentPlanChanged"
+                                                value={DualValueData.isPaymentPlanChanged}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                            <template if:true={DualValueData.isPaymentPlanChangedbool}>
+
+                                                <div class="slds-grid slds-gutters">
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <lightning-combobox
+                                                            label="DP Split?"
+                                                            required
+                                                            disabled
+                                                            options={DualValueOptions}
+                                                            value={dpSplitFinalValue}
+                                                            onchange={handleDPChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    
+                                                    <!-- Conditionally render percentage input -->
+                                                    <template if:true={isDPSplitYes}>
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                            <lightning-input
+                                                                label="Actual DP %"
+                                                                type="number"
+                                                                required={isDPSplitYes}
+                                                                max="100" disabled
+                                                                field-level-help ="DP if it was not split"
+                                                                min="1"
+                                                                step="0.01"
+                                                                value={dpPercent}
+                                                                onchange={handleDPSPercentageChange}>
+                                                            </lightning-input>
+                                                        </div>
+                                                    </template>
+                                                </div>                                                                                               
+                                                
+                                            </template>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <template if:true={DualValueData.isPaymentPlanChangedbool}>
+                                                <lightning-combobox
+                                                    label="Payment Plan"
+                                                    value={paymentplan}
+                                                    options={paymentplanoptions}
+                                                    onchange={handlePaymentPlanChange}
+                                                    required>
+                                                </lightning-combobox>
+                                                
+                                                <!-- Add Modify Payment Plan Button -->
+                                                <div class="slds-col slds-size_1-of-1 slds-p-top_medium no-right-padding">
+                                                    <div class="slds-float_right">
+                                                        <template if:true={isFGRPPlan}>
+                                                            <lightning-button 
+                                                                variant="brand"
+                                                                label="Create FGR"
+                                                                onclick={handleFGRPaymentPlan}
+                                                                class="slds-m-left_x-small">
+                                                            </lightning-button>
+                                                        </template>
+                                                            <lightning-button 
+                                                                variant="brand"
+                                                                label="Modify / View"
+                                                                onclick={handleModifyPaymentPlan}
+                                                                class="slds-m-left_x-small">
+                                                            </lightning-button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+
+                                        <!-- Discount Section -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox
+                                                label="Apply Discount?"
+                                                name="isDiscountApply"
+                                                value={DualValueData.isDiscountApply}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <template if:true={DualValueData.isDiscountApplybool}>
+                                                <template if:true={showStdDiscount}>
+                                                    <lightning-combobox
+                                                        label="Select Discount"
+                                                        options={discountOptions}
+                                                        onchange={handleElDiscountChange}>
+                                                    </lightning-combobox>
+                                                </template>
+                                                <template if:true={showCustomDiscount}>
+                                                    <div class="slds-grid slds-grid_align-spread">
+                                                        <div class="slds-col slds-size_11-of-12">
+                                                            <lightning-input
+                                                                type="number"
+                                                                label="Custom Discount (%)"
+                                                                step="0.01"
+                                                                formatter="percent-fixed"
+                                                                class="discountelem"
+                                                                value={discount} 
+                                                                onchange={handleDiscountChange}>
+                                                            </lightning-input>
+                                                        </div>
+                                                        <template if:true={isSTDDiscountEnabled}>
+                                                            <div class="slds-col slds-size_1-of-12 slds-p-top_large">
+                                                                <lightning-button-icon
+                                                                    icon-name="utility:close"
+                                                                    variant="bare"
+                                                                    alternative-text="Remove Custom Discount"
+                                                                    onclick={handleCloseCustomDiscount}>
+                                                                </lightning-button-icon>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Units Table -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:price_book_entries" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Unit Details</span>
+                                </div>
+                                <div class="slds-p-around_medium table-container">
+                                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                        <thead>
+                                            <tr class="slds-text-title_caps">
+                                                <th>Unit Code</th>
+                                                <th>Unit Price</th>
+                                                <th>Selling Price</th>
+                                                <th>Furniture Package</th>
+                                                <th>Furniture Selection</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={unitsCopy} for:item="data">
+                                                <tr key={data.Id}>
+                                                    <td>
+                                                        <a onclick={redirectToUnitHandler} data-id={data.Id}>{data.Unit_Code__c}</a>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.Unit_Price_Number__c} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.sellingPrice} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                    <td>
+                                                        <template if:true={data.isFPEligibleForUnit}>
+                                                            <lightning-combobox
+                                                                data-id={data.Id}
+                                                                variant="label-hidden"
+                                                                value={data.selectedFurniturePackage}
+                                                                options={furniturePackageAvailOptions}
+                                                                onchange={handleFurniturePackageChange}
+                                                                disabled={data.makeFPReadOnly}>
+                                                            </lightning-combobox>
+                                                        </template>
+                                                        <template if:false={data.isFPEligibleForUnit}>
+                                                            <span style="padding: left 15px;">NA</span>
+                                                        </template>
+                                                    </td>
+                                                    <td>
+                                                        <template if:true={data.isSelectedFurniturePackage}>
+                                                            <lightning-combobox
+                                                                data-id={data.Id}
+                                                                variant="label-hidden"
+                                                                value={data.selectedFurniture}
+                                                                options={data.furniturePackageOptions}
+                                                                onchange={handleFurnitureChange}
+                                                                disabled={data.makeFPReadOnly}>
+                                                            </lightning-combobox>
+                                                        </template>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                    <!-- displaying the update furniture payment plan button-->
+                                     <!-- COMMENTED CODE BY DEEPAK AS PART OF FGR REVERSAL -->
+                                    <!-- <template if:true={showFurniturePaymentPlanButton}>
+                                        <div class="slds-p-top_medium slds-text-align_right">
+                                            <lightning-button variant="brand" label="Create Furniture Payment Plan" onclick={handleCreateFurniturePaymentPlan}></lightning-button>
+                                        </div>
+                                    </template> -->
+                                    <!-- COMMENTED CODE BY DEEPAK AS PART OF FGR REVERSAL -->
+                                </div>
+                            </div>
+
+                            <!-- Furniture Package Details -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:price_book_entries" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Furniture Payment Plan & Discount</span>
+                                </div>
+                                <div class="slds-p-around_medium table-container furniture-units-table">
+                                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                        <thead>
+                                            <tr class="slds-text-title_caps">
+                                                <th>Unit Code</th>
+                                                <th>Furniture Package Name</th>
+                                                <th>Price</th>
+                                                <th>Price After Discount</th>
+                                                <th>Selected Discount</th>
+                                                <th>Custom Discount</th>
+                                                <!--<th>Payment Plan</th>-->
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={getFurniturePackageYesList} for:item="data">
+                                                <tr key={data.Id}>
+                                                    <td>
+                                                        <a onclick={redirectToUnitHandler} data-id={data.Id}>{data.Unit_Code__c}</a>
+                                                    </td>
+                                                    <td>
+                                                        {data.selectedFurniturePackageDetails.Name} 
+                                                    </td>
+                                                    <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.selectedFurniturePackageDetails.Price__c} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.discountedPrice} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-combobox
+                                                            data-id={data.Id}
+                                                            variant="label-hidden"
+                                                            value={data.selectedFPDiscountPercent}
+                                                            options={FPDiscountPercentList}
+                                                            onchange={handleFPDiscountPercentChange}>
+                                                        </lightning-combobox>
+                                                    </td>
+                                                    <td>
+                                                        <!--template if:false={data.disableCustomDiscount}-->
+                                                            <lightning-input 
+                                                                data-id={data.Id}
+                                                                value={data.customFPDiscount} 
+                                                                type="number" 
+                                                                step="0.01"
+                                                                min="0" 
+                                                                disabled={data.disableCustomDiscount} 
+                                                                onchange={handleFPDiscountChange} 
+                                                                variant="label-hidden">
+                                                            </lightning-input>
+                                                        <!--/template-->
+                                                    </td>
+                                                    <!--td-->
+                                                        <!--button 
+                                                            class="slds-button slds-button_brand slds-m-around_xx-small slds-p-horizontal_small slds-text-body_small"
+                                                            data-id={data.Id}
+                                                            onclick={handleCreateFurniturePaymentPlan}>
+                                                            Create 
+                                                        </button-->
+                                                        <!--<template if:false={data.showFPEyeIcon}>
+                                                            <lightning-button variant="brand" label="View" 
+                                                                data-id={data.Id} 
+                                                                class="slds-m-around_xx-small slds-p-horizontal_x-small slds-text-body_small slds-button_small"
+                                                                onclick={handleCreateFurniturePaymentPlan}>
+                                                            </lightning-button>-->
+                                                        <!--/template-->
+                                                        <!--template if:true={data.showFPEyeIcon}>
+                                                            <lightning-button-icon 
+                                                                icon-name="utility:preview"
+                                                                alternative-text="View"       
+                                                                title="View Furniture Payment Plan"
+                                                                data-id={data.Id}
+                                                                variant="bare"
+                                                                onclick={handleCreateFurniturePaymentPlan}>
+                                                            </lightning-button-icon>
+                                                        </template-->
+                                                        
+                                                    <!--/td-->
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Page Two Content -->
+                        <template if:true={showPageTwo}>
+                            <!-- Payment Details -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:payment_gateway" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Payment Details</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox
+                                                label="Change Token Amount?"
+                                                name="isTokenChanged"
+                                                value={DualValueData.isTokenChanged}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <template if:true={DualValueData.isTokenChangedbool}>
+                                                <lightning-input
+                                                    label="Token Amount"
+                                                    type="number" 
+                                                    formatter="currency"
+                                                    value={der_data.Token_Amount_Number__c}
+                                                    onchange={handleTokenAmountChange}>
+                                                </lightning-input>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Agency Information -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:partners" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Agency Information</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox
+                                                label="Agency Involved?"
+                                                name="isAgencyExist"
+                                                value={DualValueData.isAgencyExist}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <!-- Agency Related Fields -->
+                                        <template if:true={DualValueData.isAgencyExistbool}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <c-custom-lookup-l-w-c-component
+                                                    icon-name="standard:user"
+                                                    label="Agency"
+                                                    s-object-api-name="Agency__c"
+                                                    onlookupupdate={agencyLookupChangeHandler}
+                                                    default-record-id={der_data.Agency__c}
+                                                    is-agency-available={CONSTANTS.TRUE}
+                                                    disabled={CONSTANTS.FALSE}
+                                                    placeholder="Select agency...">
+                                                </c-custom-lookup-l-w-c-component>
+                                            </div>
+
+                                            <!-- Unregistered Agency -->
+                                            <!-- <div class="slds-col slds-size_1-of-2 slds-p-top_small">
+                                                <lightning-input
+                                                    label="Unregistered Agency"
+                                                    class="unregistedAgency"
+                                                    value={der_data.Unregistered_Agency__c}
+                                                    onchange={handleUnregisteredAgencyChange}>
+                                                </lightning-input>
+                                            </div> -->
+
+                                            <!-- Commission Sections -->
+                                            <div class="slds-col slds-size_1-of-2 slds-p-top_small">
+                                                <lightning-combobox
+                                                    label="Is Agent Commission?"
+                                                    name="isAgentCommission"
+                                                    value={DualValueData.isAgentCommission}
+                                                    options={DualValueOptions}
+                                                    onchange={handleDualValueDataChange}>
+                                                </lightning-combobox>
+                                            </div>
+
+                                            <template if:true={DualValueData.isAgentCommissionbool}>
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <lightning-input
+                                                        label="Agency Commission  % "
+                                                        type="number"
+                                                        step="0.01"
+                                                        formatter="percent-fixed"
+                                                        class="discountelem2"
+                                                        value={der_data.Agent_Commission_Percentage__c}
+                                                        onchange={handleAgentCommissionPercentageChange}>
+                                                    </lightning-input>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <lightning-combobox
+                                                        label="Are we offering additional discount from Commission?"
+                                                        name="isCommissionGivenAsDiscount"
+                                                        value={DualValueData.isCommissionGivenAsDiscount}
+                                                        options={DualValueOptions}
+                                                        onchange={handleDualValueDataChange}>
+                                                    </lightning-combobox>
+                                                </div>
+
+                                                <template if:true={DualValueData.isCommissionGivenAsDiscountbool}>
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <lightning-input
+                                                            label="Commission percentage offered as discount to customer."
+                                                            type="number"
+                                                            step="0.01"
+                                                            formatter="percent-fixed"
+                                                            class="discountelem2"
+                                                            value={der_data.Commission_as_Discount_Percentage__c}
+                                                            onchange={handleCommissionDiscountPercentageChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </template>
+                                                
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <lightning-input
+                                                        label="Commission payout now"
+                                                        type="number"
+                                                        value={commissionpayoutavailable}
+                                                        step="0.01"
+                                                        formatter="percent-fixed"
+                                                        disabled
+                                                        onchange={handleCommissionDiscountPercentageChange}>
+                                                    </lightning-input>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Documentation Section -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:document" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Documentation</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox
+                                                label="Proof of Payment Available?"
+                                                name="isPOPApplied"
+                                                value={DualValueData.isPOPApplied}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <template if:true={DualValueData.isPOPAppliedbool}>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-grid slds-grid_vertical">
+                                                        <lightning-input
+                                                            class="attachFileClass slds-required"
+                                                            label="Attach Files"
+                                                            type="file"
+                                                            multiple
+                                                            accept=".xlsx,.xls,.csv,.png,.doc,.docx,.pdf,.jpg,.jpeg,.tif"
+                                                            onchange={handleFileInputChange}>
+                                                        </lightning-input>
+                                                
+                                                        <template if:true={fileData.hasFile}>
+                                                            <div class="slds-p-top_small">
+                                                                <template for:each={fileData.files} for:item="file">
+                                                                    <div key={file.contentDocumentId} class="slds-p-bottom_x-small">
+                                                                        <lightning-pill onremove={handleRemoveinputFile}  data-id={file.contentDocumentId} label={file.filename}>
+                                                                        </lightning-pill>
+                                                                    </div>
+                                                                </template>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </div>                                                                                            
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-combobox
+                                                    label="Mode of payment"
+                                                    name="Mode_of_payment__c"
+                                                    value={der_data.Mode_of_payment__c}
+                                                    options={modeOfPaymentOptions}
+                                                    onchange={handleModeOfPaymentChange}>
+                                                </lightning-combobox>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Additional Documentation Section -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:document_reference" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Attach Approval Proofs</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <div class="slds-grid slds-grid_vertical">
+                                                <lightning-input
+                                                    type="file"
+                                                    label="Attach Approval Proofs"
+                                                    multiple
+                                                    accept=".xlsx, .xls, .csv, .png, .doc, .docx, .pdf, .jpg, .jpeg, .tif"
+                                                    onchange={handleAdditionalFileInputChange}>
+                                                </lightning-input>
+                                
+                                                <template if:true={additionalFileData.hasFile}>
+                                                    <div class="slds-p-top_small">
+                                                        <template for:each={additionalFileData.files} for:item="file">
+                                                            <div key={file.contentDocumentId} class="slds-p-bottom_x-small slds-grid slds-grid_align-spread">
+                                                                <lightning-pill label={file.filename}  data-id={file.contentDocumentId} onremove={handleRemoveAdditionalinputFile} class="slds-size_11-of-12">
+                                                                    <lightning-icon icon-name="doctype:pdf"  
+                                                                    size="xx-small" slot="media"></lightning-icon>
+                                                                </lightning-pill>
+                                                                <div class="slds-size_1-of-12 slds-p-left_xx-small">
+                                                                    <lightning-button-icon
+                                                                        icon-name="utility:delete"
+                                                                        variant="bare"
+                                                                        alternative-text="Remove File"
+                                                                        onclick={handleRemoveAdditionalinputFile}
+                                                                        data-id={file.contentDocumentId}>
+                                                                    </lightning-button-icon>
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- RM Remarks -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="utility:comments" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Please write a clear summary of the changes required</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <lightning-textarea
+                                                class="remarkClass"
+                                                label="."
+                                                placeholder="Add your Remarks here"
+                                                value={der_data.RM_Remarks__c}
+                                                required="true"
+                                                onchange={handleRemarks}>
+                                            </lightning-textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Lead/Customer Information -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:lead" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Lead / Customer Information</span>
+                                </div>
+                                <div class="slds-p-around_medium">
+                                    <!-- Lead Section -->
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-combobox
+                                                label="Use Existing Lead?"
+                                                name="isUseExistingLead"
+                                                value={DualValueData.isUseExistingLead}
+                                                options={DualValueOptions}
+                                                onchange={handleDualValueDataChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <template if:true={DualValueData.isUseExistingLeadbool}>
+                                                <c-custom-lookup-l-w-c-component
+                                                    icon-name="standard:lead"
+                                                    label="Lead"
+                                                    s-object-api-name="Lead" 
+                                                    recordfilter={leadLookupFilter}
+                                                    onlookupupdate={leadLookupChangeHandler}
+                                                    default-record-id={der_data.Lead__c}
+                                                    is-delete-disabled={CONSTANTS.FALSE}
+                                                    disabled={CONSTANTS.FALSE}
+                                                    placeholder="Search leads...">
+                                                </c-custom-lookup-l-w-c-component>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <template lwc:if={der_data.Lead__c}>
+
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <c-campaign-combobox label = "Campaign" record-id={der_data.Lead__c} required={promotionalRequired} filter= "Roadshow" oncampaignchange={handleChange}></c-campaign-combobox>
+
+                                    </div>
+                                </template>
+
+
+                                    <!-- Customer Section -->
+                                    <template lwc:if={showExistingCustomerSection}>
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <lightning-combobox
+                                                    label="Use Existing Customer?"
+                                                    name="isUseExistingCustomer"
+                                                    value={DualValueData.isUseExistingCustomer}
+                                                    options={DualValueOptions}
+                                                    onchange={handleDualValueDataChange}>
+                                                </lightning-combobox>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <template if:true={DualValueData.isUseExistingCustomerbool}>
+                                                    <c-custom-lookup-l-w-c-component
+                                                        icon-name="standard:account"
+                                                        label="Account"
+                                                        s-object-api-name="Account"
+                                                        onlookupupdate={accountLookupChangeHandler}
+                                                        default-record-id={der_data.Account__c}
+                                                        disabled={CONSTANTS.FALSE}
+                                                        placeholder="Search accounts...">
+                                                    </c-custom-lookup-l-w-c-component>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <!-- Lead Creation Form -->
+                                    <template if:true={showLeadCreationForm}>
+                                        <div class="slds-p-top_medium">
+                                            <c-lead-creation 
+                                                disable-redirect="true"
+                                                default-agency-id={der_data.Agency__c}
+                                                interestedproject-id={projectid} 
+                                                onleadcreated={handleLeadCreated}>
+                                            </c-lead-creation>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+
+                            
+
+                            <!-- Request Summary -->
+                            <template if:true={showSummary}>
+                                <div class="sldsCardpaddingSB">
+                                    <div class="headerSB">
+                                        <lightning-icon icon-name="utility:summary" size="small" class="custom-icon"></lightning-icon>
+                                        <span class="header-textSB">Request Summary</span>
+                                    </div>
+                                    <div class="slds-p-around_medium">
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <!-- Left Column -->
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <dl class="slds-dl_horizontal">
+                                                    <dt class="slds-dl_horizontal__label">Selected Units:</dt>
+                                                    <dd class="slds-dl_horizontal__detail">{listOfUnitsStr}</dd>
+                                                    
+                                                    <template if:true={DualValueData.isPaymentPlanChangedbool}>
+                                                        <dt class="slds-dl_horizontal__label">Payment Plan:</dt>
+                                                        <dd class="slds-dl_horizontal__detail">{selectedPaymentPlanName}</dd>
+                                                    </template>
+                                                    
+                                                    <template if:true={DualValueData.isDiscountApplybool}>
+                                                        <dt class="slds-dl_horizontal__label">Applied Discount:</dt>
+                                                        <dd class="slds-dl_horizontal__detail">{discount}%</dd>
+                                                    </template>
+                                                </dl>
+                                            </div>
+                                            <!-- Right Column -->
+                                            <div class="slds-col slds-size_1-of-2">
+                                                <dl class="slds-dl_horizontal">
+                                                    <template if:true={DualValueData.isTokenChangedbool}>
+                                                        <dt class="slds-dl_horizontal__label">Token Amount:</dt>
+                                                        <dd class="slds-dl_horizontal__detail">
+                                                            <lightning-formatted-number
+                                                                value={der_data.Token_Amount_Number__c}
+                                                                format-style="currency"
+                                                                currency-code="AED">
+                                                            </lightning-formatted-number>
+                                                        </dd>
+                                                    </template>
+                                                    
+                                                    <template if:true={DualValueData.isAgencyExistbool}>
+                                                        <dt class="slds-dl_horizontal__label">Agency:</dt>
+                                                        <dd class="slds-dl_horizontal__detail">{selectedAgencyName}</dd>
+                                                    </template>
+
+                                                    <template if:true={isPaymentPlanModified}>
+                                                        <dt class="slds-dl_horizontal__label">Modified Payment Plan:</dt>
+                                                        <dd class="slds-dl_horizontal__detail">Yes</dd>
+                                                    </template>
+                                                </dl>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                        <!-- Units Table -->
+                            <div class="sldsCardpaddingSB">
+                                <div class="headerSB">
+                                    <lightning-icon icon-name="standard:price_book_entries" size="small" class="custom-icon"></lightning-icon>
+                                    <span class="header-textSB">Unit Details</span>
+                                </div>
+                                <div class="slds-p-around_medium table-container">
+                                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                        <thead>
+                                            <tr class="slds-text-title_caps">
+                                                <th>Unit Code</th>
+                                                <th>Unit Price</th>
+                                                 <th>Selling Price</th>
+                                            
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={unitsSummDetails} for:item="data">
+                                                <tr key={data.Id}>
+                                                    <td>
+                                                        <a onclick={redirectToUnitHandler} data-id={data.Id}>{data.Unit_Code__c}</a>
+                                                    </td>
+                                                    <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.Unit_Price_Number__c} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                     <td>
+                                                        <lightning-formatted-number 
+                                                            value={data.sellingPriceAfterDiscount} 
+                                                            format-style="currency" 
+                                                            currency-code="AED">
+                                                        </lightning-formatted-number>
+                                                    </td>
+                                                 
+
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                  
+                                </div>
+                            </div>
+
+                            </template>
+                        </template>
+                </div>
+            <!-- </template> -->
+            <!-- whyyyy end -->
+                
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <template if:true={showPageOne}>
+                        <lightning-button 
+                            variant="neutral"
+                            label="Cancel"
+                            onclick={handleCancel}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button 
+                            variant="brand"
+                            label="Next"
+                            disabled={isNextDisabled}
+                            onclick={handleNext}>
+                        </lightning-button>
+                    </template>
+
+                    <template if:true={showPageTwo}>
+                        <lightning-button 
+                            variant="neutral"
+                            label="Previous"
+                            onclick={handlePrevious}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button 
+                            variant="neutral"
+                            label="Cancel"
+                            onclick={handleCancel}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <template if:false={showLeadCreationForm}>
+                            <lightning-button 
+                                variant="brand"
+                                label="Submit"
+                                disabled={isSubmitDisabled}
+                                onclick={handleSubmit}>
+                            </lightning-button>
+                        </template>
+                    </template>
+                </footer>
+        </template>
+        </div>
+    </div>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+    <!--  -->
+    <template if:true={showFGRPPlanModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-payment-plan" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <div class="slds-modal__header">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <div>
+                            <!-- <lightning-icon icon-name="utility:contract_payment" size="small" class="fgr-icon"></lightning-icon> -->
+                            <h1 class="fgr-title">Fixed Guaranteed Returns</h1>
+                            <p class="fgr-title-secondary">Please fill the details of the recipient of the FGR</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium payment-plan-modal">
+                    <div class="slds-grid slds-wrap fgr-grid">
+                        <div class="slds-col slds-size_12-of-12 fgr-border">
+                            <div class="slds-grid slds-wrap">
+                
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <lightning-input type="text" label={FGRLabels.accountHolderName} name="Account_Holder_Name__c" value={isThirdParty}
+                                        onchange={FGRDetailsHandler} disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <!-- <lightning-input type="text" label="Bank Name" name="Bank_Name__c" onchange={FGRDetailsHandler}
+                                        required></lightning-input> -->
+                                        <lightning-combobox name="Bank_Name__c" label={FGRLabels.bankName} placeholder="Select Bank Name"
+                                        options={bankNameOptions} onchange={FGRDetailsHandler} value={selectedBankID}
+                                        class="receiptChange unitChange typeChange" disabled={isFGRDisabled}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <lightning-input type="text" label={FGRLabels.iban} name="IBAN__c" onchange={FGRDetailsHandler}
+                                        disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <lightning-input type="text" label={FGRLabels.accountNumber} name="Account_Number__c"
+                                        onchange={FGRDetailsHandler} disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <lightning-input type="text" label={FGRLabels.swiftCode} name="Swift_Code__c" onchange={FGRDetailsHandler}
+                                        disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <!-- <lightning-input type="text" label="Branch Name" name="Branch_Name__c"
+                                        onchange={FGRDetailsHandler}></lightning-input> -->
+                                        <lightning-combobox label={FGRLabels.branchName} name="Branch_Name__c" maxlength="40"
+                                            onchange={FGRDetailsHandler} value={selectedBranchID} disabled={isFGRDisabled}
+                                            placeholder="Select Bank Branch" options={bankBranchOptions}
+                                            class="receiptChange unitChange typeChange" > </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 fgr-col slds-p-horizontal_xx-small">
+                                    <!-- <lightning-input type="text" label={FGRLabels.accountCurrency} name="Account_Currency_Type__c"
+                                        onchange={FGRDetailsHandler} disabled={isFGRDisabled}></lightning-input> -->
+                                        <lightning-combobox name="Account_Currency_Type__c" label={FGRLabels.accountCurrency} placeholder="Select Currency"
+                                            value={accountCurrencyType} onchange={FGRDetailsHandler}  options={FGRCurrencyOptions} disabled={isFGRDisabled}>
+                                            </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 fgr-col slds-p-horizontal_xx-small slds-p-top_large">
+                                    <lightning-input type="toggle" label="3rd Party" name="Third_Party__c" checked={isThirdParty}
+                                        onchange={FGRDetailsHandler} disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div if:true={showDocs} class="fgr-docs">
+                        <c-document-uploader record-id={fgrRecordId}
+                            document-list={fgrDocuments} onfilechange={handleFileChange}
+                            onupdatefilesuploaded={handleEachfileUpload}>
+                        </c-document-uploader>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer slds-grid slds-grid_align-spread">
+                    <div></div>
+                    <div>
+                        <lightning-button 
+                            variant="neutral"
+                            label="Cancel"
+                            onclick={closeFGRPPlanModal}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <template if:true={showDocs}>
+                            <lightning-button variant="brand" class="fgr-button" data-list={childData}
+                                onclick={saveFGRPModifications} label="Save Changes"></lightning-button>
+                        </template>
+                        <template if:false={showDocs}>
+                            <lightning-button variant="brand" class="fgr-button"
+                                onclick={createFGRHandler} label="Create FGR"></lightning-button>
+                        </template>
+                    </div>
+                </footer>
+
+            </div>
+        
+        
+        </section>
+        <div class="slds-backdrop slds-backdrop_open changepplan_backdrop"></div>
+    </template>
+
+    <!-- Payment Plan Modification Modal -->
+    <template if:true={showPaymentPlanModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-payment-plan" 
+                class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <div class="slds-modal__header">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <div>
+                            <h1 id="modal-heading-payment-plan" class="slds-text-heading_medium fgr-title">
+                                Payment Plan Modification
+                            </h1>
+                            <p class="slds-m-top_x-small modal-title-secondary">
+                                Original Payment Plan: {selectedPaymentPlanName}
+                            </p>
+                        </div>
+                       <div class="slds-grid slds-grid_vertical-align-center">
+                            <div>
+                                <div>
+                                    <template lwc:if={isDPSplit}>
+                                        <p class="slds-m-top_x-small">
+                                            DP Percentage Original: {originalDpPercent}
+                                        </p>
+                                        <p class="slds-m-top_x-small">
+                                            DP Percentage Current : {totalDPPercentage}
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium payment-plan-modal">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr class="slds-text-title_caps">
+                                <th>Installment</th>
+                                <!-- <th>Due Type</th>
+                                <th>Due Date</th> -->
+                                <th>Percentage (%)</th>
+                                <th>Payment Milestone</th>
+                                <!-- <th>Amount (AED)</th> -->
+                                    <th style="width: 90px !important">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={currentPaymentPlan} for:item="row" for:index="index">
+                                <tr key={row.uniqueId}>
+                                    <td>
+                                        <lightning-input 
+                                            type="text" 
+                                            value={row.installment}
+                                            disabled>
+                                        </lightning-input>
+                                    </td>
+                                    <!-- <td>
+                                        <lightning-combobox
+                                            value={row.dueType}
+                                            options={dueTypeOptions}
+                                            onchange={handlePaymentPlanFieldChange}
+                                            data-index={index}
+                                            data-field="dueType">
+                                        </lightning-combobox>
+                                    </td>
+                                    <td>
+                                        <template if:true={row.isDueDateEnabled}>
+                                            <lightning-input 
+                                                type="date" 
+                                                value={row.dueDate}
+                                                onchange={handlePaymentPlanFieldChange}
+                                                data-index={index}
+                                                data-field="dueDate">
+                                            </lightning-input>
+                                        </template>
+                                    </td> -->
+                                    <td>
+                                        <lightning-input 
+                                            type="number" 
+                                            value={row.percentage}
+                                            step="0.01"
+                                            min="0.01"
+                                            formatter="percent-fixed"
+                                            onchange={handlePaymentPlanFieldChange}
+                                            data-index={index}
+                                            data-field="percentage">
+                                        </lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-combobox
+                                            value={row.paymentMilestone}
+                                            options={row.milestoneOptions}
+                                            onchange={handlePaymentPlanFieldChange}
+                                            data-index={index}
+                                            required
+                                            data-field="paymentMilestone">
+                                        </lightning-combobox>
+                                    </td>
+                                    <!-- <td>
+                                        <lightning-formatted-number 
+                                            value={row.amount}
+                                            format-style="currency"
+                                            currency-code="AED">
+                                        </lightning-formatted-number>
+                                    </td> -->
+                                    <td class="toggle-col">
+                                                    <lightning-button-icon
+                                                        icon-name="utility:add"
+                                                        variant="brand"
+                                                        class="slds-p-right_x-small"
+                                                        alternative-text="Add Row"
+                                                        onclick={addIntermediatePaymentRow}
+                                                        data-index={index}>
+                                                    </lightning-button-icon>
+                                        
+
+                                                <template if:false={row.isFirst}>
+                                                        <lightning-button-icon
+                                                            icon-name="utility:delete"
+                                                            alternative-text="Remove Row"
+                                                            onclick={removePaymentRow}
+                                                            data-index={index}>
+                                                        </lightning-button-icon>
+                                                </template>
+                                        
+                                                <!-- Toggle (only first row) -->
+                                                <template if:true={row.isFirst}>
+                                                    <div class="slds-col slds-grow-none ">
+                                                        <lightning-input
+                                                            type="toggle"
+                                                            variant="label-hidden"
+                                                            message-toggle-active="DP Split"
+                                                            message-toggle-inactive="DP Split"
+                                                            checked={isDPSplit}   data-index={index}
+                                                            onchange={handleDPSplitChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </template>
+                                        
+                                        </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <!-- <tfoot>
+                            <tr>
+                                <td colspan="3"></td>
+                                <td>
+                                    <strong>Total: {totalPercentage}%</strong>
+                                </td>
+                                <td colspan="3"></td>
+                            </tr>
+                        </tfoot> -->
+                    </table>
+
+                    <div if:true={isPercentageError} class="percentage-warning">
+                        Total percentage must equal 100%. Current total: {totalPercentage}%
+                        <div if:true={isDPError}>
+                            Also please verify that the Current DP Total ({totalDPPercentage}%) should be same as Original DP ({originalDPPercentage}%).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer slds-grid slds-grid_align-spread">
+                    <div class="align-left">
+                        <strong>Total: {totalPercentage}%</strong>
+                    </div>
+                    <div>
+                        <lightning-button 
+                            variant="neutral"
+                            label="Cancel"
+                            onclick={closePaymentPlanModal}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                            <lightning-button 
+                                variant="brand"
+                                label="Save Changes"
+                                onclick={savePaymentPlanModifications}
+                                disabled={isPercentageError}>
+                            </lightning-button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open changepplan_backdrop"></div>
+    </template>
+    <template if:true={showFurniturePPlan}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-furniture-payment-plan" class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+            <div class="slds-modal__header">
+                <div class="slds-grid slds-grid_align-spread">
+                    <div>
+                        <h1 id="modal-heading-furniture-payment-plan" class="slds-text-heading_medium fgr-title">
+                            Furniture Payment Plan Modification
+                        </h1>
+                        <!-- <p class="slds-m-top_x-small">
+                            Original Furniture Payment Plan: {selectedFurniturePaymentPlanName}
+                        </p> -->
+                    </div>
+                </div>
+            </div>
+           
+             <div class="slds-modal__content slds-p-around_medium payment-plan-modal">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th>Installment</th>
+                            <th>Due Type</th>
+                            <th>Percentage (%)</th>
+                            <!-- <th>Amount</th> -->
+                            <th>Payment Milestone</th>
+                            <!--th>Due Date</th-->
+                            <!--th>Actions</th-->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={currentFurniturePaymentPlan} for:item="row" for:index="index">
+                            <tr key={row.uniqueId}>
+                                <td>
+                                    <lightning-input 
+                                        type="text" 
+                                        value={row.installment}
+                                        disabled>
+                                    </lightning-input>
+                                </td>
+                                <td>
+                                    <lightning-combobox
+                                        value={row.dueType}
+                                        options={dueTypeOptions}
+                                        onchange={handleFurniturePaymentPlanFieldChange}
+                                        data-index={index}
+                                        data-field="dueType"
+                                        disabled>
+                                    </lightning-combobox>
+                                </td>
+                                <td>
+                                    <lightning-input 
+                                        type="number" 
+                                        value={row.percentage}
+                                        step="0.01"
+                                        formatter="percent-fixed"
+                                        onchange={handleFurniturePaymentPlanFieldChange}
+                                        data-index={index}
+                                        data-field="percentage"
+                                        disabled>
+                                    </lightning-input>
+                                </td>
+                                <!-- <td>
+                                    <lightning-formatted-number 
+                                        value={row.amount} 
+                                        format-style="currency" 
+                                        currency-code="AED">
+                                    </lightning-formatted-number>
+                                </td> -->
+                                <td>
+                                    <lightning-combobox
+                                        value={row.paymentMilestone}
+                                        options={row.milestoneOptions}
+                                        onchange={handleFurniturePaymentPlanFieldChange}
+                                        data-index={index}
+                                        data-field="paymentMilestone"
+                                        disabled>
+                                    </lightning-combobox>
+                                </td>
+                                <!--td>
+                                    <lightning-input 
+                                        type="date" 
+                                        value={row.dueDate}
+                                        onchange={handleFurniturePaymentPlanFieldChange}
+                                        data-index={index}
+                                        data-field="dueDate" disabled={row.isFurnitureDueDateDisabled}>
+                                    </lightning-input>
+                                </td-->
+                                <!--td>
+                                    <template if:false={furniturePaymentTermLimit}>
+                                        <lightning-button-icon
+                                            icon-name="utility:add"
+                                            variant="brand"
+                                            class="slds-p-right_x-small"
+                                            alternative-text="Add Row"
+                                            onclick={addIntermediateFurniturePaymentRow}
+                                            data-index={index}>
+                                        </lightning-button-icon>
+                                    </template>
+
+                                    <template if:false={row.isFirst}>
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            alternative-text="Remove Row"
+                                            onclick={removeFurniturePaymentRow}
+                                            data-index={index}>
+                                        </lightning-button-icon>
+                                    </template>
+                                </td-->
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <div if:true={isFurniturePercentageError} class="percentage-warning">
+                    Total percentage must equal 100%. Current total: {totalFurniturePercentage}%
+                </div>
+             </div>
+                <!-- Modal Footer -->
+                 <footer class="slds-modal__footer slds-grid slds-grid_align-spread">
+                <div class="align-left">
+                    <strong>Total: {totalFurniturePercentage}%</strong>
+                </div>
+                <div>
+                    <lightning-button 
+                        variant="neutral"
+                        label="Close"
+                        onclick={closeFurniturePaymentPlanModal}
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    <!--lightning-button 
+                        variant="brand"
+                        label="Save Changes"
+                        onclick={saveFurniturePaymentPlanModifications}
+                        disabled={isFurniturePercentageError}>
+                    </lightning-button-->
+                </div>
+                </footer>
+            </div>        
+        </section>
+        <div class="slds-backdrop slds-backdrop_open furniture_changepplan_backdrop"></div>
+    </template>
+</template>

@@ -1,0 +1,143 @@
+<template>
+    
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <lightning-card>
+        <div class="header">
+            <lightning-icon icon-name="utility:upload" size="small" 
+                class="custom-icon"></lightning-icon>
+            <h1 class="header-text">Upload Leads</h1>
+        </div>
+        <div class="slds-m-around_small">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_3-of-12 slds-p-right_medium">
+                    <lightning-input value={batachName} type="text" label="Enter batch name" onchange={batachNameChangeHandler}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_3-of-12 slds-m-left_xx-large">
+                    <div class="slds-m-left-large">
+                        <lightning-input type="file" 
+                        accept=".xlsx, .xls, .csv"
+                        label="Please Upload CSV File Format" onchange={openfileUpload} class="slds-m-bottom_small"></lightning-input>
+
+                        <template if:true={showFileName}>
+                            <div class="slds-text-body_small slds-m-bottom_small" style="color:green;font-weight:bold">{fileName}</div>
+                        </template>
+                        <div>
+                            <lightning-button variant="brand" label="Upload" title="Upload" onclick={handleClick} ></lightning-button>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="slds-col slds-size_2-of-12 slds-p-top_large" >
+                    <lightning-button variant="brand" label="Download CSV Format" icon-name="utility:download" onclick={downloadCSV} class="slds-m-bottom_small"></lightning-button>
+                </div>
+            </div>
+        </div>
+        <div class="header">
+            <lightning-icon icon-name="utility:tracker" size="small" 
+                class="custom-icon"></lightning-icon>
+            <h1 class="header-text">Progress Tracker</h1>
+        </div>
+        <div class="slds-m-around_small">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_2-of-12 slds-p-top_medium" >
+                    <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                         s-object-api-name="Staging_Batch__c"
+                         label="Select Batch"
+                         onlookupupdate={lookupRecord}
+                         placeholder="type batch name here..."></c-custom-lookup-l-w-c-component>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-p-around_medium">
+                    <lightning-combobox value={batchStatus} label="Select Status"
+                                        options={SBStatusOptions}
+                                        onchange={handleSBStatus}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-p-top_medium" style="margin-top:21px;">
+                    <lightning-button disabled={isDisabledSubmitHandler} onclick={submitHandler} icon-name="utility:save" variant="brand" label="Submit"></lightning-button>
+                </div>
+            </div>
+        </div>
+        <!-- staging records table start here -->
+        <div if:true={isShowTable} class="slds-p-around_small">
+            <table
+                class="stagingTable slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <template for:each={tableHeaders} for:item="header">
+                            <th key={header}>
+                                {header}
+                            </th>
+                        </template>
+                        <th>
+                            Failure Reason
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={paginatedStagingList} for:item="staging">
+                        <tr key={staging.Id}>
+                            <td>
+                                {staging.Name}
+                            </td>
+                            <td>
+                                {staging.FirstName__c}
+                            </td>
+                            <td>
+                                {staging.LastName__c}
+                            </td>
+                            <td>
+                                <lightning-formatted-email
+                                    value={staging.Email__c}></lightning-formatted-email>
+
+                            </td>
+                            <td>
+                                <lightning-formatted-text value={staging.Mobile__c} ></lightning-formatted-text> 
+                                    
+                            </td>
+                            <td>
+                                <lightning-formatted-text value={staging.Status__c} ></lightning-formatted-text> 
+                                    
+                            </td>
+                            <td>
+                                {staging.Failure_reason__c}
+                                <!-- <lightning-icon data-id={staging.Id} icon-name="utility:preview"
+                                    alternative-text="Preview" size="small"
+                                    onclick={previewHandler}></lightning-icon> -->
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <div class="slds-p-around_small slds-grid slds-gutters">
+                <div class="slds-p-vertical_medium slds-col slds-size_4-of-4">
+                    <template if:true={showPaginationButtons}>
+                        <div>
+                            <div class="slds-align_absolute-center">
+                                <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                    options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                                <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                    label="Previous" title="Previous" disabled={disablePrev} onclick={handlePrevious}>
+                                </lightning-button>
+                                <lightning-button icon-name="utility:forward" icon-position="right" class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                    disabled={disableNext} onclick={handleNext}>
+                                </lightning-button>
+                                <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                        {stagingData.length}</b></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <template if:true={showNoRecordsMessage}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records Found</b>
+                    </h2>
+                </div>
+            </div>
+        </template>
+        <!-- staging records table end here -->
+    </lightning-card>
+</template>

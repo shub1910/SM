@@ -1,0 +1,32 @@
+<apex:page renderAs="pdf" applyBodyTag="false" controller="BankConfirmationLetterController">
+    <apex:form >
+            <h2 style="text-align: center;">COMPANY LETTERHEAD</h2>
+            <br/><br/>
+            
+            <p>To,</p>
+            <p><strong>Samana Developers</strong></p>
+           
+            <p><strong>Sub: Declaration for VAT</strong></p>
+            
+
+            <p>Dear Sirs,</p>
+            <p>
+                I hereby declare that as per article 13 of Decree Law &amp; Article 07 of executive regulation. 
+                I am not meeting the requirement of mandatory registration for VAT law. 
+                Thus, we will not charge any VAT or issue TAX invoice.
+            </p>
+            <p>
+                All the liability or penalty arises to Samana Developers due to non-registration &amp;
+                non-compliance on my part will be solely my responsibility.
+            </p>
+            <br/>
+            
+            <p>Regards,</p>
+            
+            <p>Agency Name: {!agencyName}</p>
+            <p>Trade license no.: {!tradeLicense}</p>
+            <p>Authorized signatory's name: {!signName}</p>
+            <p>Owner’s Signature: ________________________</p>
+            <p>Company Stamp: ___________________________</p>
+    </apex:form>
+</apex:page>

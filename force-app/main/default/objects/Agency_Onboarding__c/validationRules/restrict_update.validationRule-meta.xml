@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>restrict_update</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF(
+!ISNEW() &amp;&amp;  TEXT(Status__c) = &apos;Closed&apos;, true, false
+)</errorConditionFormula>
+    <errorMessage>You are not authorized to update closed requests !!</errorMessage>
+</ValidationRule>

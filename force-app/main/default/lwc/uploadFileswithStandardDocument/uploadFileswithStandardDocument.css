@@ -1,0 +1,47 @@
+.custom-icon {
+    --sds-c-icon-color-foreground-default : #0D9DDA;
+  }
+    
+.records-table{
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+.records-table td, .records-table th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.records-table tr:nth-child(even){background-color: #f2f2f2;}
+
+.records-table tr:hover {background-color: #ddd;}
+
+.records-table th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #0d71c1;
+  color: white;
+  font-weight: bold;
+}
+.sldsCardpaddingSB{
+  /*  padding : 20px; */
+  margin-top:20px;
+  background-color: white;
+}
+.headerApproval {
+  display: flex;
+  align-items: center;
+  background-color: #ececec;
+ padding: 10px;
+ border: 1px solid #ececec;
+}
+
+.header-textSB {
+  margin-left: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #898989;
+}
+.right-align { margin-left: auto; }

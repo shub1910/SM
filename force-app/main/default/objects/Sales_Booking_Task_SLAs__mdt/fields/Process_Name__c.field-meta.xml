@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Process_Name__c</fullName>
+    <description>This determines the task is part of which process and accordingly the SLA&apos;s can be given.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Process Name</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Addition of Joint Buyer</fullName>
+                <default>true</default>
+                <label>Addition of Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>AOPT</fullName>
+                <default>false</default>
+                <label>AOPT</label>
+            </value>
+            <value>
+                <fullName>Assignment</fullName>
+                <default>false</default>
+                <label>Assignment</label>
+            </value>
+            <value>
+                <fullName>Calling List</fullName>
+                <default>false</default>
+                <label>Calling List</label>
+            </value>
+            <value>
+                <fullName>COCD</fullName>
+                <default>false</default>
+                <label>COCD</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Copy of SPA</fullName>
+                <default>false</default>
+                <label>Copy of SPA</label>
+            </value>
+            <value>
+                <fullName>Delay in Unit Handover</fullName>
+                <default>false</default>
+                <label>Delay in Unit Handover</label>
+            </value>
+            <value>
+                <fullName>Deletion of Joint Buyer</fullName>
+                <default>false</default>
+                <label>Deletion of Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>Early Handover</fullName>
+                <default>false</default>
+                <label>Early Handover</label>
+            </value>
+            <value>
+                <fullName>EOI Refund</fullName>
+                <default>false</default>
+                <label>EOI Refund</label>
+            </value>
+            <value>
+                <fullName>Executed SPA</fullName>
+                <default>false</default>
+                <label>Executed SPA</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <label>Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>Golden Visa</fullName>
+                <default>false</default>
+                <label>Golden Visa</label>
+            </value>
+            <value>
+                <fullName>Handover</fullName>
+                <default>false</default>
+                <label>Handover</label>
+            </value>
+            <value>
+                <fullName>Litigation</fullName>
+                <default>false</default>
+                <label>Litigation</label>
+            </value>
+            <value>
+                <fullName>Lost SPA</fullName>
+                <default>false</default>
+                <label>Lost SPA</label>
+            </value>
+            <value>
+                <fullName>Oqood copy</fullName>
+                <default>false</default>
+                <label>Oqood copy</label>
+            </value>
+            <value>
+                <fullName>Payment Extension</fullName>
+                <default>false</default>
+                <label>Payment Extension</label>
+            </value>
+            <value>
+                <fullName>POP</fullName>
+                <default>false</default>
+                <label>POP</label>
+            </value>
+            <value>
+                <fullName>Project News and Updates</fullName>
+                <default>false</default>
+                <label>Project News and Updates</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Repurchase of new unit</fullName>
+                <default>false</default>
+                <label>Repurchase of new unit</label>
+            </value>
+            <value>
+                <fullName>Sales Booking</fullName>
+                <default>false</default>
+                <label>Sales Booking</label>
+            </value>
+            <value>
+                <fullName>Unit Layout</fullName>
+                <default>false</default>
+                <label>Unit Layout</label>
+            </value>
+            <value>
+                <fullName>Upgrade/Downgrade</fullName>
+                <default>false</default>
+                <label>Upgrade/Downgrade</label>
+            </value>
+            <value>
+                <fullName>Commissions</fullName>
+                <default>false</default>
+                <label>Commissions</label>
+            </value>
+            <value>
+                <fullName>Bounce Cheque</fullName>
+                <default>false</default>
+                <label>Bounce Cheque</label>
+            </value>
+            <value>
+                <fullName>Request</fullName>
+                <default>false</default>
+                <label>Request</label>
+            </value>
+            <value>
+                <fullName>PDC Update</fullName>
+                <default>false</default>
+                <label>PDC Update</label>
+            </value>
+            <value>
+                <fullName>Penalty Waiver</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Penalty Waiver</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

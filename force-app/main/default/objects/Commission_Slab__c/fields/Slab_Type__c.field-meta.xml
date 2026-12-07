@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Slab_Type__c</fullName>
+    <label>Slab Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Amount Cap</fullName>
+                <default>false</default>
+                <label>Amount Cap</label>
+            </value>
+            <value>
+                <fullName>Inventory Unit Type</fullName>
+                <default>false</default>
+                <label>Inventory Unit Type</label>
+            </value>
+            <value>
+                <fullName>Unit Sold</fullName>
+                <default>false</default>
+                <label>Unit Sold</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

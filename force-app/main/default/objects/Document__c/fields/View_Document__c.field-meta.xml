@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>View_Document__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Agency__c != null || Agency_Employee__c != null ,HYPERLINK(File_URL__c, &quot;View Document&quot; ,&quot;_blank&quot;), IF(FileExtension__c == &apos;pdf&apos;, HYPERLINK(&quot;/apex/PreviewPdf?id=&quot;+Id+&quot;&amp;docName=&quot;+ TEXT(Document_Type__c) ,&quot;View Document&quot;,&quot;_blank&quot; ) , HYPERLINK(&quot;/lightning/cmp/c__GetSharepointFileHelper?c__recordId=&quot;+Id+&quot;&amp;c__parentId=&quot;+Lead__r.Id, &quot;View Document&quot;,&quot;_blank&quot;)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>View Document</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

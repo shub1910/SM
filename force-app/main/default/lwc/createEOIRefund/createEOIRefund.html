@@ -1,0 +1,92 @@
+<template>
+    <div class="slds-p-horizontal_medium">
+        <div class="">
+            <lightning-spinner if:true={loading} alternative-text="loading..." size="medium"></lightning-spinner>
+            <template if:true={showEoiField}>
+                <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-combobox name="EOI" label="EOI"
+                                        placeholder="Select EOI" options={eoiValueSet} onchange={handleEoiChange} value={selectedEOI}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-combobox if:true={showReceiptField} name="Receipt" label="Receipt"
+                                        placeholder="Select Receipt" options={receiptValueSet} onchange={handleReceiptChange} class="validate" required>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                        </div>
+                        <template lwc:if={showForm}>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="number" name="Applicable Amount for Refund" disabled value={depositAmount} label="Applicable Amount for Refund" step=".001"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="number" name="RefundAmount" class="validate" required value={refundAmount} label="Amount To Be Refunded"   onchange={handleRefundAmount} max={depositAmount} message-when-range-overflow = "your refund amount should be less than or equal to applicable amount for refund" step = ".001"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            </div>
+
+                            <div class="slds-size_2-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Bank Name" onchange = {handleBankDetails} data-prop-name ={bankProps.bankName} class="validate" required></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="IBAN Number" onchange = {handleBankDetails} data-prop-name ={bankProps.accIBAN} class="validate" required></lightning-input>
+                            </div>
+
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Beneficiary Name" onchange = {handleBankDetails} data-prop-name ={bankProps.bankAccountName} class="validate" required></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Bank Account Number" onchange = {handleBankDetails} data-prop-name ={bankProps.bankAccountNo} class="validate" required></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Bank Branch" onchange = {handleBankDetails} data-prop-name ={bankProps.bankBranch} class="validate" required></lightning-input>
+                            </div>
+
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Swift Code" onchange = {handleBankDetails} data-prop-name ={bankProps.swiftCode} class="validate"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            </div>
+                        </template>
+    
+                    </div>
+                    <template lwc:if={showForm}>
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters">
+                                <lightning-card title="Refund Documents">
+                                    <c-crm_-upload-docs parent="Refund" document-list={documentList} class="EoiRefund" 
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                                >
+                                    </c-crm_-upload-docs>
+
+                                </lightning-card>
+                            </div>
+                        </div>
+                        <div class="slds-p-around_medium slds-align_absolute-center">
+                            <lightning-button  label="Cancel" class="slds-var-m-left_x-small" onclick={handleCancel}></lightning-button>
+                            <template lwc:if={makeSubmitEnable}>
+                                <lightning-button variant="Brand" label="Submit" class="slds-var-m-left_x-small" onclick={submitEOI}></lightning-button>
+                            </template>
+                            <template lwc:else>
+                                <lightning-button variant="Brand" label="Submit" class="slds-var-m-left_x-small" disabled onclick={submitEOI}></lightning-button>
+                            </template>
+                        </div>
+                    </template>
+            </template>
+            <template if:true={showNoEoiFound}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b> No EOI Records Found</b>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

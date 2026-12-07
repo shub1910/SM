@@ -1,0 +1,80 @@
+<template>
+   <div class={mainCss}>
+    <div class={borderCss}>
+        <div class="slds-m-top_medium">
+            <p><strong class="label">Team:</strong> <span class="value">{team}</span></p>
+            <p> <strong class="label">Buyer:</strong>
+                
+                <template if:true={buyerUrl}>
+                  <a href={buyerUrl} target="_blank">{buyerLead}</a>
+                </template>
+                <template if:false={buyerUrl}>
+                  <span class="value">{buyerLead}</span>
+                </template>
+              </p>
+            <p><strong class="label">FTHB:</strong> <span class="value">{fthb}</span></p> <!--K2-->
+
+            <div class="custom-grid-gap">
+                <!-- Left side label -->
+                <div class="left-col">
+                      <p>  <strong class="label">Project & Unit number:</strong></p>
+                </div>
+
+                <!-- Right side table -->
+                <div class="right-col">
+                    <table class="unit-table">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Unit No.</th>
+                                <th>Unit Type</th>
+                                <th>List Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={projectUnitGroups} for:item="group">
+                                <template for:each={group.units} for:item="unit">
+                                    <tr key={unit.unitNumber}>
+                                        <td>{group.projectName}</td>
+                                        <td>{unit.unitNumber}</td>
+                                        <td>{unit.unitType}</td>
+                                        <td>{unit.listPrice}</td>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Other summary info -->
+            <p><strong class="label">Total List Price:</strong> <span class="price-highlight value">{totalListPrice}</span></p>
+                        <!-- MS V1 -->
+
+                <template if:true={modiPaymentPlan}>
+                    <p><strong class="label">Original Down payment:</strong>
+                        <span class="value">{downPayment}</span>
+                    </p> 
+                </template>
+
+                <template if:false={modiPaymentPlan}>
+                <p><strong class="label">Down payment:</strong>
+                    <span class="value">{downPayment}</span>
+               </p> 
+               </template>
+
+             <template if:true={derUnit}>
+            <p><strong class="label">DP Split:</strong> <span class="value">{dPSplitValue}</span> </p>
+            <p><strong class="label">Actual DP %:</strong> <span class="value">{dpSplitPercentage}</span> </p></template>
+            <p><strong class="label">Token Amount:</strong> <span class="value">{tokenAmount}</span></p>
+            <p><strong class="label">Standard Discount on PP:</strong> <span class="value">{standardDiscountDP}</span></p>
+            <p><strong class="label">Total Discount requested:</strong> <span class="discount-highlight value">{totalDiscountDisplay}</span></p>
+            <p> <strong class="label">PP before Modification:</strong> <a href={ppBeforeModificationUrl} target="_blank">{ppBeforeModification}</a> </p>
+            <p><strong class="label">Anticipated Completion Date:</strong> <span class="value">{anticipatedCompletionDate}</span></p>
+            <p><strong class="label">Anticipated Handover Date:</strong> <span class="value">{anticipatedHandoverDate}</span></p>
+            <template if:true={buildingId}><p><strong class="label" >Construction Milestone:</strong> <span class="value"><a href="javascript:void(0);" onclick={openRelatedList}>View Milestones</a></span></p> </template>
+        </div>
+    </div>
+</div>
+
+</template>

@@ -1,0 +1,99 @@
+<template>
+   <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Processing..." size="small"></lightning-spinner>
+    </template>
+    <div class="slds-grid slds-wrap slds-p-around_small slds-align_absolute-center">
+        <div if:true={onlyUAEBasedCheck}
+            class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large slds-p-top_medium">
+            <h5 style="text-align :center; font-size: large; color :#f92304">
+                <lightning-formatted-text type="text" value={onlyUAEBasedError}>
+                </lightning-formatted-text>
+            </h5>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large">
+            <lightning-record-picker required="true" label="Select Customer Unit: " object-api-name="Customer_Unit__c"
+                filter={filter} display-info={displayInfoForCustomerUnit} onchange={handleCustomerUnitChange}>
+            </lightning-record-picker>
+        </div>
+        <template lwc:if={showThirdPartySelection}>
+            <div class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large slds-p-top_medium">
+                <!-- Added By Akshay - START -->
+                <lightning-combobox
+                    name="isThirdParty"
+                    label="Third Party"
+                    value={isThirdParty}
+                    placeholder="Select Yes/No"
+                    options={thirdPartyOptions}
+                    onchange={handleThirdPartyChange}
+                    required>
+                </lightning-combobox>
+                <!-- Added By Akshay - END -->
+            </div>
+            <div if:true={showThirdPartyNameInput}
+                class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large">
+                <lightning-input
+                    type="text"
+                    label="Third Party Name"
+                    value={thirdPartyCustomerName}
+                    onchange={handleThirdPartyNameChange}
+                    maxlength="100"
+                    required>
+                </lightning-input>
+            </div>
+        </template>
+        <div if:true={showCustomerName}
+            class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large slds-p-top_medium">
+            <h5>
+                <lightning-formatted-text type="text" value="Customer Name : ">
+                </lightning-formatted-text>
+                <lightning-formatted-text type="text" value={customerName}>
+                </lightning-formatted-text>
+            </h5>
+        </div>
+
+        <div if:true={showError}
+            class="slds-col slds-size_1-of-1 slds-p-left_x-large slds-p-right_x-large slds-p-top_medium">
+             <!--<lightning-formatted-text type="text" value={errorMessage} >
+                </lightning-formatted-text>-->
+                <span class="custom-error">
+                    {errorMessage}
+                </span>
+        </div>
+
+        
+        <template lwc:if={isCreditCardOrEPortal}>
+            <template if:true={isWithinCCAutoPolicyDate}>
+                <div class="slds-col slds-size_1-of-1 slds-p-horizontal_x-large slds-p-top_medium slds-m-top_medium slds-border_top">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">                       
+                                <lightning-input 
+                                    type="text" 
+                                    label="Service Charge Percent" 
+                                    value={serviceChargePercent} 
+                                    read-only>
+                                </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                                <lightning-combobox
+                                    name="isChargesBornByCustomer"
+                                    label="Charges Born By Customer" 
+                                    value={isChargesBornByCustomer}
+                                    placeholder="Select Option"
+                                    options={chargesOptions}
+                                    onchange={handlePicklistChange}
+                                    required>
+                                </lightning-combobox>                        
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+    <lightning-messages>
+    </lightning-messages>
+    <div class="slds-p-around_small slds-align_absolute-center">
+        <lightning-button type="submit" label="Submit" variant="brand" onclick={handleSubmit} disabled={disableSave}>
+        </lightning-button>
+    </div>
+    <!-- </lightning-card> --> 
+</template>

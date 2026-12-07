@@ -1,0 +1,847 @@
+<apex:page showHeader="false"
+    standardStylesheets="false"
+    docType="html-5.0"
+    applyBodyTag="false"
+    applyHtmlTag="false"
+    title="Leading Real Estate Developer in Dubai UAE | SAMANA Developers">
+
+<!-- ── Lightning Out: required to embed samanaBot LWC ── -->
+<apex:includeLightning />
+
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="An award-winning developer in the UAE, SAMANA Developers offers apartments for sale in Dubai with a private pool. Find your luxury home with the leading developer."/>
+    <link rel="canonical" href="https://www.samanadevelopers.com"/>
+    <link rel="icon" sizes="256x256" href="https://www.samanadevelopers.com/assets/img/updated-logo/favicon.png"/>
+
+    <!-- reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfQaW4qAAAAALWXvP362JnGo1jKlPfH8tJe9nAa" async="async" defer="defer"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+          integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap"
+          rel="stylesheet" media="print" onload="this.media='all'"/>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&amp;display=swap" rel="stylesheet"/></noscript>
+
+    <!-- Slick -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"/></noscript>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"/></noscript>
+
+    <!-- intl-tel-input -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/css/intlTelInput.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/css/intlTelInput.css"/></noscript>
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <style>
+        p { font-weight: 200; font-size: 14px; margin: 0; }
+        h1,h2,h3,h4,h5,h6 { font-weight: 300; margin: 0; }
+        .spaced { letter-spacing: 5px; }
+        h2 { font-weight: 400; }
+        a { color: #13294B; font-weight: 500; text-decoration: none; }
+        .active>.page-link, .page-link.active { z-index:3; color:white; background-color:#13294B; border-color:#13294B; }
+        .page-link { color:#13294B; }
+        button { transition: all .2s ease-in-out; }
+        .pagination { display:flex; justify-content:center; }
+        .pagination li { display:block; }
+        .page-link { margin-inline:9px; border-radius:50%; width:25px; height:25px; line-height:25px; padding:0px; text-align:center; font-size:12px; background:#999; border:none; color:white; margin-top:2.5px; }
+        li.page-item.active .page-link { margin-top:0px; width:30px; height:30px; line-height:30px; }
+        .page-item:first-child .page-link,.page-item:last-child .page-link { border:none; font-size:28px; color:gray; background:transparent !important; }
+        input[type="checkbox"],input[type="radio"] { accent-color:#13294B; }
+        .nav-item.dropdown .dropdown-item:hover { background-color:#13294B !important; color:#d9d9d9; }
+        .nav-item.dropdown .dropdown-item:active { background-color:#424242 !important; }
+        *:focus { outline:none; }
+        a.nav-link { text-align:center; }
+        .iti { width:100%; display:block; }
+        textarea:focus, input[type="text"]:focus, input[type="password"]:focus,
+        input[type="datetime"]:focus, input[type="datetime-local"]:focus,
+        input[type="date"]:focus, input[type="month"]:focus, input[type="time"]:focus,
+        input[type="week"]:focus, input[type="number"]:focus, input[type="email"]:focus,
+        input[type="url"]:focus, input[type="search"]:focus, input[type="tel"]:focus,
+        input[type="color"]:focus, .uneditable-input:focus {
+            border-color:rgba(0,0,0,.8);
+            box-shadow:0 1px 1px rgba(0,0,0,.075) inset,0 0 8px rgba(147,147,147,.6);
+            outline:0 none;
+        }
+        .dropdown-item.active,.dropdown-item:active { background-color:#1c3c6d; }
+        .tooltip { z-index:100000 !important; }
+        .grecaptcha-badge { visibility:hidden !important; }
+        body { font-family:"Poppins",sans-serif !important; }
+        main { max-width:3840px; margin:0 auto; width:100%; padding:0; overflow-x:hidden; }
+        ::-webkit-scrollbar { width:0; height:0; }
+        #dark-logo,#light-logo { width:150px; }
+        #main-nav-core.scrolled #dark-logo,#main-nav-core.scrolled #light-logo { width:130px; }
+        .iti__selected-country-primary:hover { background:transparent !important; }
+        .iti--container { z-index:10000000000 !important; }
+        @media (min-width:1200px) {
+            .navbar-expand-xl .navbar-nav .dropdown-menu { left:50% !important; transform:translateX(-50%) !important; text-align:center; border:solid 1px #969696; }
+            .projects-menu,.projects-menu.dropdown-menu[data-bs-popper] { width:50rem; }
+            .navbar-expand-xl .navbar-nav .dropdown-menu::before { content:""; position:absolute; top:-8px; left:50%; transform:translateX(-50%); border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:8px solid #959595; z-index:1001; }
+            .dropdown-menu[data-bs-popper] { right:unset; }
+        }
+        @media (max-width:1199px) {
+            nav#main-nav-core { padding-inline:1rem; }
+            .navbar-nav .dropdown-menu { text-align:center; }
+            div#navbarSupportedContent { padding:1rem; z-index:9999; border-radius:1rem; text-align:center; box-shadow:0 0 5px #212121; margin-top:0rem; }
+            ul.navbar-nav { max-width:25rem; margin:0 auto; }
+            .nav-theme-dark div#navbarSupportedContent { background:black; }
+            .nav-theme-light div#navbarSupportedContent { background:#ffffffeb; border:solid 1px #ccc; }
+        }
+        .project-img { transition:transform 0.3s ease,box-shadow 0.3s ease; }
+        .project-img:hover { transform:scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,.2); }
+        .samana-offers-cta:hover { cursor:pointer; }
+        a.inline-outline-button { display:inline; font-weight:normal; border:solid 1px #fff; color:#fff; font-size:13px; padding:5px; margin-top:10px; margin-inline:2px; border-radius:5px; }
+        .slick-next:before,.slick-prev:before { color:#6e6e6e !important; font-size:26px; }
+        .nav-link { font-weight:200; text-transform:uppercase; font-size:14px; }
+        .p-5-mobile { padding:1rem; }
+        .nav-link-black { border-radius:5px; padding-inline:12px; }
+        .nav-theme-dark .nav-link-black { color:white; background-color:#13294B; border-radius:5px; }
+        .nav-theme-light .nav-link-black { color:white !important; background-color:#13294B; font-weight:500; }
+        .nav-theme-dark .nav-link { color:white; font-weight:500; }
+        .nav-theme-light .nav-link { color:black; font-weight:500; }
+        li.nav-item { margin:0 5px; }
+        .fixed-top { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; z-index:1030 !important; }
+        #main-nav-core { padding-top:3.5rem; padding-bottom:1.5rem; transition:all .2s ease-in-out; }
+        div#full-screen-video { position:relative; width:100%; height:100vh; max-height:1080px; overflow:hidden; background:#13294B; }
+        .hero-actions { color:white; }
+        div#main-nav { position:absolute; right:0; left:0; }
+        .upper-shade { background:linear-gradient(180deg,rgb(0 0 0/87%) 0%,transparent 100%); position:absolute; top:0; right:0; left:0; height:10rem; }
+        .bottom-shade { background:linear-gradient(180deg,transparent 0%,rgb(0 0 0/87%) 100%); position:absolute; bottom:0; right:0; left:0; padding-top:4rem; padding-bottom:5rem; }
+        #header-video { object-fit:cover; width:100%; height:100%; z-index:0; position:absolute; }
+        .footer-bottom { margin-top:2rem; }
+        details { min-height:7rem; padding-bottom:3rem; }
+        .footer-copyrights { background-color:#13294B; padding:1rem; text-align:center; }
+        .footer-copyrights a,.footer-copyrights p { font-weight:200; font-size:14px; color:white; }
+        img.img { width:100%; }
+        section.home-section { background-color:#fff; padding-top:3rem; }
+        .samana-container { margin:0 auto; width:90%; max-width:1628px; }
+        .nav-shadow { box-shadow:0px 1px 6px #ccc; padding-top:3.5rem !important; padding-bottom:1rem !important; }
+        .navbar-brand img { transition:all .3s ease-in-out; }
+        .nav-shadow img { width:100px; }
+        .faq-container { max-width:800px; text-align:center; margin:0 auto; }
+        .faq-container h3 { font-weight:500; }
+        .projects-list { text-align:center; max-width:1180px; margin:0 auto; }
+        .faq-answer { background-color:white; padding:1rem; margin:1rem; border-radius:1rem; }
+        .sm-paragraph-sep { height:1px; background-color:#000; max-width:6rem; margin-top:1.5rem; margin-bottom:1.5rem; }
+        label.filter-label { font-size:13px; color:gray; }
+        .samana-form-in { width:100%; border:solid 1px #ccc; padding:8px; font-size:14px; }
+        .filter-button:hover { background-color:black; }
+        .search-form { text-align:center; max-width:52rem; margin:0 auto; }
+        button.sm-button { background-color:#13294B; border:none; width:100%; padding:8px; color:white; font-size:14px; }
+        .home-gray { background-color:#f5f5f5 !important; padding-bottom:3rem; }
+        .side-flag { background-color:#13294B; color:white; text-align:right; line-height:5rem; font-weight:200; padding-right:1rem; font-size:37px; }
+        .home-section p { font-size:14px; font-weight:300; }
+        img.sm-icon-side { width:25px; }
+        .sd-lnk { font-size:7px; display:block; }
+        .sd-lnk:hover { cursor:pointer; }
+        .sd-lnk img { width:100%; height:25px; object-fit:contain; }
+        .nav-sep { height:1px; background:black; width:21px; margin:5px auto; }
+        div#social-side-fixed-nav { position:fixed; z-index:1000; background:white; right:0; top:50%; text-align:center; width:46px; border-radius:5px 0px 0px 5px; padding-top:1rem; padding-bottom:1rem; margin-top:-108px; box-shadow:0 0 4px #ccc; }
+        .project-footer { text-align:start; padding:0.5rem; padding-top:1rem; background-color:#f5f5f5 !important; }
+        img.project-img { width:100%; height:13rem; object-fit:cover; }
+        .project-footer h4 { font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .project-footer p { font-size:14px; }
+        section.awards-section { text-align:center; padding:1rem 1rem; }
+        .award-item { padding:5px; text-align:center; }
+        #awards-slider .award-item { width:211px; }
+        .award-item img { width:68px; height:100px; object-fit:contain; margin:0 auto; margin-bottom:8px; }
+        div#default-pages-nav-container { height:6rem; }
+        section.upper-page-header.home-gray { padding-bottom:2rem !important; padding-top:4rem !important; }
+        .upper-page-header h4 { font-size:22px; font-weight:700; margin-bottom:5px; letter-spacing:3px; color:#13294B; }
+        .upper-page-header p { font-weight:400; font-size:15.3px; }
+        .award-item p { margin:1rem auto; }
+        h4.footer-header { font-weight:500; font-size:18px; }
+        .footer-ul { list-style-type:none; margin:0; display:contents; }
+        .footer-ul li a { font-weight:200; font-size:14px; }
+        img.sm-icon { width:35px; height:35px; object-fit:contain; }
+        img.sm-icon-soc { width:20px; }
+        img.sm-icon-soc:hover { opacity:0.8; }
+        .social-links { margin-top:1rem; }
+        .about-article { background-color:#13294B; color:#fff; }
+        .ceo-words-container { max-width:1300px; margin:0 auto; padding-top:5rem; padding-inline:61px; }
+        .ceo-words-container p { line-height:26px; }
+        ul.breadcrumb { margin-top:20px; padding:10px 0px; list-style:none; }
+        ul.breadcrumb li { display:inline; font-size:12px; }
+        ul.breadcrumb li+li:before { padding:8px; color:black; font-size:12px; content:"\003E"; }
+        ul.breadcrumb li a { color:#a5a5a5; text-decoration:none; }
+        ul.breadcrumb li a:hover { color:#101010; }
+        summary { font-size:14px; border-bottom:solid 1px #e8e8e8; padding-bottom:1rem; }
+        details h5 { font-weight:500; font-size:16px; margin-bottom:2rem; }
+        .about-text h4 { font-weight:500; }
+        .about-text p { line-height:26px; font-weight:400; }
+        #main-slider-container { position:absolute; width:100%; height:100vh; min-height:8vh; opacity:0; visibility:hidden; transition:all 1.2s ease; }
+        #main-slider-container.slick-initialized { opacity:1; visibility:visible; }
+        .send-btn,.signin-button { margin-top:10px; width:100%; padding:5px; background-color:#13294B; color:white; border-radius:10px; border:none; transition:all .2s ease-in-out; }
+        .send-btn:hover,.signin-button:hover { box-shadow:0 0 7px 4px #b9b9b9; }
+        button.send-btn { width:100px; padding:8px; }
+        .login-form-core input,.login-form-core select { margin-bottom:5px; font-size:15px; padding:5px; width:100%; border:solid 1px #ccc; border-radius:10px; padding-inline:14px; margin-top:5px; }
+        ul.dropdown-menu { background-color:#13294B; }
+        .dropdown-item { color:white; }
+        .projects-menu { padding:1rem; background:#13294B; }
+        .nav-theme-light { background-color:white; }
+        button.navbar-toggler { border:none; font-size:32px; }
+        .hero-section { background-color:#000; }
+        .swiper-video { width:100%; height:100vh; }
+        .swiper-slide-video { position:relative; overflow:hidden; display:flex; justify-content:center; align-items:center; transition:transform 1s ease,opacity 1s ease; }
+        .swiper-video .swiper-pagination { text-align:right; margin-bottom:2rem; padding-right:5rem; }
+        .swiper-slide-video-overlay { position:absolute; top:0; left:0; right:0; bottom:0; background-color:rgba(0,0,0,.3); color:white; display:flex; flex-direction:column; justify-content:end; padding:20px; padding-bottom:5rem; padding-left:8rem; z-index:10; }
+        .swiper-video .swiper-pagination-bullet { background:white; width:25px; height:5px; border-radius:5px; }
+        .slider-video { width:100%; height:100%; object-fit:cover; will-change:transform; backface-visibility:hidden; }
+        .slider-image { width:100%; height:100%; object-fit:cover; }
+        .soon-image { width:100%; height:100%; object-fit:cover; }
+        .slider-title { font-size:35px; }
+        .slider-subtitle { font-size:21px; }
+        .slider-cta { border-radius:25px; font-size:12px; padding:8px 20px; text-transform:uppercase; }
+        #placeholder-img { display:none; position:absolute; z-index:19999999; width:90%; max-width:200px; margin:0 auto; top:50%; left:0; right:0; opacity:0.3; animation:zoomPulse 1.5s ease-in-out infinite; }
+        @keyframes zoomPulse { 0%{transform:scale(0.6);opacity:0.6;} 50%{transform:scale(0.8);opacity:0.8;} 100%{transform:scale(0.6);opacity:0.6;} }
+        @media (max-width:853px){
+            .swiper-video .swiper-pagination{text-align:center;margin-bottom:3rem;padding-right:0rem;}
+            .swiper-slide-video-overlay{padding:20px;padding-bottom:5rem;text-align:center;}
+            .slider-title{font-size:26px;}
+            .slider-subtitle{font-size:16px;}
+            div#social-side-fixed-nav{top:auto;bottom:0;right:20px;width:auto;left:20px;padding-top:5px;padding-bottom:5px;border-radius:5px 5px 0px 0px;}
+            .nav-sep{display:none;}
+            .footer-copyrights{padding-bottom:5rem;}
+            a.sd-lnk{display:inline-table;max-width:72px;}
+            .hide-on-mobile{display:none;}
+            a.nav-link{display:inline-block;}
+            details{min-height:auto;padding-bottom:0rem;}
+            .samana-container{width:100%;}
+            .home-section p{font-size:13px;line-height:20px;}
+            section.home-section.p-5{padding-top:10px !important;padding-bottom:19px !important;padding-inline:1rem !important;}
+        }
+        @media (max-width:567px){
+            #main-nav-core{padding-top:5rem;}
+            .nav-shadow{padding-top:4.5rem !important;}
+            section.upper-page-header.home-gray{padding-top:6rem !important;}
+        }
+        /* ── SamanaBot: ensure nothing on this page breaks position:fixed ── */
+        #samanaBot_container {
+            position: fixed !important;
+            bottom: 0 !important;
+            right: 0 !important;
+            z-index: 2147483647 !important;
+            pointer-events: none;
+        }
+        #samanaBot_container > * {
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     EXISTING PAGE CONTENT (unchanged)
+════════════════════════════════════════════════════════════════ -->
+
+<main>
+
+    <!-- Social side nav -->
+    <div id="social-side-fixed-nav">
+        <a href="https://api.whatsapp.com/send?phone=+971565204129&amp;text=Hi" onclick="trackWhatsAppClicked()" class="sd-lnk">
+            <img src="https://www.samanadevelopers.com/assets/img/icons/whatsapp.png" class="sm-icon-side" alt="samana developers whatsapp"/>Whatsapp</a>
+        <div class="nav-sep"></div>
+        <a href="tel:+971 800 726262" onclick="trackCallClicked()" class="sd-lnk">
+            <img src="https://www.samanadevelopers.com/assets/img/icons/phone.png" class="sm-icon-side" alt="samana developers phone"/>Phone</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="inquireFromSideEmailButton(); return false;" class="sd-lnk">
+            <img src="https://www.samanadevelopers.com/assets/img/icons/mail.png" class="sm-icon-side" alt="samana developers mail"/>Mail</a>
+        <div class="nav-sep"></div>
+        <a href="#" onclick="openChatbot(); return false;" class="sd-lnk">
+            <img src="https://www.samanadevelopers.com/assets/img/icons/chat.png" class="sm-icon-side" alt="samana developers chat"/>Chat</a>
+    </div>
+
+    <!-- Nav -->
+    <div id="main-nav">
+        <div style="background-color:#13294B;text-align:center;padding:10px 5px;width:100%;position:fixed;top:0;z-index:999999;border-bottom:solid 1px #5e5e5e;">
+            <p style="color:white;">Now or Never: Pay 5% or 2% on Booking And Get Pre-Title Deed.
+                <a href="#" class="samana-offers-cta" onclick="inquireFromOfferCTA(this); return false;" interest="CRAZY OFFER" style="color:#CFBA82;" target="_blank">Explore Now</a>
+            </p>
+        </div>
+        <nav id="main-nav-core" class="navbar navbar-expand-xl nav-theme-dark navbar-dark bg-grad-dark fixed-top">
+            <div class="samana-container container-fluid" style="padding-inline:0px">
+                <a class="navbar-brand" href="https://www.samanadevelopers.com">
+                    <img id="dark-logo" src="https://www.samanadevelopers.com/assets/img/updated-logo/white.png" alt="samana developers logo" style="display:block"/>
+                    <img id="light-logo" src="https://www.samanadevelopers.com/assets/img/updated-logo/black.png" alt="samana developers logo" style="display:none"/>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav navbar-nav-scroll ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="https://www.samanadevelopers.com/about">About us</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Projects</a>
+                            <div class="dropdown-menu projects-menu">
+                                <div class="row">
+                                    <div class="col-xl-4 tcenter text-xl-start">
+                                        <p class="text-white mb-2 fs-6 fw-bold">Featured Projects</p>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-barari-avenue">SAMANA Barari Avenue</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-resorts">SAMANA Resorts</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-rome">SAMANA Rome</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-ibiza">SAMANA Ibiza</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-ivy-gardens-2">SAMANA Ivy Gardens 2</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-barari-twin-towers">SAMANA Barari Twin Towers</a></div>
+                                    </div>
+                                    <div class="col-xl-4 text-center text-xl-start">
+                                        <p class="text-white mb-2 fs-6 fw-bold">Top Selling</p>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-greenfield">SAMANA Greenfield</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-boulevard-heights">SAMANA Boulevard Heights</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-hills-south-3">SAMANA Hills South 3</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-barari-heights">SAMANA Barari Heights</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-parkville">SAMANA ParkVille</a></div>
+                                    </div>
+                                    <div class="col-xl-4 text-center text-xl-start">
+                                        <p class="text-white mb-2 fs-6 fw-bold">JVC</p>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-manhattan-2">SAMANA Manhattan 2</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-waves-2">SAMANA Waves 2</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-miami">SAMANA Miami</a></div>
+                                        <p class="text-white mb-2 fs-6 fw-bold">Arjan</p>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-mykonos-signature">SAMANA Mykonos Signature</a></div>
+                                        <div class="mb-1"><a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects/samana-parkviews">SAMANA Park Views</a></div>
+                                    </div>
+                                    <div style="border-top:solid 1px #969696;margin:10px auto;max-width:50%;"></div>
+                                    <div class="col-12 mb-1 text-center">
+                                        <a class="nav-2-col-a" href="https://www.samanadevelopers.com/projects">All Projects</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Media</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item nav-2-col-a" href="https://www.samanadevelopers.com/press">PRESS RELEASES</a></li>
+                                <li><a class="dropdown-item nav-2-col-a" href="https://www.samanadevelopers.com/events">EVENTS</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.samanadevelopers.com/blogs">BLOGS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.samanadevelopers.com/offers">OFFERS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="https://www.samanadevelopers.com/contact">Contact us</a></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link btn" onclick="scheduleCallModal(); return false;">
+                                <img style="width:19px;margin-inline:4px;" id="schedule-icon"
+                                     src="https://www.samanadevelopers.com/assets/img/icons/schedule-dark.png" alt="schedule a call"/>
+                                Schedule a call
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Inquiry Modal -->
+        <div class="modal fade" id="callModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" style="z-index:9999999999;">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Contact Information</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="login-form-core contact-form" style="text-align:start;max-width:100%"
+                              id="universal-inqure-from" method="post"
+                              action="https://www.samanadevelopers.com/operations/lead-reg">
+                            <input type="hidden" name="_token" id="universal-token" value=""/>
+                            <input type="hidden" id="universal-source" name="source" value="Unknown"/>
+                            <input type="hidden" id="universal-interest" name="interest" value="Unknown"/>
+                            <div class="row my-3">
+                                <div class="col-md-6">
+                                    <label>First Name *</label><br/>
+                                    <input style="border:solid 1px #9b9b9b;border-radius:5px;padding:15px;" type="text" name="fname" id="universal-fname" placeholder="First Name"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Last Name *</label><br/>
+                                    <input style="border:solid 1px #9b9b9b;border-radius:5px;padding:15px;" type="text" name="lname" id="universal-lname" placeholder="Last Name"/>
+                                </div>
+                            </div>
+                            <div class="row my-3">
+                                <div class="col-md-6">
+                                    <label>Phone Number *</label><br/>
+                                    <div style="direction:ltr;">
+                                        <input style="margin-top:5px!important;margin-bottom:5px!important;border:solid 1px #9b9b9b;border-radius:5px;padding:15px;"
+                                               type="tel" dir="ltr" name="phone" id="universal-phone" placeholder="Phone Number"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Email Address *</label><br/>
+                                    <input style="border:solid 1px #9b9b9b;border-radius:5px;padding:15px;" type="email" name="email" id="universal-email" placeholder="Email Address"/>
+                                </div>
+                            </div>
+                            <input type="hidden" name="g-recaptcha-response" id="universal-recaptcha-token"/>
+                            <div class="text-center"><div id="universal-result"></div></div>
+                            <hr/>
+                            <div class="row">
+                                <div class="col-md-7 text-start text-center-on-mobile mt-3">
+                                    <input checked="checked" id="universal-accept-terms-checbox" type="checkbox"
+                                           style="margin-inline:9px;display:block;width:15px;float:inline-start;transform:scale(1.5);"/>
+                                    <label class="d-block fw-normal" for="universal-accept-terms-checbox">I have read and agree to the Privacy Policy</label>
+                                </div>
+                                <div class="col-md-5 text-end text-center-on-mobile mt-3">
+                                    <button class="send-btn" style="width:155px;margin-inline:10px;margin-top:0px;" id="universal-sending-btn">SUBMIT</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="swiper swiper-video">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://www.samanadevelopers.com/assets/img/soon-desktop.jpg"
+                         class="soon-image samana-offers-cta coming-soon-img" alt="coming soon"
+                         onclick="inquireFromOfferCTA(this)" interest="Coming Soon Banner"/>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://www.samanadevelopers.com/assets/img/offers-hero-desktop.png"
+                         class="slider-image samana-offers-cta homepage-offers-img" alt="samana offers"
+                         onclick="inquireFromOfferCTA(this)" interest="CRAZY OFFER"/>
+                </div>
+                <div class="swiper-slide swiper-slide-video">
+                    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" class="slider-video"
+                           data-wide="https://www.samanadevelopers.com/storage/home-videos-large/2026/04/27/03/43/4e0a5abddb4c32685c6b43306f682778.mp4"
+                           data-portrait="https://www.samanadevelopers.com/storage/home-videos-small/2026/04/27/03/43/4e0a5abddb4c32685c6b43306f682778.mp4">
+                        <source src="" type="video/mp4"/>
+                    </video>
+                    <div class="swiper-slide-video-overlay">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 py-2">
+                                <p class="slider-title">SAMANA Santorini Handover</p>
+                                <p class="slider-subtitle">Designed to inspire, delivered to impress</p>
+                                <a href="#" onClick="inquireFromHomeSliderButton(this); return false;" interest="SAMANA Santorini Handover" class="btn btn-light mt-3 slider-cta">Enquire Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide swiper-slide-video">
+                    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" class="slider-video"
+                           data-wide="https://www.samanadevelopers.com/storage/home-videos-large/2026/03/16/03/08/f9eff04f2ad2ee676594bfcaa72389a1.mp4"
+                           data-portrait="https://www.samanadevelopers.com/storage/home-videos-small/2026/03/16/03/08/f9eff04f2ad2ee676594bfcaa72389a1.mp4">
+                        <source src="" type="video/mp4"/>
+                    </video>
+                    <div class="swiper-slide-video-overlay">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 py-2">
+                                <p class="slider-title">SAMANA Greenfield</p>
+                                <p class="slider-subtitle">Where Calm Becomes a Statement</p>
+                                <a href="https://www.samanadevelopers.com/projects/samana-greenfield" class="btn btn-outline-light mt-3 slider-cta">Know More</a>
+                                <a href="#" onClick="inquireFromHomeSliderButton(this); return false;" interest="SAMANA Greenfield" class="btn btn-light mt-3 slider-cta">Enquire Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide swiper-slide-video">
+                    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="auto" class="slider-video"
+                           data-wide="https://www.samanadevelopers.com/storage/home-videos-large/2025/11/13/04/54/d5bbf4b3b66939b56522e7a7ae1b5b0a.mp4"
+                           data-portrait="https://www.samanadevelopers.com/storage/home-videos-small/2025/11/13/04/54/d5bbf4b3b66939b56522e7a7ae1b5b0a.mp4">
+                        <source src="" type="video/mp4"/>
+                    </video>
+                    <div class="swiper-slide-video-overlay">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 py-2">
+                                <p class="slider-title">SAMANA Boulevard Heights</p>
+                                <p class="slider-subtitle">Crafted for Timeless Memories</p>
+                                <a href="https://www.samanadevelopers.com/projects/samana-boulevard-heights" class="btn btn-outline-light mt-3 slider-cta">Know More</a>
+                                <a href="#" onClick="inquireFromHomeSliderButton(this); return false;" interest="SAMANA Boulevard Heights" class="btn btn-light mt-3 slider-cta">Enquire Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination swiper-video-pagination"></div>
+            <img id="placeholder-img" src="https://www.samanadevelopers.com/assets/img/updated-logo/white.png" alt="Samana Developers Logo"/>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="bg-light">
+        <div class="container text-center py-5">
+            <div style="max-width:750px;margin:0 auto;">
+                <h2>Explore Unbelievable Advantages Across All SAMANA Projects</h2>
+            </div>
+            <div class="pb-2 pb-md-4" style="max-width:1000px;margin:0 auto;">
+                <div class="row mt-4">
+                    <div class="col-6 mx-auto px-1 px-md-3 py-2 py-md-3" style="border-right:solid 1px #afafaf;">
+                        <p><strong>Pre-Title Deed (Oqood) <br/> with just <br/> 5% Downpayment</strong></p>
+                        <p class="mb-1 fs-3"><strong>1%</strong></p>
+                        <p class="mb-1"><strong>X</strong></p>
+                        <p class="fs-3"><strong>80 months</strong></p>
+                    </div>
+                    <div class="col-6 mx-auto px-1 px-md-3 py-2 py-md-3">
+                        <p><strong>Pre-Title Deed (Oqood) <br/> with just <br/> 2% Downpayment</strong></p>
+                        <p class="mb-1 fs-3"><strong>2%</strong></p>
+                        <p class="mb-1"><strong>X</strong></p>
+                        <p class="fs-3"><strong>49 months</strong></p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <p class="mb-2 fw-bold">Luxury Apartments</p>
+                    <p class="fs-3 mb-3">AED 769K*</p>
+                    <button class="btn btn-dark mb-3" style="border-radius:25px;padding:8px 20px;" onclick="inquireFromOfferCTA(this)" interest="CRAZY OFFER">EXPLORE NOW</button>
+                    <p><small>T&amp;Cs Apply*</small></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Launch -->
+    <section class="home-section p-5">
+        <div class="samana-container home-padding" style="text-align:start;max-width:1140px">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="p-2" style="text-align:right">
+                        <div style="position:relative;height:18rem;">
+                            <div style="position:absolute;top:0;right:40%;bottom:0;left:0;border:solid 1px #e8e8e8;padding:11px;border-radius:20px;"></div>
+                            <a href="https://www.samanadevelopers.com/projects/samana-greenfield">
+                                <img class="img project-img"
+                                     style="object-fit:cover;position:absolute;inset:0;height:100%;width:100%;padding:10px;border-radius:20px;"
+                                     src="https://www.samanadevelopers.com/storage/projects/covers/sm/2026/03/16/02/31/sm_69b7dbf4c73cf.png"
+                                     alt="SAMANA Greenfield"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="p-2">
+                        <p class="mb-2">LATEST LAUNCHES</p>
+                        <h3 class="mt-1 mb-1"><b>SAMANA Greenfield</b></h3>
+                        <h4>STARTING FROM 849,000 AED *</h4>
+                        <div class="sm-paragraph-sep"></div>
+                        <p class="mb-3">SAMANA Greenfield is a thoughtfully designed residence in the heart of Warsan, crafted for those who seek balance. From flexible layouts that adapt to your lifestyle and resort-style amenities designed for leisure and connection, every home offers the space to grow, evolve, and truly belong.</p>
+                        <a href="https://www.samanadevelopers.com/projects/samana-greenfield" class="mt-3">Know More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redefined Living -->
+    <section class="home-section home-gray">
+        <div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div><div class="side-flag">REDEFINED LIVING</div></div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div><p class="t76652643 p-end-5-web">Our approach to design and construction resonates with redefined luxury living in Dubai from every aspect. We create spaces that are adaptable, sustainable, and innovative. From technology to amenities, every detail is crafted skillfully resulting in a living space that is both beautiful and functional, flawlessly optimized for urban living.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="home-section p-5">
+        <div class="samana-container home-padding">
+            <div class="projects-list">
+                <h5 class="mb-3 mt-4" style="font-weight:500">SAMANA PROJECTS</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-5">
+                        <a href="https://www.samanadevelopers.com/projects/samana-boulevard-heights">
+                            <img class="project-img" src="https://www.samanadevelopers.com/storage/projects/covers/sm/2025/11/13/10/26/sm_69157a2117da1.png" style="border-radius:10px 10px 0 0;" alt="SAMANA Boulevard Heights"/>
+                        </a>
+                        <div class="project-footer" style="border-radius:0 0 10px 10px;">
+                            <p><b>SAMANA Boulevard Heights</b></p>
+                            <p>STARTING FROM 1,303,333 AED*</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-5">
+                        <a href="https://www.samanadevelopers.com/projects/samana-hills-south-3">
+                            <img class="project-img" src="https://www.samanadevelopers.com/storage/projects/covers/sm/2025/10/30/11/36/sm_6903158d9fd5d.png" style="border-radius:10px 10px 0 0;" alt="SAMANA Hills South 3"/>
+                        </a>
+                        <div class="project-footer" style="border-radius:0 0 10px 10px;">
+                            <p><b>SAMANA Hills South 3</b></p>
+                            <p>STARTING FROM 998,889 AED*</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-5">
+                        <a href="https://www.samanadevelopers.com/projects/samana-imperial-garden">
+                            <img class="project-img" src="https://www.samanadevelopers.com/storage/projects/covers/sm/2025/10/01/02/18/sm_68dd0006da52e.png" style="border-radius:10px 10px 0 0;" alt="SAMANA Imperial Garden"/>
+                        </a>
+                        <div class="project-footer" style="border-radius:0 0 10px 10px;">
+                            <p><b>SAMANA Imperial Garden</b></p>
+                            <p>STARTING FROM 980,000 AED*</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-5">
+                        <a href="https://www.samanadevelopers.com/projects/samana-barari-avenue">
+                            <img class="project-img" src="https://www.samanadevelopers.com/storage/projects/covers/sm/2025/05/09/04/54/sm_681dfb02ea452.png" style="border-radius:10px 10px 0 0;" alt="SAMANA Barari Avenue"/>
+                        </a>
+                        <div class="project-footer" style="border-radius:0 0 10px 10px;">
+                            <p><b>SAMANA Barari Avenue</b></p>
+                            <p>STARTING FROM 2,583,887 AED*</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-5">
+                        <a href="https://www.samanadevelopers.com/projects/samana-resorts">
+                            <img class="project-img" src="https://www.samanadevelopers.com/storage/projects/covers/sm/2024/11/25/03/55/sm_674465c279436.jpg" style="border-radius:10px 10px 0 0;" alt="SAMANA Resorts"/>
+                        </a>
+                        <div class="project-footer" style="border-radius:0 0 10px 10px;">
+                            <p><b>SAMANA Resorts</b></p>
+                            <p>STARTING FROM 1,350,882 AED*</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center m-1 mt-0">
+                    <a href="https://www.samanadevelopers.com/projects">View All</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section class="home-section p-5" style="border-top:solid 1px #eee;">
+        <div class="samana-container home-padding text-center">
+            <h5 class="mb-3" style="font-weight:500">INTERACTIVE MAP</h5>
+            <a href="https://maps.samanadevelopers.com" target="_blank">
+                <img src="https://www.samanadevelopers.com/assets/img/interactive-map.png" class="img-fluid" alt="Interactive Map"/>
+            </a>
+        </div>
+    </section>
+
+    <!-- Construction Updates -->
+    <section class="awards-section home-gray mb-4">
+        <div>
+            <h5 class="mb-3 mt-4 text-center" style="font-weight:500">PROJECT CONSTRUCTION UPDATE</h5>
+            <div id="updates-slider" dir="ltr" class="mx-auto">
+                <div class="updates-slide">
+                    <div class="youtube-updates-video-wrapper" data-src="https://www.youtube.com/embed/j2oXxBpv7Zk?autoplay=1&amp;mute=1" style="position:relative;cursor:pointer;">
+                        <img src="https://img.youtube.com/vi/j2oXxBpv7Zk/hqdefault.jpg" style="width:80%;margin:0 auto;height:200px;object-fit:cover;border-radius:10px;" alt="SAMANA Santorini"/>
+                        <div style="position:absolute;top:40%;left:40%;font-size:30px;color:white;background-color:#f62e2e;padding:0px 20px;border-radius:8px;">&#9654;</div>
+                    </div>
+                    <p class="mt-2" style="font-weight:500">SAMANA Santorini</p>
+                    <p>Construction Update</p>
+                </div>
+                <div class="updates-slide">
+                    <div class="youtube-updates-video-wrapper" data-src="https://www.youtube.com/embed/NLyk3K-3KvM?autoplay=1&amp;mute=1" style="position:relative;cursor:pointer;">
+                        <img src="https://img.youtube.com/vi/NLyk3K-3KvM/hqdefault.jpg" style="width:80%;margin:0 auto;height:200px;object-fit:cover;border-radius:10px;" alt="SAMANA Miami"/>
+                        <div style="position:absolute;top:40%;left:40%;font-size:30px;color:white;background-color:#f62e2e;padding:0px 20px;border-radius:8px;">&#9654;</div>
+                    </div>
+                    <p class="mt-2" style="font-weight:500">SAMANA Miami</p>
+                    <p>Construction Update</p>
+                </div>
+                <div class="updates-slide">
+                    <div class="youtube-updates-video-wrapper" data-src="https://www.youtube.com/embed/foBbJS2ZA4g?autoplay=1&amp;mute=1" style="position:relative;cursor:pointer;">
+                        <img src="https://img.youtube.com/vi/foBbJS2ZA4g/hqdefault.jpg" style="width:80%;margin:0 auto;height:200px;object-fit:cover;border-radius:10px;" alt="SAMANA Mykonos"/>
+                        <div style="position:absolute;top:40%;left:40%;font-size:30px;color:white;background-color:#f62e2e;padding:0px 20px;border-radius:8px;">&#9654;</div>
+                    </div>
+                    <p class="mt-2" style="font-weight:500">SAMANA Mykonos</p>
+                    <p>Construction Update</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div style="background-color:#13294b;padding:15px;">
+            <div class="text-center">
+                <img src="https://www.samanadevelopers.com/assets/img/updated-logo/white.png" alt="samana developers logo" width="120"/>
+            </div>
+        </div>
+        <div class="footer-bottom samana-container text-center text-lg-start">
+            <div class="row">
+                <div class="col-md-12 col-lg-3 mb-3 mb-md-4 mb-lg-0">
+                    <h4 class="footer-header mb-2 mb-md-3 mb-lg-4">About SAMANA</h4>
+                    <p>SAMANA Developers is a luxury real estate brand redefining modern living in Dubai. Known for its iconic designs and lifestyle-driven communities, SAMANA creates spaces that inspire, elevate, and stand out.</p>
+                </div>
+                <div class="col-md-12 col-lg-3 mb-3 mb-md-4 mb-lg-0">
+                    <h4 class="footer-header mb-2 mb-md-3 mb-lg-4">Projects</h4>
+                    <ul class="footer-ul">
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-greenfield">SAMANA Greenfield</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-boulevard-heights">SAMANA Boulevard Heights</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-hills-south-3">SAMANA Hills South 3</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-barari-heights">SAMANA Barari Heights</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-parkville">SAMANA ParkVille</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects/samana-ocean-pearl-2">SAMANA Ocean Pearl 2</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-3 mb-3 mb-md-4 mb-lg-0">
+                    <h4 class="footer-header mb-2 mb-md-3 mb-lg-4">Quick Links</h4>
+                    <ul class="footer-ul">
+                        <li><a href="https://www.samanadevelopers.com/about">About us</a></li>
+                        <li><a href="https://www.samanadevelopers.com/projects">Projects</a></li>
+                        <li><a href="https://www.samanadevelopers.com/offers">Offers</a></li>
+                        <li><a href="https://www.samanadevelopers.com/broker-registration">Broker registration</a></li>
+                        <li><a href="https://promotions.samanadevelopers.com/aps/pay">Pay Online</a></li>
+                        <li><a href="https://www.samanadevelopers.com/blogs">Blogs</a></li>
+                        <li><a href="https://www.samanadevelopers.com/contact">Contact us</a></li>
+                        <li><a href="https://maps.samanadevelopers.com" target="_blank">Interactive Map</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-3 mb-3 mb-md-4 mb-lg-0">
+                    <h4 class="footer-header mb-2 mb-md-3 mb-lg-4">Address</h4>
+                    <p style="font-weight:500;">Head Office</p>
+                    <p>4th Floor, Building 7 - Bay Square Business Bay, Dubai, United Arab Emirates</p>
+                    <p>800-SAMANA (+971 800 726262)</p>
+                    <p>clientrelations@samanadevelopers.com</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/samanadevelopers/"><img src="https://www.samanadevelopers.com/assets/img/icons/facebook.png" class="sm-icon-soc" alt="facebook"/></a>
+                        <a href="https://www.linkedin.com/company/samana-developers"><img src="https://www.samanadevelopers.com/assets/img/icons/linkedin.png" class="sm-icon-soc" alt="linkedin"/></a>
+                        <a href="https://www.instagram.com/samana.developers/"><img src="https://www.samanadevelopers.com/assets/img/icons/instagram.png" class="sm-icon-soc" alt="instagram"/></a>
+                        <a href="https://x.com/samanadeveloper"><img src="https://www.samanadevelopers.com/assets/img/icons/x.png" class="sm-icon-soc" alt="x"/></a>
+                        <a href="https://www.youtube.com/channel/UCYs7aKusijtcDJ-TcPdFnaw"><img src="https://www.samanadevelopers.com/assets/img/icons/youtube.png" class="sm-icon-soc" alt="youtube"/></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyrights">
+            <p>&#169; 2026 SAMANA Developers. All Rights Reserved | <a href="https://www.samanadevelopers.com/privacy">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+</main>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SAMANABOT MOUNT POINT
+     The bot floats fixed bottom-right over all page content.
+════════════════════════════════════════════════════════════════ -->
+<div id="samanaBot_container"></div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════════════ -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.3.4/build/js/intlTelInput.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.10.24/bundle/libphonenumber-js.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    // ── Nav helpers ──────────────────────────────────────────────────────────
+    function scheduleCallModal(){ $('#universal-source').val("SCHEDULE A CALL BUTTON"); $('#universal-interest').val("Unknown"); $('#callModal').modal('show'); }
+    function inquireFromSideEmailButton(){ $('#universal-source').val("INQUIRY SIDE NAV BUTTON"); $('#universal-interest').val("Unknown"); $('#callModal').modal('show'); }
+    function inquireFromHomeSliderButton(element){ $('#universal-source').val("INQUIRY HOME SLIDER"); $('#universal-interest').val($(element).attr('interest')); $('#callModal').modal('show'); }
+    function inquireFromOfferCTA(element){ $('#universal-source').val("Offer CTA"); $('#universal-interest').val($(element).attr('interest')); $('#callModal').modal('show'); }
+    function trackWhatsAppClicked(){ console.log('WhatsApp clicked'); }
+    function trackCallClicked(){ console.log('Call clicked'); }
+    function trackLeadFormSubmitted(id){ console.log('Form submitted', id); }
+    function trackLeadFormSubmissionFailed(id){ console.log('Form failed', id); }
+    function trackBrochureDownloaded(){ console.log('Brochure downloaded'); }
+    function openChatbot(){ console.log('Open chatbot'); }
+
+    // ── Nav scroll behaviour ──────────────────────────────────────────────────
+    $(function(){
+        $(document).scroll(function(){
+            var $nav = $("#main-nav-core");
+            if($(this).scrollTop() > $nav.height()){
+                $nav.removeClass('nav-theme-dark').removeClass('navbar-dark')
+                    .addClass('nav-theme-light').addClass('navbar-light');
+                $('#dark-logo').hide(); $('#light-logo').show();
+                $('#schedule-icon').attr('src','https://www.samanadevelopers.com/assets/img/icons/schedule-light.png');
+            } else {
+                $nav.removeClass('nav-theme-light').removeClass('navbar-light')
+                    .addClass('nav-theme-dark').addClass('navbar-dark');
+                $('#dark-logo').show(); $('#light-logo').hide();
+                $('#schedule-icon').attr('src','https://www.samanadevelopers.com/assets/img/icons/schedule-dark.png');
+            }
+            $nav.toggleClass('nav-shadow', $(this).scrollTop() > $nav.height());
+        });
+    });
+
+    // ── Sliders ───────────────────────────────────────────────────────────────
+    $(document).ready(function(){
+        $('#updates-slider').slick({infinite:true,slidesToShow:3,slidesToScroll:1,arrows:true,dots:false,autoplay:false,
+            responsive:[{breakpoint:991,settings:{slidesToShow:2,slidesToScroll:1}},{breakpoint:567,settings:{slidesToShow:1,slidesToScroll:1}}]});
+    });
+
+    $(document).on('click','.youtube-updates-video-wrapper',function(){
+        var url=$(this).data('src');
+        var iframe='<iframe height="200" style="border-radius:10px;" src="'+url+'" title="video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+        $(this).replaceWith(iframe);
+    });
+
+    // ── Swiper hero ───────────────────────────────────────────────────────────
+    const swiper = new Swiper('.swiper-video',{
+        loop:true,speed:1200,grabCursor:true,centeredSlides:true,slidesPerView:1,
+        autoplay:{delay:25000,disableOnInteraction:true},
+        pagination:{el:'.swiper-video-pagination',clickable:true},
+        observer:true,observeParents:true,
+        on:{
+            init:function(){ prepareVideos(this); playActiveVideo(); },
+            slideChangeTransitionStart:function(){ prepareVideos(this); },
+            slideChangeTransitionEnd:function(){ playActiveVideo(); }
+        }
+    });
+    function getVideoSrc(v){ return window.innerWidth<=853?v.dataset.portrait:v.dataset.wide; }
+    function loadVideo(v){ var s=v.querySelector('source'),ns=getVideoSrc(v); if(!s.src||!s.src.includes(ns)){s.src=ns;v.load();} }
+    function pauseAllVideos(){ document.querySelectorAll('.slider-video').forEach(function(v){v.pause();}); }
+    function playActiveVideo(){ var av=document.querySelector('.swiper-slide-active video'); if(av){av.currentTime=0;av.play().catch(function(){});} }
+    function prepareVideos(sw){
+        pauseAllVideos();
+        var as=sw.slides[sw.activeIndex],ns=sw.slides[sw.activeIndex+1];
+        if(as){var v=as.querySelector('video');if(v)loadVideo(v);}
+        if(ns){var v2=ns.querySelector('video');if(v2)loadVideo(v2);}
+    }
+    document.addEventListener('canplay',function(e){
+        if(e.target.classList.contains('slider-video')){var p=document.getElementById('placeholder-img');if(p)$(p).fadeOut(500);}
+    },true);
+
+    // ── intl-tel-input ────────────────────────────────────────────────────────
+    var universal_iti = window.intlTelInput(document.querySelector("#universal-phone"),{
+        initialCountry:"ae", separateDialCode:true
+    });
+
+    // ── Auto popup ────────────────────────────────────────────────────────────
+    document.addEventListener("DOMContentLoaded",function(){
+        var sessionKey="leadPopupShown"; var triggered=false;
+        function showAutoPopup(){ if(!sessionStorage.getItem(sessionKey)&&!triggered){triggered=true;$('#callModal').modal('show');if($('#universal-source').val()=="Unknown")$('#universal-source').val("Auto Popup");sessionStorage.setItem(sessionKey,"true");} }
+        window.addEventListener("scroll",function(){if(triggered)return;var s=window.scrollY,d=document.documentElement.scrollHeight-window.innerHeight;if((s/d)*100>=40)setTimeout(showAutoPopup,600);});
+        setTimeout(function(){if(!triggered)showAutoPopup();},20000);
+        document.addEventListener("mouseout",function(e){if(triggered||window.innerWidth<768)return;if(e.clientY<=0)showAutoPopup();});
+    });
+
+    // ── Tooltips ──────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded',function(){
+        [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]')).map(function(el){return new bootstrap.Tooltip(el);});
+    });
+</script>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SAMANABOT: Lightning Out mounting
+     Uses the EXISTING AgentOnboardingApp — just add:
+       <aura:dependency resource="c:samanaBot" />
+     to that app's .app file.
+════════════════════════════════════════════════════════════════ -->
+<script>
+    (function() {
+        // ── Replace with your orgs My Domain URL ──────────────────────────
+        var MY_DOMAIN = "https://samanadevelopers--uat.sandbox.my.salesforce.com";
+
+        // ── If AgentOnboardingApp is already calling $Lightning.use(),
+        //    move c:samanaBot into that same callback instead.
+        //    If this is the ONLY $Lightning.use() on the page, leave as-is. ──
+        $Lightning.use("c:AgentOnboardingApp", function() {
+            $Lightning.createComponent(
+                "c:samanaBot",
+                {},                         // no props needed — defaults apply
+                "samanaBot_container",
+                function(cmp, status, err) {
+                    if (status === "SUCCESS") {
+                        console.log("SamanaBot loaded ✓");
+                    } else {
+                        console.error("SamanaBot error:", status, err);
+                    }
+                }
+            );
+        }, MY_DOMAIN);
+    })();
+</script>
+
+</body>
+</html>
+</apex:page>

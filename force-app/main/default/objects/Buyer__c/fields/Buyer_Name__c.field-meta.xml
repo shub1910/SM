@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Name__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Buyer_Type__c, &apos;Individual&apos;),
+    TRIM(
+        First_Name__c &amp;
+        IF(NOT(ISBLANK(Middle_Name__c)), &quot; &quot; &amp; Middle_Name__c, &quot;&quot;) &amp;
+        IF(NOT(ISBLANK(Last_Name__c)), &quot; &quot; &amp; Last_Name__c, &quot;&quot;)
+    ),
+    Company__c
+)</formula>
+    <label>Buyer Name.</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

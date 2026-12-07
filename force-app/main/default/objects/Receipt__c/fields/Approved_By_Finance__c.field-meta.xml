@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_By_Finance__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This flag will be updated once the Maker Checker approval process is completed for the Receipts</description>
+    <label>Approved By Finance</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

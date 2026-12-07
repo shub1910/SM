@@ -1,0 +1,232 @@
+<apex:page renderAs="PDF" title="Generate Invoice" standardController="Invoice__c" extensions="generateInvoiceController"
+           applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false">
+    <head>
+        <style>
+            @page {
+            size: A4 Portrait;
+            margin-top: 0px !important;
+            margin-bottom: 10px !important;
+            }
+            
+            
+            @top-left {
+            content: element(header);
+            }
+            
+            @bottom-center {   
+            content: element(footer);
+            }   
+            
+            }
+            .dubai-wr {
+            color:black;
+            font-size: 20px;
+            }
+            
+            div.header {
+            position: running(header);
+            margin-right: 0px;
+            width: 100%;   
+            }
+            div.footer {
+            position: relative;
+            }
+            
+            }
+            
+            
+            
+            
+        </style>
+    </head>
+    
+    <apex:outputPanel rendered="{!OR(invoiceCategory == 'Advance', invoiceCategory == 'Actual')}">
+        
+        
+        
+        <body>
+            <table style="width: 100%; margin: 0;">
+                <tr>
+                    <!-- Logo on the left -->
+                    <td style="text-align: left; padding: 0; width: 90px; vertical-align: middle;">
+                        <apex:image url="{!URLFOR($Resource.SamanaReceiptLogo)}" height="40px" width="100px"/>
+                    </td>
+                    <!-- Content on the far right -->
+                    <td style="text-align: right; padding: 0; font-size: 10px; width: 120%; font-family: 'Microsoft Sans Serif', sans-serif;">
+                        <span class="tableHeader omn-qtr-dg1-tax-inv" style="white-space: nowrap;color: #024579;">
+                            {!operatingUnitName}
+                        </span>
+                        
+                    </td>
+                    <div style="border-bottom: 1px solid black; width:100%; margin-top: 10px;"></div>
+                </tr>
+            </table>
+            <br/>
+            <br/>
+            <table style="width: 100%; border: none; text-align: center; font-family: 'Microsoft Sans Serif', sans-serif;">
+                <tr>
+                    <td>
+                        <apex:outputText rendered="{!invoiceCategory == 'Advance' || invoiceCategory == 'Actual'}">
+                            <b>{!taxHeader}</b>
+                        </apex:outputText><br/>
+                        
+                        <tr> <td style="font-family: lato, sans-serif;font-size: 9px">TRN No:{!tRNNo}</td></tr>
+                        <tr><td style="font-family: lato, sans-serif;font-size: 9px">Address:{!addressLine1}</td></tr>
+                        <tr><td style="font-family: lato, sans-serif;font-size: 9px">Email:{!buEmail}</td> </tr>
+                        <tr><td style="font-family: lato, sans-serif;font-size: 9px">Contact Number:{!buMobile}</td> <td></td>
+                        </tr>                                                                                                         
+                        
+                        <br/>
+                        <!-- Commented By Akshay -->
+                        <!-- <div rendered="{!IF(invoiceRec.QR_Code_Image_URL__c != null , true, false)}" style="width:20%; page-break-inside:avoid; page-break-after:auto;">
+                            <apex:image value="{!qrCodeUrl}" style="position: absolute; right:0;" height="70px" width="70px"/>
+                        </div> -->
+                    </td></tr>
+            </table>
+            <table style="width: 100%; border: none; text-align: left;  font-family: 'Microsoft Sans Serif', sans-serif;">
+                <tr>
+                    <td style="font-family: lato, sans-serif;font-size: 11px">Name:{!buyerName}</td></tr>
+                <!--<tr>
+                    <td style="font-family: lato, sans-serif;font-size: 11px">Mobile:{!buyerMobile}</td></tr>
+                <tr>
+                    <td style="font-family: lato, sans-serif;font-size: 11px">Email:{!buyerEmail}</td> </tr>-->
+                <tr>
+                    <td style="font-family: lato, sans-serif;font-size: 11px">Address:{!buyerAddress}</td> <td></td>
+                </tr>   
+                <apex:outputPanel rendered="{!accRecortType == 'Business Account' || showTRNNumber}">  
+                    <tr>
+                        <td style="font-family: lato, sans-serif;font-size: 11px">TRN:{!tRNNoAcc}</td> <td></td>
+                    </tr>  </apex:outputPanel>
+            </table>
+            
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'Trebuchet MS', sans-serif; font-size: 9px; border: 1px solid #000;">
+                <thead>
+                    <tr style="text-align: center;">
+                        <th style="font-size: 9px; border: 1px solid #000; padding: 5px; color: black;">Invoice No</th>
+                        <th style="font-size: 9px; border: 1px solid #000; padding: 5px; color: black;">Invoice Date</th>
+                        <th style="font-size: 9px; border: 1px solid #000; padding: 5px; color: black;">Ref Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border: 1px solid #000;">{!invoiceRec.Name}</td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border: 1px solid #000;"><apex:outputText value="{0,date, dd/MM/yyyy}">
+                            <apex:param value="{!invoiceRec.Billing_Date__c}" />
+                            </apex:outputText></td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border: 1px solid #000;">{!invoiceRec.Transaction_Type_Name__c}</td>
+                    </tr>
+                </tbody>
+            </table><br/>
+            
+            <table  style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: 'Trebuchet MS', sans-serif; font-size: 9px; border: 1px solid #000;">
+                <thead>
+                    <tr style="text-align: center;">
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Project </th>
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Property</th>
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Quantity</th>
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Unit Price</th>
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Taxes</th>
+                        <th style="font-size: 9px; border-top: 1px solid #000; padding: 5px; color: black;">Amount (Inc Tax)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            {!invoiceRec.Project_Name__c}
+                        </td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            {!invoiceRec.Customer_Unit__r.Name}
+                        </td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            1
+                        </td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            <apex:outputText value="{0, number, ###,###,###,##0.00}">
+                                <apex:param value="{!invoiceRec.Due_Amount__c}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            {!IF(isServiceChargeItem && NOT(hasStandardVat), vatType, IF(ROUND(vatRate, 0) == 0, 'Out of scope', 'VAT ' & TEXT(ROUND(vatRate, 0)) & '%'))}
+                        </td>
+                        
+                        <td style="font-size: 9px; text-align: center; padding: 5px; border-top: 1px solid #000;">
+                            <apex:outputText value="{0, number, ###,###,###,##0.00} AED">
+                                <apex:param value="{!TotalAmount}" />
+                            </apex:outputText>
+                            
+                        </td>
+                        
+                        
+                    </tr>
+                    
+                    
+                    
+                </tbody>
+            </table><br/>
+            
+            <u></u>
+            <div style="width: 100%; display: flex; justify-content: flex-end; margin-top: 20px;">
+                <!-- Subtotal Table -->
+                <table style="width: 30%;  font-family: 'Microsoft Sans Serif', sans-serif; font-size: 9px; border-collapse: collapse; border: 1px solid #000; margin-left: auto;">
+                    <tr>
+                        <td style="padding: 9px; border-top: 1px solid #000; text-align: left;">Subtotal</td>
+                        <td style="padding: 9px; border-top: 1px solid #000; text-align: right;">
+                            <apex:outputText value="{0, number, ###,###,###,##0.00} AED">
+                                <apex:param value="{!invoiceRec.Due_Amount__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #000;">
+                        <td style="padding: 7.5px; text-align: left;">VAT Tax {!IF(isServiceChargeItem && NOT(hasStandardVat), vatType, TEXT(ROUND(vatRate, 0)) & '%')}</td>
+                        <td style="padding: 7.5px; text-align: right;">
+                            <apex:outputText value="{0, number, ###,###,###,##0.00} AED">
+                                <apex:param value="{!invoiceRec.VAT_Amount__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td style="padding: 9px; border-top: 1px solid #000; text-align: left;"><b>Total</b></td>
+                        <td style="padding: 9px; border-top: 1px solid #000; text-align: right;">
+                            <b>
+                                <apex:outputText value="{0, number, ###,###,###,##0.00} AED">
+                                    <apex:param value="{!TotalAmount}" />
+                                </apex:outputText>
+                            </b>
+                        </td>
+                    </tr>
+                    
+                    
+                </table>
+                <br/>
+                <br/>
+                <div style="width: 70%; display: flex; flex-direction: column; justify-content: flex-end; margin-top: 20px; font-size: 9px; text-align: left;font-family: 'Trebuchet MS', sans-serif;">
+                    <span><b>{!totalAmountInText}</b></span><br/>
+                </div>
+                
+                <div style="width: 70%; display: flex; flex-direction: column; justify-content: flex-end; margin-top: 20px; font-size: 9px; text-align: left; font-family: 'Microsoft Sans Serif', sans-serif;">
+                    <span><b>Printed by </b>{!printedByUser}</span><br/>
+                    <span>Print Date &nbsp; Time: <apex:outputText value="{0,date, dd/MM/yyyy}">
+                        <apex:param value="{!Today}" />
+                        </apex:outputText><br/></span>
+                    <span>Please use the following communication for your payment: {!invoiceRec.Name}</span>
+                </div>
+                <br/>
+                <table style="width: 50%; border: 1px solid rgb(0, 0, 0); text-align: left; border-collapse: collapse; font-size: 12px; font-family: Arial, sans-serif;">
+                    <tr>
+                        <td style="text-align: left; color: rgb(255, 0, 0); font-weight: bold; border: 1px solid rgb(0, 0, 0); padding: 8px; text-decoration: underline; text-decoration-color: red;">
+                            <span>
+                                Important:<br/>
+                                Please ensure your unique booking number {!invoiceRec.Sales_Booking__r.SB_Number__c} is included in the 
+                                payment remarks/comments section for all transfers. Payments with the 
+                                SB number will be processed faster, while those without it may be delayed.
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </body>
+    </apex:outputPanel>
+    
+</apex:page>

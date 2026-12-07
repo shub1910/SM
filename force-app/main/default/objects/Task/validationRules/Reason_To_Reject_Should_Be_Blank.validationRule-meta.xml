@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_To_Reject_Should_Be_Blank</fullName>
+    <active>true</active>
+    <description>Reason to reject should be blank, if the value of status field is anything other than rejected</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &apos;POP&apos;,
+  NOT(ISPICKVAL(Status, &apos;Rejected&apos;)),
+  NOT(ISBLANK(TEXT(Reason_to_Reject__c)))
+)</errorConditionFormula>
+    <errorDisplayField>Reason_to_Reject__c</errorDisplayField>
+    <errorMessage>Reason to reject field should be blank</errorMessage>
+</ValidationRule>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Preferences__c</fullName>
+    <label>Unit Preferences</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Retail</fullName>
+                <default>false</default>
+                <label>Retail</label>
+            </value>
+            <value>
+                <fullName>Studio</fullName>
+                <default>false</default>
+                <label>Studio</label>
+            </value>
+            <value>
+                <fullName>Studio+Pool</fullName>
+                <default>false</default>
+                <label>Studio+Pool</label>
+            </value>
+            <value>
+                <fullName>1 BHK+Pool</fullName>
+                <default>false</default>
+                <label>1 BHK+Pool</label>
+            </value>
+            <value>
+                <fullName>2 BHK+Pool</fullName>
+                <default>false</default>
+                <label>2 BHK+Pool</label>
+            </value>
+            <value>
+                <fullName>2 BR Pent House+Pool</fullName>
+                <default>false</default>
+                <label>2 BR Pent House+Pool</label>
+            </value>
+            <value>
+                <fullName>1 BHK Duplex+Pool</fullName>
+                <default>false</default>
+                <label>1 BHK Duplex+Pool</label>
+            </value>
+            <value>
+                <fullName>2 BHK Duplex+Pool</fullName>
+                <default>false</default>
+                <label>2 BHK Duplex+Pool</label>
+            </value>
+            <value>
+                <fullName>3 BR Pent House+Pool</fullName>
+                <default>false</default>
+                <label>3 BR Pent House+Pool</label>
+            </value>
+            <value>
+                <fullName>3 BHK+Pool</fullName>
+                <default>false</default>
+                <label>3 BHK+Pool</label>
+            </value>
+            <value>
+                <fullName>4 BHK+Pool</fullName>
+                <default>false</default>
+                <label>4 BHK+Pool</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

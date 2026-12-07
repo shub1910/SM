@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>S3</label>
+    <protected>false</protected>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">Based on Object label , we can handle pick list value&apos;s
+
+setup to S3folder names</value>
+    </values>
+    <values>
+        <field>JSON__c</field>
+        <value xsi:type="xsd:string">{&quot;EOI&quot;:[&quot;Trade License&quot;,&quot;Passport&quot;,&quot;National ID&quot;,&quot;Bank Transfer Copy&quot;,&quot;POS Receipt&quot;,&quot;Cheque Copy&quot;,&quot;EOI Form&quot;,&quot;Cash Payment Proof&quot;,&quot;Travel Itinerary&quot;,&quot;Others&quot;]}</value>
+    </values>
+    <values>
+        <field>Json_2__c</field>
+        <value xsi:type="xsd:string">{&quot;parentFields&quot;:{&quot;Sales_Booking__c&quot;:[[&quot;Name&quot;,&quot;sales-booking-name&quot;],[&quot;Lead__r.Name&quot;,&quot;sales-booking-lead-name&quot;]],&quot;Account&quot;:[[&quot;Name&quot;,&quot;account-name&quot;]],&quot;Buyer__c&quot;:[[&quot;Buyer_Number__c&quot;,&quot;buyername&quot;],[&quot;Name&quot;,&quot;buyer-name&quot;],[&quot;Sales_Booking__r.Name&quot;,&quot;sales-booking-name&quot;]],&quot;Lead&quot;:[[&quot;Name&quot;,&quot;lead-name&quot;]],&quot;EOI__c&quot;:[[&quot;Name&quot;,&quot;eoi-name&quot;]],&quot;Customer_Unit__c&quot;:[[&quot;Name&quot;,&quot;customer-unit-name&quot;]],&quot;Fixed_Guaranteed_Returns__c&quot;:[[&quot;Name&quot;,&quot;fgr-name&quot;],[&quot;Account_Holder_Name__c&quot;,&quot;fgr-account-holder-name&quot;],[&quot;Status__c&quot;,&quot;fgr-status&quot;]],&quot;Deal_Exception_Request__c&quot;:[[&quot;Name&quot;,&quot;deal-exception-request-name&quot;]],&quot;Case&quot;:[[&quot;CaseNumber&quot;,&quot;case-number&quot;],[&quot;Subject&quot;,&quot;case-subject&quot;]],&quot;Agency__c&quot;:[[&quot;Name&quot;,&quot;agency-name&quot;]],&quot;Agency_Onboarding__c&quot;:[[&quot;Name&quot;,&quot;agency-onboarding-name&quot;]],&quot;Agency_Employee__c&quot;:[[&quot;Name&quot;,&quot;agency-employee-name&quot;]],&quot;Agency_Campaign__c&quot;:[[&quot;Name&quot;,&quot;agency-campaign-name&quot;]],&quot;Calling_List__c&quot;:[[&quot;Name&quot;,&quot;calling-list-name&quot;]],&quot;Campaign__c&quot;:[[&quot;Name&quot;,&quot;campaign-name&quot;]],&quot;Commission_Detail__c&quot;:[[&quot;Name&quot;,&quot;commission-detail-name&quot;]],&quot;CommissionPayable__c&quot;:[[&quot;Name&quot;,&quot;commission-payable-name&quot;]],&quot;Credit_Memo__c&quot;:[[&quot;Name&quot;,&quot;credit-memo-name&quot;]],&quot;Debit_Memo__c&quot;:[[&quot;Name&quot;,&quot;debit-memo-name&quot;]],&quot;DER_Units__c&quot;:[[&quot;Name&quot;,&quot;der-units-name&quot;]],&quot;Inventory__c&quot;:[[&quot;Name&quot;,&quot;inventory-name&quot;]],&quot;Invoice__c&quot;:[[&quot;Name&quot;,&quot;invoice-name&quot;]],&quot;Marketing_Material__c&quot;:[[&quot;Name&quot;,&quot;marketing-material-name&quot;]],&quot;Mode_of_Payment__c&quot;:[[&quot;Name&quot;,&quot;mode-of-payment-name&quot;]],&quot;Payment_Line_Item__c&quot;:[[&quot;Name&quot;,&quot;payment-line-item-name&quot;]],&quot;Payment_Plan__c&quot;:[[&quot;Name&quot;,&quot;payment-plan-name&quot;]],&quot;Receipt__c&quot;:[[&quot;Name&quot;,&quot;receipt-name&quot;]]},&quot;relatedObjects&quot;:{&quot;Buyer__c&quot;:[&quot;Sales_Booking__c&quot;,&quot;Customer_Unit__c&quot;]},&quot;folderNameKeys&quot;:{&quot;SalesBooking&quot;:&quot;sales-booking-name&quot;,&quot;Buyer&quot;:&quot;buyername&quot;,&quot;Account&quot;:&quot;account-name&quot;,&quot;Lead&quot;:&quot;lead-name&quot;,&quot;EOI&quot;:&quot;eoi-name&quot;,&quot;CustomerUnit&quot;:&quot;customer-unit-name&quot;,&quot;FixedGuaranteedReturns&quot;:&quot;fgr-name&quot;,&quot;DealExceptionRequest&quot;:&quot;deal-exception-request-name&quot;,&quot;Case&quot;:&quot;case-number&quot;,&quot;Agency&quot;:&quot;agency-name&quot;,&quot;AgencyOnboarding&quot;:&quot;agency-onboarding-name&quot;,&quot;AgencyEmployee&quot;:&quot;agency-employee-name&quot;,&quot;AgencyCampaign&quot;:&quot;agency-campaign-name&quot;,&quot;CallingList&quot;:&quot;calling-list-name&quot;,&quot;Campaign&quot;:&quot;campaign-name&quot;,&quot;CommissionDetail&quot;:&quot;commission-detail-name&quot;,&quot;CommissionPayable&quot;:&quot;commission-payable-name&quot;,&quot;CreditMemo&quot;:&quot;credit-memo-name&quot;,&quot;DebitMemo&quot;:&quot;debit-memo-name&quot;,&quot;DERUnits&quot;:&quot;der-units-name&quot;,&quot;Inventory&quot;:&quot;inventory-name&quot;,&quot;Invoice&quot;:&quot;invoice-name&quot;,&quot;MarketingMaterial&quot;:&quot;marketing-material-name&quot;,&quot;ModeofPayment&quot;:&quot;mode-of-payment-name&quot;,&quot;PaymentLineItem&quot;:&quot;payment-line-item-name&quot;,&quot;PaymentPlan&quot;:&quot;payment-plan-name&quot;,&quot;Receipt&quot;:&quot;receipt-name&quot;}}</value>
+    </values>
+    <values>
+        <field>Number__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Type__c</field>
+        <value xsi:type="xsd:string">S3</value>
+    </values>
+    <values>
+        <field>Usernames__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

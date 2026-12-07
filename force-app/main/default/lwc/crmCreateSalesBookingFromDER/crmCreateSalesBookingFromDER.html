@@ -1,0 +1,10 @@
+<template>
+    
+    <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+    <template if:true={showLeadScreen}>
+        <c-create-leads-child interested-project-id={projectId} disable-leadcreation={disableLeadcreation}
+            onnexttotokenpaymentdetails={tokenPaymentDetailsHandler} lead-info={leadInfo}
+            invoke-lead-change-for-default-lead={CONSTANTS.TRUE}
+            buyers-list={buyersList} back-to-file-upload={CONSTANTS.FALSE}></c-create-leads-child>
+    </template>
+</template>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>If( AND (isProformaInvoiceGenerated__c =false ,  Invoice_Generated__c =false),&apos;Not Generated&apos;,
+	IF( Invoice_Generated__c =false,&apos;Porforma&apos;,
+		IF( Final_Amount__c = Paid_Amount_Number__c, &apos;Fully Invoiced&apos;,
+			IF(Final_Amount__c &gt; Paid_Amount_Number__c &amp;&amp; Paid_Amount_Number__c &gt; 0,&apos;Partialy Invoiced&apos;,
+				IF(Paid_Amount_Number__c = 0 , &apos;Open&apos;,&apos;N/A&apos;)
+			)
+		)
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Invoice Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

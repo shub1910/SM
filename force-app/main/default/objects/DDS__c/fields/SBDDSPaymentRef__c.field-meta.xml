@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBDDSPaymentRef__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Combined unique reference of Sales Booking Name and auto-generated Payment Reference Number (e.g. SB-36889-1). Added by Akshay.</description>
+    <externalId>true</externalId>
+    <label>paymentRefNo</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

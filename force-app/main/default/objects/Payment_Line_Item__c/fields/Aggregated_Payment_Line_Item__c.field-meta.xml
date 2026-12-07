@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aggregated_Payment_Line_Item__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Aggregated Payment Line Item</label>
+    <referenceTo>Aggregated_Payment_Line_Item__c</referenceTo>
+    <relationshipLabel>Payment Terms</relationshipLabel>
+    <relationshipName>Payment_Terms</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

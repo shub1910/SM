@@ -1,0 +1,1064 @@
+<template>
+    <lightning-card>
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <div class="trade-in-header-container">
+            <h1 style="font-size: 1.2rem; font-weight: bold; margin: 0; color: white;">Trade-In Request</h1>
+        </div>
+        <!-- Buttons to toggle between views -->
+        <div class="slds-button-group slds-m-around_small" role="group">
+            <lightning-button label="Existing" variant={tradeInButtonVariant} onclick={showTradeIn}></lightning-button>
+        </div>
+        <div class="slds-button-group slds-m-around_small" role="group">
+            <lightning-button label="New" variant={createNewButtonVariant} onclick={showCreateNew}></lightning-button>
+        </div>
+        <template if:true={isTradeInVisible}>
+            <!-- Tab 1: Trade-In Form -->
+            <!-- Account Lookup Field -->
+            <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small existing-form">
+                <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                    <div class="slds-m-bottom_medium">
+                        <lightning-input disabled={isAccountInutDisabled} required type="text" label="Search Account"
+                            placeholder="Search Account..." value={accountSearchTerm} onchange={handleAccountSearch}>
+                        </lightning-input>
+
+                        <!-- Display Account Search Results -->
+                        <template if:true={accountOptions}>
+                            <div class="dropdown">
+                                <ul class="dropdown-list">
+                                    <template for:each={accountOptions} for:item="account">
+                                        <li key={account.Id} data-id={account.Id} onclick={handleAccountSelect}
+                                            class="dropdown-item">
+                                            <!-- <span class="icon"></span> -->
+                                            <span class="name">{account.Name}</span>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Lead Lookup Field -->
+            <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small existing-form">
+                <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                    <div class="slds-m-bottom_medium">
+                        <lightning-input type="text" disabled={isLeadInputDisabled} required label="Select Lead"
+                            placeholder="Search Leads..." value={leadSearchTerm} onchange={handleLeadSearch}>
+                        </lightning-input>
+
+                        <!-- Display Lead Search Results -->
+                        <template if:true={leadOptions}>
+                            <div class="dropdown">
+                                <!-- <div class="dropdown-header">Recent Leads</div> -->
+                                <ul class="dropdown-list">
+                                    <template for:each={leadOptions} for:item="lead">
+                                        <li key={lead.Id} data-id={lead.Id} onclick={handleLeadSelect}
+                                            class="dropdown-item">
+                                            <!-- <span class="icon"></span> -->
+                                            <span class="name">{lead.Name}</span>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Show Existing Account Lead Data -->
+            <template if:true={isAccountLead}>
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-combobox label="Lead Source" name="LeadSource" value={formData2.LeadSource}
+                            onchange={handleChange1} placeholder="Select Lead Source" options={leadSourceOptions}
+                            disabled="true" required>
+                        </lightning-combobox>
+                    </div>
+                    <template if:true={isCorporateType}>
+                        <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                            <lightning-input disabled="true" label="Company Name" name="companyName"
+                                value={formData2.companyName} onchange={handleChange1} required></lightning-input>
+                        </div>
+                    </template>
+                </div>
+            
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="First Name" name="FirstName"
+                            value={formData2.FirstName} onchange={handleChange1} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Middle Name" name="MiddleName"
+                            value={formData2.MiddleName} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Last Name" name="LastName" value={formData2.LastName}
+                            onchange={handleChange1} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Arabic First Name" name="ArabicFirstName"
+                            value={formData2.FirstName} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Arabic Middle Name" name="MiddleName"
+                            value={formData2.MiddleName} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Arabic Last Name" name="ArabicLastName"
+                            value={formData2.LastName} onchange={handleChange1}></lightning-input>
+                    </div>
+                </div>
+            
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-combobox label="Nationality" name="Nationality" value={formData2.Nationality}
+                            onchange={handleChange1} placeholder="Select Nationality" options={countryOptions}
+                            disabled="true" required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-combobox label="Country of Residence" name="Country" value={formData2.Country}
+                            onchange={handleChange1} placeholder="Select Country" options={countryOptions}
+                            disabled="true" required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-combobox label="City" name="City" value={formData2.City} onchange={handleChange1}
+                            placeholder="Select City" options={cityOptions} disabled="true">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="Address Line 1" name="Address"
+                            value={formData2.Address} onchange={handleChange1} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="Address Line 2" name="Address2"
+                            value={formData2.Address2} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small"></div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="Arabic Address Line 1" name="ArabicAddress"
+                            value={formData2.ArabicAddress} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="Arabic Address Line 2" name="ArabicAddress2"
+                            value={formData2.ArabicAddress2} onchange={handleChange1}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="Postal Code" name="PostalCode"
+                            value={formData2.PostalCode} onchange={handleChange1}></lightning-input>
+                    </div>
+                </div>
+            
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="email" label="Email Address" name="Email"
+                            value={formData2.Email} onchange={handleChange1} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-combobox label="Country Code" name="CountryCode" value={formData2.CountryCode}
+                            onchange={handleChange1} placeholder="Select Country Code" options={countryCodeOptions}
+                            disabled="true" required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="tel" label="Mobile" name="Mobile"
+                            value={formData2.Mobile} onchange={handleChange1} required></lightning-input>
+                    </div>
+                </div>
+            
+                <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="text" label="National ID/ Emirates ID" name="EmiratedId"
+                            value={formData2.EmiratedId} onchange={handleChange1} required={isEidRequired}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="Date" label="National ID/ Emirates ID Issue Date"
+                            name="EIDIssue" value={formData2.EIDIssue} onchange={handleChange1} required={isEidRequired}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="Date" label="National ID/ Emirates ID Expiry Date"
+                            name="EIDExpiry" value={formData2.EIDExpiry} onchange={handleChange1} required={isEidRequired}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" label="Passport No" name="PassportNo"
+                            value={formData2.PassportNo} onchange={handleChange1} required={isPassportRequired}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="Date" label="Passport Issue Date" name="PassportIssue"
+                            value={formData2.PassportIssue} onchange={handleChange1} required={isPassportRequired}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled="true" type="Date" label="Passport Expiry Date" name="PassportExpiry"
+                            value={formData2.PassportExpiry} onchange={handleChange1} required={isPassportRequired}></lightning-input>
+                    </div>
+                </div>
+            </template>
+            
+
+            <!-- Asset Type Selector -->
+            <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small existing-form">
+                <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                    <div class="slds-m-bottom_medium">
+                        <lightning-combobox label="Select Asset Type" disabled={isReadOnly} value={selectedAssetType}
+                            placeholder="Select Asset Type" options={assetOptions} onchange={handleAssetTypeChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conditional Rendering Based on Asset Type -->
+
+            <!-- Land Form -->
+            <div class="slds-section slds-box slds-theme_default slds-m-bottom_small existing-form">
+                <lightning-record-edit-form object-api-name="Trade_in__c" onsuccess={handleSuccess}
+                    onsubmit={handleSubmit} onerror={handleError}>
+                    <template if:true={isLand}>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Land
+                                Information</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field class="custom-label" disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Property_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Location__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Parcel_Number__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Lot_Size__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Zoning_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Property_Boundaries__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Topography__c"></lightning-input-field>
+                                <!-- <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Coordinates2__c" required></lightning-input-field> -->
+
+
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange} field-name="Coordinates2__Latitude__s" required>
+                                    </lightning-input-field>
+
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange} field-name="Coordinates2__Longitude__s" required>
+                                    </lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Legal and
+                                Ownership Details</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Current_Owner__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Ownership_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Deed_Type__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Encumbrances__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Title_Status_LOVs__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Historical_Ownership__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Survey_Information__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Land Use and
+                                Zoning</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Zoning_Classification__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Allowed_Uses__c"></lightning-input-field>
+
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Zoning_Restrictions__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Future_Zoning_Plans__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Infrastructure
+                                & Utilities</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Utility_Access__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Septic_Well_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Road_Access__c"></lightning-input-field>
+
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Proximity_to_Public_Services__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Flood_Zone_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Environmental_Restrictions__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                        </div>
+
+
+                    </template>
+
+                    <!-- Vehicle Form -->
+                    <template if:true={isVehicle}>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Vehicle
+                                Information</h2>
+                        </div>
+                    
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Make__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Model__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Year__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="VIN__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Transmission__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Wear_and_Tear__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_Records__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Exterior_Interior_Condition__c"></lightning-input-field>
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Tire_Brake_Condition__c"></lightning-input-field>
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Current_Market_Value__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Accident_History__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Body_Style__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Mileage__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Engine_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Trim_Level__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Fuel_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Drive_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Vehicle_Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Condition__c"></lightning-input-field>
+                            
+                            </div>
+                        </div>
+                        <h2 class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Documentation &
+                            Legal</h2>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Registration_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Warranty_Status__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_History__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Watch Form -->
+                    <template if:true={isWatch}>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Watch
+                                Information</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Brand__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Model_Name__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Reference_Number__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Movement_Type__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Serial_Number__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Year_of_Production__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Gender__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">
+                                Documentation & Legal</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Box_and_Papers__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Warranty_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_History__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                        </div>
+
+                    </template>
+                </lightning-record-edit-form>
+                <template if:true={isRecordCreated}>
+                    <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                        <!-- Section Title -->
+                        <h2 class="slds-text-heading_medium slds-m-bottom_small">Documentation & Legal</h2>
+
+                        <!-- File Upload Section -->
+                        <!-- <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                <lightning-file-upload label="Deed/Title Documents" record-id={tradeInRecordId}
+                                    onuploadfinished={handleUploadFinished} multiple>
+                                </lightning-file-upload>
+                            </div>
+                        </div> -->
+
+                        <!-- Generic file Upload -->
+                        <!-- <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"> -->
+                        <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                            <c-document-uploader label="Deed/Title Documents" record-id={tradeInRecordId}
+                                onuploadfinished={handleUploadFinished}
+                                is-trade-in={allowedDocs}
+                                button-label="Upload Documents">
+                            </c-document-uploader>
+                        </div>
+                        <!-- </div> -->
+
+                        <!-- File List Section -->
+                        <!-- <template if:true={storedFiles}>
+                            <lightning-datatable key-field="docId" data={storedFiles} columns={columns}
+                                hide-checkbox-column class="slds-m-top_medium" onrowaction={handleRowAction}>
+                            </lightning-datatable>
+                        </template> -->
+                        <div class="slds-m-top_medium slds-text-align_right">
+                            <lightning-button label="Submit" variant="brand" onclick={handleReload}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+
+            <!-- Save Button -->
+            <template if:true={showButtons}>
+                <div class="slds-modal__footer">
+                    <div class="slds-button-group slds-m-around_small" role="group">
+                        <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+                    </div>
+                    <div class="slds-button-group slds-m-around_small" role="group">
+                        <lightning-button variant="brand" label="Save" type="submit"
+                            onclick={handleSubmit}></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <!-- Tab 2: Create New Account and Lead -->
+        <template if:true={isCreateNewVisible}>
+            <!-- Buyer Type Selection -->
+            <!-- <template if:true={isIndividual}> -->
+
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-combobox label="Account Type" name="BuyerType" value={buyerSelection}
+                        onchange={handleBuyerChange} placeholder="Select Account Type" options={buyerOptions}
+                        disabled={isReadOnly} required>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-combobox label="Lead Source" name="LeadSource" value={formData.LeadSource}
+                        onchange={handleChange1} placeholder="Select Lead Source" options={leadSourceOptions}
+                        disabled=true required>
+                    </lightning-combobox>
+                </div>
+                <template if:true={isCorporateType}>
+                    <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                        <lightning-input disabled={isReadOnly} label="Company Name" name="companyName"
+                            value={formData.companyName} onchange={handleChange1} required></lightning-input>
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="First Name" name="FirstName"
+                        value={formData.FirstName} onchange={handleChange1} required></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Middle Name" name="MiddleName"
+                        value={formData.MiddleName} onchange={handleChange1}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Last Name" name="LastName" value={formData.LastName}
+                        onchange={handleChange1} required></lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Arabic First Name" name="ArabicFirstName"
+                        value={formData.ArabicFirstName} onchange={handleChange1}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Arabic Middle Name" name="ArabicMiddleName"
+                        value={formData.ArabicMiddleName} onchange={handleChange1}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Arabic Last Name" name="ArabicLastName"
+                        value={formData.ArabicLastName} onchange={handleChange1}></lightning-input>
+                </div>
+
+            </div>
+
+
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <!-- ADD BUYER TYPE -->
+
+                    <lightning-combobox label="Nationality" name="Nationality" value={formData.Nationality}
+                        onchange={handleChange1} placeholder="Select Nationality" options={countryOptions}
+                        disabled={isReadOnly} required>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-combobox label="Country of Residence" name="Country" value={formData.Country}
+                        onchange={handleChange1} placeholder="Select Country" options={countryOptions}
+                        disabled={isReadOnly} required>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-combobox label="City" name="City" value={formData.City} onchange={handleChange1}
+                        placeholder="Select City" options={cityOptions} disabled={isReadOnly}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="Address Line 1" name="Address"
+                        value={formData.Address} onchange={handleChange1} required></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="Address Line 2" name="Address2"
+                        value={formData.Address2} onchange={handleChange1}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="Arabic Address Line 1"
+                        name="ArabicAddress" value={formData.ArabicAddress} onchange={handleChange1}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="Arabic Address Line 2"
+                        name="ArabicAddress2" value={formData.ArabicAddress2} onchange={handleChange1}></lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="Postal Code" name="PostalCode"
+                        value={formData.PostalCode} onchange={handleChange1}></lightning-input>
+                </div>
+            </div>
+
+
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="email" label="Email Address" name="Email"
+                        value={formData.Email} onchange={handleChange1} required></lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-combobox label="Country Code" name="CountryCode" value={formData.CountryCode}
+                        onchange={handleChange1} placeholder="Select Country Code" options={countryCodeOptions}
+                        disabled={isReadOnly} required>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="tel" label="Mobile" name="Mobile"
+                        value={formData.Mobile} onchange={handleChange1} required></lightning-input>
+                </div>
+            </div>
+
+            <div class="slds-p-around_medium slds-grid slds-wrap slds-gutters new-form slds-border_bottom">
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="text" label="National ID/ Emirates ID"
+                        name="EmiratedId" value={formData.EmiratedId} onchange={handleChange1}
+                        required={isEidRequired}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="Date" label="National ID/ Emirates ID Issue Date"
+                        name="EIDIssue" value={formData.EIDIssue} onchange={handleChange1}
+                        required={isEidRequired}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="Date" label="National ID/ Emirates ID Expiry Date"
+                        name="EIDExpiry" value={formData.EIDExpiry} onchange={handleChange1}
+                        required={isEidRequired}></lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} label="Passport No" name="PassportNo"
+                        value={formData.PassportNo} onchange={handleChange1}
+                        required={isPassportRequired}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="Date" label="Passport Issue Date" name="PassportIssue"
+                        value={formData.PassportIssue} onchange={handleChange1}
+                        required={isPassportRequired}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_small">
+                    <lightning-input disabled={isReadOnly} type="Date" label="Passport Expiry Date"
+                        name="PassportExpiry" value={formData.PassportExpiry} onchange={handleChange1}
+                        required={isPassportRequired}></lightning-input>
+                </div>
+            </div>
+
+            <!-- Asset Type Selector -->
+            <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small new-form">
+                <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                    <div class="slds-m-bottom_medium">
+                        <lightning-combobox label="Select Asset Type" disabled={isReadOnly} value={selectedAssetType}
+                            placeholder="Select Asset Type" options={assetOptions} onchange={handleAssetTypeChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conditional Rendering Based on Asset Type -->
+
+            <!-- Land Form -->
+            <div class="slds-section slds-box slds-theme_default slds-m-bottom_small new-form">
+                <lightning-record-edit-form object-api-name="Trade_in__c" onsuccess={handleSuccess}
+                    onsubmit={handleSubmit} onerror={handleError}>
+                    <template if:true={isLand}>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Land
+                                Information</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field  class="custom-input-field" disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Property_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Location__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Parcel_Number__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Lot_Size__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Zoning_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Property_Boundaries__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Topography__c"></lightning-input-field>
+                                <!-- <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Coordinates2__c" required></lightning-input-field> -->
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange} field-name="Coordinates2__Latitude__s" required>
+                                    </lightning-input-field>
+
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange} field-name="Coordinates2__Longitude__s" required>
+                                    </lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Legal and
+                                Ownership Details</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Current_Owner__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Ownership_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Deed_Type__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Encumbrances__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Title_Status_LOVs__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Historical_Ownership__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Survey_Information__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Land Use
+                                and Zoning</h2>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Zoning_Classification__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange} required
+                                    field-name="Allowed_Uses__c"></lightning-input-field>
+
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Zoning_Restrictions__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Future_Zoning_Plans__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">
+                                Infrastructure & Utilities</h2>
+                        </div>
+
+
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Utility_Access__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Septic_Well_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Road_Access__c"></lightning-input-field>
+
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Proximity_to_Public_Services__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Flood_Zone_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Environmental_Restrictions__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>         
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                     <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Current_Market_Value__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                    </template>
+
+                    <!-- Vehicle Form -->
+                    <template if:true={isVehicle}>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Vehicle
+                                Information</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Make__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Model__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Year__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="VIN__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Transmission__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Wear_and_Tear__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_Records__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Exterior_Interior_Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Tire_Brake_Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Current_Market_Value__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Accident_History__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Body_Style__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Mileage__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Engine_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Trim_Level__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Fuel_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Drive_Type__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Vehicle_Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Condition__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">
+                                Documentation & Legal</h2>
+                        </div>
+
+                        <div class="slds-grid slds-p-horizontal_small slds-p-vertical_small slds-gutters">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Registration_Information__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Warranty_Status__c"></lightning-input-field>
+                            </div>
+                             <div class="slds-col slds-p-horizontal_x-small">
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_History__c"></lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Current_Market_Value__c"></lightning-input-field>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Watch Form -->
+                    <template if:true={isWatch}>
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Watch
+                                Information</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Brand__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Model_Name__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Reference_Number__c" required></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Movement_Type__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Serial_Number__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Year_of_Production__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Condition__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Gender__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">
+                                Documentation & Legal</h2>
+                        </div>
+
+                        <div class="slds-grid  slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Box_and_Papers__c"></lightning-input-field>
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Warranty_Information__c"></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Service_History__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                        <div class="trade-in-header-container">
+                            <h2 style="font-size: 0.7rem; font-weight: bold; margin: 0; color: white;"
+                                class="slds-section__title slds-text-title_caps slds-p-horizontal_small">Valuation
+                                Details:</h2>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Retail_Price__c"></lightning-input-field>
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                    field-name="Final_Valuation__c" required></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                    <lightning-input-field disabled={isReadOnly} onchange={handleChange}
+                                field-name="Current_Market_Value__c"></lightning-input-field>
+                            </div>
+                        </div>
+
+                    </template>
+                </lightning-record-edit-form>
+                <template if:true={isRecordCreated}>
+                    <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                        <!-- Section Title -->
+                        <h2 class="slds-text-heading_medium slds-m-bottom_small">Documentation & Legal</h2>
+
+                        <!-- File Upload Section -->
+                        <!-- <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small">
+                                    <lightning-file-upload label="Deed/Title Documents" record-id={tradeInRecordId}
+                                        onuploadfinished={handleUploadFinished} multiple>
+                                    </lightning-file-upload>
+                                </div>
+                            </div> -->
+
+                        <!-- <div class="slds-grid slds-wrap slds-p-horizontal_small slds-p-vertical_small">
+                                <div class="slds-col slds-size_1-of-3 slds-p-horizontal_x-small"> -->
+
+                        <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                            <c-document-uploader label="Deed/Title Documents" record-id={tradeInRecordId}
+                                onuploadfinished={handleUploadFinished}
+                                is-trade-in={allowedDocs}
+                                button-label="Upload Documents">
+                            </c-document-uploader>
+                        </div>
+                        <!-- </div> -->
+
+                        <!-- File List Section -->
+                        <!-- <template if:true={storedFiles}>
+                                <lightning-datatable key-field="docId" data={storedFiles} columns={columns}
+                                    hide-checkbox-column class="slds-m-top_medium" onrowaction={handleRowAction}>
+                                </lightning-datatable>
+                            </template> -->
+                        <div class="slds-m-top_medium slds-text-align_right">
+                            <lightning-button label="Submit" variant="brand" onclick={handleReload}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+
+            <!-- Save Button -->
+            <template if:true={showButtons}>
+                <div class="slds-modal__footer">
+                    <div class="slds-button-group slds-m-around_small" role="group">
+                        <lightning-button variant="neutral" label="Cancel" onclick={handleCancel1}></lightning-button>
+                    </div>
+                    <div class="slds-button-group slds-m-around_small" role="group">
+                        <lightning-button variant="brand" label="Save" type="submit"
+                            onclick={handleSubmitNew}></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <!-- </template> -->
+
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,1698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>API_Callout_Limit</fullName>
+        <categories>leads per minutes (leads/minutes =&gt; if 40 allowed per 1 minute: 40/1)</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>API_Callout_Limit</shortDescription>
+        <value>20/1</value>
+    </labels>
+    <labels>
+        <fullName>ActingCEO</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ActingCEO</shortDescription>
+        <value>mli@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Age_of_existing_lead</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Age of existing lead</shortDescription>
+        <value>3</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Agreement_DocuSign_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_Agreement_DocuSign_Templat</shortDescription>
+        <value>c45e0304-3939-4f7c-83ed-39aa67474ed8</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Corperate_Commision</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency Corporate Commission</shortDescription>
+        <value>6</value>
+    </labels>
+    <labels>
+        <fullName>Agency_HOD_Profile_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency HOD Profile Name</shortDescription>
+        <value>Head of Agency</value>
+    </labels>
+    <labels>
+        <fullName>Agency_HOD_Username</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency HOD Username</shortDescription>
+        <value>zodinpuii.l@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Individual_Commission</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency Individual Commission</shortDescription>
+        <value>4</value>
+    </labels>
+    <labels>
+        <fullName>Agency_NOC_DocuSign_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_NOC_DocuSign_Template</shortDescription>
+        <value>b1eb08a5-ccb8-497e-8d4f-f0eae401eb5e</value>
+    </labels>
+    <labels>
+        <fullName>Agency_PackageDeployId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_PackageDeployId</shortDescription>
+        <value>a1OVo0000015RVJMA2</value>
+    </labels>
+    <labels>
+        <fullName>Agency_PackageId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_PackageId</shortDescription>
+        <value>a1QVo000000iYhBMAU</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Signer</fullName>
+        <categories>Zodinpuii Langel,zodinpuii.l@yopmail.com</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_Signer</shortDescription>
+        <value>Zodinpuii Langel,zodinpuii.l@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Stamper</fullName>
+        <categories>Shabana Khanum,shabana@yopmail.com</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency_Stamper</shortDescription>
+        <value>Shabana Khanum,shabana@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>Agencyanchor</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agencyanchor</shortDescription>
+        <value>Agency_Sign,Samana_Sign,Samana_Stamp</value>
+    </labels>
+    <labels>
+        <fullName>AgentAdminEmail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AgentAdminEmail</shortDescription>
+        <value>BDMadmins@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>AgentApprovalStatusUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AgentApprovalStatusUrl</shortDescription>
+        <value>https://darglobal.lightning.force.com/lightning/r/Agency__c/</value>
+    </labels>
+    <labels>
+        <fullName>Anacity_InvoiceDueDateOffset</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Anacity_InvoiceDueDateOffset</shortDescription>
+        <value>-20, -5, 0, 7, 14</value>
+    </labels>
+    <labels>
+        <fullName>AutoTimeOutURRF_Hours</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AutoTimeOutURRF_Hours</shortDescription>
+        <value>96</value>
+    </labels>
+    <labels>
+        <fullName>Availability_Discount_Percent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Availability Discount Percent</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>BCC_MailId_Notary</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BCC MailId Notary</shortDescription>
+        <value>maher.saleh@samanadevelopers.com;brina.fernandes@samanadevelopers.com;aileen.bautista@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>BCC_MailId_Termination</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BCC MailId Termination</shortDescription>
+        <value>maher.saleh@samanadevelopers.com;brina.fernandes@samanadevelopers.com;aileen.bautista@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>BD_Team_Admin_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BD Team Admin Email</shortDescription>
+        <value>BDMAdmins@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>BatchLabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SLA_Batch_Query</shortDescription>
+        <value>SELECT Id, Subject,OwnerId,Task_Type__c, WhatId,Queue_SLA__c, Tier_1__c, Tier_2__c, Tier_3__c, SLA_Deadline__c, Escalation1_Due_Date__c, Escalation2_Due_Date__c, Escalation3_Due_Date__c,Queue_Escalation_Due_Date__c, RecordTypeId, RecordType.DeveloperName   FROM task  where RecordType.DeveloperName = &apos;Sales_Booking&apos; limit 2</value>
+    </labels>
+    <labels>
+        <fullName>BrokerModuleFromAddress</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BrokerModuleFromAddress</shortDescription>
+        <value>sa_testcrm@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Broker_Portal_Base_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Broker Portal Base URL</shortDescription>
+        <value>https://agents.darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Broker_Private_Key</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Broker Private Key</shortDescription>
+        <value>KsrYTuyh</value>
+    </labels>
+    <labels>
+        <fullName>Building_Codes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Building Codes</shortDescription>
+        <value>LVA,LVB,LVD</value>
+    </labels>
+    <labels>
+        <fullName>By_Pass_Comm_Task</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>By Pass Comm. Task</shortDescription>
+        <value>,</value>
+    </labels>
+    <labels>
+        <fullName>BypassLoadBalancing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BypassLoadBalancing</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Account_Trigger</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass Account Trigger</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Buyer_Trigger</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass_Buyer_Trigger</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Campaign_Trigger</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass_Campaign_Trigger</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Lead_Trigger</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass Lead Trigger</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Phone_Masking</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass Phone Masking</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Profile_for_task</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass Profile for task</shortDescription>
+        <value>System Administrator</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_SyncPayablesWithFusion</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass_SyncPayablesWithFusion</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_WelcomeCall_LoadBalancing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass_WelcomeCall_LoadBalancing</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Bypass_Whatsapp_SMS_Integration</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bypass_Whatsapp_SMS_Integration</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>CCO_User_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CCO User Email</shortDescription>
+        <value>kamran@samana-group.com</value>
+    </labels>
+    <labels>
+        <fullName>CRM_Finance_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CRM Finance Queue</shortDescription>
+        <value>00GVo00000BJEk5MAH</value>
+    </labels>
+    <labels>
+        <fullName>CancellationDue_Hours</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CancellationDue_Hours</shortDescription>
+        <value>48</value>
+    </labels>
+    <labels>
+        <fullName>Chief_Accountant</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Chief Accountant</shortDescription>
+        <value>abu.bakar@samana-group.com</value>
+    </labels>
+    <labels>
+        <fullName>Chief_Executive_Office</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Chief Executive Office</shortDescription>
+        <value>imran@samana-group.com</value>
+    </labels>
+    <labels>
+        <fullName>Chief_Operating_Officer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Chief Operating Officer</shortDescription>
+        <value>deepak.patil@dxfuturetech.com.samanaprod</value>
+    </labels>
+    <labels>
+        <fullName>Closing_Values_For_Case</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Closing Values For Case</shortDescription>
+        <value>Closed,Rejected,Cancelled</value>
+    </labels>
+    <labels>
+        <fullName>Collection_BCC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collection BCC</shortDescription>
+        <value>Collection.op@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Collection_Calling_List_Creation_Day</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collection Calling List Creation Day</shortDescription>
+        <value>3</value>
+    </labels>
+    <labels>
+        <fullName>Collections_From_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collections From Email</shortDescription>
+        <value>Collection@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Collections_From_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collections From Name</shortDescription>
+        <value>Collections</value>
+    </labels>
+    <labels>
+        <fullName>Construction_Update_Email_Display_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Construction Update Email Display Name</shortDescription>
+        <value>Client Relations</value>
+    </labels>
+    <labels>
+        <fullName>CreateEOIReceiptUrl</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CreateEOIReceiptUrl</shortDescription>
+        <value>https://samanadevelopers.lightning.force.com/lightning/r/Receipt__c/</value>
+    </labels>
+    <labels>
+        <fullName>Created_Date_for_Leads</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Created Date for Leads</shortDescription>
+        <value>CreatedDate  &gt;  2024-01-15T00:00:00.000+0000</value>
+    </labels>
+    <labels>
+        <fullName>CreditMemoSyncBatchQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CreditMemoSyncBatchQuery</shortDescription>
+        <value>SELECT Id FROM Credit_Memo__c where OIC_Paas_Id__c = null and Is_Migrated__c = false</value>
+    </labels>
+    <labels>
+        <fullName>Credit_Memo_Types_for_RC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Credit Memo Types for RC</shortDescription>
+        <value>Fund Transfer,Broker deal credit note,Investor/JV Unit Credit Memo,Discount,FGR Units Credit Note</value>
+    </labels>
+    <labels>
+        <fullName>Credit_Memo_Types_for_SOA</fullName>
+        <categories>Fund Transfer,Broker deal credit note,Investor/JV Unit Credit Memo,Discount,FGR Units Credit Note,Furniture Pack Invoice</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Credit Memo Types for SOA</shortDescription>
+        <value>Fund Transfer,Broker deal credit note,Investor/JV Unit Credit Memo,FGR Units Credit Note,Investor deal credit note,Transfer from Other Unit CN</value>
+    </labels>
+    <labels>
+        <fullName>Cutoff_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cutoff Date</shortDescription>
+        <value>2024-01-01</value>
+    </labels>
+    <labels>
+        <fullName>DER_AccMobileValidation</fullName>
+        <categories>Create DER</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_AccMobileValidation</shortDescription>
+        <value>Account Mobile Number is less than 5 digits</value>
+    </labels>
+    <labels>
+        <fullName>DER_Aproval_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_Aproval_Name</shortDescription>
+        <value>DER_Approval_Director</value>
+    </labels>
+    <labels>
+        <fullName>DER_Aproval_Name_without</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_Aproval_Name_without_director</shortDescription>
+        <value>DER_Approval_N</value>
+    </labels>
+    <labels>
+        <fullName>DER_Manager</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER Manager</shortDescription>
+        <value>005D700000F9pqvIAB</value>
+    </labels>
+    <labels>
+        <fullName>DER_Team</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER Team</shortDescription>
+        <value>005Vo00000N2KQPIA3,005Vo00000N8IvLIAV,005Vo00000RQqMnIAL</value>
+    </labels>
+    <labels>
+        <fullName>DOC_EXPIRY_NOTIFY_EMAIL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_EXPIRY_NOTIFY_EMAIL</shortDescription>
+        <value>samanatest1@yopmail.com,jad.malakc2@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>DP_Mininum_NON_PDC_Percent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP Mininum NON PDC Percent</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>DP_Mininum_PDC_Percent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP Mininum PDC Percent</shortDescription>
+        <value>15</value>
+    </labels>
+    <labels>
+        <fullName>DebitMemoSyncBatchQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DebitMemoSyncBatchQuery</shortDescription>
+        <value>SELECT Id FROM Debit_Memo__c where OIC_Paas_Id__c = null and Is_Migrated__c = false and Customer_Unit__c != null</value>
+    </labels>
+    <labels>
+        <fullName>Debit_Memo_Types_for_RC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Debit_Memo_Types_for_RC</shortDescription>
+        <value>Fund Transfer,Customer Refund</value>
+    </labels>
+    <labels>
+        <fullName>Defaulter_Notice_Email_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Defaulter_Notice_Email_Template</shortDescription>
+        <value>DefaulterTemplate</value>
+    </labels>
+    <labels>
+        <fullName>Defaulter_Notice_bcc</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Defaulter Notice bcc</shortDescription>
+        <value>Collection.op@darglobal.co.uk,rgolchha@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Defaulter_Notice_cc</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Defaulter Notice cc</shortDescription>
+        <value>test@test.com,dan@test.com</value>
+    </labels>
+    <labels>
+        <fullName>Deposited_amount_for_EOI</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Min EOI Amount</shortDescription>
+        <value>25000</value>
+    </labels>
+    <labels>
+        <fullName>DirectlyCreateSO</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DirectlyCreateSO</shortDescription>
+        <value>System Administrator,Sales Admin,Sales Coordinator,Sales Executive,Sales Manager,Head of Sales</value>
+    </labels>
+    <labels>
+        <fullName>DocuSign_Envelope_Expiry_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DocuSign Envelope Expiry Days</shortDescription>
+        <value>999</value>
+    </labels>
+    <labels>
+        <fullName>Documnet_API_Url</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Documnet API Url</shortDescription>
+        <value>https://dxutilities-sf.druce.com/docTemplater/convertToPDFS3</value>
+    </labels>
+    <labels>
+        <fullName>Docusign_Signer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Docusign_Signer</shortDescription>
+        <value>Mosib Khan,mosib.khan@dxfuturetech.com</value>
+    </labels>
+    <labels>
+        <fullName>Docusign_URRF</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Docusign_URRF</shortDescription>
+        <value>f9009580-c919-4d09-b751-d2c742f4ba5f</value>
+    </labels>
+    <labels>
+        <fullName>Down_Payment_Task_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Down Payment Task Subject</shortDescription>
+        <value>Token Payment Verification by finance team</value>
+    </labels>
+    <labels>
+        <fullName>EOIPaymentURL</fullName>
+        <categories>English</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EOIPaymentURL</shortDescription>
+        <value>https://samanadevelopers.my.salesforce-sites.com/paymentgateway</value>
+    </labels>
+    <labels>
+        <fullName>Early_Handover_Notice_Email_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Early Handover Notice Email Template</shortDescription>
+        <value>Early_Handover_Notice</value>
+    </labels>
+    <labels>
+        <fullName>Early_Settlement_Discount_Task</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Early Settlement Discount Task</shortDescription>
+        <value>012Vo000000vTlGIAU</value>
+    </labels>
+    <labels>
+        <fullName>EmailDispatcher_Batch_Size</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EmailDispatcher Batch Size</shortDescription>
+        <value>50</value>
+    </labels>
+    <labels>
+        <fullName>EmailDispatcher_Message_Size</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EmailDispatcher_Message_Size</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Exclude_Deal_Status_For_Construct_Updates_To_Cust</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Exclude Deal Status For Construct Updates To Cust</shortDescription>
+        <value>URRF Generated,URRF Sent,URRF Signed,Booking Under Approval,Awaiting more information on POP,AML Verification In Progress,Under Verification,Pending Token Verification,Verified,Pending Downpayment Confirmation,Awaiting Downpayment Extension,Pending SPA Generation,SPA Generated,SPA Signed By Buyer,SPA Signed By Sales Admin,SPA Verified By Document Control,SPA Signed,SPA Pending for Verification,SPA Verified,Pending for SPA Execution,Timed Out,Transferred,Cancelled,Under Sales Admin Review,URF Time Out,Proof Of Payment Rejected,AML Rejected,KYC Rejected,Token Payment Rejected,Auto Rejected,Auto Cancelled,Rejected,Pending SPA For Buyers Signature,Under Cancellation,KYC Verified,SPA Generated - Execution in Progress,Pending AML,Handover Letter - Execution in Progress,Resale Completed</value>
+    </labels>
+    <labels>
+        <fullName>FGRPaymentEmailRecipients</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGRPaymentEmailRecipients</shortDescription>
+        <value>waqar@samana-group.com,shahzad@samana-group.com</value>
+    </labels>
+    <labels>
+        <fullName>FGRSalesAdminHOD</fullName>
+        <categories>provide UserID here</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGRSalesAdminHOD</shortDescription>
+        <value>ni</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Agreement_DocuSIgn_TempID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_Agreement_DocuSIgn_TempID</shortDescription>
+        <value>fb054f36-0099-46e9-9045-b1322cda609a</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Agreement_Queues</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR Agreement Queues</shortDescription>
+        <value>FGR Sales Admin Queue;Sales Admin HOD Queue;FGR Finance Queue</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Agreement_Sent</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR Agreement Sent</shortDescription>
+        <value>FGR Agreement already sent!</value>
+    </labels>
+    <labels>
+        <fullName>FGR_FC_RT</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR FC RT</shortDescription>
+        <value>012Vo000000vL2vIAE</value>
+    </labels>
+    <labels>
+        <fullName>FGR_FC_task_RT</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR FC task RT</shortDescription>
+        <value>012Vo000000vL2wIAE</value>
+    </labels>
+    <labels>
+        <fullName>FGR_NOC_DocuSIgn_TempID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_NOC_DocuSIgn_TempID</shortDescription>
+        <value>391258ef-733c-413e-8bf5-d88d9fc89a58</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR Queue</shortDescription>
+        <value>00GVo00000PMReI</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Samana_Signer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_Samana_Signer</shortDescription>
+        <value>FGR Signer, sol@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Samana_Stamper</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_Samana_Stamper</shortDescription>
+        <value>FGR Stamper, sol@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>FGR_Samana_approver</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_Samana_approver</shortDescription>
+        <value>FGR approver, yani.villanueva@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>FGR_anchor</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FGR_Anchor</shortDescription>
+        <value>client_sign,client_sign2,client_sign3,samana_approvalbutton,samana_sign</value>
+    </labels>
+    <labels>
+        <fullName>File_Delete_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>File Delete Message</shortDescription>
+        <value>You are not allowed to delete files</value>
+    </labels>
+    <labels>
+        <fullName>File_New_Version_Upload_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>File New Version Upload Message</shortDescription>
+        <value>You are not allowed to upload a new version of this file.</value>
+    </labels>
+    <labels>
+        <fullName>Financial_Transaction_Restriction_Msg</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Financial Transaction Restriction Msg</shortDescription>
+        <value>Unit Block for the this Transaction as its Under Termination with DLD</value>
+    </labels>
+    <labels>
+        <fullName>Finnace_Manager</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Finnace Manager</shortDescription>
+        <value>abu.bakar@samana-group.com.uat</value>
+    </labels>
+    <labels>
+        <fullName>From_Address</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>From Address</shortDescription>
+        <value>crm@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>From_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>From Name</shortDescription>
+        <value>Dar Global</value>
+    </labels>
+    <labels>
+        <fullName>GenerateSOABatch_QueryString</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>GenerateSOABatch_QueryString</shortDescription>
+        <value>Select Id, Name,Account__r.Name, Handover_Status__c  from Customer_Unit__c WHERE Project__r.Project_Code__c = &apos;UOT&apos; and  Unit_Active__c = &apos;Yes&apos; AND Inventory__r.Floor__r.Name IN (&apos;FLOOR 31&apos;,&apos;FLOOR 32&apos;,&apos;FLOOR 33&apos;,&apos;FLOOR 34&apos;,&apos;FLOOR 22&apos;,&apos;FLOOR 30&apos;)  ORDER BY Inventory__r.Floor__r.Name</value>
+    </labels>
+    <labels>
+        <fullName>Generated_FGR</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generated FGR</shortDescription>
+        <value>Generated FGR Agreement</value>
+    </labels>
+    <labels>
+        <fullName>Group_Director</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Group Director</shortDescription>
+        <value>kamran@samana-group.com.uat</value>
+    </labels>
+    <labels>
+        <fullName>HOD_Agency</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HOD Agency</shortDescription>
+        <value>ahamed.iffham@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>HOD_Audit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HOD Audit</shortDescription>
+        <value>deepak.patil@dxfuturetech.com.samanaprod</value>
+    </labels>
+    <labels>
+        <fullName>HOD_Operations</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HOD Operations</shortDescription>
+        <value>amit.bansal@samana-group.com.uat</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Letter_DocuSign_Temp_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover Letter DocuSign Temp Id</shortDescription>
+        <value>23fb99e3-5b77-4d3f-8b39-b9a812168594</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Notice_Email_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover Notice Email Template</shortDescription>
+        <value>Handover_Notice</value>
+    </labels>
+    <labels>
+        <fullName>Head_of_Business_Transformation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Head of Business Transformation</shortDescription>
+        <value>deepak.patil@dxfuturetech.com.samanaprod</value>
+    </labels>
+    <labels>
+        <fullName>Head_of_CRM_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Head of CRM Email</shortDescription>
+        <value>koteswar.rao@dxfuturetech.com</value>
+    </labels>
+    <labels>
+        <fullName>Head_of_Finance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Head of Finance</shortDescription>
+        <value>nainesh@samana-group.com.uat</value>
+    </labels>
+    <labels>
+        <fullName>High_Risk_Customer_Warning</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>High Risk Customer Warning</shortDescription>
+        <value>This is a High Risk Customer. International bank cheque and cash deposits are restricted for this customer.</value>
+    </labels>
+    <labels>
+        <fullName>Invalid_Booking_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid Booking ID</shortDescription>
+        <value>Invalid Booking ID</value>
+    </labels>
+    <labels>
+        <fullName>Inventory_Allocation_default_hours</fullName>
+        <categories>Inventory Allocation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inventory Allocation default hours</shortDescription>
+        <value>48</value>
+    </labels>
+    <labels>
+        <fullName>InvoiceAPI_Error_Description</fullName>
+        <categories>InvoiceAPI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>InvoiceAPI_Error_Description</shortDescription>
+        <value>You must provide a different number. There&apos;s already an invoice with that number</value>
+    </labels>
+    <labels>
+        <fullName>InvoiceCreationFixedDate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>InvoiceCreationFixedDate</shortDescription>
+        <value>2025-01-21</value>
+    </labels>
+    <labels>
+        <fullName>InvoiceCreation_Broker</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>InvoiceCreation_Broker</shortDescription>
+        <value>UAE- Broker</value>
+    </labels>
+    <labels>
+        <fullName>InvoiceCreation_Staff</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>InvoiceCreation_Staff</shortDescription>
+        <value>UAE- Staff</value>
+    </labels>
+    <labels>
+        <fullName>InvoicePaymentURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>InvoicePaymentURL</shortDescription>
+        <value>https://samanadevelopers--partial.sandbox.my.salesforce-sites.com/invoicepayment</value>
+    </labels>
+    <labels>
+        <fullName>Invoices_Status_List</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invoices_Status_List</shortDescription>
+        <value>&apos;Booking Under Approval&apos;,&apos;Rejected&apos;,&apos;Timed Out&apos;,&apos;Cancelled&apos;,&apos;Transferred&apos;,&apos;KYC Rejected&apos;,&apos;Refund Cancellation&apos;,&apos;Auto Rejected&apos;,&apos;Token Payment Rejected&apos;</value>
+    </labels>
+    <labels>
+        <fullName>LeadAge</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LeadAge</shortDescription>
+        <value>60</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Assignment_Batch_Query</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Assignment Batch Query</shortDescription>
+        <value>SELECT ID, Name,Interested_Project__r.country__c,Interested_Project__c,Nationality__c,Country__c,Country_of_Residence__c,Preferred_Language__c, Mobile_Country_Code__c FROM Lead Where ownerId = &apos;00G3L000003SkimUAC&apos; AND Assigned_Date__c = null</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Count_Start_Day</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead_Count_Start_Day</shortDescription>
+        <value>9</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Operations_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Operations Email</shortDescription>
+        <value>leads@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Status_To_Create_Tasks</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Status To Create Tasks</shortDescription>
+        <value>New,Under Discussion,Unreachable</value>
+    </labels>
+    <labels>
+        <fullName>Manager_Roles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manager Roles</shortDescription>
+        <value>DigitalTeam Manager</value>
+    </labels>
+    <labels>
+        <fullName>Min_EOI_Amount</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Min EOI Amount</shortDescription>
+        <value>25000</value>
+    </labels>
+    <labels>
+        <fullName>MoEngage_Sync_Enable_Lead</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MoEngage Sync Enable - Lead</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>Mode_Of_Payment_List_BU</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mode Of Payment List BU</shortDescription>
+        <value>Naqood,Wire Transfer,Cash,E-Portal,Direct Deposit,Bank Transfer,Credit Card,Check,Cheque</value>
+    </labels>
+    <labels>
+        <fullName>NewRecipt_High_Risk_Customer_CreditCard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NewRecipt_High_Risk_Customer_CreditCard</shortDescription>
+        <value>International bank is restricted for this customer</value>
+    </labels>
+    <labels>
+        <fullName>NewRecipt_High_Risk_Customer_DirectDeposit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NewRecipt_High_Risk_Customer_DirectDeposit</shortDescription>
+        <value>International bank cheque and cash deposits are restricted for this customer</value>
+    </labels>
+    <labels>
+        <fullName>NewRecipt_High_Risk_Customer_Warning</fullName>
+        <categories>NewRecipt</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NewRecipt_High_Risk_Customer_Warning</shortDescription>
+        <value>This customer is tagged as a high-risk customer</value>
+    </labels>
+    <labels>
+        <fullName>No_FGR_Agreement</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No FGR Agreement</shortDescription>
+        <value>No FGR Agreement PDF found to send!</value>
+    </labels>
+    <labels>
+        <fullName>No_FGR_Record</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No FGR Record</shortDescription>
+        <value>No FGR record found for this Booking!</value>
+    </labels>
+    <labels>
+        <fullName>Not_to_trigger_auto_assignment_rule_roles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not to trigger auto assignment rule roles</shortDescription>
+        <value>Property Consultant,Sales Manager</value>
+    </labels>
+    <labels>
+        <fullName>Oracle_Base_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Oracle Base URL</shortDescription>
+        <value>https://daarconn-sandbox.darglobal.co.uk/v01/Oracle</value>
+    </labels>
+    <labels>
+        <fullName>Oracle_Token_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Oracle Token URL</shortDescription>
+        <value>https://daarconn-sandbox.darglobal.co.uk/api/Sf_Oracle</value>
+    </labels>
+    <labels>
+        <fullName>Org</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Org</shortDescription>
+        <value>Sandbox</value>
+    </labels>
+    <labels>
+        <fullName>OrgWideEmailName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgWideEmailName</shortDescription>
+        <value>samana_noreply@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>Organization_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Organization URL</shortDescription>
+        <value>https://momentum-java-2319--swankdev.sandbox.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>PDC_InventoryCheckStatus</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PDC_InventoryCheckStatus</shortDescription>
+        <value>Collected,Deposited,Warehoused,Un-Warehoused,Submitted to Finance,Submitted to Cashier</value>
+    </labels>
+    <labels>
+        <fullName>PDC_QR_Code_Batch_Prefix</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PDC_QR_Code_Batch_Prefix</shortDescription>
+        <value>BCHK</value>
+    </labels>
+    <labels>
+        <fullName>PDC_Reminder_Emails</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PDC Reminder Emails</shortDescription>
+        <value>rohit.nimase1990@gmail.com</value>
+    </labels>
+    <labels>
+        <fullName>Paid_Percentage_Check_Assignment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Paid Percentage Check Assignment</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>Payfort_accessCode</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payfort accessCode</shortDescription>
+        <value>3bK61VyP5osH38aPNpdu</value>
+    </labels>
+    <labels>
+        <fullName>Payfort_command</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payfort command</shortDescription>
+        <value>AUTHORIZATION</value>
+    </labels>
+    <labels>
+        <fullName>Payfort_merchantIdentifier</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payfort merchantIdentifier</shortDescription>
+        <value>cbd4fa3d</value>
+    </labels>
+    <labels>
+        <fullName>PaymentTermDueDate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PaymentTermDueDate</shortDescription>
+        <value>NA</value>
+    </labels>
+    <labels>
+        <fullName>Payment_Reminder_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payment_Reminder_Label</shortDescription>
+        <value>mosib.youpmail.com</value>
+    </labels>
+    <labels>
+        <fullName>Payment_Reminder_SB_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payment_Reminder_SB_Label</shortDescription>
+        <value>jad.malak@samana-group.com,jayprakash.bharti@dxfuturetech.com</value>
+    </labels>
+    <labels>
+        <fullName>Profile_Inv_allocations</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Profile Inv allocations</shortDescription>
+        <value>CRM Agent,Property Consultant,Sales Manager,Sales Operation Manager,Sales Operations</value>
+    </labels>
+    <labels>
+        <fullName>Profile_for_Restricted_By_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Profile for Restricted By User</shortDescription>
+        <value>Account Manager,CEO,CCO,CFO,Agency Operation Team,Agency Relation Manager,Audit CAO,CRM Agent,CRM Executive,CRM HOD,CRM Manager,Director,Finance,Finance Director,Head of Sales,Head of Project,Head of Agency,Marketing Head,Marketing Manager,Marketing Operations Admin,Marketing Team,Property Consultant,Sales Admin,Sales Admin HOD,Sales Executive,Sales Manager,Sales Operations,Sales Operations Manager,Sales VP</value>
+    </labels>
+    <labels>
+        <fullName>ProformaInvoice</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ProformaInvoice</shortDescription>
+        <value>and Payment_Date__c =2024-08-25 and Id = &apos;a0JJ7000000kMhNMAU&apos;</value>
+    </labels>
+    <labels>
+        <fullName>Purchaser_Anchor</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Purchaser Anchor</shortDescription>
+        <value>PB,JB1,JB2,JB3,JB4</value>
+    </labels>
+    <labels>
+        <fullName>RR_Lead_Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RR Lead Source</shortDescription>
+        <value>Facebook Ads,Whatsapp ChatBot</value>
+    </labels>
+    <labels>
+        <fullName>RecalculateARBatchSize</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RecalculateARBatchSize</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>ReceiptMail_Query</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReceiptMail_Query</shortDescription>
+        <value>SELECT id,Subject, Receipt__r.Approved_By_Finance__c, Receipt__r.Mode_of_Payment__c, Receipt__r.Bank_Transaction__c, Receipt__c, createddate, Receipt__r.Sales_Booking__r.Deal_Status__c FROM case where RecordType.DeveloperName = &apos;POP&apos; AND Receipt__r.Oracle_Receipt_Status__c = &apos;Cleared&apos; AND STATUS NOT IN (&apos;Pending for Finance Approval&apos;,&apos;Rejected&apos;,&apos;Pending with Legal Team&apos;) AND ((Receipt__r.Bank_Transaction__c = null AND Receipt__r.Approved_By_Finance__c = true) OR Receipt__r.Bank_Transaction__c != null) AND CreatedDate &gt;= 2025-07-22T00:00:00Z</value>
+    </labels>
+    <labels>
+        <fullName>ReceiptSyncBatchQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReceiptSyncBatchQuery</shortDescription>
+        <value>SELECT Id FROM Receipt__c where OIC_Paas_Id__c = null and Is_Migrated__c = false and EOI__c = null and Oracle_Receipt_Status__c = &apos;CLEARED&apos; and Customer_Unit__c != null and Customer_Unit__r.Account__c != null</value>
+    </labels>
+    <labels>
+        <fullName>Receipt_Approval_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Receipt Approval User</shortDescription>
+        <value>005D700000F979sIAB</value>
+    </labels>
+    <labels>
+        <fullName>Redirect_Invoice_Url</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Redirect Invoice Url</shortDescription>
+        <value>https://samanadevelopers.my.salesforce-sites.com/invoice?recordId=</value>
+    </labels>
+    <labels>
+        <fullName>Redirect_PDC_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Redirect PDC URL</shortDescription>
+        <value>https://samanadevelopers.my.salesforce-sites.com/Pdc?batchNumber=</value>
+    </labels>
+    <labels>
+        <fullName>Redirect_Receipt_Url</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Redirect Receipt Url</shortDescription>
+        <value>https://samanadevelopers.my.salesforce-sites.com/receipt?recordId=</value>
+    </labels>
+    <labels>
+        <fullName>RemainderExpiryBatchID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RemainderExpiryBatchID</shortDescription>
+        <value>NA</value>
+    </labels>
+    <labels>
+        <fullName>ReservationUserName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReservationUserName</shortDescription>
+        <value>gayathri bejawada</value>
+    </labels>
+    <labels>
+        <fullName>SALES_BOOKING_ALLOWED_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_BOOKING_ALLOWED_PROFILES</shortDescription>
+        <value>Property Consultant,Sales Manager,Sales VP,Chief Sales Officer,Sales Operations,Sales Operation Manager,System Administrator,Sales Admin HOD,Head of Agency</value>
+    </labels>
+    <labels>
+        <fullName>SALES_BOOKING_ELIGIBLE_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_BOOKING_ELIGIBLE_PROFILES</shortDescription>
+        <value>Property Consultant,Sales Manager,Sales VP,Chief Sales Officer</value>
+    </labels>
+    <labels>
+        <fullName>SALES_CSO_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_CSO_PROFILES</shortDescription>
+        <value>Chief Sales Officer,COO</value>
+    </labels>
+    <labels>
+        <fullName>SALES_EXECUTIVE_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_EXECUTIVE_PROFILES</shortDescription>
+        <value>Property Consultant,Sales Operations</value>
+    </labels>
+    <labels>
+        <fullName>SALES_MANAGER_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_MANAGER_PROFILES</shortDescription>
+        <value>Sales Manager,Head of Agency,Sales Operation Manager</value>
+    </labels>
+    <labels>
+        <fullName>SALES_VP_PROFILES</fullName>
+        <categories>SALES_BOOKING</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SALES_VP_PROFILES</shortDescription>
+        <value>Sales VP,Head of Agency,Sales Admin HOD</value>
+    </labels>
+    <labels>
+        <fullName>SA_CRM</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SA CRM</shortDescription>
+        <value>noreply-agents@samanadevelopments.com</value>
+    </labels>
+    <labels>
+        <fullName>SB_Restrict_Manager_Fields_Based_on_Profiles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SB Restrict Manager Fields Based on Profiles</shortDescription>
+        <value>COO,CEO</value>
+    </labels>
+    <labels>
+        <fullName>SOL_Stam_Placeholder</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SOL Stam Placeholder</shortDescription>
+        <value>FA,FS,FADS_SOL</value>
+    </labels>
+    <labels>
+        <fullName>SPAExecutedCountries</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPAExecutedCountries</shortDescription>
+        <value>Oman</value>
+    </labels>
+    <labels>
+        <fullName>SPAGeneratedCountries</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPAGeneratedCountries</shortDescription>
+        <value>United Arab Emirates,Qatar</value>
+    </labels>
+    <labels>
+        <fullName>SPA_Corp_Buyer_Stamp</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPA_Corp_Buyer_Stamp</shortDescription>
+        <value>CORP_STMP,PB</value>
+    </labels>
+    <labels>
+        <fullName>SPA_DocuSign_Temp_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPA_DocuSign_Temp_Id</shortDescription>
+        <value>d9626e9b-3d85-4a90-ae3a-93964015a6c6</value>
+    </labels>
+    <labels>
+        <fullName>SPA_Document_Control</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPA_Document_Control</shortDescription>
+        <value>Document Control,mary.montalbo@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>SPA_SOL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPA_SOL</shortDescription>
+        <value>Final Signatory Authority,sol@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>SPA_Sales_Admin</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPA_Sales_Admin</shortDescription>
+        <value>Sales Admin,neeta@yopmail.com</value>
+    </labels>
+    <labels>
+        <fullName>SalesOfferCleanupWindowDays</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesOfferCleanupWindowDays</shortDescription>
+        <value>90</value>
+    </labels>
+    <labels>
+        <fullName>Sales_Admin_Sign</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sales_Admin_Sign</shortDescription>
+        <value>Sales_Admin</value>
+    </labels>
+    <labels>
+        <fullName>Sales_Booking_TeleSales_Lead_Sources</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sales Booking TeleSales Lead Sources</shortDescription>
+        <value>Digital,Trade Show,Facebook Ads,Google AdWords,Facebook,Email,Email Campaign,Live web chat bot,Website,Social Media (Organic),Instagram Ads,Whats app,Hotline,Bayut,Google,Google Organic,Google Ads,Instagram,WhatsApp,Chat Bot Whatsapp,Live Chat,Kenyt,Kent,Expo &amp; Exhibitions,Website</value>
+    </labels>
+    <labels>
+        <fullName>Salesforce_Url</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Salesforce Url</shortDescription>
+        <value>https://samanadevelopers.my.salesforce.com/</value>
+    </labels>
+    <labels>
+        <fullName>SamanaSignatureEmail</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Email Address of Samana used in Signature</shortDescription>
+        <value>clientrelations@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>Seller_Anchor</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Seller Anchor</shortDescription>
+        <value>SALES_ADMIN</value>
+    </labels>
+    <labels>
+        <fullName>SendGridKey</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SendGridKey</shortDescription>
+        <value>NOT_CONFIGURED</value>
+    </labels>
+    <labels>
+        <fullName>SendGridURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SendGridURL</shortDescription>
+        <value>https://api.sendgrid.com/v3/mail/send</value>
+    </labels>
+    <labels>
+        <fullName>Send_Target_Mails</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Send Target Mails</shortDescription>
+        <value>N</value>
+    </labels>
+    <labels>
+        <fullName>Specify_Date_to_Avoid_Task_Creation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Specify Date to Avoid Task Creation</shortDescription>
+        <value>2024-01-16 00:00:00</value>
+    </labels>
+    <labels>
+        <fullName>Support_Query</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Support_Query</shortDescription>
+        <value>sa_testcrm@darglobal.co.uk</value>
+    </labels>
+    <labels>
+        <fullName>SyncFileNameToOracleBatch_Query</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SyncFileNameToOracleBatch_Query</shortDescription>
+        <value>Select Id, File_URL__c, Sales_Offer__c, Sales_Offer__r.Created_by_Batch__c
+                                         from Document__c where Sales_Offer__c != null AND Sales_Offer__r.Created_by_Batch__c = true AND
+                                         Sales_Offer__r.Synced_to_Sharepoint__c = true AND Sales_Offer__r.Synced_to_Oracle__c = false AND
+                                        Sales_Offer__r.createdDate = TODAY</value>
+    </labels>
+    <labels>
+        <fullName>System_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>System User</shortDescription>
+        <value>deepak.patil@dxfuturetech.com.automateduser.samana.uat</value>
+    </labels>
+    <labels>
+        <fullName>Test_Email_Trigger</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Test Email Trigger</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>TestingMailAddress</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TestingMailAddress</shortDescription>
+        <value>,</value>
+    </labels>
+    <labels>
+        <fullName>TradeIn_Documents</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TradeIn Documents</shortDescription>
+        <value>Survey Reports,Environmental Reports,Permits and Approvals,Tax Records</value>
+    </labels>
+    <labels>
+        <fullName>Tradein_Profiles</fullName>
+        <categories>Contains Profiles that has access to the Trade-in</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tradein Profiles</shortDescription>
+        <value>CEO,System Administrator</value>
+    </labels>
+    <labels>
+        <fullName>TransactionSyncBatchQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TransactionSyncBatchQuery</shortDescription>
+        <value>SELECT Id,Receipt__c,Credit_Memo__c,Amount_Number__c,Invoice_Item__c,Debit_Memo__c FROM Transaction__c  where Is_Migrated__c = false and OIC_Paas_Id__c = null and ((Receipt__r.Is_Migrated__c = false and Receipt__c!=null) OR (Credit_Memo__c != null and Credit_Memo__r.Is_Migrated__c = false))</value>
+    </labels>
+    <labels>
+        <fullName>URRF_Rejection_Time</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>URRF Rejection Time</shortDescription>
+        <value>12</value>
+    </labels>
+    <labels>
+        <fullName>USD_Rate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>USD Rate</shortDescription>
+        <value>3.65</value>
+    </labels>
+    <labels>
+        <fullName>UURF_Doc_TempId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UURF Doc TempId</shortDescription>
+        <value>f9009580-c919-4d09-b751-d2c742f4ba5f</value>
+    </labels>
+    <labels>
+        <fullName>UnapplyInvoicesForResale</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UnapplyInvoicesForResale</shortDescription>
+        <value>Installment,
+Oqood Fee,
+Admin Fee</value>
+    </labels>
+    <labels>
+        <fullName>UnidentifiedFieldConfirmationMessage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UnidentifiedFieldConfirmationMessage</shortDescription>
+        <value>Receipt under Due Diligence</value>
+    </labels>
+    <labels>
+        <fullName>Unidentified_Date_Check</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unidentified Date Check</shortDescription>
+        <value>120</value>
+    </labels>
+    <labels>
+        <fullName>User_Roles_for_Lead_Creations</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Roles for Lead Creations</shortDescription>
+        <value>Lead Operations Manager,Lead Operation Executive</value>
+    </labels>
+    <labels>
+        <fullName>Vat_Rate</fullName>
+        <categories>Sales Booking</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vat Rate</shortDescription>
+        <value>5</value>
+    </labels>
+    <labels>
+        <fullName>WhtasAppAccessToken</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>WhtasAppAccessToken</shortDescription>
+        <value>SM6wDsZpuPU0Kf9vkZNjog==</value>
+    </labels>
+    <labels>
+        <fullName>bypass_active_case_validation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>bypass active case validation</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>document_control_sign</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>document_control_sign</shortDescription>
+        <value>DOC_CONTROL</value>
+    </labels>
+    <labels>
+        <fullName>samanadeveloperwebsitelink</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>samanadeveloperwebsitelink</shortDescription>
+        <value>https://www.samanadevelopers.com/</value>
+    </labels>
+    <labels>
+        <fullName>PDC_Reservation_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PDC Reservation Date</shortDescription>
+        <value>2026-08-30</value>
+    </labels>
+    <labels>
+        <fullName>PDC_Reservation_Discount</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PDC Reservation Discount</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>AdminFeeSamana</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AdminFeeSamana</shortDescription>
+        <value>4200.0</value>
+    </labels>
+    <labels>
+        <fullName>Agency_Renewal_Portal_Link</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agency Renewal Portal Link</shortDescription>
+        <value>https://agents-delta-azure.vercel.app/</value>
+    </labels>
+    <labels>
+        <fullName>Broker_Status_values</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Broker Status values</shortDescription>
+        <value>Terminated,Blacklisted,DORMANT,DORMANT - LONG OVERDUE - FOR RENEWAL,DORMANT - LONG OVERDUE,REJECTED</value>
+    </labels>
+    <labels>
+        <fullName>COLLECTIONS_EMAIL_QUEUE</fullName>
+        <categories>Collections_Email_Queue</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>COLLECTIONS_EMAIL_QUEUE</shortDescription>
+        <value>Collections_Email_Queue</value>
+    </labels>
+    <labels>
+        <fullName>CRM_EMAIL_QUEUE</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CRM_EMAIL_QUEUE</shortDescription>
+        <value>CRM_Email_Queue</value>
+    </labels>
+    <labels>
+        <fullName>DER_Approved_LastNDays</fullName>
+        <categories>DealExceptionApprovedTimeoutBatch</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_Approved_LastNDays</shortDescription>
+        <value>7</value>
+    </labels>
+    <labels>
+        <fullName>DER_Day_Timeout_Text</fullName>
+        <categories>DER_Day_Timeout_Text</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_Day_Timeout_Text</shortDescription>
+        <value>7</value>
+    </labels>
+    <labels>
+        <fullName>DER_Hour_Timeout_Text</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER_Hour_Timeout_Text</shortDescription>
+        <value>72</value>
+    </labels>
+    <labels>
+        <fullName>DER_Pending_Time_Out</fullName>
+        <categories>DealExceptionPendingTimeoutBatch</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DER Pending Time Out</shortDescription>
+        <value>24</value>
+    </labels>
+    <labels>
+        <fullName>DP_for_Commission_Min</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP% for Commission(Min)</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>DP_for_Commission_Min_PDC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DP% for Commission(Min) PDC</shortDescription>
+        <value>15</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Appointment_Email_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Appointment_Email_Template</shortDescription>
+        <value>Handover Appointment Confirmation</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Appointment_OWE_Address</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Appointment_OWE_Address</shortDescription>
+        <value>handover@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Letter_DocuSign_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Letter_DocuSign_Template</shortDescription>
+        <value>7fe46336-71e8-4b05-8514-5d967729eef8</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Letter_Signer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Letter_Signer</shortDescription>
+        <value>osama from handover team</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Letter_Signer_EmailAddress</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Letter_Signer_EmailAddress_disabled</shortDescription>
+        <value>nothing</value>
+    </labels>
+    <labels>
+        <fullName>Handover_Undertaking_DocuSign_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Handover_Undertaking_DocuSign_Template</shortDescription>
+        <value>d8f7587d-33a8-4c5c-95b2-126933afee26</value>
+    </labels>
+    <labels>
+        <fullName>Karachi_Team_Alias</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Karachi Team Alias Identifier</shortDescription>
+        <value>pinnacle</value>
+    </labels>
+    <labels>
+        <fullName>LifeAtSaman_DeltaTestBooking</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LifeAtSaman_DeltaTestBooking</shortDescription>
+        <value>(&apos;a12Vo000000gk4rIAA&apos;,&apos;a12Vo000000gk4sIAA&apos;,&apos;a12Vo000000gk4tIAA&apos;,&apos;a12Vo000000gk4uIAA&apos;,&apos;a12Vo000000gk4vIAA&apos;,&apos;a12Vo000000gk4wIAA&apos;,&apos;a12Vo000000gk4yIAA&apos;,&apos;a12Vo000000gk4zIAA&apos;,&apos;a12Vo000000gk50IAA&apos;,&apos;a12Vo000000gk51IAA&apos;,&apos;a12Vo000000gk52IAA&apos;,&apos;a12Vo000000gk53IAA&apos;,&apos;a12Vo000000gk54IAA&apos;,&apos;a12Vo000000gk55IAA&apos;,&apos;a12Vo000000gk56IAA&apos;,&apos;a12Vo000000gk57IAA&apos;,&apos;a12Vo000000gk58IAA&apos;,&apos;a12Vo000000gk59IAA&apos;,&apos;a12Vo000000gk5AIAQ&apos;,&apos;a12Vo000000gk6TIAQ&apos;,&apos;a12Vo000000gk6UIAQ&apos;,&apos;a12Vo000000gk6VIAQ&apos;,&apos;a12Vo000000gk6WIAQ&apos;,&apos;a12Vo000000gk6XIAQ&apos;,&apos;a12Vo000000gk6YIAQ&apos;,&apos;a12Vo000000gk6ZIAQ&apos;,&apos;a12Vo000000gk6aIAA&apos;,&apos;a12Vo000000gk6bIAA&apos;,&apos;a12Vo000000gk6cIAA&apos;,&apos;a12Vo000000gk6dIAA&apos;,&apos;a12Vo000000gk6eIAA&apos;,&apos;a12Vo000000gk6fIAA&apos;,&apos;a12Vo000000gk6gIAA&apos;,&apos;a12Vo000000gk6hIAA&apos;,&apos;a12Vo000000gk6jIAA&apos;,&apos;a12Vo000000gk6kIAA&apos;,&apos;a12Vo000000gk6lIAA&apos;,&apos;a12Vo000000gk6mIAA&apos;,&apos;a12Vo000000gk85IAA&apos;,&apos;a12Vo000000gk86IAA&apos;,&apos;a12Vo000000gk87IAA&apos;,&apos;a12Vo000000gk88IAA&apos;,&apos;a12Vo000000gk89IAA&apos;,&apos;a12Vo000000gk8AIAQ&apos;,&apos;a12Vo000000gk8BIAQ&apos;,&apos;a12Vo000000gk8CIAQ&apos;,&apos;a12Vo000000gk8DIAQ&apos;)</value>
+    </labels>
+    <labels>
+        <fullName>LifeAtSaman_DeltaUserSync</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LifeAtSaman - DeltaUserSync</shortDescription>
+        <value>-100</value>
+    </labels>
+    <labels>
+        <fullName>LifeAtSaman_Test_Flag</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LifeAtSaman - Test Flag</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>LifeAtSaman_Test_email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LifeAtSaman - Test_email</shortDescription>
+        <value>basant.aly@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>Oqood_Ready_Date_Filter_Days</fullName>
+        <categories>Specifies which Sales Booking records to process in the Oqood Ready Unit Eligibility batch. Valid values: TODAY, YESTERDAY, THIS_WEEK, LAST_WEEK, THIS_MONTH, LAST_7_DAYS, LAST_30_DAYS etc</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Oqood Ready Date Filter Days</shortDescription>
+        <value>LAST_N_DAYS:3</value>
+    </labels>
+    <labels>
+        <fullName>Samana_Termination_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Samana Termination Email</shortDescription>
+        <value>termination@samanadevelopers.com</value>
+    </labels>
+    <labels>
+        <fullName>promotionalderDesclimer</fullName>
+        <categories>Create DER</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>promotionalderDesclimer</shortDescription>
+        <value>Raising or approving a DER on a Promotional unit does not guarantee unit availability. The unit will remain available in Common Availability and may be booked by another customer. The DER will only be valid if the unit is still available at the time of booking.</value>
+    </labels>
+</CustomLabels>

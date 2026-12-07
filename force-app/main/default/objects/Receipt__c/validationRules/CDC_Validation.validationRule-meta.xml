@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDC_Validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF(TEXT(Cheque_Type__c) = &apos;CDC&apos; &amp;&amp;  Cheque_Date__c &gt;Today() &amp;&amp; NOT(Is_Migrated__c) , true, false)</errorConditionFormula>
+    <errorDisplayField>Cheque_Date__c</errorDisplayField>
+    <errorMessage>Cheque date can&apos;t be in future !!</errorMessage>
+</ValidationRule>

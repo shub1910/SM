@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Claimed_Amount__c</columns>
+    <columns>DDS_Status__c</columns>
+    <columns>Due_Date__c</columns>
+    <columns>Bank_Transaction__c</columns>
+    <columns>Customer_Name__c</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>DDA_Reference_No__c</columns>
+    <columns>DDS_Mandate__c</columns>
+    <columns>Payment_Line_Item__c</columns>
+    <columns>SBDDSPaymentRef__c</columns>
+    <columns>Payment_Reference_No__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

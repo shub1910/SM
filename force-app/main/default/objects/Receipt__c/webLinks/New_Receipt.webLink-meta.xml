@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Receipt</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Receipt</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/one/one.app?salesBookingId={!CASESAFEID(Sales_Booking__c.Id)}#eyJjb21wb25lbnREZWYiOiJjOm5ld1JlY2VpcHRQYWdlIiwiYXR0cmlidXRlcyI6e319</url>
+</WebLink>

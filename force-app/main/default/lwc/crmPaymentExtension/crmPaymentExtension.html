@@ -1,0 +1,85 @@
+<template>
+    <div class="slds-p-horizontal_medium">
+        <div class="">
+            <lightning-spinner if:true={isLoading} alternative-text="loading..." size="medium"></lightning-spinner>
+        </div>
+        <!-- Payment Extension {recordId} {testvar} -->
+        <div class="sldsCardpaddingSB slds-grid slds-wrap slds-m-top_x-small">
+            <div class="slds-size_4-of-12">
+                <template lwc:if={showCustomerSelection}>
+                    <lightning-combobox data-type="unit" name="Unit" label="Select Customer Unit" value={unitId}
+                                        placeholder="Select Unit" options={customerunitOptions} onchange={customerunitChanged}>
+                    </lightning-combobox>
+                </template>
+            </div>
+            <div class="slds-col slds-size_8-of-12 slds-p-left_large slds-p-top_large" >
+                <lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA} onchange={handleCustomerPOAChange} ></lightning-input>
+            </div>
+        </div>
+        <div class="sldsCardpaddingSB slds-grid slds-wrap slds-m-top_x-small">
+            <template lwc:if={alldataLoaded}>
+                <div class="slds-size_12-of-12">
+                    <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                        <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+                            <div style="border: 1px solid #ececec;">
+                                <div class="headerApproval">
+                                    <lightning-icon icon-name="standard:payment_gateway" size="medium"
+                                    class="custom-icon"></lightning-icon>
+                                    <h1 class="header-textSB">Original Payment Plan</h1>
+                                </div>
+                                
+                                <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                    <div class="slds-size_12-of-12 slds-p-around_small">
+                                        <c-aggregated-line-items-modification-component scheduled-aggregated-line-items={originalAggregatedPPs} is-editable={isEditableFirstTable} booking-id={customerUnitsBookingId} onaggregatedppchange={updatedAggregatedPlansHandler}></c-aggregated-line-items-modification-component>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium" >
+                            <div style="border: 1px solid #ececec; ">
+                                <div class="headerApproval">
+                                    <div class="slds-size_11-of-12">
+                                        <lightning-icon icon-name="standard:contract_payment" size="medium"
+                                        class="custom-icon"></lightning-icon>
+                                        <span class="header-textSB">Revised Payment Plan</span>
+                                    </div>
+                                    <div class="slds-no-flex slds-size_1-of-12">
+                                        <lightning-button-icon icon-name="utility:refresh"  variant="brand" alternative-text="refresh" title="refresh" onclick={handleRefreshRevisedTable}></lightning-button-icon>
+                                    </div>
+                                </div>
+                                <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                    <div class="slds-size_12-of-12 slds-p-around_small">
+                                        <template lwc:if={showRefreshRevisedTable}>
+                                            <c-aggregated-line-items-modification-component bypass-validation="true" scheduled-aggregated-line-items={revisedAggregatedPPs} is-editable={isEditableSecondTable} edit-mode="2" is-undeletable={isNotDeletableSecondTable} is-only-single-row-editable={isOnlySingleRowEditable} booking-id={customerUnitsBookingId} selected-payment-plan-and-its-revised-installments={selectedPaymentPlanAndItsRevisedInstallments} is-draft-visibility={isDraftVisibility} onaggregatedppchange={updatedAggregatedPlansHandler}></c-aggregated-line-items-modification-component>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-p-around_medium">
+                    <div class="slds-grid slds-gutters">
+                        <lightning-card title="Documents">
+                            <c-crm_-upload-docs parent="" document-list={documentList} class="CustomerPOA" 
+                            onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                        >
+                            </c-crm_-upload-docs>
+    
+                        </lightning-card>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-m-top_x-small slds-align_absolute-center">
+                    <div class="slds-align_absolute-center slds-p-top_medium">
+                        <lightning-button label="Cancel" title="Cancel" onclick={handleCancelClick} class="slds-m-left_x-small"></lightning-button>
+                        <lightning-button variant="brand" label="Submit" title="Submit" onclick={handleSubmitClick} class="slds-m-left_x-small"></lightning-button>
+                        <!-- <lightning-button label="Save as Draft" title="Save as Draft" onclick={handleDraftClick} class="slds-m-left_x-small"></lightning-button> -->
+                    </div>
+                </div>
+            </template>
+        </div>
+
+    </div>
+</template>

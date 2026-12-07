@@ -1,0 +1,13 @@
+.events-disabled {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    opacity: 0.7;
+}
+
+.lookup-dropdown {
+    position: absolute;
+    z-index: 1000; /* Higher than the table */
+}

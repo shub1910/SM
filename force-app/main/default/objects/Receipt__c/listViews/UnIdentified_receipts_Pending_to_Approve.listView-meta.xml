@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnIdentified_receipts_Pending_to_Approve</fullName>
+    <columns>NAME</columns>
+    <columns>Bank_Transfer_Date__c</columns>
+    <columns>Receipt_Amount_Number__c</columns>
+    <columns>Payment_Reference__c</columns>
+    <columns>Description__c</columns>
+    <columns>Receipt_Method_Name__c</columns>
+    <columns>Is_Migrated__c</columns>
+    <columns>Bank_Account_Number__c</columns>
+    <columns>EOI__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Bank_Account_frm__c</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Receipt_Category__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Bank_Account_frm__c</field>
+        <operation>contains</operation>
+        <value>20002</value>
+    </filters>
+    <filters>
+        <field>Mode_of_Payment__c</field>
+        <operation>contains</operation>
+        <value>Bank Transfer</value>
+    </filters>
+    <filters>
+        <field>Unidentified__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>All UnIdentified receipts</label>
+    <sharedTo>
+        <group>Collections_Team</group>
+        <group>Finance_Team</group>
+    </sharedTo>
+</ListView>

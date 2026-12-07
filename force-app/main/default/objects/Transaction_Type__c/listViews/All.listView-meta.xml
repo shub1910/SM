@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Project__c</columns>
+    <columns>AR_Transaction_Type_Name__c</columns>
+    <columns>Transaction_Type_Description__c</columns>
+    <columns>Oracle_Transaction_Type_Name__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>Transaction_Category__c</columns>
+    <columns>Transaction_Type_ID__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>VAT_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>AR_Transaction_Type_Name__c</field>
+        <operation>equals</operation>
+        <value>16001-INV-AFIN</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,84 @@
+<template>
+    <div class="file-upload-wrapper">
+
+        <!-- File Input -->
+        <lightning-input
+            type="file"
+            label={label}
+            accept={computedFormats}
+            multiple={allowMultiple}
+            required={required}
+            disabled={disabled}
+            onchange={handleFileUpload}>
+        </lightning-input>
+
+        <!-- Error Message -->
+        <template if:true={showError}>
+            <div class="custom-error slds-text-color_error slds-m-top_xx-small">
+                {errorMessage}
+            </div>
+        </template>
+
+        <!-- Upload Spinner -->
+        <template if:true={isfileUploading}>
+            <div class="custom-spinner-container slds-m-top_small">
+                <div class="custom-spinner"></div>
+                <span class="slds-text-body_small">Uploading...</span>
+            </div>
+        </template>
+
+        <!-- Uploaded Files -->
+        <template if:true={uploadedFiles.length}>
+            <ul class="slds-m-top_medium slds-has-dividers_top-space">
+
+                <template for:each={filesWithDeletingState} for:item="file">
+                    <li key={file.contentDocumentId}
+                        class="slds-item slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-p-vertical_x-small">
+
+                        <!-- File Name -->
+                        <div class="slds-truncate file-name" title={file.fileName}>
+                            {file.fileName}
+                        </div>
+
+                        <!-- Icons -->
+                        <div class="slds-grid slds-grid_vertical-align-center slds-gap_x-small">
+
+                            <!-- Preview -->
+                            <lightning-button-icon
+                                icon-name="utility:preview"
+                                alternative-text="Preview"
+                                title="Preview"
+                                variant="bare"
+                                size="small"
+                                data-id={file.contentDocumentId}
+                                onclick={handlePreview}>
+                            </lightning-button-icon>
+
+                            <!-- Delete Icon OR Deletion Spinner -->
+                            <template if:true={file.isDeleting}>
+                                <div class="icon-spinner-wrapper">
+                                    <div class="custom-spinner"></div>
+                                </div>
+                            </template>
+                            <template if:false={file.isDeleting}>
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    alternative-text="Delete"
+                                    title="Delete"
+                                    variant="bare"
+                                    size="small"
+                                    data-id={file.contentDocumentId}
+                                    onclick={removeFile}>
+                                </lightning-button-icon>
+                            </template>
+
+                        </div>
+
+                    </li>
+                </template>
+
+            </ul>
+        </template>
+
+    </div>
+</template>

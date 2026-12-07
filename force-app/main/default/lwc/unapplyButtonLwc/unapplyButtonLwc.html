@@ -1,0 +1,231 @@
+<template>
+    <div style = "display: flex;font-size:15px;background:white;padding:10px">
+        <lightning-icon style = "cursor:pointer" icon-name="utility:back" alternative-text="Back" size="medium" onclick={handleCancel}>
+        </lightning-icon> 
+        <a onclick={handleCancel} style ="margin-left: 10px;margin-top: 3px;" href = "#" >Back to Record</a>
+    </div>
+    <lightning-card>
+        <lightning-spinner if:true={loading} alternative-text="Loading" size="medium"></lightning-spinner>
+
+                <h3 slot="title">
+                    <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small">
+                    </lightning-icon>
+                    &nbsp;{objectName}
+                </h3>
+                <div class="slds-var-m-top_medium buttonAlign " slot="actions">
+                    <div class="buttonClass">
+                        <lightning-button variant="neutral" onclick={handleSearchBilling} label="Search Invoices">
+                        </lightning-button>
+                    </div>
+                    <div class="buttonClass">
+                            <lightning-button variant="neutral" label="Un Apply" onclick={handleUnApply}>
+                            </lightning-button>
+                    </div>
+                    <div class="buttonClass">
+                                <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}>
+                                </lightning-button>
+                    </div>
+                </div>
+        <div class="slds-grid slds-wrap">
+                <div class='slds-col slds-size_6-of-12'> 
+                    <lightning-record-form record-id={recordId} object-api-name={objectApiName} fields={fields} columns="3"
+                        mode="readonly" density="comfy">
+                    </lightning-record-form>
+                </div>
+                <div class='slds-col slds-size_1-of-12'>
+
+                </div>
+                <div class='slds-col slds-size_5-of-12'>
+                    <div class="slds-grid slds-wrap">
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="text" onchange={handleChange} value={filterValue.customerName}
+                                name="customerName" label="Customer Name"></lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="date" onchange={handleChange} name="billingFrom"
+                                label="Invoice Date From"></lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="date" onchange={handleChange} name="billingTo" label="Invoice Date To">
+                            </lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="text" onchange={handleChange} name="billingNumber"
+                                label="Invoice Number" value={filterValue.billingNumber}></lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="date" onchange={handleChange} name="dueDateFrom" label="Due Date From">
+                            </lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_4-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="date" onchange={handleChange} name="dueDateTo" label="Due Date To">
+                            </lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_6-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="number" onchange={handleChange} name="billingAmountFrom" step={stepDecimal}
+                                label="Invoice Amount From"></lightning-input>
+                        </div>
+                        <div class='slds-col slds-size_6-of-12 slds-p-horizontal_medium'>
+                            <lightning-input type="number" onchange={handleChange} name="billingAmountTo" step={stepDecimal}
+                                label="Invoice Amount To"></lightning-input>
+                        </div>
+    
+                    </div>
+                </div>
+        </div>
+
+    <!-- Invoice item Table -->
+    <lightning-accordion allow-multiple-sections-open active-section-name="A"  >
+    <lightning-accordion-section style = "font-weight: 700;" name="A" label="Invoice Item">
+        <footer class="slds-card__footer slds-scrollable tableFixHead" style="max-height:250px;font-weight: 500;">
+            <table 
+                class="slds-no-row-hover slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered"
+                cellspacing="0" cellpadding="0">
+                <thead>
+                    <tr>
+                        <!-- <template for:each={columns} for:item="column"> -->
+                        <th class="slds-cell-wrap tableClass"></th>
+                        <th class="slds-cell-wrap tableClass">Customer Name</th>
+                        <th class="slds-cell-wrap tableClass">Unit Name</th>
+                        <th class="slds-cell-wrap tableClass">Invoice No.</th>
+                        <th class="slds-cell-wrap tableClass">Invoice Item No.</th>
+                        <th class="slds-cell-wrap tableClass">Item Type</th>
+                        <th class="slds-cell-wrap tableClass">Description</th>
+                        <th class="slds-cell-wrap tableClass">UnApply Date
+                            <lightning-icon icon-name={iconName} alternative-text="Sort" style="cursor:pointer"
+                                onclick={handleSort} size="x-small" title="Sort"></lightning-icon>
+                        </th>
+                        <th class="slds-cell-wrap tableClass">GL Date</th>
+                        <th class="slds-cell-wrap tableClass">Invoiced Amount</th>
+                        <th class="slds-cell-wrap tableClass">Paid Amount</th>
+                        <!-- </template> -->
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={invItemList} for:item="item" for:index="index">
+
+                        <!-- table row-->
+                        <tr key={item.invItemId}>
+                            <td>
+                                <lightning-input type="checkbox" data-id={item.invItemId} data-index={index}
+                                    name="selectInvoiceItem" onchange={handleCheckboxChange}></lightning-input>
+                            </td>
+
+                            <td class="slds-cell-wrap">{item.customerName}</td>
+                            <td class="slds-cell-wrap">{item.customerUnitName}</td>
+                            <td class="slds-cell-wrap">{item.invoiceName}</td>
+                            <td class="slds-cell-wrap">{item.invoiceItemName}</td>
+                            <td class="slds-cell-wrap">{item.itemType}</td>
+                            <td class="slds-cell-wrap">{item.applicationRemark}</td>
+
+                            <!-- <td>{item.dueDate}</td> -->
+                            <td><lightning-input type="date" data-id={item.invItemId} data-index={index} variant="label-hidden" value={item.dueDate} name="dueDate" onchange={dateChangeHandler}></lightning-input></td>
+                            <td><lightning-input type="date" data-id={item.invItemId} data-index={index} variant="label-hidden" value={item.glDate} name="glDate" onchange={dateChangeHandler} disabled="true"></lightning-input></td>
+                            <td class="slds-cell-wrap">{item.paidAmount}</td>
+                            <td class="slds-cell-wrap">
+                                <lightning-input type="number" min="0" onblur={handleAmountChange} step={stepDecimal}
+                                    onchange={handleAmountChange} name="amountToSettle" variant="Label-hidden"
+                                    value={item.adjustAmount} disabled={item.disableAmount} data-index={index}>
+                                </lightning-input>
+                            </td>
+                         
+                        </tr>
+
+                    </template>
+                </tbody>
+              
+            </table>
+        </footer>
+    </lightning-accordion-section>    
+    </lightning-accordion>
+
+    <!-- Debit Memo Table -->
+    <lightning-accordion allow-multiple-sections-open active-section-name="A"  >
+    <lightning-accordion-section style = "font-weight: 700;" name="A" label="Debit Memo">
+        <footer class="slds-card__footer slds-scrollable tableFixHead" style="max-height:250px;font-weight: 500;">
+            <table 
+                class="slds-no-row-hover slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered"
+                cellspacing="0" cellpadding="0">
+                <thead>
+                    <tr>
+                        <th class="slds-cell-wrap tableClass"></th>
+                        <th class="slds-cell-wrap tableClass">Customer Name</th>
+                        <th class="slds-cell-wrap tableClass">Unit Name</th>
+                        <th class="slds-cell-wrap tableClass">Debit Memo</th>
+                        <th class="slds-cell-wrap tableClass">Transaction Type</th>
+                        <th class="slds-cell-wrap tableClass">Description</th>
+                        <th class="slds-cell-wrap tableClass">Apply Date
+                            <lightning-icon icon-name={iconName} alternative-text="Sort" style="cursor:pointer"
+                                onclick={handleSort} size="x-small" title="Sort"></lightning-icon>
+                        </th>
+                        <th class="slds-cell-wrap tableClass">GL Date</th>
+                        <th class="slds-cell-wrap tableClass">Invoiced Amount</th>
+                        <th class="slds-cell-wrap tableClass">Paid Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={debitMemoList} for:item="item" for:index="index">
+
+                        <tr key={item.debitMemoId}>
+                            <td>
+                                <lightning-input type="checkbox" data-id={item.debitMemoId} data-index={index}
+                                    name="selectInvoiceItem" onchange={handleCheckboxChangeDM}></lightning-input>
+                            </td>
+                            <td class="slds-cell-wrap">{item.customerName}</td>
+                            <td class="slds-cell-wrap">{item.customerUnitName}</td>
+                            <td class="slds-cell-wrap">{item.debitMemoName}</td>
+                            <td class="slds-cell-wrap">{item.transactionType}</td>
+                            <td class="slds-cell-wrap">{item.applicationRemark}</td>
+                            <td><lightning-input type="date" data-id={item.debitMemoId} data-index={index} variant="label-hidden" value={item.dueDate} name="dueDate" onchange={dateChangeHandler}></lightning-input></td>
+                            <td><lightning-input type="date" data-id={item.debitMemoId} data-index={index} variant="label-hidden" value={item.glDate} name="glDate" onchange={dateChangeHandler} disabled = "true"></lightning-input></td>
+                            <td class="slds-cell-wrap">{item.appliedAmountNumber}</td>
+                            <td class="slds-cell-wrap">
+                                <lightning-input type="number" step={stepDecimal} min="0" onblur={handleAmountChangeDM} 
+                                    onchange={handleAmountChangeDM} name="amountToSettle" variant="Label-hidden"
+                                    value={item.adjustAmount} disabled={item.disableAmount} data-index={index}>
+                                </lightning-input>
+                            </td>
+                         
+                        </tr>
+
+                    </template>
+                </tbody>
+              
+            </table>
+        </footer>
+    </lightning-accordion-section>    
+    </lightning-accordion>
+
+    <!-- Modal -->
+    
+    <div if:true={openModal}>
+
+        <div class="slds-modal slds-fade-in-open" role=dialog>
+            <div class="slds-modal__container">
+                <template if:true={loading}>
+                    <lightning-spinner class="spins" variant="brand" size="medium" position:relative>
+                    </lightning-spinner>
+                </template>
+                <div class=slds-modal__header>
+                    <h2 class=slds-text-heading--medium>Un-apply</h2>
+                    <span class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                        <lightning-icon icon-name=utility:close variant=inverse size=xx-small class="cursor_pointer"
+                            alternative-text=Close title=Close onclick={handleModalCancel}></lightning-icon>
+                    </span>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium">
+                    Are you sure you want to unapply the amount?
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleModalCancel} >Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleModalSubmit} >Un-Apply</button>
+                  </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>
+    </div> 
+
+    </lightning-card>   
+</template>

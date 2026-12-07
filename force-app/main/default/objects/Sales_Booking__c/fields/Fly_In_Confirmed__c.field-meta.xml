@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fly_In_Confirmed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Created for Bitrix-30874 this field will be used to check when the Flyin Task is completed</description>
+    <label>Fly In Confirmed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

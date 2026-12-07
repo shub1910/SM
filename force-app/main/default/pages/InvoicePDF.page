@@ -1,0 +1,117 @@
+<apex:page controller="InvoicePDFController"
+           renderAs="pdf"
+           showHeader="false"
+           applyHtmlTag="false">
+    
+    <apex:outputPanel layout="block" style="font-family:Arial;font-size:11px;margin:30px;">
+        <table width="100%" cellpadding="5">
+            <tr>
+                <td align="center" style="font-size:18px;font-weight:bold;">
+                    <apex:outputText value="TAX INVOICE" rendered="{!isTaxInvoice}"/>
+                    <apex:outputText value="INVOICE" rendered="{!NOT(isTaxInvoice)}"/>
+                </td>
+            </tr>
+        </table>
+        <!--INV-TPL: Invoice No / Invoice issue Date moved to the top-right corner-->
+        <table width="100%" cellpadding="4">
+            <tr>
+                <td align="right"><b>Invoice No:</b> {!invoiceNo}</td>
+            </tr>
+            <tr>
+                <td align="right"><b>Invoice issue Date:</b> {!invoiceDate}</td>
+            </tr>
+        </table>
+        <br/>
+        <!--INV-ALIGN2: To/From as row-aligned table per approved template (bare bold TRN: shown even when empty)-->
+        <table width="100%" cellpadding="3">
+            <tr>
+                <td width="50%"><b>Invoice To</b></td>
+                <td width="50%" align="right"><b>Invoice From</b></td>
+            </tr>
+            <tr>
+                <td valign="top">{!samanaName}</td>
+                <td valign="top" align="right">{!brokerName}</td>
+            </tr>
+            <tr>
+                <td valign="top"><b>TRN:</b> {!samanaTRN}</td>
+                <td valign="top" align="right"><b>TRN:</b> {!brokerTRN}</td>
+            </tr>
+            <tr>
+                <td valign="top">{!samanaAddress}</td>
+                <td valign="top" align="right">{!brokerAddress}</td>
+            </tr>
+        </table>
+        <br/>
+        <table width="100%" cellpadding="5">
+            <tr>
+                <td style="font-weight:bold;">
+                    Brokerage Commission
+                </td>
+            </tr>
+        </table>
+        <br/>
+        <apex:outputPanel >
+            <!--INV-TPL: Project Name column removed; header colour changed to Samana navy #1F3864-->
+            <table width="100%" border="1" cellpadding="6" cellspacing="0">
+                <tr>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">Unit No</td>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">Unit Price</td>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">Commission %</td>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">Amount Excluding VAT (AED)</td>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">VAT Amount (AED)</td>
+                    <td style="background-color:#1F3864;color:white;font-weight:bold;text-align:center;">Total Amount with VAT (AED)</td>
+                </tr>
+                
+                <!--INV-TPL: amounts rendered with thousand separators and 2 decimals-->
+                <!--INV-ALIGN2: centered white body row; zero VAT prints bare 0 per approved template-->
+                <tr>
+                    <td align="center">{!unitNo}</td>
+                    <td align="center"><apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!unitPrice}"/></apex:outputText></td>
+                    <td align="center">{!commissionPercent}%</td>
+                    <td align="center"><apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!commissionAmount}"/></apex:outputText></td>
+                    <td align="center"><apex:outputText value="0" rendered="{!vatAmount == 0}"/><apex:outputText value="{0,number,#,##0.00}" rendered="{!vatAmount != 0}"><apex:param value="{!vatAmount}"/></apex:outputText></td>
+                    <td align="center"><apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!totalAmount}"/></apex:outputText></td>
+                </tr>
+                
+            </table>
+        </apex:outputPanel>
+        <br/>
+        <table width="100%" cellpadding="4">
+            <tr>
+                <td style="font-weight:bold;">Summary</td>
+            </tr>
+            <tr>
+                <td>Total Commission (Excl. VAT):&#160;<apex:outputText value="AED {0,number,#,##0.00}"><apex:param value="{!commissionAmount}"/></apex:outputText></td>
+            </tr>
+            <tr>
+                <td>VAT @ {!vatPercent}%:&#160;<apex:outputText value="AED 0" rendered="{!vatAmount == 0}"/><apex:outputText value="AED {0,number,#,##0.00}" rendered="{!vatAmount != 0}"><apex:param value="{!vatAmount}"/></apex:outputText></td>
+            </tr>
+            <tr>
+                <td>
+                    Total Payable (Incl. VAT):&#160;<apex:outputText value="AED {0,number,#,##0.00}"><apex:param value="{!totalAmount}"/></apex:outputText>
+                </td>
+            </tr>
+            <!--INV-TPL: Total Payable in words-->
+            <tr>
+                <td>
+                    Total Payable in words (Incl. VAT): AED {!totalAmountInWords}
+                </td>
+            </tr>
+        </table>
+        <br/>
+        <table width="100%" cellpadding="4">
+            <tr>
+                <td style="font-weight:bold;">Payment Details</td>
+            </tr>
+            <tr><td>Bank Name: {!bankName}</td></tr>
+            <tr><td>Account Name/Title: {!accountName}</td></tr>
+            <tr><td>Swift Code: {!swiftCode}</td></tr>
+            <tr><td>IBAN: {!iban}</td></tr>
+        </table>
+        <br/><br/>
+        <div align="center" style="font-style:italic;font-size:10px;">
+            This is a system-generated invoice and does not require a signature or company stamp.
+        </div>
+    </apex:outputPanel>
+    
+</apex:page>

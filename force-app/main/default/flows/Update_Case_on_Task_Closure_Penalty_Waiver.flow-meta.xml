@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Update_Debit_Memo_Action</name>
+        <label>Update Debit Memo Action</label>
+        <locationX>1634</locationX>
+        <locationY>647</locationY>
+        <actionName>PenaltyWaiverController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>caseIdList</name>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <nameSegment>PenaltyWaiverController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Close_Case</name>
+        <label>Close Case</label>
+        <locationX>1634</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Debit_Memo_Action</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Common_value_assignment_on_Case</name>
+        <label>Common value assignment on Case</label>
+        <locationX>1700</locationX>
+        <locationY>1223</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_the_case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Finance_Manager</name>
+        <label>Finance Manager</label>
+        <locationX>842</locationX>
+        <locationY>755</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending With Finance Manager</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Pending_For_Audit</name>
+        <label>Pending For Audit</label>
+        <locationX>1370</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending With Audit</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Pending_For_CFO_Approval</name>
+        <label>Pending For CFO Approval</label>
+        <locationX>1106</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending With CFO</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Pending_with_Collection</name>
+        <label>Pending with Collection</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending With Collection</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>PendingWithAccountant</name>
+        <label>Pending With Accountant</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending With Accountant</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Rejected_Case</name>
+        <label>Rejected Case</label>
+        <locationX>2162</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>caseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Common_value_assignment_on_Case</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <name>Error_As_No_Debit_Memo_Present</name>
+        <label>Error As No Debit Memo Present</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <customErrorMessages>
+            <errorMessage>Please select debit memos before task closure</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_If_Amount_Present</name>
+        <label>Check If Amount Present</label>
+        <locationX>710</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Finance_Manager</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Debit_Memo_Not_There1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Case_Record.Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_As_No_Debit_Memo_Present</targetReference>
+            </connector>
+            <label>Debit Memo Not There?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Status</name>
+        <label>Task Status</label>
+        <locationX>1700</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Subject_check</targetReference>
+            </connector>
+            <label>Completed</label>
+        </rules>
+        <rules>
+            <name>Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rejected_Case</targetReference>
+            </connector>
+            <label>Rejected</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Task_Subject_check</name>
+        <label>Task Subject check</label>
+        <locationX>974</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_With_Manager_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With Manager</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pending_with_Collection</targetReference>
+            </connector>
+            <label>Pending With Manager</label>
+        </rules>
+        <rules>
+            <name>PendingWithCollection</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With Collection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PendingWithAccountant</targetReference>
+            </connector>
+            <label>Pending With Collection</label>
+        </rules>
+        <rules>
+            <name>Pending_With_Accountant</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With Accountant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Case_Record</targetReference>
+            </connector>
+            <label>Pending With Accountant</label>
+        </rules>
+        <rules>
+            <name>Pending_for_Finance_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With Finance Manager</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pending_For_CFO_Approval</targetReference>
+            </connector>
+            <label>Pending With Finance Manager</label>
+        </rules>
+        <rules>
+            <name>Pending_With_CFO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Pending With CFO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pending_For_Audit</targetReference>
+            </connector>
+            <label>Pending With CFO</label>
+        </rules>
+        <rules>
+            <name>Pending_With_Audit</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Subject</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>Internal Audit Review</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Close_Case</targetReference>
+            </connector>
+            <label>Pending With Audit</label>
+        </rules>
+    </decisions>
+    <description>Add new step for internal audit review</description>
+    <environments>Default</environments>
+    <interviewLabel>Update Case on Task Closure - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Case on Task Closure - Penalty Waiver</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Case_Record</name>
+        <label>Get Case Record</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_If_Amount_Present</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_the_case</name>
+        <label>Update the case</label>
+        <locationX>1700</locationX>
+        <locationY>1331</locationY>
+        <inputReference>caseToUpdate</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>1574</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Task_Status</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Task_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Penalty Waiver</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </filters>
+        <object>Task</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>caseToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>DebitMemoList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Debit_Memo__c</objectType>
+    </variables>
+    <variables>
+        <name>DebitMemoListRelatedToCase</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Debit_Memo__c</objectType>
+    </variables>
+</Flow>

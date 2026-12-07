@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_unit_Preference</name>
+        <label>Assign unit Preference</label>
+        <locationX>138</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>unitPrefernces</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>loop_through_unit_preference_to_get_unit_preference.Unit_Preference__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_unit_preference_to_get_unit_preference</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_unit_Preference_to_Variable</name>
+        <label>Assign unit Preference to Variable</label>
+        <locationX>534</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>unitPrefernces</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>loop_through_unit_preference_unit_preference.Unit_Preference__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_unit_preference_unit_preference</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Buyer_Type</name>
+        <label>Check Buyer Type</label>
+        <locationX>50</locationX>
+        <locationY>1055</locationY>
+        <defaultConnector>
+            <targetReference>getQueue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>is Buyer Company</defaultConnectorLabel>
+        <rules>
+            <name>is_Buyer_Individual</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Buyer_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Individual</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getQueue</targetReference>
+            </connector>
+            <label>is Buyer Individual</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckBuyerType</name>
+        <label>CheckBuyerType</label>
+        <locationX>446</locationX>
+        <locationY>1055</locationY>
+        <defaultConnectorLabel>IsBuyerCompany</defaultConnectorLabel>
+        <rules>
+            <name>IsBuyerIndividual</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Buyer_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Individual</stringValue>
+                </rightValue>
+            </conditions>
+            <label>IsBuyerIndividual</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>checking_status_stage</name>
+        <label>checking status stage</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>isEOIReceived</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOI Received</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getUnitPreferences_for_EOI</targetReference>
+            </connector>
+            <label>isEOIReceived</label>
+        </rules>
+        <rules>
+            <name>isEOIConfirmation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOI Confirmed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getUnitPreferences_for_EOI_for_Completion</targetReference>
+            </connector>
+            <label>isEOIConfirmation</label>
+        </rules>
+        <rules>
+            <name>sNeedMoreInformationFinance</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>RFI By Finance Team</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getProperty_Consultant_Queue</targetReference>
+            </connector>
+            <label>isNeedMoreInformationFinance</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>DueDateForTask</name>
+        <dataType>Date</dataType>
+        <expression>Today()+10</expression>
+    </formulas>
+    <formulas>
+        <name>EOIConfirmationSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Express of Interest (EOI) Confirmation&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>EOICreationEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Express of  Interest (EOI) Submission&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>TodayDate</name>
+        <dataType>Date</dataType>
+        <expression>Today()</expression>
+    </formulas>
+    <interviewLabel>Create Follow Up Task {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Create Follow Up Task For EOI</label>
+    <loops>
+        <name>loop_through_unit_preference_to_get_unit_preference</name>
+        <label>loop through unit preference to get unit preference</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <collectionReference>getUnitPreferences_for_EOI</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_unit_Preference</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Check_Buyer_Type</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>loop_through_unit_preference_unit_preference</name>
+        <label>loop through unit preference unit preference</label>
+        <locationX>446</locationX>
+        <locationY>755</locationY>
+        <collectionReference>getUnitPreferences_for_EOI_for_Completion</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_unit_Preference_to_Variable</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>CheckBuyerType</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>createFollowUpTask</name>
+        <label>createFollowUpTask</label>
+        <locationX>50</locationX>
+        <locationY>1355</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>DueDateForTask</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assigned_Department__c</field>
+            <value>
+                <stringValue>Finance Department</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>getQueue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>EOI_Recordtype.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Finance EOI Confirmation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Task_Owner__c</field>
+            <value>
+                <stringValue>Finance</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>createFollowUpTaskforPropertyConsultantbyFinance</name>
+        <label>createFollowUpTask for Property Consultant by Finance</label>
+        <locationX>842</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>DueDateForTask</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assigned_Department__c</field>
+            <value>
+                <stringValue>Property Consultant Department</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>$Record.Task_Comment__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.CreatedById</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>EOI_Recordtype.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Need More Information</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Task_By__c</field>
+            <value>
+                <stringValue>Finance Team</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Task_Owner__c</field>
+            <value>
+                <stringValue>Finance</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>EOI_Recordtype</name>
+        <label>EOI Recordtype</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Organization_Wide_Email_Address</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>EOI</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Organization_Wide_Email_Address</name>
+        <label>Get Organization Wide Email Address</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>checking_status_stage</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Address</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>samana_noreply@samanadevelopers.com</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getProperty_Consultant_Queue</name>
+        <label>getProperty Consultant Queue</label>
+        <locationX>842</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>createFollowUpTaskforPropertyConsultantbyFinance</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Property_Consultant_Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getQueue</name>
+        <label>getQueue</label>
+        <locationX>50</locationX>
+        <locationY>1247</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>createFollowUpTask</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Finance_Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getUnitPreferences_for_EOI</name>
+        <label>getUnitPreferences for EOI</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loop_through_unit_preference_to_get_unit_preference</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EOI__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Unit_Preference__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getUnitPreferences_for_EOI_for_Completion</name>
+        <label>getUnitPreferences for EOI for Completion</label>
+        <locationX>446</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loop_through_unit_preference_unit_preference</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EOI__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Unit_Preference__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>EOI_Recordtype</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>EOI__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>EOIConfirmationMailToCompanyBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329149000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi  {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We are pleased to confirm that your Expression of Interest (EOI) for {!$Record.Project__r.Name} has been verified and approved by our Finance team.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;EOI Confirmation Details:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Customer Name:  {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Ineterested Property: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Unit Type : {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Confirmation Date: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We will reach out to you shortly with further instructions.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you once again for your trust in Samana Developers. Should you have any questions or need assistance, please feel free to contact us.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1727259677000/samana_logo?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329192000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;مرحباً {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نود إعلامكم أنه تمت الموافقة على طلب الاهتمام الخاص بكم بالعقار {!$Record.Project__r.Name} من قبل فرق الشؤون المالية لدينا. &lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تفاصيل تأكيد طلب الاهتمام:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;اسم العميل: {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;العقار المطلوب: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نوع الوحدة: {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تاريخ التأكيد: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;سوف نتواصل معكم قريباً لتزويدكم بمزيد من التعليمات.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;شكراً لكم مرة أخرى على ثقتكم في سامانا للتطوير العقاري. إذا كان لديكم أي استفسارات أو بحاجة إلى مساعدة، لا تترددوا في التواصل معنا.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329359000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EOIConfirmationMailToCustomerBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329149000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi {!$Record.First_Name__c} {!$Record.Last_Name__c},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We are pleased to confirm that your Expression of Interest (EOI) for {!$Record.Project__r.Name} has been verified and approved by our Finance team.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;EOI Confirmation Details:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Customer Name: {!$Record.First_Name__c} {!$Record.Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Ineterested Property: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Unit Type : {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Confirmation Date: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We will reach out to you shortly with further instructions.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you once again for your trust in Samana Developers. Should you have any questions or need assistance, please feel free to contact us.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1727259677000/samana_logo?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329192000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;مرحباً {!$Record.First_Name__c} {!$Record.Last_Name__c}،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نود إعلامكم أنه تمت الموافقة على طلب الاهتمام الخاص بكم بالعقار {!$Record.Project__r.Name} من قبل فرق الشؤون المالية لدينا. &lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تفاصيل تأكيد طلب الاهتمام:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;اسم العميل: {!$Record.First_Name__c} {!$Record.Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;العقار المطلوب: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نوع الوحدة: {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تاريخ التأكيد: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;سوف نتواصل معكم قريباً لتزويدكم بمزيد من التعليمات.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;شكراً لكم مرة أخرى على ثقتكم في سامانا للتطوير العقاري. إذا كان لديكم أي استفسارات أو بحاجة إلى مساعدة، لا تترددوا في التواصل معنا.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329359000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EOICreationEmail</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329149000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi {!$Record.First_Name__c} {!$Record.Last_Name__c},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for submitting your Expression of Interest (EOI) for {!$Record.Project__r.Name}. We have successfully received your request and will now proceed with the next steps in the verification and approval process.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Submission Details:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Customer Name: {!$Record.First_Name__c} {!$Record.Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Ineterested Property: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Unit Type : {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Submission Date: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Our Sales Admin team will review your submission and keep you informed throughout the process.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Should you have any questions in the meantime, please don&apos;t hesitate to reach out.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for choosing Samana Developers, and we look forward to serving you!&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1727259677000/samana_logo?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329192000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;مرحباً {!$Record.First_Name__c} {!$Record.Last_Name__c}،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نشكركم على اهتمامكم بـ {!$Record.Project__r.Name}. لقد استلمنا طلبكم بنجاح وسننتقل الآن إلى الخطوات التالية في عملية التحقق والموافقة.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تفاصيل التقديم:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;اسم العميل: {!$Record.First_Name__c} {!$Record.Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;العقار المهتم به:{!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نوع الوحدة: {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تاريخ التقديم: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;سيتولى فريق الإدارة المبيعات لدينا مراجعة طلبكم وسنبقيكم على اطلاع طوال العملية.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;إذا كان لديكم أي استفسارات في هذه الأثناء، لا تترددوا في التواصل معنا.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نشكركم على اختياركم سامانا للتطوير العقاري ونتطلع لخدمتكم!&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329359000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EOICreationEmailBodyforCompany</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329149000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c},&lt;/p&gt;        
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for submitting your Expression of Interest (EOI) for {!$Record.Project__r.Name}. We have successfully received your request and will now proceed with the next steps in the verification and approval process.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Submission Details:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Customer Name: {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Ineterested Property: {!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Unit Type : {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Submission Date: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Our Sales Admin team will review your submission and keep you informed throughout the process.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Should you have any questions in the meantime, please don&apos;t hesitate to reach out.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for choosing Samana Developers, and we look forward to serving you!&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1727259677000/samana_logo?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329192000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;مرحباً {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نشكركم على اهتمامكم بـ {!$Record.Project__r.Name}. لقد استلمنا طلبكم بنجاح وسننتقل الآن إلى الخطوات التالية في عملية التحقق والموافقة.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تفاصيل التقديم:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;اسم العميل: {!$Record.Representative_First_Name__c} {!$Record.Representative_Last_Name__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;العقار المهتم به:{!$Record.Project__r.Name}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نوع الوحدة: {!unitPrefernces}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تاريخ التقديم: {!TodayDate}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;سيتولى فريق الإدارة المبيعات لدينا مراجعة طلبكم وسنبقيكم على اطلاع طوال العملية.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;إذا كان لديكم أي استفسارات في هذه الأثناء، لا تترددوا في التواصل معنا.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نشكركم على اختياركم سامانا للتطوير العقاري ونتطلع لخدمتكم!&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev--c.sandbox.vf.force.com/resource/1736329359000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SRREsolutionRequestMailSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;p&gt;Express of Interest (EOI) Confirmation&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>UnitPreferences</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>unitPrefernces</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

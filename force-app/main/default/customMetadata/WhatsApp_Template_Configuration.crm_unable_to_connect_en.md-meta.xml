@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>crm_unable_to_connect_en</label>
+    <protected>false</protected>
+    <values>
+        <field>Agent_Initiated__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>CTI_WhatsApp_Configuration__c</field>
+        <value xsi:type="xsd:string">CRM_Team_Creds</value>
+    </values>
+    <values>
+        <field>Department__c</field>
+        <value xsi:type="xsd:string">CRM Team</value>
+    </values>
+    <values>
+        <field>Is_Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Number_of_Parameters__c</field>
+        <value xsi:type="xsd:double">0.0</value>
+    </values>
+    <values>
+        <field>Object_Name__c</field>
+        <value xsi:type="xsd:string">Customer_Unit__c</value>
+    </values>
+    <values>
+        <field>Parameter_API_Names__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Template_Body__c</field>
+        <value xsi:type="xsd:string">Dear Valued Client,
+
+We were unable to reach you via call and email. Kindly share an alternate contact detail or contact us on 800726262 or clientrelations@samanadevelopers.com.</value>
+    </values>
+    <values>
+        <field>Template_With_Parameters__c</field>
+        <value xsi:type="xsd:string">No</value>
+    </values>
+</CustomMetadata>

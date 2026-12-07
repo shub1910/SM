@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_For_Edit__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(
+        Active__c = TRUE,
+        TODAY() &gt;= Start_Date__c,
+        TODAY() &lt;= End_Date__c
+    ),
+    &quot;Active&quot;,
+    &quot;Inactive&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Access For Edit</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

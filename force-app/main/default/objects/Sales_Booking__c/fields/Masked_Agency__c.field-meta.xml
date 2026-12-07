@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Masked_Agency__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    LEN(Agency_Name__c) &lt;= 2,
+    Agency_Name__c,
+    LEFT(Agency_Name__c, 3)
+    &amp;
+    LEFT(
+        &quot;************************************************************************************************************&quot;,
+        LEN(Agency_Name__c) - 5
+    )
+    &amp;
+    RIGHT(Agency_Name__c, 2)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Masked Agency</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

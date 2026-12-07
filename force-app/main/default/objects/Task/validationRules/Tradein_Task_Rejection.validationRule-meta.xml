@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tradein_Task_Rejection</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status, &apos;Rejected&apos;), RecordType.DeveloperName = &apos;Trade_In&apos;,
+OR(
+ISBLANK( Rejection_Reason__c )
+)
+)</errorConditionFormula>
+    <errorMessage>Please Fill Rejection Reason Before Closing The Task</errorMessage>
+</ValidationRule>

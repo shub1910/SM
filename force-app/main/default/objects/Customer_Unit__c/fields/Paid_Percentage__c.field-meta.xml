@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Percentage__c</fullName>
+    <externalId>false</externalId>
+    <formula>( (Realise_Collection__c +Adjusted_Amount_on_Invoices__c + Credit_Discount__c) / Selling_Price_Number__c ) * 100</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Paid Percentage (Against Selling Price)</inlineHelpText>
+    <label>Paid Percentage (Against Realized Coll)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

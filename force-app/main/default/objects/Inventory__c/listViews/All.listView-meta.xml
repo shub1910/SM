@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Building__c</columns>
+    <columns>Unit_Name__c</columns>
+    <columns>Inventory_Status__c</columns>
+    <columns>Allocate_start_date_time__c</columns>
+    <columns>Allocate_end_date_time__c</columns>
+    <columns>User__c</columns>
+    <columns>Inventory_Sub_Status__c</columns>
+    <columns>Investor__c</columns>
+    <columns>Investor_Name__c</columns>
+    <columns>Sales_Admin_Remarks__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Inventory_Status__c</field>
+        <operation>equals</operation>
+        <value>Assigned</value>
+    </filters>
+    <label>All Inventories</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SB_AML_Verification_Queue_Sales_Booking</fullName>
+    <filterScope>Queue</filterScope>
+    <label>SB AML Verification Queue</label>
+    <queue>SB_AML_Verification_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

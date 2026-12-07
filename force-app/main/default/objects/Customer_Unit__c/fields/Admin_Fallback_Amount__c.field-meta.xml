@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Admin_Fallback_Amount__c</fullName>
+    <description>Stores the sum of Amount_IncVAT__c from related Customer Unit Other Charges where Charges_Name__c is &apos;Administration Fees&apos; or contains &apos;Admin&apos;. Used as a fallback in the Total Collectable Amount formula when Invoice_Admin_Amount__c is zero.</description>
+    <externalId>false</externalId>
+    <label>Admin Fallback Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Synced_with_oracle__c</fullName>
+    <formula>IF( NOT(ISBLANK(UnIdentifed_OIC_Paas_Id__c)),true,IF( NOT(ISBLANK(OIC_Paas_Id__c)),true,false))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Synced with oracle</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Lead Updation</label>
+    <protected>false</protected>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">text: for referal der and sb status validation
+Json :Field Config</value>
+    </values>
+    <values>
+        <field>JSON__c</field>
+        <value xsi:type="xsd:string">{&quot;fieldsConfig&quot;:[{&quot;label&quot;:&quot;Update Lead Details&quot;,&quot;iconName&quot;:&quot;standard:lead&quot;,&quot;fields&quot;:[{&quot;api&quot;:&quot;FirstName&quot;,&quot;label&quot;:&quot;First Name&quot;,&quot;required&quot;:true,&quot;isField&quot;:true,&quot;size&quot;:&quot;6&quot;},{&quot;api&quot;:&quot;MiddleName&quot;,&quot;label&quot;:&quot;Middle Name&quot;,&quot;isField&quot;:true,&quot;size&quot;:&quot;6&quot;},{&quot;api&quot;:&quot;LastName&quot;,&quot;label&quot;:&quot;Last Name&quot;,&quot;isField&quot;:true,&quot;required&quot;:true,&quot;size&quot;:&quot;6&quot;},{&quot;api&quot;:&quot;Mobile_Country_Code__c&quot;,&quot;label&quot;:&quot;Mobile Country Code&quot;,&quot;isField&quot;:true,&quot;required&quot;:true,&quot;size&quot;:&quot;6&quot;},{&quot;api&quot;:&quot;MobilePhone&quot;,&quot;label&quot;:&quot;Mobile Phone&quot;,&quot;isField&quot;:true,&quot;required&quot;:true,&quot;size&quot;:&quot;6&quot;,&quot;validate&quot;:[{&quot;expression&quot;:&quot;rec.MobilePhone &amp;&amp; rec.MobilePhone.startsWith(&apos;0&apos;) &amp;&amp; ![&apos;Congo: 242&apos;,&apos;Ivory Coast&apos;,&apos;Monaco: 377&apos;,&apos;Guadeloupe: 590&apos;,&apos;Martinique: 596&apos;,&apos;Saint Martin: 590&apos;,&apos;French Guiana: 594&apos;,&apos;Congo: 243&apos;].includes(rec.Mobile_Country_Code__c)&quot;,&quot;message&quot;:&quot;Mobile number should not start with 0 for this country code.&quot;},{&quot;expression&quot;:&quot;rec.MobilePhone &amp;&amp; rec.MobilePhone.length &lt; 5&quot;,&quot;message&quot;:&quot;Mobile number must contain at least 5 digits.&quot;},{&quot;expression&quot;:&quot;rec.MobilePhone &amp;&amp; rec.MobilePhone.length &gt; 15&quot;,&quot;message&quot;:&quot;Mobile number cannot exceed 15 digits.&quot;},{&quot;expression&quot;:&quot;rec.MobilePhone &amp;&amp; /\\D/.test(rec.MobilePhone)&quot;,&quot;message&quot;:&quot;Mobile number must contain only numbers, no special characters or letters.&quot;}]},{&quot;api&quot;:&quot;Email&quot;,&quot;label&quot;:&quot;Email&quot;,&quot;isField&quot;:true,&quot;required&quot;:true,&quot;size&quot;:&quot;6&quot;,&quot;validate&quot;:[{&quot;expression&quot;:&quot;rec.Email &amp;&amp; !/^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}(?:\\.[A-Za-z]{2,})*$/.test(rec.Email)&quot;,&quot;message&quot;:&quot;Please provide a valid email address.&quot;}]},{&quot;api&quot;:&quot;Reason_for_Change__c&quot;,&quot;label&quot;:&quot;Reason for Change&quot;,&quot;isField&quot;:true,&quot;required&quot;:true,&quot;size&quot;:&quot;6&quot;}]}]}</value>
+    </values>
+    <values>
+        <field>Json_2__c</field>
+        <value xsi:type="xsd:string">[&quot;Rejected&quot;,&quot;Auto Rejected&quot;,&quot;Proof Of Payment Rejected&quot;,&quot;AML Rejected&quot;,&quot;KYC Rejected&quot;,&quot;Token Payment Rejected&quot;,&quot;Cancelled&quot;,&quot;Auto Cancelled&quot;,&quot;Under Cancellation&quot;,&quot;URF Time Out&quot;,&quot;Timed Out&quot;,&quot;Approved-Timed Out&quot;,&quot;DLD Termination Completed&quot;]</value>
+    </values>
+    <values>
+        <field>Number__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Type__c</field>
+        <value xsi:type="xsd:string">LeadUpdation</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,11 @@
+.buttonClass{
+    margin-right:0.5rem;
+}
+.buttonAlign{
+    justify-content: end;
+    display: flex;
+}
+.open-upwards .slds-datepicker {
+    bottom: 100%; /* Opens upwards */
+    top: auto;
+}

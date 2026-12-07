@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>AES_Key__c</field>
+        <value xsi:type="xsd:string">koGsz8L980V7fE9r5zbupM5TjdVbQQ3ZP9a1pO5z1oQ</value>
+    </values>
+</CustomMetadata>

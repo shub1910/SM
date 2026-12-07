@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Direct Sales</fullName>
+                <default>false</default>
+                <label>Direct Sales</label>
+            </value>
+            <value>
+                <fullName>Indirect Sales</fullName>
+                <default>false</default>
+                <label>Indirect Sales</label>
+            </value>
+            <value>
+                <fullName>Broker&apos;s Sale</fullName>
+                <default>false</default>
+                <label>Broker&apos;s Sale</label>
+            </value>
+            <value>
+                <fullName>Bonus</fullName>
+                <default>false</default>
+                <label>Bonus</label>
+            </value>
+            <value>
+                <fullName>Broker Commission</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Broker Commission</label>
+            </value>
+            <value>
+                <fullName>Sales Team Commission</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sales Team Commission</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

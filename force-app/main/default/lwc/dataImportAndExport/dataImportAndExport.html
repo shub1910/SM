@@ -1,0 +1,488 @@
+<template>
+    <lightning-card>
+        <lightning-spinner if:true={showSpinner}></lightning-spinner>
+
+        <lightning-tabset>
+            <!-- Data Import Tab -->
+            <lightning-tab label="Data Import">
+
+                <div class="slds-p-horizontal_medium">
+                    <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-stretch">
+
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_2-of-5 slds-p-right_medium">
+                            <div style="max-height: 400px;">
+
+                                <!-- 1. Configure Import Card -->
+                                <div class="three-d-card slds-m-bottom_medium">
+                                    <div class="slds-p-around_large">
+                                        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Configure Import</h2>
+                                        <div class="slds-grid slds-wrap">
+                                            <!-- Action Dropdown -->
+                                            <div class="slds-col slds-size_3-of-6 slds-p-bottom_none">
+                                                <lightning-combobox name="action" value={selectedAction} label="Action"
+                                                    placeholder="Select Action" options={actionOptions}
+                                                    onchange={handleActionChange} class="slds-p-bottom_none">
+                                                </lightning-combobox>
+                                            </div>
+
+                                            <!-- Object Dropdown -->
+                                            <div class="slds-col slds-size_3-of-6 slds-p-bottom_none">
+                                                <lightning-combobox name="object" value={selectedObject} label="Object"
+                                                    placeholder="Select Object" options={importOptions}
+                                                    onchange={handleObjectChange} class="slds-p-bottom_x-small">
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+
+                                        <div class="slds-grid slds-wrap">
+                                            <!-- Data Textarea -->
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <lightning-textarea name="data" label="Data" disabled={disableData}
+                                                    placeholder="Paste data here" onchange={handleDataPaste} rows="6">
+                                                </lightning-textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Run Button Card -->
+                                <div class="slds-card">
+                                    <div class="slds-p-around_medium slds-text-align_center">
+                                        <lightning-button label={dynamicButtonLabel} variant="brand"
+                                            disabled={disableRun} onclick={handleDMLOperationCall}
+                                            class="slds-m-top_x-small">
+                                        </lightning-button>
+                                    </div>
+                                </div>
+
+                                <div class="slds-p-around_x-small slds-text-align_center">
+                                    <template if:true={showSuccess}>
+                                        <div class="custom-success">
+                                            ✅ Record saved successfully!
+                                        </div>
+                                    </template>
+
+                                    <!-- Error Message -->
+                                    <template if:true={showError}>
+                                        <div class="custom-error overflow: auto; ">
+                                            ❌ Failed to save the record.</br>
+                                            {errorMsg}
+                                        </div>
+                                    </template>
+                                         <!-- Error Message -->
+                                    <template if:true={showTypError}>
+                                        <div class="custom-error overflow: auto; ">
+                                            {errorMsg}
+                                        </div>
+                                    </template>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="slds-col slds-size_3-of-5">
+                            <template if:true={fieldMappings.length}>
+                                <div class="three-d-card slds-p-around_large">
+
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Field Mapping</h2>
+                                    <div style="max-height: 400px; overflow: auto;">
+                                        <template if:true={fieldMappings}>
+                                            <div class="slds-grid slds-wrap">
+                                                <template for:each={fieldMappings} for:item="mapping">
+
+                                                    <!-- Field Label Column -->
+                                                    <div key={mapping.id}
+                                                        class="slds-col slds-size_5-of-12 slds-p-bottom_small">
+                                                        <strong>
+                                                            {mapping.label}
+                                                        </strong>
+                                                    </div>
+
+                                                    <!-- Field Selection Column with Search -->
+                                                    <div key={mapping.id}
+                                                        class="slds-col slds-size_5-of-12 slds-p-bottom_small">
+                                                        <template if:false={mapping.isSkipped}>
+                                                            <div class="field-search-container"
+                                                                style="position: relative;">
+                                                                <!-- Lightning Search Input -->
+                                                                <lightning-input type="search" label="Search Field"
+                                                                    variant="label-hidden"
+                                                                    placeholder="Search and select field..."
+                                                                    value={mapping.searchValue}
+                                                                    data-field-id={mapping.id}
+                                                                    data-fieldlabel={mapping.label}
+                                                                    onchange={handleFieldSearch} disabled={isReadOnly}
+                                                                    onfocus={handleFieldSearch}
+                                                                    onblur={handleFieldSearchBlur}
+                                                                    class="field-search-input">
+                                                                </lightning-input>
+
+                                                                <!-- Dropdown Results -->
+                                                                <template if:true={mapping.showDropdown}>
+                                                                    <div class="search-dropdown">
+                                                                        <template for:each={mapping.filteredOptions}
+                                                                            for:item="option">
+                                                                            <div key={option.value}
+                                                                                class="dropdown-option slds-p-horizontal_small slds-p-vertical_xx-small"
+                                                                                style="cursor: pointer; border-bottom: 1px solid #f3f3f3;"
+                                                                                data-value={option.value}
+                                                                                data-label={option.label}
+                                                                                data-field-id={mapping.id}
+                                                                                data-fieldlabel={mapping.label}
+                                                                                onclick={handleFieldSelect}
+                                                                                disabled={isReadOnly}>
+                                                                                <div class="slds-truncate"
+                                                                                    title={option.label}>
+                                                                                    {option.label}
+                                                                                </div>
+                                                                            </div>
+                                                                        </template>
+
+                                                                        <!-- No results message -->
+                                                                        <template
+                                                                            if:false={mapping.filteredOptions.length}>
+                                                                            <div
+                                                                                class="slds-p-horizontal_small slds-p-vertical_small slds-text-color_weak">
+                                                                                No matching fields found
+                                                                            </div>
+                                                                        </template>
+                                                                    </div>
+                                                                </template>
+
+                                                                <!-- Validation Error Message -->
+                                                                <template if:false={mapping.isValid}>
+                                                                    <div
+                                                                        class="slds-text-color_error slds-m-top_xx-small">
+                                                                        {mapping.errorMessage}
+                                                                    </div>
+                                                                </template>
+                                                            </div>
+                                                        </template>
+
+                                                        <!-- Skipped Field Display -->
+                                                        <template if:true={mapping.isSkipped}>
+                                                            <span class="slds-text-color_weak">Field skipped</span>
+                                                        </template>
+                                                    </div>
+
+                                                    <!-- Action Buttons Column -->
+                                                    <template if:true={mapping.isSkipped}>
+                                                        <div class="slds-col slds-size_2-of-12 slds-p-bottom_small"
+                                                            key={mapping.id}>
+                                                            <div class="slds-grid slds-grid_align-spread">
+                                                                <lightning-button label="Undo"
+                                                                    variant="destructive-text" size="small"
+                                                                    data-field-id={mapping.id} disabled={isReadOnly}
+                                                                    data-fieldlabel={mapping.label}
+                                                                    onclick={handleUnskipField}>
+                                                                </lightning-button>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    <template if:false={mapping.isSkipped}>
+                                                        <div class="slds-col slds-size_2-of-12 slds-p-top_small"
+                                                            key={mapping.id}>
+                                                            <lightning-button label="Skip" variant="destructive-text"
+                                                                size="small" data-field-id={mapping.id}
+                                                                onclick={handleSkipField} disabled={isReadOnly}
+                                                                data-fieldlabel={mapping.label}
+                                                                class="slds-float_right ">
+                                                            </lightning-button>
+
+                                                        </div>
+                                                    </template>
+
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <template if:false={fieldMappings}>
+                                        <div class="slds-text-align_center slds-p-vertical_large">
+                                            <p class="slds-text-color_weak">Paste data in the Configure Import section
+                                                to see
+                                                field mappings</p>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Display Section for Import -->
+                <template if:true={formattedDataForDisplay}>
+                    <div class="slds-p-horizontal_medium">
+                        <div class="slds-card three-d-card  slds-m-top_medium">
+                            <div class="slds-p-around_large">
+                                <div style="max-height: 500px; overflow: auto;">
+                                    <lightning-formatted-rich-text
+                                        value={formattedDataForDisplay}></lightning-formatted-rich-text>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </lightning-tab>
+
+            <!-- Data Export Tab -->
+            <lightning-tab label="Data Export" title="Data Export">
+                <div class="slds-p-horizontal_medium">
+                    <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-stretch">
+
+                        <!-- Left Column - Query Builder -->
+                        <div class="slds-col slds-size_2-of-5 slds-p-right_medium">
+
+                            <!-- Object Selection Card -->
+                            <div class="three-d-card slds-m-bottom_medium">
+                                <div class="slds-p-around_large">
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Select Object</h2>
+                                    <lightning-combobox name="exportObject" value={selectedExportObject} label="Object"
+                                        placeholder="Select Object" options={exportOptions}
+                                        onchange={handleExportObjectChange} class="slds-p-bottom_x-small">
+                                    </lightning-combobox>
+                                </div>
+                            </div>
+
+                            <!-- Field Selection Card -->
+                            <div class="three-d-card slds-m-bottom_medium" if:true={selectedExportObject}>
+                                <div class="slds-p-around_large">
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Select Fields</h2>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                                            <lightning-button label="Select All Fields" variant="neutral"
+                                                onclick={handleSelectAllFields} class="slds-m-right_small">
+                                            </lightning-button>
+                                            <lightning-button label="Clear All Fields" variant="neutral"
+                                                onclick={handleClearAllFields}>
+                                            </lightning-button>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <div class="field-selection-container"
+                                                style="max-height: 200px; overflow-y: auto; border: 1px solid #d8dde6; padding: 8px;">
+                                                <template for:each={availableFieldsForSelect} for:item="field">
+                                                    <div key={field.value} class="slds-p-vertical_xx-small">
+                                                        <lightning-input type="checkbox" label={field.label}
+                                                            value={field.value} checked={field.selected}
+                                                            data-field-name={field.value}
+                                                            onchange={handleFieldSelection}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <!-- Export Button Card -->
+                            <div class="slds-card" if:true={selectedExportObject}>
+                                <div class="slds-p-around_large slds-text-align_center">
+                                    <lightning-button label="Export Data" variant="brand" disabled={disableExport}
+                                        onclick={handleExportData} icon-name="utility:download"
+                                        class="slds-m-top_x-small">
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Query Preview and Results -->
+                        <div class="slds-col slds-size_3-of-5">
+
+                            <!-- Query Preview Card -->
+                            <div class="three-d-card slds-m-bottom_medium" if:true={selectedExportObject}>
+                                <div class="slds-p-around_large">
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Query Preview</h2>
+
+                                    <template if:false={isCustomQuery}>
+                                        <div class="slds-box slds-box_x-small" style="background-color: #f3f3f3;">
+                                            <pre
+                                                style="white-space: pre-wrap; font-family: monospace; font-size: 12px;">{previewQuery}</pre>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={isCustomQuery}>
+                                        <lightning-textarea label="Custom SOQL Query" value={customQuery}
+                                            onchange={handleQueryPreviewChange} rows="6"
+                                            placeholder="Enter your custom SOQL query...">
+                                        </lightning-textarea>
+                                    </template>
+                                </div>
+                            </div>
+                            <!-- UPDATED Filter Conditions Card -->
+                            <div class="three-d-card slds-m-bottom_medium" if:true={selectedExportObject}>
+                                <div class="slds-p-around_large">
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">Filter Conditions</h2>
+
+                                    <!-- Add Condition Button -->
+                                    <div class="slds-p-bottom_medium">
+                                        <lightning-button label="Add Condition" variant="brand"
+                                            onclick={handleAddCondition} icon-name="utility:add">
+                                        </lightning-button>
+                                    </div>
+
+                                    <!-- Conditions List -->
+                                    <template if:true={hasConditions}>
+                                        <div class="slds-p-bottom_medium">
+                                            <h3 class="slds-text-heading_small slds-m-bottom_small">Conditions</h3>
+                                            <template for:each={filterConditions} for:item="condition">
+                                                <div key={condition.id} class="slds-box slds-m-bottom_small">
+                                                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                        <span class="slds-text-heading_small">Condition
+                                                            {condition.id}</span>
+                                                        <lightning-button-icon icon-name="utility:delete"
+                                                            alternative-text="Delete Condition" title="Delete Condition"
+                                                            onclick={handleDeleteCondition}
+                                                            data-condition-id={condition.id} variant="bare">
+                                                        </lightning-button-icon>
+                                                    </div>
+
+                                                    <div class="slds-grid slds-wrap slds-gutters_small">
+                                                        <!-- Field Selection -->
+                                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                                                            <lightning-combobox label="Field" value={condition.field}
+                                                                options={availableFieldsForCondition}
+                                                                data-condition-id={condition.id} required
+                                                                onchange={handleConditionFieldChange}
+                                                                placeholder="Select a field">
+                                                            </lightning-combobox>
+                                                        </div>
+
+                                                        <!-- Operator Selection -->
+                                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                                                            <lightning-combobox label="Operator"
+                                                                value={condition.operator} required
+                                                                options={condition.operatorOptions}
+                                                                data-condition-id={condition.id}
+                                                                onchange={handleConditionOperatorChange}
+                                                                placeholder="Select operator">
+                                                            </lightning-combobox>
+                                                        </div>
+
+                                                        <!-- Value Input -->
+                                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small">
+                                                            <template if:true={condition.showValueInput}>
+                                                                <!-- Boolean/Picklist Field Value with Options -->
+                                                                <template if:true={condition.valueOptions.length}>
+                                                                    <lightning-combobox label="Value"
+                                                                        value={condition.value} required
+                                                                        options={condition.valueOptions}
+                                                                        data-condition-id={condition.id}
+                                                                        onchange={handleConditionValueChange}
+                                                                        placeholder="Select value">
+                                                                    </lightning-combobox>
+                                                                </template>
+
+                                                                <!-- Other Field Types -->
+                                                                <template if:false={condition.valueOptions.length}>
+                                                                    <lightning-input label="Value"
+                                                                        value={condition.value}
+                                                                        type={condition.valueInputType}
+                                                                        data-condition-id={condition.id} required
+                                                                        onchange={handleConditionValueChange}
+                                                                        placeholder="Enter value">
+                                                                    </lightning-input>
+                                                                </template>
+                                                            </template>
+
+                                                            <!-- No Value Input for NULL checks -->
+                                                            <template if:false={condition.showValueInput}>
+                                                                <div class="slds-form-element">
+                                                                    <label
+                                                                        class="slds-form-element__label">Value</label>
+                                                                    <div class="slds-form-element__control">
+                                                                        <span class="slds-text-color_weak">No value
+                                                                            required</span>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <!-- Filter Logic Input -->
+                                    <template if:true={hasConditions}>
+                                        <div class="slds-p-bottom_small">
+                                            <lightning-input type="text" label="Filter Logic (Optional)"
+                                                placeholder="e.g., 1 OR 2, 1 AND 2, 1 OR (2 AND 3)" value={filterLogic}
+                                                onchange={handleFilterLogicChange}
+                                                help-text="Enter logical expressions using condition numbers (e.g., 1 OR 2, 1 AND 2, 1 OR (2 AND 3))">
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+
+                                    <!-- No Conditions Message -->
+                                    <template if:false={hasConditions}>
+                                        <div class="slds-text-align_center slds-p-vertical_large">
+                                            <p class="slds-text-color_weak">No conditions added. Click "Add Condition"
+                                                to start building your filter.</p>
+                                        </div>
+                                    </template>
+                                </div>
+
+
+                                <!-- Query Limit Card -->
+                                <div class="slds-p-bottom_large">
+                                    <div class="slds-p-horizontal_large">
+
+                                        <lightning-input type="number" label="Query Limit (Optional)"
+                                            placeholder="Enter limit (e.g., 1000)" value={queryLimit}
+                                            onchange={handleQueryLimitChange} min="1" max="50000">
+                                        </lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- No Results Message -->
+                <template if:true={showNoResults}>
+                    <div class="three-d-card">
+                        <div class="slds-p-around_large slds-text-align_center">
+                            <lightning-icon icon-name="utility:info" size="large"
+                                class="slds-m-bottom_medium"></lightning-icon>
+                            <h2 class="slds-text-heading_medium slds-m-bottom_small">No Results Found</h2>
+                            <p class="slds-text-color_weak">
+                                No records match your query criteria. Try adjusting your filters or
+                                conditions.
+                            </p>
+                        </div>
+                    </div>
+                </template>
+                <!-- Export Results Card -->
+                <template if:true={exportResults}>
+                    <div class="three-d-card">
+                        <div class="slds-p-around_large">
+                            <div class="slds-clearfix">
+                                <div class="slds-float_left">
+                                    <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                                        Export Results ({recordCount} records)
+                                    </h2>
+                                </div>
+                                <div class="slds-float_right">
+                                    <lightning-button variant="brand" label="Copy To Clipboard" icon-name="utility:copy"
+                                        onclick={copyToClipboard}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                            <div style="max-height: 400px; overflow: auto;">
+                                <lightning-formatted-rich-text
+                                    value={formattedExportData}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </lightning-tab>
+        </lightning-tabset>
+    </lightning-card>
+</template>

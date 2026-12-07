@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(BalanceToPay__c = 0, Paid_Amount__c &gt; 0),
+    &quot;Paid&quot;,
+    IF(
+       AND(BalanceToPay__c &gt; 0, Paid_Amount__c &gt; 0),
+        &quot;Partially Paid&quot;,
+        IF(
+            AND(BalanceToPay__c &gt; 0, Paid_Amount__c &lt;= 0),
+            &quot;Open&quot;,
+            IF(
+                Cancelled__c = false,
+                &quot;NA&quot;,
+                &quot;Canceled&quot;
+            )
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

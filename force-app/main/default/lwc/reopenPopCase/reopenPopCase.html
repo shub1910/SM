@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Reopen Case" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_regular slds-m-bottom_medium">
+                The receipt will be re-tagged. Are you sure you want to continue?
+            </p>
+            <div class="slds-grid slds-grid_align-end slds-gutters_small">
+                <div class="slds-col slds-shrink-none">
+                    <lightning-button
+                        label="Cancel"
+                        title="Cancel"
+                        onclick={handleCancel}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </div>
+                <div class="slds-col slds-shrink-none">
+                    <lightning-button
+                        label="Confirm"
+                        title="Confirm"
+                        variant="brand"
+                        onclick={handleConfirm}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </div>
+            </div>
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium slds-text-align_center">
+                    <lightning-spinner
+                        alternative-text="Processing..."
+                        size="small">
+                    </lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

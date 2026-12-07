@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MyUnreadLeads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>Lead_Id__c</columns>
+    <columns>LEAD.RECORDTYPE</columns>
+    <columns>Inquiry_Status__c</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>Mobile_Number_Masked__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Lead_Disposition_Status__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>LEAD.LAST_UPDATE</columns>
+    <columns>Call_Back_Date_Time__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Open Leads</label>
+</ListView>

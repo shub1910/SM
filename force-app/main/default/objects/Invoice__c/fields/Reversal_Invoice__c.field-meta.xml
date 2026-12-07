@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reversal_Invoice__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This is for the data migration calculation correction of outstanding amount</description>
+    <label>Reversal Invoice</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

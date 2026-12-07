@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_To_RecId__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(LEFT( CASESAFEID(WhatId) , 3) =  &apos;a12&apos;, &apos;Sales_Booking__c&apos;, &apos;NA&apos;)</formula>
+    <label>Related To RecId</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

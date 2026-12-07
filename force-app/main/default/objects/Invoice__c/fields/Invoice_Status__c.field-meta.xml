@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Reversal_Invoice__c = true, &apos;Reversed&apos;,
+IF(Cancelled__c = true, &apos;Canceled&apos;,
+    IF( ISPICKVAL(Invoice_Category__c , &apos;Proforma&apos;) , &apos;Proforma&apos;,    
+        IF(Validated__c = false, &apos;Not Validated&apos;,
+            IF(Validated__c = true &amp;&amp; Due_Amount__c &gt;= 0 &amp;&amp; BalanceToPay__c &lt;= 0, &apos;Paid&apos;,
+                IF(Validated__c = true &amp;&amp; Due_Amount__c &gt; 0 &amp;&amp; Amount_Paid__c &gt;0 &amp;&amp; BalanceToPay__c &gt; 0, &apos;Partially Paid&apos;,                    
+                    IF(Validated__c=true &amp;&amp; BalanceToPay__c &gt; 0 , &apos;Open&apos;,                        
+                        IF(Validated__c=true &amp;&amp; BalanceToPay__c &gt; 0 &amp;&amp; ISBLANK(OIC_Paas_Id__c) = true,&apos;Validated&apos;, &apos;N/A&apos;)                    
+                    )                    
+                )
+            )
+        )
+    )
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Invoice Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

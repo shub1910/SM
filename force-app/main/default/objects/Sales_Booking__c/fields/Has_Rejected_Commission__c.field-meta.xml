@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Rejected_Commission__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when the newest commission detail of any line (internal / external / bonus) on this booking is Rejected. Maintained by CommissionDetailHandler; drives the Retrigger Commission action visibility.</description>
+    <label>Has Rejected Commission</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,55 @@
+<apex:page standardController="Trade_in__c" extensions="TradeInApproveRejectVFController" lightningStyleSheets="true">
+    <apex:form id="form">
+        <apex:pageMessages id="pageMessages" />
+
+        <!-- Read-only form to display Trade_in__c details -->
+        <apex:outputPanel rendered="{!NOT(actionTaken)}">
+            <h2 style="text-align: center;">Trade-In Request Details</h2>
+            <table style="margin: 0 auto; border-collapse: collapse; width: 50%;">
+                <tr>
+                    <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Record</th>
+                    <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Details</th>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;">Name</td>
+                    <td style="padding: 8px;">{!tradeInDetails.Name}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;">Customer First Name</td>
+                    <td style="padding: 8px;">{!tradeInDetails.First_Name__c}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;">Customer Last Name</td>
+                    <td style="padding: 8px;">{!tradeInDetails.Last_Name__c}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;">Retail Price</td>
+                    <td style="padding: 8px;">{!tradeInDetails.Retail_Price__c}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;">Final Valuation</td>
+                    <td style="padding: 8px;">{!tradeInDetails.Final_Valuation__c}</td>
+                </tr>
+            </table>
+        </apex:outputPanel>
+
+        <!-- Display message if request is already accepted on initial load only -->
+        <apex:outputPanel rendered="{!actionTaken && isInitialLoad}">
+            <h2 style="text-align: center; color: green;">This Request Already Accepted</h2>
+        </apex:outputPanel>
+        
+        <!-- Centered Title and Action Prompt - Rendered only if action is not taken -->
+        <apex:outputPanel id="headerPanel" rendered="{!NOT(actionTaken)}">
+            <h1 style="text-align: center;">Request Action</h1>
+            <p style="text-align: center;">Please select an action for this request:</p>
+        </apex:outputPanel>
+
+        <!-- Centered Buttons - Rendered only if action is not taken -->
+        <div style="text-align: center;" id="buttonPanel">
+            <apex:commandButton value="Accepted" action="{!accept}" styleClass="btn btn-primary" 
+                rendered="{!NOT(actionTaken)}" reRender="form" />
+            <apex:commandButton value="Rejected" action="{!reject}" styleClass="btn btn-danger" 
+                rendered="{!NOT(actionTaken)}" reRender="form" />
+        </div>
+    </apex:form>
+</apex:page>

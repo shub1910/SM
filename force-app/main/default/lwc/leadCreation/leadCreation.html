@@ -1,0 +1,383 @@
+<template>
+    <template lwc:if={showContent}>
+        <!--<div class="spinner">
+                            <template if:true={isLoading}>
+                                    <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+                            </template>
+        </div>-->
+        <lightning-card variant="Narrow" title="CREATE LEAD" icon-name="standard:lead"> </lightning-card>
+        <lightning-modal-body>
+            <div class="slds-scope">
+                <article class="slds-card">
+
+                    <div class="slds-card__body">
+                        <!-- show spinner -->
+                        <template if:true={isLoading}>
+                            <lightning-spinner alternative-text="Loading" variant="brand"
+                                size="medium"></lightning-spinner>
+                        </template>
+
+                        <lightning-record-edit-form object-api-name="Lead" onsuccess={handleSuccess}
+                            onsubmit={handleSubmit} onerror={handleError}>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="FirstName" value={firstName} required
+                                        data-id="firstName" onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="MiddleName" value={middleName}
+                                        data-id="middleName" onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="LastName" value={lastName} required
+                                        data-id="lastName" onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Email" value={Email} required data-id="leadEmail"
+                                        onchange={getLeadDetailChange} onkeypress={handleKeyPress}
+                                        pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(?:\\.[A-Za-z]{2,})*$"
+                                        title="Please enter a valid email address1"></lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Mobile_Country_Code__c" value={MobileCountryCode}
+                                        required data-id="mobileCountryCode"
+                                        onchange={getLeadDetailChange}></lightning-input-field>
+                                </div>
+                                <!-- Made changes in code by Arundhati for mobile pattern on 23-sep-2024 -->
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="MobilePhone" value={mobilePhone} type="tel"
+                                        required data-id="mobilephone" pattern="[0-9]*" onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input-field>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Country_of_Residence__c"
+                                        value={countryOfResidence} data-id="leadResidence"
+                                        onchange={getLeadDetailChange}></lightning-input-field>
+                                </div>
+                                
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Interested_Property_Type__c"
+                                        value={interestedPropertyType} data-id="leadPropertyType"
+                                        onchange={getLeadDetailChange}></lightning-input-field>
+                                </div>
+                                
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <!--  guest user profile check for showing custom lookup controller on vf page site otherwise we show normal custom lookup controller  -->
+                                    <template if:true={isGuestUserProfile}>
+                                        <div class="slds-grid">
+                                            <div class="slds-size_4-of-12  customLabel slds-form-element__label">Select a Project</div>
+                                            <div class="slds-size_8-of-12 ">
+
+                                                <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                                    s-object-api-name="Project__c" label=""
+                                                    default-record-id={interestedprojectId}
+                                                    onlookupupdate={lookupProjectRecord}
+                                                    placeholder="type project name here..." onkeypress={handleKeyPress}>
+                                                </c-custom-lookup-l-w-c-component>
+
+
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template if:false={isGuestUserProfile}>
+                                        <lightning-input-field field-name="Interested_Project__c"
+                                            value={interestedprojectId} label="Select a Project" data-id="projectId"
+                                            onchange={getLeadDetailChange} onkeypress={handleKeyPress}>
+                                        </lightning-input-field>
+                                        <!-- <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                            s-object-api-name="Project__c" label="Select a Project"
+                                            onlookupupdate={lookupProjectRecord} placeholder="type project name here..."
+                                            onkeypress={handleKeyPress}>
+                                        </c-custom-lookup-l-w-c-component> -->
+
+
+                                    </template>
+                                </div>
+                                <template if:false={isGuestUserProfile}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <lightning-combobox field-name="LeadSource" label="Lead Source"
+                                            value={leadSourceValue} onchange={updateLeadSource} class ='rqd'
+                                            placeholder="Select an option" options={picklistOptions} required>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <lightning-input-field field-name="Campaign__c" label="Select a Campaign"
+                                            data-id="campaignId" onchange={getLeadDetailChange} required ={promotionalRequired}
+                                            onkeypress={handleKeyPress}>
+                                        </lightning-input-field>
+                                    </div>
+                                </template>
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <!-- <lightning-input-field field-name="Company" value={Company} data-id="leadCompany"
+                                        onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input-field> -->
+                                    <lightning-input label="Corporate Buyer Name" field-name="Corporate Buyer Name"
+                                        value={Company} data-id="leadCompany" onchange={getLeadDetailChange}
+                                        onkeypress={handleKeyPress}></lightning-input>
+                                </div>
+                                <template if:true={showagencyfields}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <!--  Lookup 1  -->
+                                        <template if:true={isGuestUserProfile}>
+                                            <div class="slds-grid">
+                                                <div class="slds-size_4-of-12  customLabel slds-form-element__label">
+                                                    Select
+                                                    a
+                                                    Agency</div>
+                                                <div class="slds-size_8-of-12 ">
+                                                    <c-custom-lookup-l-w-c-component icon-name="standard:event"
+                                                        s-object-api-name="Agency__c" label=""
+                                                        default-record-id={defaultAgencyId}
+                                                        onlookupupdate={lookupBrokerRecord}
+                                                        placeholder="type agency name here..."
+                                                        onkeypress={handleKeyPress}>
+                                                    </c-custom-lookup-l-w-c-component>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={isGuestUserProfile}>
+                                            <lightning-input-field field-name="Agency__c" label="Select Agency"
+                                                data-id="agencyId" onchange={getLeadDetailChange}
+                                                value={selectedAgencyId} onkeypress={handleKeyPress}>
+                                            </lightning-input-field>
+                                            <!-- <c-custom-lookup-l-w-c-component icon-name="standard:event"
+                                                s-object-api-name="Agency__c" label="Select a Agency"
+                                                onlookupupdate={lookupBrokerRecord} placeholder="type agency name here..."
+                                                onkeypress={handleKeyPress}>
+                                            </c-custom-lookup-l-w-c-component> -->
+                                        </template>
+                                    </div>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <lightning-input-field field-name="Unregistered_Broker_Name__c"
+                                            value={UnregisteredBrokerName} data-id="leadUnregisteredBrokerName"
+                                            onchange={getLeadDetailChange} onkeypress={handleKeyPress}>
+                                        </lightning-input-field>
+                                    </div>
+                                </template>
+                                <!-- <template if:false={isGuestUserProfile}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:account"
+                                            s-object-api-name="Campaign__c" label="Select a Campaign"
+                                            onlookupupdate={lookupCampaignRecord} placeholder="type Campaign name here..."
+                                            onkeypress={handleKeyPress}>
+                                        </c-custom-lookup-l-w-c-component>
+                                    </div>
+                                </template> -->
+                                <template if:true={isReceptionist}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <!--  Lookup 1  -->
+                                        <lightning-input-field field-name="User__c" label="Select a Sales Person"
+                                            data-id="campaignId" onchange={getLeadDetailChange}
+                                            onkeypress={handleKeyPress}>
+                                        </lightning-input-field>
+                                        <!-- <c-custom-lookup-l-w-c-component icon-name="standard:stage" s-object-api-name="User"
+                                            label="Select Sales Person" onlookupupdate={lookupUserRecord}
+                                            placeholder="type user name here..." onkeypress={handleKeyPress}>
+                                        </c-custom-lookup-l-w-c-component> -->
+                                    </div>
+                                </template>
+                                <template if:true={isOtherUser}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <!--  If Profile is Lead Operations Manager, Lead Executive, Sys Admin, should see the below  -->
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                            s-object-api-name="Campaign__c" label=""
+                                            onlookupupdate={lookupCampaignRecord} recordfilter={finalCondition}
+                                            placeholder="type Campaign name here..." onkeypress={handleKeyPress}>
+                                        </c-custom-lookup-l-w-c-component>
+                                    </div>
+                                </template>
+
+                                <template if:true={isGuestUserProfile}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <!--  Only for showing Guest User  -->
+                                        <div class="slds-grid">
+                                            <div class="slds-size_4-of-12 customLabel slds-form-element__label">Select
+                                                Sales
+                                                Person</div>
+                                            <div class="slds-size_8-of-12 ">
+                                                <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                                    recordfilter={salesPersonCondition} s-object-api-name="User"
+                                                    label="" onlookupupdate={lookupUserRecord}
+                                                    placeholder="type user name here..." onkeypress={handleKeyPress}>
+                                                </c-custom-lookup-l-w-c-component>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <div class="slds-grid">
+                                            <div class="slds-size_4-of-12 customLabel slds-form-element__label">Select
+                                                Campaign</div>
+                                            <div class="slds-size_8-of-12 ">
+                                                <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                                    s-object-api-name="Campaign__c" label=""
+                                                    onlookupupdate={lookupCampaignRecord} recordfilter={finalCondition}
+                                                    placeholder="type Campaign name here..."
+                                                    onkeypress={handleKeyPress}>
+                                                </c-custom-lookup-l-w-c-component>
+                                                <!-- <lightning-input-field field-name="Campaign__c" label="Select a Campaign" data-id="campaignId"
+                                        onchange={getLeadDetailChange} onkeypress={handleKeyPress}>
+                                    </lightning-input-field> -->
+                                                <!-- <lightning-flow flow-api-name='Lead_Creation_From_The_Site'></lightning-flow> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Campaign__c" onchange={getLeadDetailChange}></lightning-input-field>
+                                </div> -->
+
+                                <template if:true={showTlfields}>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <lightning-input-field field-name="Trade_License_Number__c" value={tlnumber}
+                                            data-id="TradeLicNumber" onchange={getLeadDetailChange}
+                                            onkeypress={handleKeyPress}></lightning-input-field>
+                                    </div>
+                                    <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                        <lightning-input-field field-name="Trade_License_Expiry_Date__c"
+                                            value={tlExpiry} data-id="TradeLicExpiry" onchange={getLeadDetailChange}
+                                            onkeypress={handleKeyPress}></lightning-input-field>
+                                    </div>
+                                </template>
+
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="Preferred_Language__c" value={preferredLanguage}
+                                        data-id="leadPreferredLanguage"
+                                        onchange={getLeadDetailChange}></lightning-input-field>
+                                </div>
+
+                                <template if:true={promotionalRequiredShow}>
+                   
+                                <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                    <lightning-input-field field-name="PV_Comments__c" value={leadObject.PV_Comments__c}
+                                        data-id="pvComments" required
+                                        onchange={getLeadDetailChange}></lightning-input-field>
+                                </div>
+                            </template>
+
+                            
+                            <template if:true={telesalesRequiredShow}>
+               
+                            <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="TeleSales_Agent_Comments__c" value={leadObject.TeleSales_Agent_Comments__c}
+                                    data-id="tcComments" required
+                                    onchange={getLeadDetailChange}></lightning-input-field>
+                            </div>
+                        </template>
+
+                        <template if:true={pcRequiredShow}>
+               
+                            <div class="slds-size_1-of-2 slds-p-around_x-small">
+                                <lightning-input-field field-name="PC_Comments__c" value={leadObject.PC_Comments__c}
+                                    data-id="pcComments" required
+                                    onchange={getLeadDetailChange}></lightning-input-field>
+                            </div>
+                        </template>
+
+
+                        
+                            </div>
+                            <!-- <template if:false={singleClick}> -->
+                            <template if:false={isGuestUserProfile}>
+                                <div class="slds-grid slds-wrap">
+                                    <lightning-button type="submit" label="Submit" class="slds-align_absolute-center"
+                                        disabled={disableSubmit} onclick={createLeadFunc}></lightning-button>
+                                </div>
+                            </template>
+                            <!-- </template> -->
+                        </lightning-record-edit-form>
+                        <!-- <template if:false={singleClick}> -->
+                        <template if:true={isGuestUserProfile}>
+                            <div class="slds-grid slds-wrap">
+                                <lightning-button type="submit" label="Submit" class="slds-align_absolute-center"
+                                    disabled={disableSubmit} onclick={createLeadFunct}></lightning-button>
+                            </div>
+                        </template>
+                        <!-- </template> -->
+                    </div>
+
+                </article>
+            </div>
+            <!-- {loggedInUsersRoleName.userRole.name} -->
+        </lightning-modal-body>
+
+        <!--for duplcate leads check -->
+        <template if:true={isShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon" title="Close"
+                            onclick={cancelLead}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small" style="background-color: black;"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Duplicate Leads Found
+                        </h2>
+                    </header>
+
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p style="text-align: center;font-weight: 700;">We Have Found Matching/Duplicate Leads With The
+                            Same
+                            Details</p><br />
+                        <template if:true={duplicateLeadRecs}>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Name">Name</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Email">Email</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Phone">Phone</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={duplicateLeadRecs} for:item="dupLead">
+                                        <tr key={dupLead.Id}>
+                                            <td>
+                                                <div class="slds-truncate" title={dupLead.Name}><a data-id={dupLead.Id}
+                                                        onclick={navToRecPage}>{dupLead.Name}</a></div>
+                                            </td>
+                                            <td>
+                                                <div class="slds-truncate" title={dupLead.Email_Address_Masked__c}>
+                                                    {dupLead.Email_Address_Masked__c}</div>
+                                            </td>
+                                            <td>
+                                                <div class="slds-truncate" title={dupLead.Mobile_Number_Masked__c}>
+                                                    {dupLead.Mobile_Number_Masked__c}</div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                    </div>
+
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={proceedToSubmit}>Proceed To
+                            Submit</button>
+                        <button class="slds-button slds-button_neutral" onclick={cancelLead}>Cancel</button>
+                    </footer>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+    <template lwc:else>
+        <!-- Content visible to other users -->
+        <p>Access Denied: Your profile does not have access to this content.</p>
+    </template>
+</template>

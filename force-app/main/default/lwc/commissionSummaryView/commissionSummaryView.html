@@ -1,0 +1,1296 @@
+<template>
+    <lightning-card>
+        <!-- Header with Back Button -->
+        <div class="header slds-p-horizontal_medium slds-p-vertical_medium">
+            <div class="slds-grid slds-grid_align-center">
+                <div class="slds-col slds-size_10-of-12">
+                    <h1 class="slds-text-heading_large slds-text-color_default slds-text-align_center">Commission
+                        Summary</h1>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                    <lightning-button icon-position="left" icon-name="utility:arrow_left" label="Back"
+                        class="slds-button_brand" variant="brand" onclick={handleReturn}></lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" variant="error" size="small"
+                        class="slds-m-right_x-small"></lightning-icon>
+                    Error loading commission data: {error}
+                </div>
+            </template>
+
+            <template if:true={commissionData}>
+                <lightning-tabset>
+                    <!-- Tab 1: Commission Details -->
+                    <lightning-tab label="Commission Details" value="commission-details" onactive={handleTabActive}>
+                        <!-- Main Content -->
+                        <div class="slds-card slds-card_boundary slds-m-bottom_medium">
+                            <!-- Customer & Property Information - Horizontal Layout -->
+                            <div class="slds-card__header slds-p-around_medium slds-theme_shade">
+                                <h3 class="slds-text-heading_large slds-p-bottom_small">Customer & Property Information
+                                </h3>
+                            </div>
+
+                            <div class="slds-card__body slds-card__body_inner">
+                                <!-- Two horizontal tiles in the first row -->
+                                <div class="slds-grid slds-gutters slds-wrap slds-p-bottom_medium">
+                                    <!-- Left Tile: Customer Details -->
+                                    <div class="slds-col slds-medium-size_1-of-2 slds-p-around_small">
+                                        <div class="info-tile slds-box slds-theme_default slds-p-around_medium">
+                                            <h3 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                Customer Details</h3>
+                                            <div class="slds-grid slds-gutters slds-wrap">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Customer Name</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                <a href={commissionData.customerNameLink}
+                                                                    target="_blank">{commissionData.customerName}</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">UAE Residence</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.uae_Residence}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Commission</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                <a href={commissionData.commissionLink}
+                                                                    target="_blank">{commissionData.commissionName}</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Property</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                <a href={commissionData.propertyLink}
+                                                                    target="_blank">{commissionData.property}</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Nationality
+                                                        </span><!--updated label by namira for US-29968-->
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.national_ID}</div>
+                                                        </div>
+                                                    </div>
+                                                    <!--added by namira for US-29968-->
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Country of
+                                                            Residence</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.country_of_residence}</div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Unit area (sq.
+                                                            ft.)</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.unitarea}</div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Tile: Booking Details -->
+                                    <div class="slds-col slds-medium-size_1-of-2 slds-p-around_small">
+                                        <div class="info-tile slds-box slds-theme_default slds-p-around_medium">
+                                            <h3 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                Booking Details</h3>
+                                            <div class="slds-grid slds-gutters slds-wrap">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Related
+                                                            SPA/Booking</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                <a href={commissionData.relatedSPALink}
+                                                                    target="_blank">{commissionData.relatedSPA}</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Booking Date</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.bookingDate}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Project</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.project}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Premium Category</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.premiumCategory}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Related SPA/Booking
+                                                            Status</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.spaStatus}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Oqood Status</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.oqoodStatus}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Unit Type</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">
+                                                                {commissionData.unitType}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Two horizontal tiles in the second row -->
+                                <div class="slds-grid slds-gutters slds-wrap slds-p-bottom_medium">
+                                    <!-- Left Tile: Sale Details -->
+                                    <div class="slds-col slds-medium-size_1-of-2 slds-p-around_small">
+                                        <div class="info-tile slds-box slds-theme_default slds-p-around_medium">
+                                            <h3 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                Sale Details</h3>
+                                            <div class="slds-grid slds-gutters slds-wrap">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Total Sale Price</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.totalSalePrice}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Down Payment (%)</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.downPaymentPercent}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Down Payment
+                                                            Amount</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.downPaymentAmount}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">DP Completed Date</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.dpCompletedDate}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Tile: Payment Details -->
+                                    <div class="slds-col slds-medium-size_1-of-2 slds-p-around_small">
+                                        <div class="info-tile slds-box slds-theme_default slds-p-around_medium">
+                                            <h3 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                Payment Details</h3>
+                                            <div class="slds-grid slds-gutters slds-wrap">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Total Collections</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.totalCollections}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Amount Received (Realized
+                                                            Collections)/Paid Amount | %</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.amountReceived}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">Unsecured Collections |
+                                                            %</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.unsecuredCollections}</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-form-element slds-form-element_stacked">
+                                                        <span class="slds-form-element__label">SPA Signed Date</span>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static highlight-value">
+                                                                {commissionData.spaSignedByClientDate}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Commission Eligibility Details - Styled as horizontal blocks -->
+                        <div class="slds-card slds-card_boundary slds-m-top_medium">
+                            <div class="slds-card__header slds-p-around_medium slds-theme_shade">
+                                <h3 class="slds-text-heading_large slds-p-bottom_small">Commission Eligibility</h3>
+
+                            </div>
+                            <div class="slds-card__body slds-card__body_inner">
+                                <div class="slds-grid slds-gutters slds-wrap">
+                                    <!-- Left column for 10% eligibility -->
+                                    <div class="slds-col slds-medium-size_1-of-2 slds-p-right_medium">
+                                        <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                                            <h4 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                10% Eligibility</h4>
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Commission Eligibility WRT 10% of
+                                                    Sale Price</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static highlight-value">
+                                                        {commissionData.commissionEligibility10Percent}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Oqood 4% | Admin</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static">
+                                                        {commissionData.oqoodAndAdmin}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Total (10%+Oqood+Admin)</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static highlight-value">
+                                                        {commissionData.total10Percent}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Amount Received WRT 10% |
+                                                    %</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static">
+                                                        {commissionData.amountReceivedWRT10}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Access | Short WRT 10%</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class={computedAccessClass10}>{commissionData.accessShort10}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right column for 15% eligibility -->
+                                    <div class="slds-col slds-medium-size_1-of-2">
+                                        <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                                            <h4 class="slds-text-heading_small slds-p-bottom_small slds-border_bottom">
+                                                15% Eligibility</h4>
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Commission Eligibility WRT 15% of
+                                                    Sale Price</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static highlight-value">
+                                                        {commissionData.commissionEligibility15Percent}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Oqood 4% | Admin</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static">
+                                                        {commissionData.oqoodAndAdmin}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Total (15%+Oqood+Admin)</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static highlight-value">
+                                                        {commissionData.total15Percent}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Amount Received WRT 15% |
+                                                    %</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class="slds-form-element__static">
+                                                        {commissionData.amountReceivedWRT15}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-form-element slds-form-element_horizontal">
+                                                <span class="slds-form-element__label">Access | Short WRT 15%</span>
+                                                <div class="slds-form-element__control">
+                                                    <div class={computedAccessClass15}>{commissionData.accessShort15}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rest of the content follows the same pattern as before -->
+                        <!-- Agency Commission -->
+                        <!-- Commission Cards Section -->
+                        <div class="slds-card slds-card_boundary slds-m-top_medium">
+                            <div class="slds-card__header slds-p-around_medium slds-theme_shade">
+                                <h3 class="slds-text-heading_large slds-p-bottom_small">Commission Details</h3>
+
+                            </div>
+
+                            <div class="slds-card__body slds-card__body_inner">
+                                <!-- Agency Commission in its own row if present -->
+                                <template if:true={commissionData.showAgencyCommission}>
+                                    <div class="slds-box slds-theme_default slds-m-bottom_medium agency-section">
+
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <c-commission-role-tile role-type="agency"
+                                                    unhideparam="Agent Discount, VAT, With VAT, Latest Invoice Date,VAT Amount"
+                                                    commission={commissionData.agencyCommission}>
+                                                </c-commission-role-tile>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Primary Commission Roles - 3 per row -->
+                                <template if:true={commissionData.hasPrimaryCommissions}>
+                                    <div class="slds-box slds-theme_default slds-m-bottom_medium primary-section">
+
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <template if:true={commissionData.hasPC}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="pc"
+                                                        commission={commissionData.pcCommission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasDirector}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="director"
+                                                        commission={commissionData.directorCommission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasVP}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="vp"
+                                                        commission={commissionData.vpCommission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasCSO}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="cso"
+                                                        commission={commissionData.csoCommission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Split 2 Commission Roles - 3 per row -->
+                                <template if:true={commissionData.hasSplit2Commissions}>
+                                    <div class="slds-box slds-theme_default slds-m-bottom_medium split2-section">
+
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <template if:true={commissionData.hasPC2}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="pc" split-number="2"
+                                                        commission={commissionData.pc2Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasDirector2}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="director" split-number="2"
+                                                        commission={commissionData.director2Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasVP2}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="vp" split-number="2"
+                                                        commission={commissionData.vp2Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Split 3 Commission Roles - 3 per row -->
+                                <template if:true={commissionData.hasSplit3Commissions}>
+                                    <div class="slds-box slds-theme_default slds-m-bottom_medium split3-section">
+
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <template if:true={commissionData.hasPC3}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="pc" split-number="3"
+                                                        commission={commissionData.pc3Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasDirector3}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="director" split-number="3"
+                                                        commission={commissionData.director3Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+                                            <template if:true={commissionData.hasVP3}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-p-around_x-small">
+                                                    <c-commission-role-tile role-type="vp" split-number="3"
+                                                        commission={commissionData.vp3Commission}>
+                                                    </c-commission-role-tile>
+                                                </div>
+                                            </template>
+
+
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                    </lightning-tab>
+
+                    <!-- Tab 2: All Commissions for this Sales Booking -->
+                    <lightning-tab label="All Commissions for this Sales Booking" value="booking-commissions"
+                        onactive={handleTabActive}>
+                        <div class="slds-p-around_medium">
+                            <div class="slds-scrollable_x">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-cell-shrink">
+                                                <div class="slds-truncate" title="#">#</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission #">Commission #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission Category">Commission
+                                                    Category</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Customer Name">Customer Name</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Agent">Agent</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Date">Date</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Project">Project</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Property">Property</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="State">Status</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Total">Total (Including VAT)</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={salesBookingCommissions.length}>
+                                            <template for:each={salesBookingCommissions} for:item="commission"
+                                                for:index="index">
+                                                <tr key={commission.Id} class="slds-hint-parent">
+                                                    <td data-label="#">
+                                                        <div class="slds-truncate">{commission.indexPlusOne}</div>
+                                                    </td>
+                                                    <td data-label="Commission #">
+                                                        <a href={commission.recordUrl}
+                                                            target="_blank">{commission.Name}</a>
+                                                    </td>
+                                                    <td data-label="Commission Category">
+                                                        <div class="slds-truncate">
+                                                            {commission.CommissionCategory}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Customer Name">
+                                                        <a href={commission.accountUrl} target="_blank">
+                                                            <template if:true={commission.Customer}>
+                                                                {commission.Customer.Name}
+                                                            </template>
+                                                            <template if:false={commission.Customer}>
+                                                                N/A
+                                                            </template>
+                                                        </a>
+                                                    </td>
+                                                    <td data-label="Agent">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Agent}>
+                                                                {commission.Agent.Name}
+                                                            </template>
+                                                            <template if:false={commission.Agent}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Date">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-date-time
+                                                                value={commission.CreatedDate} year="numeric"
+                                                                month="2-digit" day="2-digit" time-zone="UTC">
+                                                            </lightning-formatted-date-time>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Project">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Project}>
+                                                                {commission.Project.Name}
+                                                            </template>
+                                                            <template if:false={commission.Project}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Property">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Property}>
+                                                                {commission.Property.Name}
+                                                            </template>
+                                                            <template if:false={commission.Property}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="State">
+                                                        <div class="slds-truncate">
+                                                            {commission.State}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Total">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-number value={commission.Total}
+                                                                format-style="decimal" maximum-fraction-digits="2">
+                                                            </lightning-formatted-number>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template if:false={salesBookingCommissions.length}>
+                                            <tr>
+                                                <td colspan="9" class="slds-text-align_center">
+                                                    No commissions found for this Sales Booking
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-tab>
+
+                    <!-- Tab 3: All Commissions for this Customer Unit-->
+                    <lightning-tab label="All Commissions for this Customer Unit" value="customer-commissions"
+                        onactive={handleTabActive}>
+                        <div class="slds-p-around_medium">
+                            <div class="slds-scrollable_x">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-cell-shrink">
+                                                <div class="slds-truncate" title="#">#</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission #">Commission #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission Category">Commission
+                                                    Category</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Sales Booking #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Customer Name">Customer Name</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Agent">Agent</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Date">Date</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Project">Project</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Property">Property</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="State">State</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Total">Total</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={customerCommissions.length}>
+                                            <template for:each={customerCommissions} for:item="commission"
+                                                for:index="index">
+                                                <tr key={commission.Id} class="slds-hint-parent">
+                                                    <td data-label="#">
+                                                        <div class="slds-truncate">{commission.indexPlusOne}</div>
+                                                    </td>
+                                                    <td data-label="Commission #">
+                                                        <a href={commission.recordUrl}
+                                                            target="_blank">{commission.Name}</a>
+                                                    </td>
+                                                    <td data-label="Commission Category">
+                                                        <div class="slds-truncate">
+                                                            {commission.CommissionCategory}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Sales Booking">
+                                                        <div class="slds-truncate">
+                                                            <a href={commission.salesBookingUrl}
+                                                                target="_blank">{commission.SalesBookingName}</a>
+
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Customer Name">
+                                                        <a href={commission.accountUrl} target="_blank">
+                                                            <template if:true={commission.Customer}>
+                                                                {commission.Customer.Name}
+                                                            </template>
+                                                            <template if:false={commission.Customer}>
+                                                                N/A
+                                                            </template>
+                                                        </a>
+                                                    </td>
+                                                    <td data-label="Agent">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Agent}>
+                                                                {commission.Agent.Name}
+                                                            </template>
+                                                            <template if:false={commission.Agent}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Date">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-date-time
+                                                                value={commission.CreatedDate} year="numeric"
+                                                                month="2-digit" day="2-digit" time-zone="UTC">
+                                                            </lightning-formatted-date-time>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Project">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Project}>
+                                                                {commission.Project.Name}
+                                                            </template>
+                                                            <template if:false={commission.Project}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Property">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Property}>
+                                                                {commission.Property.Name}
+                                                            </template>
+                                                            <template if:false={commission.Property}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="State">
+                                                        <div class="slds-truncate">{commission.State}</div>
+                                                    </td>
+                                                    <td data-label="Total">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-number value={commission.Total}
+                                                                format-style="decimal" maximum-fraction-digits="2">
+                                                            </lightning-formatted-number>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template if:false={customerCommissions.length}>
+                                            <tr>
+                                                <td colspan="9" class="slds-text-align_center">
+                                                    No commissions found for this Customer
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-tab>
+
+                    <!-- 3: All Commissions for this Customer Unit 
+                    <lightning-tab label="All Commissions for this Agency" value="agency-commissions" onactive={handleTabActive}>
+                        <div class="slds-p-around_medium">
+                            <div class="slds-scrollable_x">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-cell-shrink">
+                                                <div class="slds-truncate" title="#">#</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission #">Commission #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Customer Name">Customer Name</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Agent">Agent</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Date">Date</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Project">Project</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Property">Property</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="State">State</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Total">Total</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={agencyCommissions.length}>
+                                            <template for:each={agencyCommissions} for:item="commission" for:index="index">
+                                                <tr key={commission.Id} class="slds-hint-parent">
+                                                    <td data-label="#">
+                                                        <div class="slds-truncate">{commission.indexPlusOne}</div>
+                                                    </td>
+                                                    <td data-label="Commission #">
+                                                        <a href={commission.recordUrl} target="_blank">{commission.Name}</a>
+                                                    </td>
+                                                    <td data-label="Customer Name">
+                                                        <a href={commission.accountUrl} target="_blank">
+                                                            <template if:true={commission.Customer}>
+                                                                {commission.Customer.Name}
+                                                            </template>
+                                                            <template if:false={commission.Customer}>
+                                                                N/A
+                                                            </template>
+                                                        </a>
+                                                    </td>
+                                                    <td data-label="Agent">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Agent}>
+                                                                {commission.Agent.Name}
+                                                            </template>
+                                                            <template if:false={commission.Agent}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Date">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-date-time 
+                                                                value={commission.CreatedDate} 
+                                                                year="numeric"
+                                                                month="2-digit"
+                                                                day="2-digit"
+                                                                time-zone="UTC">
+                                                            </lightning-formatted-date-time>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Project">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Project}>
+                                                                {commission.Project.Name}
+                                                            </template>
+                                                            <template if:false={commission.Project}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Property">
+                                                        <div class="slds-truncate">
+                                                            <template if:true={commission.Property}>
+                                                                {commission.Property.Name}
+                                                            </template>
+                                                            <template if:false={commission.Property}>
+                                                                N/A
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="State">
+                                                        <div class="slds-truncate">{commission.State}</div>
+                                                    </td>
+                                                    <td data-label="Total">
+                                                        <div class="slds-truncate">
+                                                            <lightning-formatted-number 
+                                                                value={commission.Total} 
+                                                                format-style="decimal" 
+                                                                maximum-fraction-digits="2">
+                                                            </lightning-formatted-number>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template if:false={agencyCommissions.length}>
+                                            <tr>
+                                                <td colspan="9" class="slds-text-align_center">
+                                                    No commissions found for this Agent
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-tab> -->
+
+                    <!-- Tab 4: Payment term -->
+                    <lightning-tab label="Installments View for this Customer Unit" value="Payment-term">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-scrollable_x">
+                                <center class="slds-form-element__static"> First 4 installment(s) </center> <br />
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-cell-shrink">
+                                                <div class="slds-truncate" title="#">#</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission #">Name #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission Category">Installment</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Percent</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Due Type</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Payment Date</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Active</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Final Amount</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">VAT Rate</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">VAT Amount</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Invoice Generated</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={paymentTermsTop.length}>
+                                            <template for:each={paymentTermsTop} for:item="commission"
+                                                for:index="index">
+                                                <tr key={commission.Id} class="slds-hint-parent">
+                                                    <td data-label="#">
+                                                        <div class="slds-truncate">{commission.indexPlusOne}</div>
+                                                    </td>
+                                                    <td data-label="Payment term #">
+                                                        <a href={commission.recordUrl}
+                                                            target="_blank">{commission.Name}</a>
+                                                    </td>
+                                                    <td data-label="Installment">
+                                                        <div class="slds-truncate">
+                                                            {commission.Installment}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Percent">
+                                                        <div class="slds-truncate">
+                                                            {commission.Percent}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Due_Type">
+                                                        <div class="slds-truncate">
+                                                            {commission.Due_Type}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Payment_Date">
+                                                        <div class="slds-truncate">
+                                                            {commission.Payment_Date}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Active">
+                                                        <div class="slds-truncate">
+                                                            {commission.Active}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Final_Amount">
+                                                        <div class="slds-truncate">
+                                                            {commission.Final_Amount}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="VAT_Rate">
+                                                        <div class="slds-truncate">
+                                                            {commission.VAT_Rate}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="VAT_Amount">
+                                                        <div class="slds-truncate">
+                                                            {commission.VAT_Amount}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Invoice_Generated">
+                                                        <div class="slds-truncate">
+                                                            {commission.Invoice_Generated}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template if:false={customerCommissions.length}>
+                                            <tr>
+                                                <td colspan="9" class="slds-text-align_center">
+                                                    No commissions found for this Customer
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="slds-p-around_medium">
+                            <div class="slds-scrollable_x">
+                                <center class="slds-form-element__static"> Last 4 installment(s) </center> <br />
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-cell-shrink">
+                                                <div class="slds-truncate" title="#">#</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission #">Name #</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Commission Category">Installment</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Percent</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Due Type</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Payment Date</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Active</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Final Amount</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">VAT Rate</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">VAT Amount</div>
+                                            </th>
+                                            <th scope="col">
+                                                <div class="slds-truncate" title="Sales Booking">Invoice Generated</div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template if:true={paymentTermsBottom.length}>
+                                            <template for:each={paymentTermsBottom} for:item="commission"
+                                                for:index="index">
+                                                <tr key={commission.Id} class="slds-hint-parent">
+                                                    <td data-label="#">
+                                                        <div class="slds-truncate">{commission.indexPlusOne}</div>
+                                                    </td>
+                                                    <td data-label="Payment term #">
+                                                        <a href={commission.recordUrl}
+                                                            target="_blank">{commission.Name}</a>
+                                                    </td>
+                                                    <td data-label="Installment">
+                                                        <div class="slds-truncate">
+                                                            {commission.Installment}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Percent">
+                                                        <div class="slds-truncate">
+                                                            {commission.Percent}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Due_Type">
+                                                        <div class="slds-truncate">
+                                                            {commission.Due_Type}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Payment_Date">
+                                                        <div class="slds-truncate">
+                                                            {commission.Payment_Date}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Active">
+                                                        <div class="slds-truncate">
+                                                            {commission.Active}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Final_Amount">
+                                                        <div class="slds-truncate">
+                                                            {commission.Final_Amount}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="VAT_Rate">
+                                                        <div class="slds-truncate">
+                                                            {commission.VAT_Rate}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="VAT_Amount">
+                                                        <div class="slds-truncate">
+                                                            {commission.VAT_Amount}
+                                                        </div>
+                                                    </td>
+                                                    <td data-label="Invoice_Generated">
+                                                        <div class="slds-truncate">
+                                                            {commission.Invoice_Generated}
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template if:false={customerCommissions.length}>
+                                            <tr>
+                                                <td colspan="9" class="slds-text-align_center">
+                                                    No commissions found for this Customer
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-tab>
+
+                </lightning-tabset>
+                <!-- Task History Section -->
+                <div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+                    <template if:true={istaskLoading}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+                    <div class="slds-col slds-size_1-of-1">
+                        <article class="slds-card">
+                            <div class="slds-card__header slds-p-around_medium slds-theme_shade">
+                                <h3 class="slds-text-heading_medium">
+                                    <lightning-icon icon-name="utility:task" size="small" class="slds-m-right_x-small">
+                                    </lightning-icon>
+                                    Task History
+                                </h3>
+                                <lightning-combobox name="CommissionDetailSelection" label="Commission Detail"
+                                    value={selectedCommissionRecordId} placeholder="Select Progress"
+                                    options={commissionOptions} onchange={handleCommissionChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-card__body slds-card__body_inner">
+                                <template if:true={hasTaskHistory}>
+                                    <div class="task-history-table">
+                                        <lightning-datatable key-field="taskId" data={taskHistory}
+                                            columns={taskHistoryColumns} hide-checkbox-column>
+                                        </lightning-datatable>
+                                    </div>
+                                </template>
+                                <template if:false={hasTaskHistory}>
+                                    <div class="slds-box slds-theme_shade slds-text-align_center slds-m-top_small">
+                                        No task history available
+                                    </div>
+                                </template>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Task Action Section - Make more prominent -->
+                    <template if:true={hasActiveTask}>
+                        <div class="slds-col slds-size_1-of-1 slds-m-top_medium">
+                            <article class="slds-card slds-theme_alert-texture slds-theme_warning">
+                                <div class="slds-card__header slds-p-around_medium">
+                                    <header class="slds-media slds-media_center">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="utility:task" size="medium" variant="warning"
+                                                class="slds-m-right_small"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h2 class="slds-card__header-title slds-text-heading_medium">
+                                                Pending Task: {activeTaskSubject}
+                                            </h2>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <p class="slds-p-bottom_medium slds-text-heading_small">
+                                        You have an active task for this commission. Please review and take an action.
+                                    </p>
+                                    <div class="slds-grid slds-grid_align-end slds-p-bottom_medium">
+                                        <lightning-button label="Reject" icon-name="utility:close" icon-position="left"
+                                            variant="destructive" class="slds-m-right_small slds-p-around_xx-small"
+                                            data-action="Reject" onclick={handleTaskAction}>
+                                        </lightning-button>
+                                        <lightning-button label="Complete" icon-name="utility:check"
+                                            icon-position="left" variant="success" class="slds-p-around_xx-small"
+                                            data-action="Complete" onclick={handleTaskAction}>
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={showTaskModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="task-modal-heading" aria-modal="true"
+                aria-describedby="task-modal-content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={handleCloseModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="task-modal-heading" class="slds-modal__title slds-hyphenate">{modalHeaderText}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="task-modal-content">
+                        <template if:true={isSubmitting}>
+                            <div class="slds-is-relative">
+                                <lightning-spinner alternative-text="Submitting task..." size="medium">
+                                </lightning-spinner>
+                            </div>
+                        </template>
+                        <lightning-textarea label="Comments" value={taskComments} onchange={handleCommentsChange}
+                            placeholder="Enter your comments here..." required>
+                        </lightning-textarea>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleCloseModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={handleSubmitTask}>{taskAction}</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Footer Section with Back Button -->
+        <div class="slds-p-around_medium slds-border_top">
+            <div class="slds-grid slds-grid_align-end">
+                <div class="slds-col slds-no-flex">
+                    <lightning-button icon-position="left" icon-name="utility:arrow_left" label="Back"
+                        class="myBtnBrand" variant="brand" onclick={handleReturn}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_Non_Payment__c</fullName>
+    <label>Reason for Non-Payment</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Funds not available</fullName>
+                <default>false</default>
+                <label>Funds not available</label>
+            </value>
+            <value>
+                <fullName>Looking for buyer/Resale</fullName>
+                <default>false</default>
+                <label>Looking for buyer/Resale</label>
+            </value>
+            <value>
+                <fullName>Funds transfer Issue</fullName>
+                <default>false</default>
+                <label>Funds transfer Issue</label>
+            </value>
+            <value>
+                <fullName>SPA related issue</fullName>
+                <default>false</default>
+                <label>SPA related issue</label>
+            </value>
+            <value>
+                <fullName>Project Progress update</fullName>
+                <default>false</default>
+                <label>Project Progress update</label>
+            </value>
+            <value>
+                <fullName>Viewing/snagging/AV/Design Issue</fullName>
+                <default>false</default>
+                <label>Viewing/snagging/AV/Design Issue</label>
+            </value>
+            <value>
+                <fullName>Promotion/rebate/waiver not applied</fullName>
+                <default>false</default>
+                <label>Promotion/rebate/waiver not applied</label>
+            </value>
+            <value>
+                <fullName>Misled allegation</fullName>
+                <default>false</default>
+                <label>Misled allegation</label>
+            </value>
+            <value>
+                <fullName>Request declined (PW/Waiver)</fullName>
+                <default>false</default>
+                <label>Request declined (PW/Waiver)</label>
+            </value>
+            <value>
+                <fullName>FT pending</fullName>
+                <default>false</default>
+                <label>FT pending</label>
+            </value>
+            <value>
+                <fullName>ACD delay</fullName>
+                <default>false</default>
+                <label>ACD delay</label>
+            </value>
+            <value>
+                <fullName>Medical Reason</fullName>
+                <default>false</default>
+                <label>Medical Reason</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

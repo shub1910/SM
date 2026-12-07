@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>CIS-</fullName>
+        <default>false</default>
+        <label>CIS-</label>
+    </customValue>
+    <customValue>
+        <fullName>Asia-142</fullName>
+        <default>false</default>
+        <label>Asia-142</label>
+    </customValue>
+    <customValue>
+        <fullName>South America-005</fullName>
+        <default>false</default>
+        <label>South America-005</label>
+    </customValue>
+    <customValue>
+        <fullName>Africa-002</fullName>
+        <default>false</default>
+        <label>Africa-002</label>
+    </customValue>
+    <customValue>
+        <fullName>Central America-013</fullName>
+        <default>false</default>
+        <label>Central America-013</label>
+    </customValue>
+    <customValue>
+        <fullName>Europe-150</fullName>
+        <default>false</default>
+        <label>Europe-150</label>
+    </customValue>
+    <customValue>
+        <fullName>Middle East-145</fullName>
+        <default>false</default>
+        <label>Middle East-145</label>
+    </customValue>
+    <customValue>
+        <fullName>North America-021</fullName>
+        <default>false</default>
+        <label>North America-021</label>
+    </customValue>
+    <customValue>
+        <fullName>Pacific-009</fullName>
+        <default>false</default>
+        <label>Pacific-009</label>
+    </customValue>
+    <customValue>
+        <fullName>Asia(142)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Asia(142)</label>
+    </customValue>
+    <customValue>
+        <fullName>CIS()</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>CIS()</label>
+    </customValue>
+    <customValue>
+        <fullName>South America(005)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>South America(005)</label>
+    </customValue>
+    <customValue>
+        <fullName>Africa(002)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Africa(002)</label>
+    </customValue>
+    <customValue>
+        <fullName>Central America(013)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Central America(013)</label>
+    </customValue>
+    <customValue>
+        <fullName>Europe(150)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Europe(150)</label>
+    </customValue>
+    <customValue>
+        <fullName>Middle East(145)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Middle East(145)</label>
+    </customValue>
+    <customValue>
+        <fullName>North America(021)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>North America(021)</label>
+    </customValue>
+    <customValue>
+        <fullName>Pacific(009)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Pacific(009)</label>
+    </customValue>
+    <masterLabel>Region ISO Code</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

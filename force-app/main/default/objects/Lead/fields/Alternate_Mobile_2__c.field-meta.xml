@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alternate_Mobile_2__c</fullName>
+    <externalId>false</externalId>
+    <formula>SUBSTITUTE(
+MID(
+TEXT(Alternate_Mobile_Country_Code__c),
+FIND(&quot;: &quot;, TEXT(Alternate_Mobile_Country_Code__c)) + 2,
+LEN(TEXT(Alternate_Mobile_Country_Code__c))
+),
+&quot; &quot;,&quot;&quot;)
+&amp;
+Alternate_Mobile_Number_2__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Alternate Mobile 2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

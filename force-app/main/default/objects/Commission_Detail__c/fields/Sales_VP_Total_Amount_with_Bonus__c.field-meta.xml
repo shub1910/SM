@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_VP_Total_Amount_with_Bonus__c</fullName>
+    <externalId>false</externalId>
+    <formula>VP_of_Sales_Amount__c + Sales_VP_1_Bonus_Amount_1__c + Sales_VP_1_Bonus_Amount_2__c + Sales_VP_1_Bonus_Amount_3__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sales VP Total Amount with Bonus</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

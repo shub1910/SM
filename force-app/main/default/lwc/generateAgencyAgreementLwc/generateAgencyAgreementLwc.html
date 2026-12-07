@@ -1,0 +1,33 @@
+<template>
+    <lightning-card title="Generate Agency Agreement">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+        <template if:true={pdfUrl}>
+            <iframe src={pdfUrl} width="100%" height="600px"></iframe>
+
+            <div class="slds-m-top_medium slds-grid">
+    <div class="slds-m-left_x-small">
+        <lightning-button
+            label="Cancel"
+            variant="neutral"
+            onclick={closeAction}>
+        </lightning-button>
+    </div>
+
+    <div class="slds-m-left_x-small">
+        <lightning-button
+            label="Save Document"
+            variant="brand"
+            onclick={saveDocument}>
+        </lightning-button>
+    </div>
+</div>
+        </template>
+
+        <template if:false={pdfUrl}>
+            <p class="slds-p-around_medium">No preview available.</p>
+        </template>
+    </lightning-card>
+</template>

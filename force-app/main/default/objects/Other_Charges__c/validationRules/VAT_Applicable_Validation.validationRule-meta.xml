@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VAT_Applicable_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    is_VAT_Applicable__c = true,
+    OR(
+        ISBLANK(VAT_Percentage__c),
+								ISNULL(VAT_Percentage__c),
+        VAT_Percentage__c &lt; 0
+    )
+)</errorConditionFormula>
+    <errorDisplayField>VAT_Percentage__c</errorDisplayField>
+    <errorMessage>VAT Percentage is required when VAT is applicable. Please enter a valid %</errorMessage>
+</ValidationRule>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
+                <fullName>Pending for Director Approval</fullName>
+                <default>false</default>
+                <label>Pending for Director Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for VP Approval</fullName>
+                <default>false</default>
+                <label>Pending for VP Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for CSO Approval</fullName>
+                <default>false</default>
+                <label>Pending for CSO Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for DER Team Approval</fullName>
+                <default>false</default>
+                <label>Pending for DER Team Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for DER Manager Approval</fullName>
+                <default>false</default>
+                <label>Pending for DER Manager Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for COO Approval</fullName>
+                <default>false</default>
+                <label>Pending for COO Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for CEO Approval</fullName>
+                <default>false</default>
+                <label>Pending for CEO Approval</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

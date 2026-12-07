@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agent_Broker_Existing_Broker_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Lead_Sub_Status__c) ,ISPICKVAL(Lead_Sub_Status__c,&quot;Existing Broker&quot;),ISBLANK(Agency__c))</errorConditionFormula>
+    <errorDisplayField>Agency__c</errorDisplayField>
+    <errorMessage>Broker name is mandatory for existing broker</errorMessage>
+</ValidationRule>

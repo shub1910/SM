@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EDD_Documents__c</fullName>
+    <description>EDD Documents Status for Receipt Allocation Cases</description>
+    <label>EDD Documents</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>EDD Documents Not Required / False positive</fullName>
+                <default>false</default>
+                <label>EDD Documents Not Required / False positive</label>
+            </value>
+            <value>
+                <fullName>EDD Documents Required / Potential True positive</fullName>
+                <default>false</default>
+                <label>EDD Documents Required / Potential True positive</label>
+            </value>
+            <value>
+                <fullName>EDD Documents Required /True Positive</fullName>
+                <default>false</default>
+                <label>EDD Documents Required /True Positive</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

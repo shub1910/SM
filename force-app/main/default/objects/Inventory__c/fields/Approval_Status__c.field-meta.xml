@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Status__c</fullName>
+    <label>Approval Status_TBC</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending for Approval</fullName>
+                <default>true</default>
+                <label>Pending for Approval</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Approved by Audit CAO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Approved by Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Approved by CEO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Approved by CEO</label>
+            </value>
+            <value>
+                <fullName>Approved by Group Director</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Approved by Group Director</label>
+            </value>
+            <value>
+                <fullName>Approved by Sales Admin HOD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Approved by Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Audit CAO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with Audit CAO</label>
+            </value>
+            <value>
+                <fullName>In-Progress with CEO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with CEO</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Finance Director</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with Finance Director</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Group Director</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with Group Director</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Project HOD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with Project HOD</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Sales Admin HOD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-Progress with Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>In-progress with Sales VP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>In-progress with Sales VP</label>
+            </value>
+            <value>
+                <fullName>Rejected by Audit CAO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Rejected by CEO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by CEO</label>
+            </value>
+            <value>
+                <fullName>Rejected by Finance Director</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Finance Director</label>
+            </value>
+            <value>
+                <fullName>Rejected by Group Director</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Group Director</label>
+            </value>
+            <value>
+                <fullName>Rejected by Project HOD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Project HOD</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales Admin HOD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales VP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected by Sales VP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

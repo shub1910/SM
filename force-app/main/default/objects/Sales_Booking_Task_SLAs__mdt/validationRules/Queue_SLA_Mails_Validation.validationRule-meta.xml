@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Queue_SLA_Mails_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISNULL(Queue_SLA_Mails__c), ISBLANK(Queue_SLA_Mails__c))</errorConditionFormula>
+    <errorMessage>Queue SLA Mails Cannot be empty</errorMessage>
+</ValidationRule>

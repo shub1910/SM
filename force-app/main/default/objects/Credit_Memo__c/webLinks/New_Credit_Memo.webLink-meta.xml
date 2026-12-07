@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Credit_Memo</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Credit Memo</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/one/one.app?strRecordId={!CASESAFEID(Customer_Unit__c.Id)}#eyJjb21wb25lbnREZWYiOiJjOmNyZWF0ZUNyZWRpdE1lbW9Gb3JtIiwiYXR0cmlidXRlcyI6e30sInN0YXRlIjp7fX0%3D</url>
+</WebLink>

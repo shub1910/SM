@@ -1,0 +1,1210 @@
+<template>
+    <div class="slds-is-relative ">
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+        <template if:false={isBooking}>
+            <lightning-card class="slds-p-around_large">
+                <div class="slds-grid slds-wrap">
+                    <iframe src={kmlURL} height="500" class="slds-col slds-size_12-of-12 slds-p-top_medium"></iframe>
+                </div>
+            </lightning-card>
+
+        </template>
+        <template if:true={isBooking}>
+            <template if:true={showSalesBookingScreen}>
+                <lightning-card>
+                    <div class="header">
+                        <lightning-icon icon-name="utility:customer_workspace" size="small" class="custom-icon">
+                        </lightning-icon>
+                        <h1 class="header-text">My Availability</h1>
+                        <span class="nextBtn">
+                            <lightning-button icon-position="right" icon-name="utility:arrow_right" label="Next"
+                                class="myBtnBrand" variant="brand" slot="actions"
+                                disabled={isBookingPageNextButtonDisable} onclick={handleNextLead}></lightning-button>
+                        </span>
+                    </div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_12-of-12 borderTop" style="border-right: 1px solid #c3bfbf;">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Project Name" value={propertyName} name="property"
+                                        options={propertyOptions} onchange={handlefilterChange}>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Building Name" value={buildingName} name="building"
+                                        options={buildingOptions} onchange={handlefilterChange}
+                                        disabled={disableBuilding}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Floor" value={floorValue} name="floor"
+                                        options={floorOptions} onchange={handlefilterChange} disabled={disableFloor}>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Unit Type" value={unitTypeName} name="unitType"
+                                        options={unitTypeOptions} onchange={handlefilterChange}
+                                        disabled={disableUnitType}></lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Search by Classification" value={searchClassification}
+                                        name="classification" placeholder="Select Classification"
+                                        disabled={disableClassify} options={classificationOptions}
+                                        onchange={searchClassificationHandler}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox label="Unit View" value={unitView} name="view"
+                                        options={unitViewOptions} onchange={handlefilterChange}
+                                        disabled={disableUnitView}></lightning-combobox>
+                                </div>
+                                </div>
+
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                <lightning-combobox label="Typology" value={topologyName} name="topology"
+                                        options={topologyOptions} onchange={handlefilterChange}>
+                                    </lightning-combobox>
+                            </div>
+
+                            <div class="slds-grid slds-wrap">
+                                <template if:true={showJV}>
+                                    <div class="slds-col slds-size_1-of-12 slds-p-around_small">
+                                        <lightning-input type="checkbox" label="is JV Unit" name="jv_unit"
+                                            onchange={handlefilterChange} checked={isJVUnit}></lightning-input>
+                                    </div>
+                                </template>
+
+                                <div class="slds-col slds-size_3-of-12 slds-list_horizontal">
+                                    <div class="slds-p-around_small slds-m-top_large">
+                                        <lightning-button variant="brand" label="Show Inventories"
+                                            icon-name="utility:filter" onclick={handleShowResult}></lightning-button>
+                                    </div>
+                                    <div class="slds-p-around_small slds-m-top_large">
+                                        <lightning-button label="Reset Filter" icon-name="utility:refresh"
+                                            onclick={handleReset}></lightning-button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Inventory Data Table-->
+                    <template if:true={isInventoryRecordNotFound}>
+                        <div class="slds-grid slds-wrap slds-p-around_small">
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium"
+                                role="alert">
+                                <h2>
+                                    <b> No Records Found</b>
+                                </h2>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div if:true={showInventoryData} class="borderTop slds-p-around_small">
+
+                        <button class="slds-button slds-button_brand slds-float_right slds-m-bottom_small"
+                            onclick={handleAddSelectedInventory} disabled={SelectedInvCount}>Add Unit</button>
+                        <lightning-button variant="brand" label="Create DER" name="Create DER"
+                            icon-name="utility:contract" icon-position="right"
+                            class="slds-m-right_medium slds-float_right" onclick={handleCreateDER}
+                            disabled={SelectedInvCount}></lightning-button>
+                        <table
+                            class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th style="text-align: center;width: 2%;">
+                                        <lightning-input lwc:ref="masterCheckbox" type="checkbox" variant="label-hidden"
+                                            label=" " onchange={handleMasterCheckbox}></lightning-input>
+                                    </th>
+                                    <th style="text-align: center;width: 6%" onclick={changeOrder}>Unit Code    <!--K1-->
+                                        <template lwc:if={changeUnitCodeOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Unit_Code__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Unit_Code__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>    <!--K1-->
+                                    </th>
+                                    <th style="text-align: center; width: 5%" onclick={changeOrder}>
+                                        Floor
+                                        <template lwc:if={changeFloorOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Floor__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Floor__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <th style="text-align: center; width: 5%" onclick={changeOrder}>
+                                        Bedrooms
+                                        <template lwc:if={changeBedroomOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="No_of_Bedrooms__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="No_of_Bedrooms__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <th style="text-align: center; width: 5%" onclick={changeOrder}>
+                                        Parkings
+                                        <template lwc:if={changeParkingOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Parking_slot__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Parking_slot__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <th style="text-align: center; width: 5%">Area (Sqft)</th>
+                                    <!-- <th>Gross Area</th> -->
+                                    <!-- <th>Currency</th> -->
+                                    <th style="text-align: center; width: 5%" onclick={changeOrder}>
+                                        Unit Price
+                                        <template lwc:if={changeUnitPriceOrder}>                 <!--K1-->
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Unit_Price_Number__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Unit_Price_Number__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>           <!--K1-->
+                                    </th>
+                                    <th style="text-align: center; width: 5%">
+                                        Discounted Price
+                                    </th>
+                                    <th style="text-align: center; width: 5%">Token Amount</th>
+                                    <th onclick={changeOrder} style="text-align: center; width: 5%">
+                                        Unit Type
+                                        <template lwc:if={changeUnitTypeOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Unit_Type__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Unit_Type__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <th onclick={changeOrder} style="text-align: center; width: 5%">
+                                        Inventory Status
+                                        <template lwc:if={changenventoryStatusOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Inventory_Status__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Inventory_Status__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <th style="text-align: center; width: 5%">Convertible</th>
+                                    <th onclick={changeOrder} style="text-align: center; width: 5%">
+                                        Classification
+                                        <template lwc:if={changeClassificationOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC"
+                                                data-field="Classification__c" size="x-small" alternative-text="ASC"
+                                                class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare"
+                                                data-order="ASC" data-field="Classification__c" size="x-small"
+                                                alternative-text="DESC" class="slds-m-left_xx-small sort-icon">
+                                            </lightning-icon>
+                                        </template>
+                                    </th>
+                                    <!-- <th style="text-align: center; width: 5%">Inventory Owner</th> -->
+                                    <th style="text-align: center; width: 5%">Project</th>
+                                    <th style="text-align: center; width: 5%">View</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={paginatedAvailableInventoryList} for:item="data">
+                                    <tr key={data.Id}>
+                                        <td style="text-align: center;width: 2%;">
+                                            <lightning-input class="childCheckbox" type="checkbox"
+                                                variant="label-hidden" label=" " checked={data.isChecked} name={data.Id}
+                                                onchange={handleTableCheckbox}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <span data-id={data.Id} onclick={redirectToUnitHandler}
+                                                style="color:#014486;cursor: pointer;">{data.Unit_Code__c}</span>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.floorName}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.No_of_Bedrooms__c}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.Parking_slot__c}
+                                        </td>
+                                        <!-- <td>
+                                            <lightning-formatted-number value={data.Saleable_Area_sq_ft__c}
+                                                maximum-fraction-digits="2"></lightning-formatted-number>
+                                        </td> -->
+                                        <td style="text-align: right; width :5%">
+                                            <lightning-formatted-number value={data.Gross_Area__c}
+                                                maximum-fraction-digits="2"></lightning-formatted-number>
+                                        </td>
+                                        <!-- <td>
+                                            {data.projectCurrency}
+                                        </td> -->
+                                        <td style="text-align: right;">
+                                            <lightning-formatted-number value={data.Unit_Price_Number__c}
+                                                minimum-fraction-digits="2"></lightning-formatted-number>
+                                        </td>
+                                        <td style="text-align: right;">
+                                            <lightning-formatted-number value={data.discountedPrice}
+                                                minimum-fraction-digits="2"></lightning-formatted-number>
+                                        </td>
+                                        <td style="text-align: right;">
+                                            <lightning-formatted-number value={data.Token_Amount_Number__c}
+                                                minimum-fraction-digits="2"></lightning-formatted-number>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.Unit_Type__c}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.Inventory_Status__c}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.Is_Convertible__c}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.Classification__c}
+                                        </td>
+                                        <!-- <td style="text-align: center;">
+                                            {data.ownerName}
+                                        </td> -->
+                                        <td style="text-align: center;">
+                                            {data.projectName}
+                                        </td>
+                                        <td style="text-align: center;">
+                                            {data.view}
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <div class="slds-p-around_small slds-grid slds-gutters">
+                            <div class="slds-p-vertical_medium slds-col slds-size_4-of-4">
+                                <template if:true={showPaginationButtonsForAvailableInventories}>
+                                    <div>
+                                        <div class="slds-align_absolute-center">
+                                            <lightning-combobox class="slds-p-right_medium" label="Page Size"
+                                                value={itemsPerPage} options={pageSizes}
+                                                onchange={handlePageSizeChange}></lightning-combobox>
+                                            <lightning-button icon-name="utility:back"
+                                                class="slds-p-right_medium slds-p-top_medium" variant="brand-outline"
+                                                label="Previous" title="Previous" disabled={disablePrev}
+                                                onclick={handlePrevious}>
+                                            </lightning-button>
+                                            <lightning-button icon-name="utility:forward" icon-position="right"
+                                                class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                                disabled={disableNext} onclick={handleNext}>
+                                            </lightning-button>
+                                            <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} -
+                                                    {endRecord} of
+                                                    {inventoryData.length}</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={displayHideSelectedInventory}>
+                        <!-- display final inventory table start here -->
+                        <div if:true={displayPreview} class="slds-p-around_small">
+                            <!-- <button class="slds-button slds-button_brand slds-float_right slds-m-bottom_small"
+                                style="margin-top: 2.1rem;" onclick={handleAmendPaymentPlan}
+                                disabled={isDisabledHeaderLevelPaymentPlan}>Amend Payment Plan </button> -->
+
+                            <lightning-combobox
+                                class="slds-float_right slds-m-bottom_small slds-m-right_small slds-p-around_small"
+                                value={headerLevelSelectedPaymentPlan} label="Select Payment Plan"
+                                options={headerLevelPaymentPlanList} onchange={headerLevelPaymentPlanChangeHandler}>
+                            </lightning-combobox>
+
+                            <!-- <button class="slds-button slds-button_brand slds-float_right slds-m-bottom_small"
+                                style="margin-top: 2.1rem;" onclick={openDiscountModal} disabled={isAppliedPromotion}>
+                                Apply Discount </button> -->
+
+                            <!-- <button class="slds-button slds-button_brand slds-float_right slds-m-bottom_small"
+                                style="margin-top: 2.1rem;margin-right: 1rem;" onclick={promotionApplicationHandler}
+                                disabled={isAppliedDiscount}>Apply Promotion </button> -->
+
+
+                            <div class="slds-grid slds-gutters">
+                                <div class={selectedDiscountTopParentClasses}>
+                                    <div>
+                                        <label class="slds-form-element__label applied-discount"
+                                            for="text-input-id-47">{selectedDiscountPromotionLabel}</label>
+                                        <div class="slds-form-element__control">
+                                            <input type="text" id="text-input-id-47" disabled
+                                                class={selectedDiscountValClasses}
+                                                value={appliedDiscountPromotionValue} />
+                                        </div>
+                                    </div>
+                                    <template lwc:if={appliedDiscount}>
+                                        <div class="slds-p-left_medium slds-p-top_large lgc-bg">
+                                            <lightning-button-icon icon-name="utility:close" size="large" variant="bare"
+                                                alternative-text="Unapply Discount" title="Unapply Discount"
+                                                onclick={unapplyDiscountHandler}></lightning-button-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-m-top_x-large">
+                                    <lightning-button variant="brand" label="Generate SO" name="Generate PDF"
+                                        icon-name="utility:pdf_ext" icon-position="right"
+                                        class="slds-m-right_medium slds-float_right" onclick={generatePDFHandler}
+                                        disabled={isBookingPageNextButtonDisable}></lightning-button>
+                                    <lightning-button variant="brand" label="View SO" name="View SO"
+                                        icon-name="utility:pdf_ext" icon-position="right"
+                                        class="slds-m-right_medium slds-float_right" onclick={viewSOHandler}
+                                        disabled={isViewSOButtonDisable}></lightning-button>
+                                </div>
+                            </div>
+                            <!-- <div class="slds-p-around_small slds-grid slds-gutters">
+                                <div class="slds-p-vertical_medium slds-col slds-size_12-of-12">
+                                    
+                                </div>
+                            </div> -->
+
+                            <template if:true={isDiscountModalOpen}>
+                                <c-discount-selector is-bulk={isBulkInventories}
+                                    payment-plan-id={headerLevelSelectedPaymentPlan} building-id={buildingName}
+                                    selected-inventory-data={displaySelectedInventories} onclose={closeDiscountModal}
+                                    ondiscountselection={manageSelectedDiscount}></c-discount-selector>
+                            </template>
+                            <!-- Hide Selected Table -->
+                            <template if:true={displayHideSelectedInventory}>
+                                <table
+                                    class="customers slds-m-top_xx-large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th>Unit Code</th>
+                                            <th>Unit Price</th>
+                                            <th>Other Charges</th>
+                                            <th>Registration Fees</th>
+                                            <th>Selling Price</th>
+                                            <!-- <th>Minimum Selling Price</th> -->
+                                            <th>Net Amount</th>
+                                            <template lwc:if={isJVUnit}>
+                                                <th>JV Amount</th>
+                                            </template>
+                                            <th>Token Amount</th>
+                                            <th>
+                                                View Payment Plan
+                                            </th>
+                                            <th>
+                                                Furniture Package
+                                            </th>
+                                            <th>Remove</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={displaySelectedInventories} for:item="inv">
+                                            <tr key={inv.selectedInventory.Id}>
+                                                <td>
+                                                    <span data-id={inv.selectedInventory.Id}
+                                                        onclick={redirectToUnitHandler}
+                                                        style="color:#014486;cursor: pointer;">
+                                                        {inv.selectedInventory.Unit_Code__c}
+                                                    </span>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <lightning-formatted-number
+                                                        value={inv.selectedInventory.Unit_Price_Number__c}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <lightning-formatted-number value={inv.otherCharges}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <lightning-formatted-number value={inv.regisFees}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td>
+                                                <td style="text-align: right;">
+                                                    <lightning-formatted-number value={inv.sellingPrice}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td>
+                                                <!-- <td style="text-align: right;">
+                                                    <lightning-formatted-number value={inv.minsellingPrice}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td> -->
+                                                <td style="text-align: right;">
+                                                    <lightning-formatted-number value={inv.netAmount}
+                                                        minimum-fraction-digits="2"></lightning-formatted-number>
+                                                </td>
+                                                <template lwc:if={isJVUnit}>
+                                                    <td>
+                                                        <lightning-input type="number" class="newjvClass"
+                                                            data-id={inv.selectedInventory.Id} value={inv.newjvamount}
+                                                            name="jvamount" variant="label-hidden"
+                                                            onchange={handleTokenAmountChange}
+                                                            onblur={handleTokenAmountChangeValidation}>
+                                                        </lightning-input>
+                                                    </td>
+                                                </template>
+                                                <td>
+                                                    <lightning-input type="number" class="newTokenClass"
+                                                        data-id={inv.selectedInventory.Id} value={inv.newTokenAmount}
+                                                        name="tokenamount" variant="label-hidden"
+                                                        data-defaultamount={inv.Token_Amount_Number__c}
+                                                        onchange={handleTokenAmountChange}
+                                                        onblur={handleTokenAmountChangeValidation}></lightning-input>
+                                                </td>
+                                                <td>
+                                                    <lightning-button-icon variant="bare" icon-name="utility:preview"
+                                                        data-id={headerLevelSelectedPaymentPlan} size="large"
+                                                        style="cursor:pointer"
+                                                        alternative-text="selected Payment Plan Here.."
+                                                        name={inv.selectedInventory.Id}
+                                                        disabled={inv.isShowInventoryLevelPaymentPlan}
+                                                        onclick={selectedPaymentPlanModalHandler}>
+                                                    </lightning-button-icon>
+                                                </td>
+                                                <td>
+                                                    <template if:true={inv.isFPSelected}>
+                                                        <span data-id={inv.selectedFurniture}
+                                                            onclick={openFurnitureDetailPopup}
+                                                            style="color:#014486;cursor: pointer;">
+                                                            {inv.selectedFurnitureName}
+                                                        </span>
+                                                    </template>
+
+                                                    <template if:false={inv.isFPSelected}>
+                                                        <template if:true={inv.isFPAvailable}>
+                                                            <span onclick={openFurnitureDetailPopup}
+                                                                style="color:#014486;cursor: pointer;">
+                                                                Select Furniture Package
+                                                            </span>
+                                                        </template>
+                                                        <template if:false={inv.isFPAvailable}>
+                                                            NA
+                                                        </template>
+                                                    </template>
+                                                </td>
+                                                <td>
+                                                    <lightning-button-icon variant="bare"
+                                                        data-id={inv.selectedInventory.Id} icon-name="utility:delete"
+                                                        alternative-text="Remove" size="large"
+                                                        onclick={removePreviewHandler}></lightning-button-icon>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>
+
+                            <!--Adarsh Furniture Package-->
+                            <template if:true={isFurnitureDetailPopupOpen}>
+                                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                                    <div class="slds-modal__container">
+                                        <header class="slds-modal__header">
+                                            <h2 class="slds-text-heading_medium slds-m-bottom_x-small">
+                                                Furniture Package Details
+                                            </h2>
+                                        </header>
+
+                                        <div class="slds-modal__content slds-p-around_medium">
+                                            <table class="customers slds-m-top_xx-large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <th>Unit Code</th>
+                                                        <th>Furniture Package Name</th>
+                                                        <th style="text-align: right;">Price</th>
+                                                        <th style="text-align: right;">VAT %</th>
+                                                        <!--th style="text-align: center;">Include Furniture Package</th-->
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={paginatedForSelectedInventiesList} for:item="inv">
+                                                        <tr key={inv.selectedInventory.Id}>
+                                                            <td>{inv.selectedInventory.Unit_Code__c}</td>
+                                                            <!--td>{inv.selectedFurnitureName}</td-->
+                                                            <td>
+                                                                <lightning-combobox name="furnitureOptions"
+                                                                        data-id={inv.selectedInventory.Id}
+                                                                        value={inv.selectedFurniture}
+                                                                        options={inv.fpOptions}
+                                                                        onchange={handleFurniturePackageChange} 
+                                                                        disabled={inv.isFPDisabled}>
+                                                                </lightning-combobox>
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                                <lightning-formatted-number data-id={inv.selectedInventory.Id} value={inv.selectedFurniturePrice} 
+                                                                                            format-style="decimal" minimum-fraction-digits="2"></lightning-formatted-number>
+                                                            </td>
+                                                            <td style="text-align: right;">
+                                                                <lightning-formatted-number data-id={inv.selectedInventory.Id} value={inv.selectedFurnitureVAT} 
+                                                                                            format-style="decimal" minimum-fraction-digits="2"></lightning-formatted-number>
+                                                            </td>
+                                                            <!--td>
+                                                                <template if:true={inv.isFPDisabled}>
+                                                                    NA
+                                                                </template>
+                                                                <template if:false={inv.isFPDisabled}>
+                                                                    <lightning-combobox name="furnitureIncludeExclude"
+                                                                        data-id={inv.selectedInventory.Id}
+                                                                        value={inv.isFPIncluded}
+                                                                        options={furnitureIncludeExcludeOptions}
+                                                                        onchange={handleFurniturePackageChange} 
+                                                                        disabled={inv.isFPDisabled}>
+                                                                    </lightning-combobox>
+                                                                </template>
+                                                            </td-->
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                </div>
+
+                                        <footer class="slds-modal__footer">
+                                            <lightning-button 
+                                                variant="neutral" 
+                                                label="Close" 
+                                                onclick={closeFurniturePopup}>
+                                            </lightning-button>
+                                        </footer>
+
+                                    </div>
+                                </section>
+
+                                <div class="slds-backdrop slds-backdrop_open"></div>
+                            </template>
+                            <!--Adarsh Furniture Package Ends-->
+
+                            <!-- Hide Selected Table -->
+                            <div class="slds-p-around_small slds-grid slds-gutters">
+                                <div class="slds-p-vertical_medium slds-col slds-size_4-of-4">
+                                    <template if:true={showPaginationButtonsForSelectedInventories}>
+                                        <div>
+                                            <div class="slds-align_absolute-center">
+                                                <lightning-combobox class="slds-p-right_medium" label="Page Size"
+                                                    value={itemsPerPageForSelectedInventories} options={pageSizes}
+                                                    onchange={handlePageSizeChangeForSelectedInventies}>
+                                                </lightning-combobox>
+                                                <lightning-button icon-name="utility:back"
+                                                    class="slds-p-right_medium slds-p-top_medium"
+                                                    variant="brand-outline" label="Previous" title="Previous"
+                                                    disabled={disablePrevForSelectedInventories}
+                                                    onclick={handlePreviousForSelectedInventies}>
+                                                </lightning-button>
+                                                <lightning-button icon-name="utility:forward" icon-position="right"
+                                                    class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                                    disabled={disableNextForSelectedInventories}
+                                                    onclick={handleNextForSelectedInventies}>
+                                                </lightning-button>
+                                                <p class="slds-p-left_medium slds-p-top_medium">
+                                                    <b>{startRecordForSelectedInventies} -
+                                                        {endRecordForSelectedInventies}
+                                                        of
+                                                        {displaySelectedInventories.length}</b>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="header">
+                                <span class="nextBtn">
+                                    <lightning-button icon-position="right" icon-name="utility:arrow_right" label="Next"
+                                        class="myBtnBrand" variant="brand" slot="actions"
+                                        disabled={isBookingPageNextButtonDisable}
+                                        onclick={handleNextLead}></lightning-button>
+                                </span>
+                            </div>
+                        </div>
+                    </template>
+                    <!-- display final inventory table ends here -->
+                </lightning-card>
+            </template>
+            <template if:true={showCreateDERScreen}>
+                <c-create-d-e-r units={selectedInventoryData} projectid={propertyName} buildingid={buildingName}
+                    paymentplan={headerLevelSelectedPaymentPlan} paymentplanoptions={derPaymentPlanOptions}
+                    oncreatedercancel={handleCreateDERCancel}>
+                </c-create-d-e-r>
+            </template>
+            <template if:true={showLeadScreen}>
+                <c-create-leads-child onprevious={displayPreviousHandler} interested-project-id={propertyName}
+                    onnexttotokenpaymentdetails={tokenPaymentDetailsHandler} lead-info={leadInfo}
+                    buyers-list={buyersList} back-to-file-upload={backToFileUpload}></c-create-leads-child>
+            </template>
+            <!-- <template if:true={showAfterBuyerProceed}> -->
+            <template if:true={isFGRDetails}>
+                <lightning-card class="fgr-card">
+                    <div class="fgr-header">
+                        <lightning-icon icon-name="utility:contract_payment" size="small"
+                            class="fgr-icon"></lightning-icon>
+                        <h1 class="fgr-title">Fixed Guaranteed Returns</h1>
+                    </div>
+
+                    <div class="slds-grid slds-wrap fgr-grid">
+                        <div class="slds-col slds-size_12-of-12 fgr-border">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_2-of-12 fgr-col">
+                                    <lightning-input type="checkbox" label="3rd Party" name="Third_Party__c"
+                                        checked={isThirdParty} onchange={FGRDetailsHandler} value={isThirdParty}
+                                        disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_10-of-12 fgr-col"></div>
+
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-input type="text" label={FGRLabels.accountHolderName}
+                                        name="Account_Holder_Name__c" maxlength="100" onchange={FGRDetailsHandler}
+                                        required value={FGRObject.Account_Holder_Name__c}
+                                        disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <!-- <div class="slds-col slds-size_4-of-12 fgr-col">
+                                        <lightning-input type="text" label={FGRLabels.bankName} name="Bank_Name__c" onchange={FGRDetailsHandler}
+                                            maxlength="40" required value={FGRObject.Bank_Name__c} disabled={isFGRDisabled}></lightning-input>
+                                    </div> -->
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-combobox name="Bank_Name__c" label={FGRLabels.bankName}
+                                        placeholder="Select Bank Name" options={bankNameOptions}
+                                        onchange={FGRDetailsHandler} value={selectedBankID}
+                                        class="receiptChange unitChange typeChange" required disabled={isFGRDisabled}>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-combobox label={FGRLabels.branchName} name="Branch_Name__c"
+                                        maxlength="40" onchange={FGRDetailsHandler} value={selectedBranchID}
+                                        disabled={isFGRDisabled} placeholder="Select Bank Branch"
+                                        options={bankBranchOptions} class="receiptChange unitChange typeChange"
+                                        required> </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-input type="text" label={FGRLabels.iban} name="IBAN__c"
+                                        onchange={FGRDetailsHandler} maxlength="30" required value={FGRObject.IBAN__c}
+                                        disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-input type="text" label={FGRLabels.accountNumber}
+                                        name="Account_Number__c" maxlength="40" onchange={FGRDetailsHandler} required
+                                        value={FGRObject.Account_Number__c} disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <lightning-input type="text" label={FGRLabels.swiftCode} name="Swift_Code__c"
+                                        onchange={FGRDetailsHandler} maxlength="30" required
+                                        value={FGRObject.Swift_Code__c} disabled={isFGRDisabled}></lightning-input>
+                                </div>
+                                <!-- <div class="slds-col slds-size_4-of-12 fgr-col">
+                                        <lightning-input type="text" label={FGRLabels.branchName} name="Branch_Name__c" maxlength="40"
+                                            onchange={FGRDetailsHandler} value={FGRObject.Branch_Name__c} disabled={isFGRDisabled}></lightning-input>
+                                    </div> -->
+                                <div class="slds-col slds-size_4-of-12 fgr-col">
+                                    <!-- <lightning-input type="text" label="Account Currency Type" name="Account_Currency_Type__c"
+                                            onchange={FGRDetailsHandler} value={FGRObject.Account_Currency_Type__c}></lightning-input> -->
+                                    <lightning-combobox name="Account_Currency_Type__c"
+                                        label={FGRLabels.accountCurrency} placeholder="Select Currency"
+                                        value={accountCurrencyType} options={FGRCurrencyOptions}
+                                        disabled={isFGRDisabled}>
+                                    </lightning-combobox>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div if:true={showDocs} class="fgr-docs">
+                        <c-document-uploader record-id={fgrRecordId} document-list={fgrDocuments}
+                            onfilechange={handleFileChange} onupdatefilesuploaded={handleEachfileUpload}>
+                        </c-document-uploader>
+                    </div>
+
+                    <div class="fgr-button-row">
+                        <lightning-button class="slds-button_neutral" onclick={proceedPreviousFileUpload2}
+                            label="Previous"></lightning-button>
+
+                        <template if:true={showDocs}>
+                            <lightning-button variant="brand" class="fgr-button" data-list={childData}
+                                onclick={tokenPaymentDetailHandlerNext} label="Next"></lightning-button>
+                        </template>
+                        <template if:false={showDocs}>
+                            <lightning-button variant="brand" class="fgr-button" onclick={createFGRHandler}
+                                label="Create FGR"></lightning-button>
+                        </template>
+                    </div>
+                </lightning-card>
+
+            </template>
+            <template if:true={isTokenPaymentDetails}>
+                <lightning-card>
+                    <div class="header">
+                        <lightning-icon icon-name="utility:contract_payment" size="small" class="custom-icon">
+                        </lightning-icon>
+                        <h1 class="header-text">Token Payment Details</h1>
+
+                    </div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_12-of-12 borderTop" style="border-right: 1px solid #c3bfbf;">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-combobox class="slds-p-right_medium" label="Booking Type" required
+                                        value={bookingType} options={bookingTypeOptions} onchange={handleBookingType}>
+                                    </lightning-combobox>
+                                </div>
+                                <template if:true={isIndirectSale}>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <lightning-combobox class="slds-p-right_medium" label="Deal Type" required
+                                            value={dealType} options={dealTypeOptions} onchange={handleDealType}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                    <lightning-input label="Total Token Amount" type="number"
+                                        value={sumOfAllTokenAmount} disabled="true"></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_2-of-12 slds-p-around_small slds-m-top_medium">
+                                    <lightning-input type="checkbox" label="EOI Reference" name="input1"
+                                        disabled={eoiReadOnly} checked={defaultEOICheck}
+                                        onchange={defaultEOICheckHandler}></lightning-input>
+                                    <lightning-input type="checkbox" label="Trade-in" name="input1"
+                                        checked={defaultTradeInCheck} disabled={tradeReadOnly}
+                                        onchange={defaultTradeInCheckHandler}></lightning-input>
+                                    <lightning-input type="checkbox" label="Proof of payment" name="input1"
+                                        checked={defaultPOPCheck} onchange={defaultPOPCheckHandler}></lightning-input>
+                                </div>
+                                <template if:true={defaultEOICheck}>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <!-- <c-custom-lookup-l-w-c-component icon-name="standard:document_reference"
+                                            s-object-api-name="EOI__c" label="EOI Reference" readonly={eoiReadOnly}
+                                            default-record-id={eoirecordId} project-id={projectIdForEOIReference}
+                                            onlookupupdate={handleEOIReferenceNumber} is-required={defaultEOICheck}
+                                            lead-id={leadId} placeholder="type EOI reference here...">
+                                        </c-custom-lookup-l-w-c-component> -->
+                                        <!-- EOI Reference Input -->
+                                        <lightning-input type="text" label="EOI Reference" value={eoirecordName}
+                                            onchange={handleEOIReferenceNumber} placeholder="Type EOI reference here..."
+                                            required={defaultEOICheck} readonly={eoiReadOnly}>
+                                        </lightning-input>
+                                    </div>
+
+
+
+                                </template>
+                                <template if:true={defaultTradeInCheck}>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <!-- <c-custom-lookup-l-w-c-component icon-name="standard:document_reference"
+                                            s-object-api-name="Trade_in__c" label="Trade in Reference"
+                                            project-id={projectIdForEOIReference}
+                                            onlookupupdate={handleTradeInRefChange} is-required={defaultTradeInCheck}
+                                            placeholder="type Trade in reference here...">
+                                        </c-custom-lookup-l-w-c-component> -->
+                                        <lightning-input type="text" label="Trade In" value={tradeName}
+                                            onchange={handleTradeInRefChange} placeholder="Type Trade In here..."
+                                            required={defaultTradeInCheck} readonly={tradeReadOnly}>
+                                        </lightning-input>
+                                    </div>
+
+
+
+                                </template>
+                            </div>
+                            <!-- Adding available agency checkbox, agency lookup and unregisted agency inputs here -->
+                            <div class="slds-grid slds-wrap">
+                                <template lwc:if={isJVUnit}>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <lightning-input type="text" class="newjvClass" value={jvname} name="jvname"
+                                            label="JV Name" onchange={handleJVNameChange}></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <lightning-combobox options={JVMoneyCollectedByOptions}
+                                            label="JV Money Collected By" name="JVMoneyCollectedBy"
+                                            value={JVMoneyCollectedBy} onchange={handleJVMoneyCollectedByChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                        <lightning-combobox options={JVPaymentOptions} label="JV Payment"
+                                            name="JVPayment" value={JVPayment} onchange={handleJVPaymentChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="slds-grid slds-wrap">
+                                <template if:true={showAgencyOption}>
+                                    <template if:true={isEoirecordNameEmpty}>
+                                        <div class="slds-col slds-size_2-of-12 slds-p-around_small">
+                                            <lightning-combobox options={agencyWrapper.agencyOptions}
+                                                label="Agency Available" name="agencyAvailable"
+                                                value={agencyWrapper.isAgencyAvailable}
+                                                onchange={agencyAvailableCheckHandler}></lightning-combobox>
+                                        </div>
+                                        <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                                            <template lwc:if={showAgencyInputs}>
+                                                <c-custom-lookup-l-w-c-component icon-name="standard:user"
+                                                    label="Agency" s-object-api-name="Agency__c"
+                                                    onlookupupdate={agencyLookupChangeHandler}
+                                                    default-record-id={agencyWrapper.agencyId}
+                                                    is-agency-available={agencyWrapper.isAgencyAvailable}
+                                                    disabled={agencyDisabled} placeholder="Select agency here...">
+                                                </c-custom-lookup-l-w-c-component>
+                                            </template>
+                                        </div>
+                                        <!-- <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                                            <template lwc:if={showAgencyInputs}>
+                                                <lightning-input label="Unregistered Agency"
+                                                    class="slds-m-top_xxx-small unregistedAgency"
+                                                    placeholder="type unregistered agency here..." type="text"
+                                                    value={agencyWrapper.unregistredAgency}
+                                                    onchange={agencyAvailableCheckHandler}
+                                                    disabled={unregisteredagencydisabled} name="unregisteredAgency">
+                                                </lightning-input>
+                                            </template>
+                                        </div> -->
+                                    </template>
+
+                                    <!-- If EOI is Present -->
+                                    <template if:false={isEoirecordNameEmpty}>
+                                        <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                                            <c-custom-lookup-l-w-c-component icon-name="standard:user" label="Agency"
+                                                s-object-api-name="Agency__c" onlookupupdate={agencyLookupChangeHandler}
+                                                default-record-id={agencyWrapper.agencyId}
+                                                is-agency-available={agencyWrapper.isAgencyAvailable}
+                                                disabled={unregisteredagencydisabled}
+                                                placeholder="Select agency here...">
+                                            </c-custom-lookup-l-w-c-component>
+                                        </div>
+                                        <!-- <div class="slds-col slds-size_3-of-12 slds-p-around_small">
+                                            <lightning-input label="Unregistered Agency"
+                                                class="slds-m-top_xxx-small unregistedAgency"
+                                                placeholder="type unregistered agency here..." type="text"
+                                                value={agencyWrapper.unregistredAgency}
+                                                onchange={agencyAvailableCheckHandler} disabled={unregisteredagencydisabled}
+                                                name="unregisteredAgency"></lightning-input>
+                                        </div> -->
+                                    </template>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- creating eoi amount deposited for the individual selected units start here-->
+                    <template if:true={isDisplayEOISplit}>
+                        <div class="slds-grid slds-wrap slds-m-around_small">
+                            <div class="slds-col slds-size_12-of-12">
+                                <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                    <div class="slds-size_12-of-12 slds-p-right_small">
+                                        <div style="border: 1px solid #ececec;">
+                                            <div class="headerApproval slds-p-around_small">
+                                                <lightning-icon icon-name="utility:money" size="medium"
+                                                    class="custom-icon-token-amount slds-m-right_x-small">
+                                                </lightning-icon>
+                                                <h1 class="header-textSB slds-truncate">Token Amount Allocation</h1>
+                                                <template if:true={isShowAvailableAmount}>
+                                                    <span class="slds-m-left_small right-align header-textSB">Available
+                                                        amount :
+                                                        <lightning-formatted-number value={availableDepositedAmount}
+                                                            minimum-fraction-digits="2"></lightning-formatted-number>
+                                                    </span>
+                                                </template>
+                                                <template if:true={isShowAvailableTradinAmount}>
+                                                    <span class="slds-m-left_small right-align header-textSB">Available
+                                                        Trade-in amount : <lightning-formatted-number
+                                                            value={availableTradeinAmount}
+                                                            minimum-fraction-digits="2"></lightning-formatted-number></span>
+                                                </template>
+                                            </div>
+                                            <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                                <div class="slds-size_12-of-12 slds-p-around_small">
+                                                    <table class="approvalTable2">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="slds-p-around_small">Project</th>
+                                                                <th class="slds-p-around_small">Unit</th>
+                                                                <th class="slds-p-around_small">Token amount</th>
+                                                                <template if:true={defaultEOICheck}>
+                                                                    <th class="slds-p-around_small">EOI amount to be
+                                                                        allocated</th>
+                                                                </template>
+                                                                <template if:true={defaultPOPCheck}>
+                                                                    <th class="slds-p-around_small">POP amount to be
+                                                                        allocated</th>
+                                                                    <th class="slds-p-around_small">Payment Mode</th>
+                                                                    <th class="slds-p-around_small">POP document</th>
+                                                                </template>
+                                                                <template if:true={defaultTradeInCheck}>
+                                                                    <th class="slds-p-around_small">Trade-in amount to
+                                                                        be allocated</th>
+                                                                </template>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <template for:each={eoiSplitData} for:item="unit">
+                                                                <tr key={unit.UnitName}>
+                                                                    <td class="slds-p-around_small">{unit.ProjectName}
+                                                                    </td>
+                                                                    <td class="slds-p-around_small">{unit.UnitName}</td>
+                                                                    <td class="slds-p-around_small">
+                                                                        <lightning-formatted-number
+                                                                            value={unit.tokenAmount}
+                                                                            minimum-fraction-digits="2">
+                                                                        </lightning-formatted-number>
+                                                                    </td>
+                                                                    <template if:true={defaultEOICheck}>
+                                                                        <td class="slds-p-around_small">
+                                                                            <lightning-input variant="label-hidden"
+                                                                                class="eoiDeposite" type="number"
+                                                                                value={unit.amount}
+                                                                                data-id={unit.UnitName}
+                                                                                onchange={eoidepositHandler}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                    </template>
+                                                                    <template if:true={defaultPOPCheck}>
+                                                                        <td class="slds-p-around_small">
+                                                                            <lightning-input variant="label-hidden"
+                                                                                class="popDeposite" type="number"
+                                                                                value={unit.popAmount}
+                                                                                data-id={unit.UnitName}
+                                                                                onchange={popdepositHandler}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                        <td class="slds-p-around_small"
+                                                                            style="overflow: visible;">
+                                                                            <lightning-combobox class="paymentMode"
+                                                                                value={unit.paymentMode} name="payment"
+                                                                                label="Payment Mode"
+                                                                                options={paymentMode}
+                                                                                data-id={unit.UnitName}
+                                                                                onchange={handlePaymentModenew}
+                                                                                required={defaultPOPCheck}>
+                                                                            </lightning-combobox>
+                                                                        </td>
+                                                                        <td class="slds-p-around_small">
+                                                                            <div class="slds-grid slds-grid_vertical">
+                                                                                <template if:false={unit.hasFile}>
+                                                                                    <lightning-input
+                                                                                    type="file"
+                                                                                    class="attachFileClass"
+                                                                                    variant="label-hidden"
+                                                                                    data-id={unit.UnitName}
+                                                                                    accept=".xlsx, .xls, .csv, .png, .doc, .docx, .pdf, .jpg, .jpeg, .tif"
+                                                                                    multiple
+                                                                                    onchange={handleFileInputChangeNew}>
+                                                                                </lightning-input>
+                                                                                
+                                                                                </template>
+                                                                                <template if:true={unit.hasFile}>
+                                                                                    <template for:each={unit.fileData} for:item="file">
+                                                                                        <div key={file.contentDocumentId} class="slds-m-bottom_xx-small">
+                                                                                            <span style="font-weight:bold; color:green;">
+                                                                                                {file.filename}
+
+                                                                                                <lightning-button-icon
+                                                                                                    icon-name="utility:delete"
+                                                                                                    alternative-text="Delete File"
+                                                                                                    onclick={popDeleteHandler}
+                                                                                                    data-docid={file.contentDocumentId}
+                                                                                                    data-unit={unit.UnitName}
+                                                                                                    class="slds-m-left_small">
+                                                                                                </lightning-button-icon>
+                                                                                            
+                                                                                            </span>
+                                                                                            <!--span class="slds-m-left_small">
+                                                                                                <lightning-icon
+                                                                                                        icon-name="utility:delete" size="small"
+                                                                                                        onclick={popDeleteHandler}>
+                                                                                                </lightning-icon>
+                                                                                            </span-->
+                                                                                        </div>
+                                                                                    </template>
+                                                                                </template>
+                                                                            </div>
+                                                                        </td>
+                                                                    </template>
+                                                                    <template if:true={defaultTradeInCheck}>
+                                                                        <td>
+                                                                            <lightning-input variant="label-hidden"
+                                                                                class="tradeinDeposite" type="number"
+                                                                                value={unit.tradeinAmount}
+                                                                                data-id={unit.UnitName}
+                                                                                onchange={tradeindepositHandler}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                    </template>
+                                                                </tr>
+                                                            </template>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <!-- lead split card start here -->
+                    <div class="slds-grid slds-wrap slds-m-around_small">
+                        <div class="slds-col slds-size_12-of-12">
+                            <lightning-card style="border : 1px solid #e2e2e2;">
+                                <!-- Adarsh commented for not showing -->
+                                <!--<div>
+                                    <div class="slds-grid slds-wrap">
+                                        <template for:each={dealsData} for:item="deals">
+                                            <template if:false={deals.isVisibleSalesDirector}>
+                                                <div key={deals.index} class="slds-col slds-size_3-of-12">
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-size_12-of-12 slds-m-bottom_small slds-p-right_medium">
+
+                                                            <c-custom-lookup-l-w-c-component icon-name="standard:user"
+                                                                label={deals.roles} s-object-api-name="User"
+                                                                onlookupupdate={lookupChangeHandler}
+                                                                default-record-id={deals.actualManagerId}
+                                                                is-manager={deals.isManager}
+                                                                read-only={CONSTANT.True}
+                                                                is-delete-disabled={CONSTANT.True}
+                                                                is-deals-split={deals.isDealsSplit} role={deals.roles}
+                                                                is-sales-director={deals.isSalesDirector}
+                                                                placeholder="type user name here...">
+                                                            </c-custom-lookup-l-w-c-component>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>-->
+                                <template if:true={isPropertyConsultant}>
+                                    <div style="border: 1px solid #ececec;" class="slds-m-top_xx-large">
+                                        <div class="headerApproval">
+                                            <lightning-icon icon-name="utility:discounts" size="medium"
+                                                class="custom-icon-token-amount"></lightning-icon>
+                                            <h1 class="header-textSB">Deals Split</h1>
+                                            <span class="slds-m-left_small right-align header-textSB">
+                                                <lightning-button variant="brand" class="slds-m-bottom_small my-brand"
+                                                    label="Add" name="Add" slot="actions" icon-name="utility:add"
+                                                    icon-position="right" onclick={addDeals}
+                                                    disabled={isHOSDisplay}></lightning-button>
+                                            </span>
+                                        </div>
+                                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                            <div class="slds-size_12-of-12 slds-p-around_small">
+                                                <table class="approvalTable2"
+                                                    style="overflow: visible; position: relative;">
+                                                    <thead>
+                                                        <tr class="slds-line-height_reset">
+                                                            <th>Role</th>
+                                                            <th>Name</th>
+                                                            <th>Sales Manager</th>
+                                                            <th>Sales VP</th>
+                                                            <th>CSO/COO</th>
+                                                            <th>Delete</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <template for:each={dealsSplitData} for:item="deals">
+                                                            <tr key={deals.index}>
+                                                                <td>
+                                                                    {deals.roles}
+                                                                </td>
+                                                                <td style="overflow: visible">
+                                                                    <c-custom-lookup-l-w-c-component
+                                                                        icon-name="standard:user"
+                                                                        s-object-api-name="User"
+                                                                        onlookupupdate={lookupChangeHandler}
+                                                                        default-record-id={deals.salesExecutiveId}
+                                                                        is-sales-executive={deals.isSalesExecutive}
+                                                                        role={deals.roles}
+                                                                        is-deals-split={deals.isDealsSplit}
+                                                                        is-required={deals.isRequired}
+                                                                        placeholder="type user name here..."
+                                                                        is-sales-booking=true
+                                                                        read-only={deals.isDisabled} 
+                                                                        is-delete-disabled={deals.isDisabled}>
+
+                                                                    </c-custom-lookup-l-w-c-component>
+                                                                </td>
+                                                                <td>{deals.salesManagerName}</td>
+                                                                <td>{deals.salesVPName}</td>
+                                                                <td>{deals.salesCSOName}</td>
+                                                                <td>
+                                                                    <template if:false={deals.deleteDisabled}>
+                                                                        <lightning-button-icon variant="bare"
+                                                                            data-id={deals.index}
+                                                                            icon-name="utility:delete"
+                                                                            alternative-text="Remove" size="large"
+                                                                            onclick={removeDealsHandler}
+                                                                            disabled={deals.isDisabled}>
+                                                                        </lightning-button-icon>
+                                                                    </template>
+                                                                </td>
+                                                            </tr>
+                                                        </template>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </lightning-card>
+                        </div>
+                    </div>
+                    <!-- lead split card end here -->
+                    <div class="slds-align_absolute-center">
+                        <lightning-button class="slds-button_neutral slds-m-left_medium" name="toFileUpload"
+                            onclick={proceedPreviousFileUpload} label="Previous"></lightning-button>
+                        <lightning-button variant="brand" class="slds-m-left_medium my-brand"
+                            onclick={proceedSalesBookingCreation} label="Proceed Sales Booking"></lightning-button>
+                    </div>
+
+                </lightning-card>
+            </template>
+
+            <template if:true={isSelectedPPModificationsView}>
+                <c-selected-payment-plan-modifications selected-spp-line-items={selectedPaymentPlanLineItems}
+                    inventory-id={selectedInventoryId} record-id={headerLevelSelectedPaymentPlan} is-view={isView}
+                    is-changed-payment-plan={isChangedPaymentPlanLineItems} title="View Payment Plan"
+                    onscheduledpaymentplanlineitems={scheduledPPLineItemsHandler}
+                    onclodemodal={selectedPPModCompHandler}></c-selected-payment-plan-modifications>
+            </template>
+            <template if:true={isSelectedPPModificationsEdit}>
+                <c-selected-payment-plan-modifications selected-spp-line-items={headerLevelAmendPaymentPlanLineItems}
+                    header-level-selected-payment-plan-id={headerLevelSelectedPaymentPlan}
+                    inventory-id={selectedInventoryId} record-id={selectedPPId} unit-price={unitPriceOfSelectedPP}
+                    is-view={isView} discount-percentage={discountedPercentage}
+                    is-changed-payment-plan={isChangedPaymentPlanLineItems} title="Amend Payment Plan"
+                    onscheduledpaymentplanlineitems={scheduledPPLineItemsHandler} is-applied-d-l-d={isAppliedDLD}
+                    onclodemodal={selectedPPModCompHandler}></c-selected-payment-plan-modifications>
+            </template>
+            <!-- displaying promotion component here -->
+            <template if:true={isShowPromotion}>
+                <c-promotions-application-component selected-inventory-data={displaySelectedInventories}
+                    inventory-id={selectedInventoryIdForPromotion} project-id={propertyName} building-id={buildingName}
+                    onclose={promotionCloseHandler} onproceedpromotion={promotionProceedHandler}>
+                </c-promotions-application-component>
+            </template>
+        </template>
+    </div>
+
+    <template if:true={isViewGeneratedSO}>
+        <c-view-generated-s-o-component so-ids={salesOffersIds} so-data={generaSOData} onclose={viewSOCloseHandler}>
+        </c-view-generated-s-o-component>
+    </template>
+</template>

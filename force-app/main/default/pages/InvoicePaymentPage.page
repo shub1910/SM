@@ -1,0 +1,136 @@
+<apex:page renderAs="PDF" title="View Invoice" standardController="Invoice__c" extensions="generateInvoiceController"
+           applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false">
+    
+    <head>
+        <style>
+            @page {
+            size: A4 Potrait;
+           
+            margin-top: 110px;
+            margin-bottom: 40px;
+         
+            
+            @top-left {
+            content: element(header);
+            }
+            
+            @bottom-center {   
+            content: element(footer);
+            }   
+            
+            }
+            .dubai-wr {
+    color:black;
+    font-size: 20px;
+}
+            
+            div.header {
+            position: running(header);
+            margin-right: 10px;
+            width: 100%;   
+            }
+            div.footer {
+            position: running(footer);
+            }
+            
+            tr {
+            page-break-inside: avoid;
+            }
+            
+            .pagenumber:before {
+            content: counter(page);
+            }
+            
+            .footerLeft {                  
+            position: running(footerLeft);
+            }
+            .footerCenter {                  
+            position: running(footerCenter);
+            }
+            .footerRight {                  
+            position: running(footerRight);
+            text-align: right;
+            }
+            .footer-table {
+            border: 0.5px solid black;
+            border-spacing: 0px;
+            }
+            
+            .arabic-font-family {
+            font-family: Arial Unicode MS, sans-serif;
+            }
+            table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            
+            }
+            table.custom-table, table.custom-table th, table.custom-table td {
+            border: 1px solid #000; /* Adds border to the table, headers, and cells */
+            padding: 8px;
+            text-align: center;
+            }
+            table.custom-table th {
+            font-weight: bold;
+            font-size :14px;   
+            }
+            
+            @media print {
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            thead { display: table-header-group; } /* Repeat the header on each page */
+            tfoot { display: table-footer-group; }
+            div.footer {
+            position: fixed;
+            bottom: 0;
+            }
+            }  
+            
+        </style>
+    </head>
+    <table style="width: 100%; font-size: 15px; margin-bottom: 20px;">
+        
+         <tr>
+             <td style="font-size: 20px; text-align:Center ;" >Invoice
+             
+             </td>
+             <td style="text-align: right; padding: 0; width: 90px; vertical-align: middle;">
+        
+         <div style="display: inline-block; transform: rotate(-85deg); width: 150px; height: 60px; overflow: hidden; position: relative;">
+            
+            <img src="{!URLFOR($Resource.QRVerified)}" height="60px" width="90px" style="display: block;"/>
+         </div>
+      </td>
+        
+        </tr>
+    </table>
+   
+    
+   <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Arial, sans-serif; font-size: 12px; border-top: 1px solid #000;">
+       <thread>
+          <tr style="border-bottom: 2px solid black;">
+              <th style="border-Top: 1px solid #000; text-align:Center">Invoice #</th>
+             <th style="border-Top: 1px solid #000;  text-align:Center">Date</th>
+             <th style="border-Top: 1px solid #000;  text-align:Center">Customer Name</th>
+             <th style="border-Top: 1px solid #000; text-align:Center">Project</th>
+              <th style="border-Top: 1px solid #000; text-align:Center">Property</th>
+             <th style="border-Top: 1px solid #000;  text-align:Center">Invoice Amount</th>
+           </tr> 
+       </thread>
+       <tbody>
+         <apex:repeat value="{!invoiceRec}" var="inv">
+           <tr>
+            <td style="border-Top: 1px solid #000; text-align:Center">{!inv.Name}</td>
+                   <td style="border-Top: 1px solid #000; text-align:Center"> <apex:outputText value="{0,date, dd-MM-yyyy}">
+                    <apex:param value="{!inv.CreatedDate}" />
+                </apex:outputText></td>
+               <td style="border-Top: 1px solid #000; text-align:Center">{!inv.Customer_Name__c}</td>
+               <td style="border-Top: 1px solid #000; text-align:Center">{!inv.Project_Name__c}</td>
+               <td style="border-Top: 1px solid #000; text-align:Center">{!inv.Customer_Unit__r.Inventory__r.Unit_Code__c}</td>
+                <td style="border-Top: 1px solid #000; text-align:Center"><apex:outputText value="{0, number, ###,###,###,##0.00}">
+                    <apex:param value="{!TotalAmount}"/></apex:outputText></td>
+                 </tr>
+                  </apex:repeat>
+                  </tbody>
+    </table>
+     
+</apex:page>

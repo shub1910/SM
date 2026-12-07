@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Status_Values__c</field>
+        <value xsi:type="xsd:string">Open
+Completed
+Not Started
+Need More Information
+Rejected
+Auto Rejected</value>
+    </values>
+    <values>
+        <field>Reason_To_Reject_Values__c</field>
+        <value xsi:type="xsd:string">POP Incomplete
+Wrong Payment Method
+Not Received
+Duplicate SR
+Amount Wrong
+Wrong Bank Selected</value>
+    </values>
+</CustomMetadata>

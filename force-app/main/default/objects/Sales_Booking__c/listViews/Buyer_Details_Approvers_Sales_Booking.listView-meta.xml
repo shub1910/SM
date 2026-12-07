@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Buyer_Details_Approvers_Sales_Booking</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Buyer Details Approvers</label>
+    <queue>Buyer_Details_Approvers</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

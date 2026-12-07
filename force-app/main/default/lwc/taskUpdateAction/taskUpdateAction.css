@@ -1,0 +1,36 @@
+.task-update-shell {
+    background: #fff;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.task-update-header {
+    padding: 1rem 2rem 0.9rem;
+    text-align: center;
+    border-bottom: 1px solid #dddbda;
+}
+
+.task-update-body {
+    max-height: calc(82vh - 8rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem 2rem 1.25rem;
+}
+
+.task-update-content {
+    padding: 0;
+}
+
+.task-update-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #dddbda;
+    background: #fff;
+}
+
+lightning-textarea {
+    --slds-c-textarea-sizing-min-height: 7rem;
+}

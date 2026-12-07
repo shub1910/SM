@@ -1,0 +1,196 @@
+<template>
+	<template if:true={showSpinner}>
+		<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+	</template>
+	<lightning-modal-header label="Create Payment Plan"></lightning-modal-header>
+	<lightning-modal-body>
+		<div class="header">
+			<b style="font-size:15px;">Payment Plan</b>
+		</div>
+		<div class="slds-box">
+			<div class="slds-grid slds-wrap">
+				<div class="slds-size_1-of-2 slds-p-around_x-small">
+					<lightning-input type="text" variant="standard" name="Name" onchange={handleChange}
+						label="Payment Plan Name" required="true" class="validate" value={planName}>
+					</lightning-input>
+				</div>
+				<div class="slds-size_1-of-2 slds-p-around_x-small">
+					<lightning-input type="date" variant="standard" name="Start_Date__c" onchange={handleChange}
+						label="Start Date" required="true" class="validate" value={startDate}>
+					</lightning-input>
+				</div>
+				<div class="slds-size_1-of-2 slds-p-around_x-small">
+					<lightning-input type="date" variant="standard" name="End_Date__c" onchange={handleChange}
+						label="End Date" value={endDate}>
+					</lightning-input>
+				</div>
+				<div class="slds-size_1-of-2 slds-p-around_x-small">
+					<label class="slds-form-element__label slds-p-top_xxx-small" for="text-input-id-47">Default Plan</label>
+					<input class= "slds-p-left_x-small" type="checkbox" id="text-input-id-47" name="Default_Plan__c" onchange={handleDefaultChange} />
+				</div>
+				<div class="slds-size_1-of-2 slds-p-around_x-small">
+					<label class="slds-form-element__label slds-p-top_xxx-small" >Active Plan</label>
+					<input class= "slds-p-left_x-small" type="checkbox"  value={ActivePaymentPlan} name="Active__c" onchange={handleActiveChange}/>
+				</div>
+			</div>
+			<!-- <div class="slds-grid slds-wrap slds-border_top">
+				<div class="slds-size_2-of-12 slds-p-around_x-small">
+					<label class="slds-form-element__label slds-p-top_xxx-small" for="text-input-id-47">Monthly Installment Plan</label>
+					<input class= "slds-p-left_x-small" type="checkbox" value={monthlyPaymentPlanObj.IsMonthlyIsntallmentPlan} name='monthlyInstallment' onchange={handleMonthlyInstallmentPlan} />
+				</div>
+				<template if:true={monthlyPaymentPlanObj.IsMonthlyIsntallmentPlan}>
+					<div class="slds-size_4-of-12 slds-p-around_x-small">
+						<label class="slds-form-element__label slds-p-top_xxx-small">Number Of Months For Monthly Installment</label>
+						<lightning-input variant="label-hidden" type="number" value={monthlyPaymentPlanObj.NumberOfMonths} name='numberOfMonths' onchange={handleMonthlyInstallmentPlan} ></lightning-input>
+					</div>
+					<div class="slds-size_4-of-12 slds-p-around_x-small">
+						<label class="slds-form-element__label slds-p-top_xxx-small">Percentage For Monthly Installment</label>
+						<lightning-input variant="label-hidden" type="number" value={monthlyPaymentPlanObj.PercentForMonthlyInstallment} name='monthlyPercentage' onchange={handleMonthlyInstallmentPlan} ></lightning-input>
+					</div>
+					<div class="slds-size_2-of-12 slds-p-around_x-small" style="margin-top: 18px;">
+						<lightning-button variant="brand" label="Proceed" onclick={proceedMonthlyInstallment} disabled={monthlyPaymentPlanObj.IsProceedDisabled}></lightning-button>
+					</div>
+				</template>
+			</div> -->
+				
+			
+		</div>	
+		<div class="header" style="margin-top:2%;">
+			<table width="100%" border="0">
+				<tr>
+					<td width="88%" align="left"><b style="font-size:15px;">Payment Schedules</b></td>
+					<td width="12%" >
+						<lightning-button variant="neutral" label="Add Schedule" title="Add Schedule"
+					                      icon-name="utility:add" onclick={addNewRow}>
+					</lightning-button></td>
+				</tr>
+			</table>
+		</div>
+		<div class="slds-box slds-p-top_medium" >
+			<table class="slds-table slds-no-row-hover" role="grid">
+				<tbody>
+					<!--  default record -->
+					<tr class="slds-hint-parent">
+						<td>
+							<lightning-combobox name="Installment__c" variant="standard" 
+								message-when-value-missing=" " required class="validate"
+								label="Installment" value={defaultPaymentSchedule.Installment__c}
+								options={installmentOptions} onchange={handleDefaultPaymentChange} disabled>
+							</lightning-combobox>
+						</td>
+						<td>
+							<lightning-combobox name="Due_Type__c" variant="standard"  
+								message-when-value-missing=" " required class="validate"
+								label="Due Type" value={defaultPaymentSchedule.Due_Type__c}
+								options={dueTypeOptions} onchange={handleDefaultPaymentChange}>
+							</lightning-combobox>
+						</td>
+						<!-- Added forcastDate here
+						<td>
+							<lightning-input type="Date" variant="standard" name="Forecast_Payment_Date__c"
+							 onchange={handleDefaultPaymentChange} label="Forcast Date"
+								value={defaultPaymentSchedule.Forecast_Payment_Date__c}
+								required class="ImmediateforcastDate"
+								disabled={defaultPaymentSchedule.forcastDateDisable}>
+							</lightning-input>
+						</td> -->
+						<td>
+							<lightning-input type="Number" variant="standard" name="Percent__c" min="0" max="100"
+							 onchange={handleDefaultPaymentChange} label="Percent"
+								value={defaultPaymentSchedule.Percent__c}
+								required class="validate"
+								message-when-range-overflow="Please enter a number not exceeding 100">
+							</lightning-input>
+						</td>
+						<td>
+							<lightning-combobox name="Milestone_Event__c" label="Milestone Event"
+								value={defaultPaymentSchedule.Milestone_Event__c} placeholder="Select Event"
+								options={defaultPaymentSchedule.listOfMilestones} onchange={handleDefaultPaymentChange} 
+								required="true" class="validate" message-when-value-missing=" ">
+							</lightning-combobox>
+						</td>
+						<td>
+							<lightning-input type="text" variant="standard" name="Milestone_Event_Arabic__c"
+								label="Milestone Event Arabic"
+								value={defaultPaymentSchedule.Milestone_Event_Arabic__c} disabled>
+							</lightning-input>
+						</td>
+						<td style="display:flex;margin-top:35%;">
+							<lightning-button-icon icon-name="utility:delete" alternative-text="Remove"
+								title="Remove" onclick={removeRow} disabled>
+							</lightning-button-icon>
+						</td>
+					</tr>
+
+					<!-- Loop through list of payment schedules -->
+					<template for:each={listofPayments} for:item="rec">
+						<tr key={rec} class="slds-hint-parent">
+							<td>
+								<lightning-combobox name="Installment__c" variant="standard" data-id={rec.index} 
+									message-when-value-missing=" "
+								    label="Installment" value={rec.Installment__c}
+									required class="validate"
+									options={installmentOptions} onchange={handlePaymentChange}>
+								</lightning-combobox>
+							</td>
+							<td>
+								<lightning-combobox name="Due_Type__c" variant="standard" data-id={rec.index} 
+									message-when-value-missing=" " required class="validate"
+								    label="Due Type" value={rec.Due_Type__c}
+									options={dueTypeOptions} onchange={handlePaymentChange}>
+								</lightning-combobox>
+							</td>
+							<!-- Added forcastDate here -->
+							<td>
+								<lightning-input type="Date" variant="standard" data-id={rec.index}  name="Forecast_Payment_Date__c"
+								onchange={handlePaymentChange} label="Forcast Date"
+									value={rec.Forecast_Payment_Date__c} required class="othersforcastDate"
+									disabled={rec.forcastDateDisable}>
+								</lightning-input>
+							</td>
+							<td>
+								<lightning-input type="number" variant="standard" name="Percent__c" min="0" max="100"
+									onchange={handlePaymentChange} data-id={rec.index} label="Percent"
+									value={rec.Percent__c}
+									required class="validate"
+									message-when-range-overflow="Please enter a number not exceeding 100">
+								</lightning-input>
+							</td>
+							<td>
+								<lightning-combobox name="Milestone_Event__c" label="Milestone Event"
+									value={rec.Milestone_Event__c} placeholder="Select Event"
+									options={rec.listOfMilestones} onchange={handlePaymentChange} data-id={rec.index}
+									required="true" class="validate" message-when-value-missing=" ">
+								</lightning-combobox>
+							</td>
+							<td>
+								<lightning-input type="text" variant="standard" name="Milestone_Event_Arabic__c"
+									data-id={rec.index} label="Milestone Event Arabic"
+									value={rec.Milestone_Event_Arabic__c} disabled>
+								</lightning-input>
+							</td>
+							<td style="display:flex;margin-top:35%;">
+								<lightning-button-icon icon-name="utility:delete" alternative-text="Remove"
+									title="Remove" name={rec.index} onclick={removeRow}>
+								</lightning-button-icon>
+							</td>
+						</tr>
+					</template>
+				</tbody>
+			</table>
+		</div>
+
+		<template lwc:if={isPercent}>
+        <lightning-card  variant="Narrow"  >
+			<div  class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+			<lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> The total percent of the payment schedule should be equal to 100%
+            <!--<div class="slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold" >Error :The total percent of the payment schedule should be equal to 100%</div>-->
+			</div>
+        </lightning-card>
+		</template>
+	</lightning-modal-body>
+	<lightning-modal-footer>
+		<button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+		<button class="slds-button slds-button_brand" onclick={handleSave} title="Save">Save</button>
+	</lightning-modal-footer>
+</template>

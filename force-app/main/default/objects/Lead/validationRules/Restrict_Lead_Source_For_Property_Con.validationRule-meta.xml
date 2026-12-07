@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Lead_Source_For_Property_Con</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    $Profile.Name = &apos;Property Consultant&apos;,
+				ISPICKVAL($User.Catogory__c, &apos;Indirect Sales&apos;),
+    NOT(ISPICKVAL(LeadSource, &apos;Agents&apos;)),
+    NOT(ISPICKVAL(LeadSource, &apos;Self&apos;)),
+				NOT(ByPassPCSourceValidation__c),
+				ISNEW()
+)</errorConditionFormula>
+    <errorMessage>you are only allowed to select &apos;Agents&apos; or &apos;Self&apos; as the Lead Source.</errorMessage>
+</ValidationRule>

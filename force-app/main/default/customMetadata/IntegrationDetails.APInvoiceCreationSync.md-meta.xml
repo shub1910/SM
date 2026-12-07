@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Final AP Invoice Creation Sync</label>
+    <protected>false</protected>
+    <values>
+        <field>ClientID__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ClientSecret__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Endpoint__c</field>
+        <value xsi:type="xsd:string">https://samana-oic-dev-axe3ukorejyp-dx.integration.me-dubai-1.ocp.oraclecloud.com/ic/api/integration/v1/flows/rest/SF_INVOICE_CREATION_INB/1.0/createInvoice</value>
+    </values>
+    <values>
+        <field>Scope__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Usename__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>password__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

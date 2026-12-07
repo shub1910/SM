@@ -1,0 +1,138 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <template if:false={recordsNotFound}>
+        <div>
+            <template if:true={isAddAllowed}>
+                <lightning-button class="slds-float_right slds-p-top_x-small slds-m-bottom_x-small" variant="brand" label="Add"
+                icon-name="utility:add" onclick={addNewScheduleItem}></lightning-button>
+            </template>
+            
+            <table
+                class="approvalTable2">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <template for:each={aggregatedLineItemsHeader} for:item="header">
+                            <th key={header}>
+                                {header}
+                            </th>
+                        </template>
+                        <template if:true={isEditable}>
+                            <th>Edit</th>
+                            <template lwc:if={deletionAllowed}>
+                                <th>Remove</th>
+                            </template>
+                        </template>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={scheduledAggregatedLineItems} for:item="spp">
+                        <tr key={spp.index}>
+                            <td>
+                                {spp.SPName}
+                            </td>
+                             <td>
+                                <template if:true={isDueTypeEditAllowed}>
+                                    <lightning-combobox name='DueType' value={spp.DueType} variant="label-hidden" 
+                                    data-id={spp.index} options={spp.listOfDueTypes} class="spDueType"
+                                    onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                </template>
+                                <template if:false={isDueTypeEditAllowed}>
+                                    <lightning-combobox name='DueType' value={spp.DueType} variant="label-hidden" data-id={spp.index} 
+                                    options={spp.listOfDueTypes} class="spDueType" onchange={schedulePPLineItemsChangeHandler} disabled="true"></lightning-combobox>
+                                </template>
+                            </td>
+                            <td>
+                                <template if:false={isEditable}>
+                                    {spp.SPDate}
+                                </template>
+                                <template if:true={isEditable}>
+                                    <template if:true={isDateEditable}>
+                                        <lightning-input type="date" variant="label-hidden" data-id={spp.index} name='date' class="spDateClass" value={spp.SPDate} disabled={spp.isDisabled} onchange={schedulePPLineItemsChangeHandler} ></lightning-input>
+                                    </template>
+                                    <template if:false={isDateEditable}>
+                                        <lightning-input type="date" variant="label-hidden" data-id={spp.index} name='date' class="spDateClass" value={spp.SPDate} disabled="true" onchange={schedulePPLineItemsChangeHandler} ></lightning-input>
+                                    </template>
+                                </template>
+                            </td>
+                            <td>
+                                <template if:false={isEditable}>
+                                    {spp.SPPercent}
+                                </template> 
+                                <template if:true={isEditable}>
+                                    <template if:true={isPercentageEditable}>
+                                        <lightning-input type="number" variant="label-hidden" data-id={spp.index} name='percentage'  value={spp.SPPercent} disabled={spp.isDisabled} onchange={schedulePPLineItemsChangeHandler} step="0.01"></lightning-input>
+                                    </template>
+                                    <template if:false={isPercentageEditable}>
+                                        <lightning-input type="number" variant="label-hidden" data-id={spp.index} name='percentage'  value={spp.SPPercent} disabled="true" onchange={schedulePPLineItemsChangeHandler} step="0.01"></lightning-input>
+                                    </template>
+                                </template>
+                            </td>
+                            <template if:false={hideMilestone}>
+                                <td>
+                                    <template if:true={isMilestoneEditable}>
+                                        <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} variant="label-hidden" 
+                                        data-id={spp.index} options={spp.listOfMileStones} class="spMilestone"
+                                        onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                    </template>
+                                    <template if:false={isMilestoneEditable}>
+                                        <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} variant="label-hidden" 
+                                        data-id={spp.index} options={spp.listOfMileStones} class="spMilestone"
+                                        onchange={schedulePPLineItemsChangeHandler} disabled="true" ></lightning-combobox>
+                                    </template>
+                                </td>
+                                <td><lightning-formatted-text value={spp.MilestoneArabicName}></lightning-formatted-text></td>
+                            </template>
+                            <template if:true={isEditable}>
+                                <td>
+                                    <template lwc:if={editingAllowed}>
+                                        <lightning-button-icon variant="bare" data-id={spp.index} icon-name="utility:edit"
+                                        alternative-text="edit"  size="large" onclick={editscheduledPlanHandler} disabled={spp.isInvoiceGenerated}></lightning-button-icon>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-button-icon variant="bare" data-id={spp.index} icon-name="utility:edit"
+                                        alternative-text="edit"  size="large" onclick={editscheduledPlanHandler} disabled="true"></lightning-button-icon>
+                                    </template>
+                                    <!-- <lightning-icon data-id={spp.index} icon-name="utility:edit"
+                                        alternative-text="edit" size="small"
+                                        onclick={editscheduledPlanHandler} disabled={spp.isInvoiceGenerated}></lightning-icon> -->
+                                </td>
+                                <template lwc:if={deletionAllowed}>
+                                    <td>
+                                        <lightning-button-icon variant="bare" data-id={spp.index} icon-name="utility:delete"
+                                            alternative-text="Remove" size="large"
+                                            onclick={removescheduledPlanHandler} disabled={spp.isInvoiceGenerated}></lightning-button-icon>
+                                    </td>
+                                </template>
+                            </template>
+                            
+                        </tr>
+                    </template>
+                    <template if:true={isEditable}>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td style="font-weight: bold;">Total percentage {percentSum}%</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </template>
+    <template if:true={recordsNotFound}>
+        <div class="slds-grid slds-wrap slds-p-around_xx-small">
+            <div class="slds-col slds-size_12-of-12">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b>aggregated No Records Found</b>
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

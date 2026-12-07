@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Reason_for_Non_Payment</fullName>
+    <active>true</active>
+    <description>Reason for Non-Payment to be mandatory in CL (except Paid and NC)</description>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+$RecordType.DeveloperName = &quot;Collection_List&quot;,
+CONTAINS($Profile.Name, &quot;Collection&quot;),
+
+ISCHANGED(Call_Outcome__c),
+
+NOT(ISBLANK(TEXT(Call_Outcome__c))),
+
+ISBLANK(TEXT(Reason_for_Non_Payment__c)),
+
+NOT(ISPICKVAL(Call_Outcome__c, &quot;Paid&quot;)),
+NOT(ISPICKVAL(Call_Outcome__c, &quot;Not Contactable&quot;))
+)</errorConditionFormula>
+    <errorMessage>Please select a Reason for Non-Payment if Call Outcome is not &apos;Paid&apos; or &apos;Not Contactable&apos;</errorMessage>
+</ValidationRule>

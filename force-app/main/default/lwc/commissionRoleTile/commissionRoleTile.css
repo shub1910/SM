@@ -1,0 +1,146 @@
+.commission-role-tile {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    margin-bottom: 0.75rem;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.commission-role-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Role-specific tile styling */
+.agency-tile {
+    border-top: 5px solid #0070d2;
+}
+
+.pc-tile {
+    border-top: 5px solid #1589ee;
+}
+
+.vp-tile {
+    border-top: 5px solid #ffb75d;
+}
+
+.director-tile {
+    border-top: 5px solid #4bca81;
+}
+
+.cso-tile {
+    border-top: 5px solid #4f0951;
+}
+
+/* Header styling */
+.tile-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #f3f2f2;
+    background-color: #f8f8f8;
+    color: #16325c;
+    font-weight: 700;
+}
+
+
+/* Adaptive grid layout that switches between 2 and 3 columns */
+.adaptive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -0.5rem; /* Negative margin to offset padding on items */
+}
+
+.info-item {
+    padding: 0.5rem;
+    box-sizing: border-box;
+}
+
+/* Base layout: 2 items per row */
+.adaptive-grid .info-item {
+    flex: 0 0 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+}
+
+/* Medium-width layout: Still 2 items per row (explicit for clarity) */
+@media (min-width: 768px) {
+    .adaptive-grid .info-item {
+        flex: 0 0 calc(50% - 1rem);
+        max-width: calc(50% - 1rem);
+    }
+}
+
+/* Wide layout: 3 items per row when there's enough space */
+@media (min-width: 992px) {
+    .adaptive-grid .info-item {
+        flex: 0 0 calc(33.333% - 1rem);
+        max-width: calc(33.333% - 1rem);
+    }
+}
+
+/* Very wide layout: 3 items per row with more spacing */
+@media (min-width: 1200px) {
+    .adaptive-grid .info-item {
+        flex: 0 0 calc(33.333% - 1rem);
+        max-width: calc(33.333% - 1rem);
+    }
+}
+
+/* Special handling for the payable grid - always try to fit 3 items */
+.payable-grid .info-item {
+    flex: 1;
+    max-width: none;
+}
+
+/* Small screens: stack everything */
+@media (max-width: 576px) {
+    .adaptive-grid .info-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .tile-header {
+        padding: 0.75rem !important;
+    }
+}
+
+/* Info sections */
+.primary-info, .commission-info, .balance-info, .payable-info {
+    padding: 0.25rem 0;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #706e6b;
+    font-weight: 600;
+    
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03rem;
+}
+
+.value {
+    font-size: 1rem; /* Increased from 0.875rem */
+    color: #16325c;
+    line-height: 1.3;
+}
+
+.highlight-value {
+    font-weight: 700;
+    color: #0070d2;
+    font-size: 1rem; 
+}
+
+/* Payable section styling */
+.payable-section {
+    background-color: #f8f8f8;
+    border-top: 1px solid #dddbda;
+}
+
+.payable-header {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #16325c;
+    margin-bottom: 0.5rem;
+}

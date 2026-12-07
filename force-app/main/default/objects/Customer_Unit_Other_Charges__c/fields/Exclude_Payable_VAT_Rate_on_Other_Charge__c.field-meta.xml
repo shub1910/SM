@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exclude_Payable_VAT_Rate_on_Other_Charge__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Exclude Payable VAT Rate on Other Charge</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

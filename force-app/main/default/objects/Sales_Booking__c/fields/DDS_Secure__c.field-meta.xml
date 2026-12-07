@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DDS_Secure__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked to indicate this Sales Booking uses DDS Secure. (Updated)</description>
+    <label>DDS Secure</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

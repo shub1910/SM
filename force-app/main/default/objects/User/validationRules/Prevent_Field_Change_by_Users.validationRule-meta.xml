@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Field_Change_by_Users</fullName>
+    <active>true</active>
+    <description>Prevent_Field_Change_by_Users</description>
+    <errorConditionFormula>AND(
+     $Profile.Name  &lt;&gt; &quot;System Administrator&quot;,
+    OR(ISCHANGED(UserRoleId), ISCHANGED(Username), ISCHANGED(Email))
+)</errorConditionFormula>
+    <errorMessage>Only System Admin can change the Role, Username or Email</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_External_Commission__c</fullName>
+    <description>Type indicator derived from External Commission Type. True when the commission type is Additional. Calculated on read, so it always matches the type field including after a manual change.</description>
+    <formula>ISPICKVAL(External_Commission_Type__c, &quot;Additional&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Automatically reflects the External Commission Type. Not editable.</inlineHelpText>
+    <label>Additional External Commission</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Debit Memos">
+        <div class="slds-p-horizontal_large">
+            <lightning-record-edit-form object-api-name="Debit_Memo__c" onsubmit={handleSubmit} density="Comfy"
+                onsuccess={handleSuccess}>
+
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-size_1-of-3 ">
+                        <lightning-input-field field-name="Customer_Unit__c" onchange={handleFieldChange} required>
+                        </lightning-input-field>
+                    </div>
+                    <div class="slds-size_1-of-3">
+                        <lightning-input-field field-name="Debit_Amount_Number__c" required> </lightning-input-field>
+                    </div>
+                    <div class="slds-size_1-of-3">
+                        <lightning-input-field field-name="Debit_Memo_Type__c" onchange={handleFieldChange} required>
+                        </lightning-input-field>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-size_1-of-3">
+                        <lightning-input-field field-name="Memo_Description__c" class="small-textarea">
+                        </lightning-input-field>
+                    </div>
+                    <template if:true={showfields}>
+                        <div class="slds-size_1-of-3">
+                            <lightning-combobox name="invoice" label="Invoice" value={selectedItem}
+                                placeholder="Choose an item" options={invoiceOptions} onchange={handleInvoiceChange}
+                                required>
+                            </lightning-combobox>
+
+                        </div>
+                    </template>
+                </div>
+
+                <div class="slds-var-m-top_medium" style="margin-left:93%">
+                    <lightning-button variant="brand" type="submit" label="Save">
+                    </lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>

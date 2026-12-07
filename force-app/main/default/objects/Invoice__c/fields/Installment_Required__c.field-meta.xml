@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Installment_Required__c</fullName>
+    <formula>IF(((Invoice_Description__c )=&apos;Installment&apos;|| (Invoice_Description__c)=&apos;DP&apos;)&amp;&amp;(Customer_Unit__r.CU_to_Consider__c=true)&amp;&amp; Invoice_Status__c !=&apos;Canceled&apos;, true,false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Installment Required</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

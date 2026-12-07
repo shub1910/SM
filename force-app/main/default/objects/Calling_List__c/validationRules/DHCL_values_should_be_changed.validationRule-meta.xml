@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DHCL_values_should_be_changed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(Call_Outcome__c),
+TEXT(PRIORVALUE(Call_Outcome__c)) = &quot;Deactivated – historical Calling List&quot;,
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;
+)</errorConditionFormula>
+    <errorMessage>Updates are not allowed on records marked as &apos;Deactivated – Historical Calling List.&apos; Please update the Call Outcome Status in the current month&apos;s Calling List.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All1</fullName>
+    <columns>OBJECT_ID</columns>
+    <columns>NAME</columns>
+    <columns>Account_Type__c</columns>
+    <columns>Account_Name__c</columns>
+    <columns>Account__c</columns>
+    <columns>Active__c</columns>
+    <columns>Bank_Branch__c</columns>
+    <columns>Bank_Branch_Name__c</columns>
+    <columns>BusinessUnit__c</columns>
+    <columns>LegalEntity__c</columns>
+    <columns>Bank_Code__c</columns>
+    <columns>Currency__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

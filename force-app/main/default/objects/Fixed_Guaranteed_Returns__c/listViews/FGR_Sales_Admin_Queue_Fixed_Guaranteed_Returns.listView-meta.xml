@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FGR_Sales_Admin_Queue_Fixed_Guaranteed_Returns</fullName>
+    <columns>NAME</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Sales_Executive_1__c</columns>
+    <columns>Property_Sale_Price__c</columns>
+    <columns>Property__c</columns>
+    <columns>Status__c</columns>
+    <columns>Total_FGR_Amount__c</columns>
+    <columns>Total_FGR_Percentage__c</columns>
+    <columns>Account_Name__c</columns>
+    <columns>Account__c</columns>
+    <columns>Third_Party__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>FGR Sales Admin Queue</label>
+    <sharedTo>
+        <group>FGR_Sales_Admin</group>
+    </sharedTo>
+</ListView>

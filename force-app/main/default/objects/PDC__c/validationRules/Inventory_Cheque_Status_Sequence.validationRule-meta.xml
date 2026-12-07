@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inventory_Cheque_Status_Sequence</fullName>
+    <active>true</active>
+    <description>For Collected Cheques:
+Collected → Deposited → Cleared &amp; Posted → Bounced → Settled (upon receipt of alternate payment)
+
+
+For Warehoused Cheques:
+Warehoused → Deposited → Cleared &amp; Posted → Bounced → Settled (upon receipt of alternate payment)</description>
+    <errorConditionFormula>/*
+AND(
+ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c), &quot;Collected&quot;) || ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c), &quot;Warehoused&quot;) ||
+ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c), &quot;Deposited&quot;) || ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c), &quot;Cleared and Posted&quot;) ||
+ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c), &quot;Bounced&quot;),
+
+ISPICKVAL(Inventory_cheque_status__c, &quot;Collected&quot;) || ISPICKVAL(Inventory_cheque_status__c, &quot;Warehoused&quot;) ||
+ISPICKVAL(Inventory_cheque_status__c, &quot;Deposited&quot;) || ISPICKVAL(Inventory_cheque_status__c, &quot;Cleared and Posted&quot;) ||
+ISPICKVAL(Inventory_cheque_status__c, &quot;Bounced&quot;) || ISPICKVAL(Inventory_cheque_status__c, &quot;Settled&quot;),
+
+NOT(
+CASE(TEXT(PRIORVALUE(Inventory_cheque_status__c)),
+&quot;Collected&quot;, IF(TEXT(Inventory_cheque_status__c) = &quot;Deposited&quot;, 1, 0),
+&quot;Warehoused&quot;, IF(TEXT(Inventory_cheque_status__c) = &quot;Deposited&quot;, 1, 0),
+&quot;Deposited&quot;, IF(TEXT(Inventory_cheque_status__c) = &quot;Cleared and Posted&quot;, 1, 0),
+&quot;Cleared and Posted&quot;, IF(TEXT(Inventory_cheque_status__c) = &quot;Bounced&quot;, 1, 0),
+&quot;Bounced&quot;, IF(TEXT(Inventory_cheque_status__c) = &quot;Settled&quot;, 1, 0),
+1
+) = 1
+)
+)
+
+*/
+
+NOT(ISNEW()) &amp;&amp; 
+ISCHANGED(Inventory_cheque_status__c) &amp;&amp;
+ISPICKVAL(PRIORVALUE(Inventory_cheque_status__c ),&quot;Cleared and Posted&quot;)&amp;&amp;
+NOT(ISPICKVAL(Inventory_cheque_status__c ,&quot;Cleared and Bounced&quot;))</errorConditionFormula>
+    <errorMessage>&quot;You are not allowed to change to this status.&quot;</errorMessage>
+</ValidationRule>

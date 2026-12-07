@@ -1,0 +1,11 @@
+<aura:component controller="DocumentListUploadFileController" implements="force:hasRecordId,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <aura:attribute name="data" type="List" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="countofData" type="Integer" default="0" />
+    <aura:handler  name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <c:documentListLWC documentListData="{!v.data}" recordId="{!v.recordId}" />
+    
+</aura:component>

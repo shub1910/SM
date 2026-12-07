@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Type__c</fullName>
+    <label>Event Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fully Sponsored</fullName>
+                <default>false</default>
+                <label>Fully Sponsored</label>
+            </value>
+            <value>
+                <fullName>Reimbursed</fullName>
+                <default>false</default>
+                <label>Reimbursed</label>
+            </value>
+            <value>
+                <fullName>50-50</fullName>
+                <default>false</default>
+                <label>50-50</label>
+            </value>
+            <value>
+                <fullName>Sales Trip</fullName>
+                <default>false</default>
+                <label>Sales Trip</label>
+            </value>
+            <value>
+                <fullName>Higher Percentage</fullName>
+                <default>false</default>
+                <label>Higher Percentage</label>
+            </value>
+            <value>
+                <fullName>Open House</fullName>
+                <default>false</default>
+                <label>Open House</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

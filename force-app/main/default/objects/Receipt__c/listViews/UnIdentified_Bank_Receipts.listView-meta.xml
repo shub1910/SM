@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnIdentified_Bank_Receipts</fullName>
+    <columns>NAME</columns>
+    <columns>Receipt_Amount_Number__c</columns>
+    <columns>Payment_Reference__c</columns>
+    <columns>GL_Date__c</columns>
+    <columns>Receipt_Method_Name__c</columns>
+    <columns>Description__c</columns>
+    <columns>Operating_Unit_Name__c</columns>
+    <columns>Bank_Transaction__c</columns>
+    <columns>Bank_Transfer_Date__c</columns>
+    <columns>Transaction_Number__c</columns>
+    <columns>UnIdentifed_OIC_Paas_Id__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Bank_Account_frm__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Unidentified__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>BTs_Receipt__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>EOI__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Bank Transaction UnIdentified</label>
+    <sharedTo>
+        <group>Finance_Team</group>
+    </sharedTo>
+</ListView>

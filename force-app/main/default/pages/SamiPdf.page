@@ -1,0 +1,91 @@
+<apex:page controller="AnthoripicAPIService" renderAs="pdf" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/><style type="text/css">
+@page { size: A4; margin: 1.4cm; }
+body { font-family: Arial, Helvetica, sans-serif; color: #181818; font-size: 11px; }
+h1 { font-size: 15px; margin: 0 0 4px; color: #1E2761; }
+.sai-meta { color: #777; font-size: 10px; margin-bottom: 14px; }
+p { margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 10px; margin: 8px 0; }
+th { text-align: left; background-color: #1E2761; color: #ffffff; padding: 6px 8px; font-size: 9px; }
+td { padding: 6px 8px; border-bottom: 1px solid #e5e5e5; }
+ul { margin: 6px 0 6px 16px; padding: 0; }
+li { margin: 2px 0; }
+strong { color: #1E2761; }
+.sai-sign, .sai-export, .sai-ts { display: none; }
+.sai-detail { margin-top: 14px; }
+.sai-detail-h { font-weight: bold; color: #1E2761; font-size: 11px; margin: 0 0 5px; }
+.sai-h { font-weight: bold; font-size: 11px; color: #1E2761; margin: 12px 0 4px; }
+.sai-chart-cap { font-weight: bold; font-size: 11px; color: #555; margin: 10px 0 4px; }
+.sai-note { font-size: 9px; color: #777; font-style: italic; margin-top: 8px; }
+
+/* ---- KPI cards ---- */
+.sai-kpis { display: block; margin: 8px 0; }
+.sai-kpi { display: inline-block; border: 1px solid #d7dbe3; border-radius: 8px; padding: 7px 12px; margin: 3px 5px 3px 0; }
+.sai-kpi-val { font-size: 16px; font-weight: bold; display: block; color: #181818; }
+.sai-kpi-lbl { font-size: 8px; color: #777; text-transform: uppercase; display: block; }
+.sai-kpi-delta { font-size: 9px; font-weight: bold; display: block; margin-top: 2px; }
+.sai-kpi-delta.up { color: #2e9b57; }
+.sai-kpi-delta.down { color: #c0392b; }
+
+/* ---- bar chart (PDF-safe: table-cell rows + solid-colour fill blocks) ---- */
+.sai-bars { display: block; margin: 9px 0; }
+.sai-bar-row { display: table; width: 100%; margin: 5px 0; }
+.sai-bar-lbl { display: table-cell; width: 34%; font-size: 10px; color: #333; vertical-align: middle; padding-right: 8px; }
+.sai-bar-track { display: table-cell; width: 54%; vertical-align: middle; background-color: #eef1f5; border-radius: 240px; height: 11px; }
+.sai-bar-fill { display: block; height: 11px; border-radius: 240px; background-color: #1b96ff; }
+.sai-bar-val { display: table-cell; width: 12%; font-size: 10px; font-weight: bold; text-align: right; vertical-align: middle; padding-left: 6px; }
+.sai-bar-fill.s1 { background-color: #1b96ff; }
+.sai-bar-fill.s2 { background-color: #c8983a; }
+.sai-bar-fill.s3 { background-color: #a094ed; }
+.sai-bar-fill.s4 { background-color: #4bc076; }
+.sai-bar-fill.s5 { background-color: #d4504c; }
+.sai-bar-fill.s6 { background-color: #7f8de1; }
+.sai-bar-fill.s7 { background-color: #f4bc25; }
+.sai-bar-fill.s8 { background-color: #e8a045; }
+
+/* ---- proportion / split bar (PDF-safe: table-cell segments) ---- */
+.sai-split { display: table; width: 100%; height: 15px; margin: 9px 0; border-radius: 240px; }
+.sai-split-seg { display: table-cell; height: 15px; background-color: #1b96ff; }
+.sai-split-seg.s1 { background-color: #1b96ff; }
+.sai-split-seg.s2 { background-color: #c8983a; }
+.sai-split-seg.s3 { background-color: #a094ed; }
+.sai-split-seg.s4 { background-color: #4bc076; }
+.sai-split-seg.s5 { background-color: #d4504c; }
+.sai-split-seg.s6 { background-color: #7f8de1; }
+.sai-split-seg.s7 { background-color: #f4bc25; }
+.sai-split-seg.s8 { background-color: #e8a045; }
+
+/* ---- heatmap (PDF-safe: real table with solid-colour cells) ---- */
+.sai-heat { border-collapse: separate; border-spacing: 2px; width: auto; margin: 9px 0; }
+.sai-heat th { background-color: transparent; color: #777; font-size: 9px; font-weight: bold; padding: 4px 7px; text-align: center; }
+.sai-heat th:first-child { text-align: left; }
+.sai-heat-axis { color: #333; font-weight: bold; text-align: left; padding: 5px 7px; background-color: transparent; border: 0; }
+.sai-heat-cell { padding: 6px 9px; text-align: center; font-size: 10px; color: #181818; background-color: #eef1f5; border: 0; border-radius: 4px; }
+.sai-heat-cell.lvl1 { background-color: #dcecfb; }
+.sai-heat-cell.lvl2 { background-color: #aacff5; }
+.sai-heat-cell.lvl3 { background-color: #5aa7ec; color: #ffffff; }
+.sai-heat-cell.lvl4 { background-color: #2f86e0; color: #ffffff; }
+.sai-heat-cell.lvl5 { background-color: #1b96ff; color: #ffffff; }
+.sai-heat-cell.zero { color: #999; }
+
+/* ---- donut: conic-gradient cannot render in the PDF engine; show the legend instead ---- */
+.sai-donut-wrap { display: block; }
+.sai-donut { display: none; }
+.sai-legend { display: block; margin: 8px 0; }
+.sai-legend-item { display: block; font-size: 10px; color: #333; margin: 2px 0; }
+.sai-legend-item b { color: #181818; }
+.sai-legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background-color: #1b96ff; margin-right: 6px; }
+.sai-legend-item.s1 .sai-legend-dot { background-color: #1b96ff; }
+.sai-legend-item.s2 .sai-legend-dot { background-color: #c8983a; }
+.sai-legend-item.s3 .sai-legend-dot { background-color: #a094ed; }
+.sai-legend-item.s4 .sai-legend-dot { background-color: #4bc076; }
+.sai-legend-item.s5 .sai-legend-dot { background-color: #d4504c; }
+.sai-legend-item.s6 .sai-legend-dot { background-color: #7f8de1; }
+.sai-legend-item.s7 .sai-legend-dot { background-color: #f4bc25; }
+.sai-legend-item.s8 .sai-legend-dot { background-color: #e8a045; }
+</style></head><body>
+<h1>Samana AI &mdash; Export</h1>
+<div class="sai-meta">Generated <apex:outputText value="{!generatedOn}"/></div>
+<apex:outputText value="{!pdfBody}" escape="false"/>
+</body></html>
+</apex:page>

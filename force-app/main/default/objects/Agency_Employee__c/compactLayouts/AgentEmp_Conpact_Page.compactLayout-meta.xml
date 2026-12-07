@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AgentEmp_Conpact_Page</fullName>
+    <fields>Agent__c</fields>
+    <fields>First_Name__c</fields>
+    <fields>Last_Name__c</fields>
+    <fields>Signatory_RERA_Number__c</fields>
+    <fields>Designation__c</fields>
+    <fields>Signatory_Email__c</fields>
+    <label>AgentEmp Conpact Page</label>
+</CompactLayout>

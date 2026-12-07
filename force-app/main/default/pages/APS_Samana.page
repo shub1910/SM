@@ -1,0 +1,148 @@
+<apex:page controller="AWSPayment_Ctl" showHeader="false" action="{!updatePaymentStatus}" >
+    <apex:slds />
+    <form method="post" action="https://sbcheckout.payfort.com/FortAPI/paymentPage" id="form1" name="form1">
+        <input type="hidden" name="command" value="{!command}" />
+        <input type="hidden" name="access_code" value="{!accessCode}" />
+        <input type="hidden" name="merchant_identifier" value="{!merchantIdentifier}" />
+        <input type="hidden" name="merchant_reference" value="{!merchantReference}" />
+        <input type="hidden" name="amount" value="{!amount}" />
+        <input type="hidden" name="currency" value="{!currency1}" />
+        <input type="hidden" name="language" value="{!language}" />
+        <input type="hidden" name="customer_email" value="{!customerEmail}" />
+        <input type="hidden" id="signature" name="signature" value="{!signature}" />
+        
+        <input style="display: none;" type="submit" id="submit" value="Confirm" />
+    </form>
+    <script>
+    //<input type="hidden" name="return_url" value="https://samanadevelopers--samanadev--c.sandbox.vf.force.com/apex/APS_Redirection"/>
+        /*
+            //<input type="hidden" name="amount" value="{!amount}" />
+            //<input type="hidden" name="currency" value="{!currency1}" />
+            //<input type="hidden" name="customer_email" value="{!customerEmail}" />
+		//<input type="hidden" name="return_url" value="https://samanadevelopers--samanadev--c.sandbox.vf.force.com/apex/APS_Redirection"/>
+        const requestShaPhrase = "P@ssw0rd";//"PASS";// pm.globals.get("ShaPhrase"); // Set your request SHA phrase in global variable
+        const algorithm = "SHA256"; //Set hashing algorithm in Global variable, Possible values: SHA256, SHA512, HmacSHA256, HmacSHA512
+        const getRequestObj = function () {
+            switch ("raw") {
+                case "raw":
+                    console.log('In raw::');
+            		let request = JSON.parse('{"access_code": "3bK61VyP5osH38aPNpdu","amount": "5500","command": "AUTHORIZATION","currency": "AED","customer_email": "abhijit.chordiya1@dxfuturetech.com","language": "en","merchant_identifier": "cbd4fa3d","merchant_reference": "abcdefg"}');
+            
+                    //let request = JSON.parse('{"access_code": "3bK61VyP5osH38aPNpdu","return_url":"https://samanadevelopers--samanadev--c.sandbox.vf.force.com/apex/APS_Redirection","amount": "5500","command": "AUTHORIZATION","currency": "AED","customer_email": "abhijit.chordiya1@dxfuturetech.com","language": "en","merchant_identifier": "cbd4fa3d","merchant_reference": "abcdefg"}');
+                    //let request = JSON.parse('{"access_code": "MeHMC27liILmbRbcSrcu","amount": "10000","command": "AUTHORIZATION","currency": "AED","customer_email": "c-abhijit.chordiya@difc.ae","customer_ip":"10.32.0.205","language": "en","merchant_identifier": "c9809a07","merchant_reference": "XXX","return_url":"https://testfort.payfort.com"}');
+                    //let request = JSON.parse('{"access_code": "MeHMC27liILmbRbcSrcu","amount": "10000","command": "AUTHORIZATION","currency": "AED","customer_email": "c-abhijit.chordiya@difc.ae","customer_ip":"10.32.0.205","language": "en","merchant_identifier": "c9809a07","merchant_reference": "abcd","order_description":"fff"}');
+                    //delete request.signature;
+                    return request;
+
+                case "formdata":
+                    const formData = '';
+                    return formData.filter(o => o.key != "signature")
+                        .reduce((accumulator, o) => {
+                            switch (o.type) {
+                                case "text":
+                                    accumulator[o.key] = o.value;
+                                    break;
+                                case "file":
+                                    accumulator[o.key] = o.src.replace(/^.*[\\\/]/, '');
+                                    break;
+                            }
+                            return accumulator;
+                        }, {});
+            }
+        };
+
+        function prepareRequestObject(myObj) {
+            if ('service_command' in myObj && (myObj['service_command'] == 'TOKENIZATION' || myObj['service_command'] == 'CREATE_TOKEN') && !('response_code' in myObj && 'response_message' in myObj)) {
+                console.log('prepareRequestObject if 1 :');
+                delete myObj['card_number'];
+                delete myObj['expiry_date'];
+                delete myObj['card_security_code'];
+                delete myObj['card_holder_name'];
+                delete myObj['remember_me'];
+            }
+
+            if ('service_command' in myObj && (myObj['service_command'] == 'IBAN_TOKENIZATION' || myObj['service_command'] == 'UPDATE_IBAN_TOKENIZATION') && !('response_code' in myObj && 'response_message' in myObj)) {
+                console.log('prepareRequestObject if 1 :');
+                delete myObj['iban'];
+                delete myObj['bank_account_number'];
+            }
+
+            delete myObj['installment_detail'];
+
+            for (var propName in myObj) {
+                var objValue = myObj[propName];
+                if (objValue !== null && objValue.constructor.name === 'Array') {
+                    for (index = 0; index < objValue.length; ++index) {
+                        var arrayElement = objValue[index];
+                        for (var internalPropName in arrayElement) {
+                            if (arrayElement[internalPropName] === null || arrayElement[internalPropName] === undefined || arrayElement[internalPropName] === '' || arrayElement[internalPropName] === []) {
+                                arrayElement[internalPropName] = '';
+                            }
+                        }
+                    }
+                }
+                if (objValue === null || objValue === undefined || objValue === '' || objValue === []) {
+                    delete myObj[propName];
+                }
+            }
+            console.log('prepareRequestObject myObj last :'+JSON.stringify(myObj));
+            return myObj;
+        }
+
+        function keysJoin(value) {
+            if (value !== null && value.constructor.name === 'Array') {
+                value = JSON.stringify(value);
+                value = value.split('"').join('');
+                value = value.split(',').join(', ');
+                value = value.split(':').join('=');
+            } else if (value !== null && value.constructor.name === 'Object') {
+                var joinedValue = '{';
+                var i = Object.keys(value).length;
+                for (var propName in value) {
+                    i--;
+                    joinedValue = joinedValue.concat(propName).concat('=').concat(value[propName]);
+                    if (i != 0) {
+                        joinedValue = joinedValue.concat(', ')
+                    }
+                }
+                joinedValue = joinedValue.concat('}')
+                return joinedValue;
+            }
+            return value;
+        }
+
+        let signatureString = requestShaPhrase;
+        let requestObject = prepareRequestObject(getRequestObj());
+		console.log('requestObject :'+JSON.stringify(requestObject));
+        // resolve variables
+        requestObject = Object.keys(requestObject).reduce((accumulator, key) => {
+            let value = keysJoin(requestObject[key]);
+            //accumulator[key] = value;
+            if (!(Number.isInteger(value))) {
+                if ((value.match(/^\{\{.+\}\}$/))) {
+                    value = value;// pm.globals.get(value.substring(2, value.length - 2));
+                }
+            }
+            accumulator[key] = value;
+            return accumulator;
+        }, {});
+
+        Object.keys(requestObject)
+            .sort()
+            .forEach((v) => {
+                signatureString += v
+                signatureString += '='
+                signatureString += requestObject[v];
+            });
+
+        signatureString += requestShaPhrase;//'760KgQKKUtXApP4KZbZYFy&!';//requestShaPhrase;
+        console.log('signatureString:' + signatureString);
+        signatureString = CryptoJS.SHA256(signatureString).toString();
+        console.log('signatureSigned::' + signatureString);
+        console.log('signatureSigned::' + signatureString);
+        document.getElementById('signature').value = signatureString;
+                console.log('document.getElementById(signature)::', document.getElementById('signature'));
+                */
+                document.getElementById("submit").click();
+    </script>
+</apex:page>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DNC__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If checked, no payment reminder emails or calls should be sent for this unit.</description>
+    <inlineHelpText>If checked, no payment reminder emails or calls should be sent for this unit.</inlineHelpText>
+    <label>DNC</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

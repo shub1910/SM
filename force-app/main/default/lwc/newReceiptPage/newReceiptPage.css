@@ -1,0 +1,27 @@
+/* Button Styling */
+.button-container {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.slds-button_brand {
+    background: #0070d2;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.slds-button_brand:hover {
+    background: #005fb2;
+}
+
+.slds-button_neutral {
+    background: #ddd;
+    color: #333;
+    border-radius: 5px;
+}
+
+.warningMessage{
+    color: orange;
+    font-size: 22px;
+}

@@ -1,0 +1,89 @@
+<apex:page renderAs="pdf" applyBodyTag="false" controller="NOCConfirmationLetterController">
+    
+    <style>
+        .page-container {
+        width: 90%;
+        max-width: 800px;      
+        margin: 0 auto;        
+        padding: 20px;         
+        box-sizing: border-box; 
+        font-family: "Calibri", sans-serif;
+        }
+        table {
+        width: 100%;
+        border-collapse: collapse;
+        }
+        @media screen and (max-width: 600px) {
+        table, tr, td {
+        display: block;
+        width: 100%;
+        }
+        td {
+        margin-bottom: 10px;
+        }
+        }
+        @media print {
+        .page-container {
+        width: 100%;
+        padding: 40px;
+        }
+        }
+    </style>
+    
+    <div class="page-container">	
+        
+        <br/><br/><br/>
+        
+        <center><div style="font-size: 24px;">COMPANY LETTERHEAD</div></center>
+        
+        <br/><br/><br/><br/><br/><br/>
+        
+        <table width="100%">
+            <tr> 
+                <td  width="25%">
+                    Dear Samana,
+                </td>
+                <td  width="35%"></td>
+                <td  width="40%">
+                    DATE :
+                    <apex:outputText value="{0,date,dd-MMM-yyyy}">
+                        <apex:param value="{!TODAY()}"/>
+                    </apex:outputText>
+                </td>
+            </tr>
+        </table>
+        
+        <br/><br/><br/>
+        
+        <div style="font-size: 14px;">On behalf of {!agencyName}, please be informed that our Company Bank account
+        is still in process which will take 15-20 working days. We will provide it as soon as it will be available.</div>
+        
+        <br/>
+        
+        <div style="font-size: 14px;">Requesting you to proceed with our registration with the submitted documents and we understand that no commission will be processed without completing the required documents going forward.</div>
+        
+        <br/><br/><br/>
+        <div style="font-size: 14px;">Your understanding is highly appreciated.</div>
+        <br/><br/><br/>
+        <div style="font-size: 14px;">Best Regards,</div>
+        <br/><br/>
+        
+        <table width="100%">
+            <tr>
+                <td width="40%" style="font-size: 14px; font-weight: bold;">
+                    <hr/> 
+                    OWNER’S NAME &amp; SIGNATURE
+                </td>                
+                <td width="10%"></td>
+                <td width="50%" style="font-size: 14px; font-weight: bold;">
+                    <div style="float:left;margin-left:10px">
+                        <div style="border: 1px solid #000; width: 200px; height: 125px; text-align: center; line-height: 10px;">
+                            <p><b>COMPANY STAMP</b></p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        
+    </div>
+</apex:page>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_View__c</fullName>
+    <label>View</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Park View</fullName>
+                <default>false</default>
+                <label>Park View</label>
+            </value>
+            <value>
+                <fullName>Pool View</fullName>
+                <default>false</default>
+                <label>Pool View</label>
+            </value>
+            <value>
+                <fullName>River View</fullName>
+                <default>false</default>
+                <label>River View</label>
+            </value>
+            <value>
+                <fullName>Sea View</fullName>
+                <default>false</default>
+                <label>Sea View</label>
+            </value>
+            <value>
+                <fullName>Sky View</fullName>
+                <default>false</default>
+                <label>Sky View</label>
+            </value>
+            <value>
+                <fullName>Barari View</fullName>
+                <default>false</default>
+                <label>Barari View</label>
+            </value>
+            <value>
+                <fullName>Lake View</fullName>
+                <default>false</default>
+                <label>Lake View</label>
+            </value>
+            <value>
+                <fullName>Pool View - Barari View</fullName>
+                <default>false</default>
+                <label>Pool View - Barari View</label>
+            </value>
+            <value>
+                <fullName>Community View</fullName>
+                <default>false</default>
+                <label>Community View</label>
+            </value>
+            <value>
+                <fullName>Road &amp; Community View</fullName>
+                <default>false</default>
+                <label>Road &amp; Community View</label>
+            </value>
+            <value>
+                <fullName>Amenities &amp; Community View</fullName>
+                <default>false</default>
+                <label>Amenities &amp; Community View</label>
+            </value>
+            <value>
+                <fullName>Pool &amp; Community view</fullName>
+                <default>false</default>
+                <label>Pool &amp; Community view</label>
+            </value>
+            <value>
+                <fullName>Road &amp; Sea view</fullName>
+                <default>false</default>
+                <label>Road &amp; Sea view</label>
+            </value>
+            <value>
+                <fullName>Pool &amp; Amenities view</fullName>
+                <default>false</default>
+                <label>Pool &amp; Amenities view</label>
+            </value>
+            <value>
+                <fullName>Park View, Pool &amp; Amenities view</fullName>
+                <default>false</default>
+                <label>Park View, Pool &amp; Amenities view</label>
+            </value>
+            <value>
+                <fullName>Barari View/Community View</fullName>
+                <default>false</default>
+                <label>Barari View/Community View</label>
+            </value>
+            <value>
+                <fullName>Amenities view</fullName>
+                <default>false</default>
+                <label>Amenities view</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

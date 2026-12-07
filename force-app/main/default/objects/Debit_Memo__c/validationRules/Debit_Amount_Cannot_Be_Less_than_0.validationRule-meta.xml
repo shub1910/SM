@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Debit_Amount_Cannot_Be_Less_than_0</fullName>
+    <active>false</active>
+    <errorConditionFormula>Debit_Amount_Number__c &lt;= 0</errorConditionFormula>
+    <errorMessage>Debit Amount Number Should Be Greater Than 0</errorMessage>
+</ValidationRule>

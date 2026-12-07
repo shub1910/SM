@@ -1,0 +1,194 @@
+<apex:page controller="PrintPDCsController" renderAs="pdf">
+    <head>
+        <style>
+            @page {
+            size: A4 Portrait;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            
+            @top-left {
+            content: element(header);
+            }
+            
+            @bottom-center {   
+            content: element(footer);
+            }
+            }
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 10px;
+                margin: 0;
+                padding: 0;
+            }
+            .logo {
+                width: 120px;
+                height: 50px;
+            }
+            .header-line {
+                border-bottom: 1px solid black;
+                margin-top: 5px;
+                margin-bottom: 10px;
+            }
+            .title {
+                text-align: center;
+                font-size: 14px;
+                font-weight: bold;
+                text-decoration: underline;
+                margin: 10px 0;
+            }
+            .info-table {
+                width: 100%;
+                font-size: 10px;
+                margin-top: 5px;
+            }
+            .info-table td {
+                padding: 2px 5px;
+                vertical-align: top;
+            }
+            .pdc-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+                table-layout: auto; /* Allows flexible column widths */
+            }
+            .pdc-table th,
+            .pdc-table td {
+                border: 1px solid black;
+                padding: 6px;
+                font-size: 10px;
+                text-align: center;
+                vertical-align: middle;
+                word-wrap: break-word;
+            }
+        
+            .pdc-table th {
+                font-weight: bold;
+                background-color: #f5f5f5;
+            }
+        
+            /* Optional: Prevent table from looking too narrow when data is short */
+            .pdc-table th.sl, .pdc-table td.sl         { min-width: 30px; }
+            .pdc-table th.method, .pdc-table td.method { min-width: 100px; }
+            .pdc-table th.bank, .pdc-table td.bank     { min-width: 100px; }
+            .pdc-table th.holder, .pdc-table td.holder { min-width: 120px; }
+            .pdc-table th.cheque, .pdc-table td.cheque { min-width: 80px; }
+            .pdc-table th.date, .pdc-table td.date     { min-width: 80px; }
+            .pdc-table th.amount, .pdc-table td.amount { min-width: 60px; }
+        </style>
+            </head>
+        
+            <body style="font-size: 12px">
+                <!-- Header Section -->
+                <table style="width: 100%; table-layout: fixed; border: none; padding: 0; margin: 0;">
+                    <tr>
+                        
+                        <td style="text-align: left; padding: 0; width: 90px; vertical-align: middle;">
+                            <apex:image url="{!URLFOR($Resource.SamanaReceiptLogo)}" height="40px" width="100px"/>
+                        </td>
+                        <td style="width: 80px;"></td> <!-- Space for QR code -->
+                        <td>
+                            <!-- Added By Akshay -->
+                            <!-- <div rendered="{!IF(QRCode != null , true, false)}" style="position: absolute; top: 0; right: 0;">
+                                <apex:image value="{!QRCode}" height="50px" width="60px"/>
+                            </div> -->
+                        </td>
+                    </tr>
+                </table>
+                
+                <div style="border-bottom: 2px solid black; width:100%; margin-top: 8px;font-family: Trebuchet MS, sans-serif;"></div>
+                <br/>
+        
+                <!-- Title -->
+                <div class="title" style="text-align: center; font-size: 14px; font-family: Arial, sans-serif; font-weight:bold;">PDC ACKNOWLEDGEMENT</div><br/>
+        
+                <!-- Info Table -->
+                <table class="info-table" style="width: 100%; font-size: 14px; font-family: Arial, sans-serif;">
+            <tr>
+                <td style="text-align: left; width: 50%;"><b>Customer Name:</b> {!customerName}</td>
+                <td style="width: 10%;"></td>
+                <!--<td style="text-align: right; width: 40%;"><b>No:</b> {!receiptNo}</td>-->
+            </tr>
+            <tr>
+                <td style="text-align: left;"><b>Contact Number:</b> {!contactNo}</td>
+                <td>
+                </td>
+                <td style="text-align: right;"><b>Date:</b> {!dateValue}</td>
+            </tr>
+            <tr>
+                <td style="text-align: left;"><b>Unit No:</b> {!unitNo}</td>
+                <td></td>
+                <td style="text-align: right;"><b>SB Number:</b> {!SBNumber}</td>
+                
+            </tr>
+            <!--<tr>
+                <td style="text-align: left;"><b>Duration (Month):</b></td>
+                <td style="text-align: right;"><b>Receiver:</b> {!receiver}</td>
+                <td></td>
+                 
+                <td></td>
+            </tr>-->
+            <tr>
+                <td colspan="3" style="text-align: left;"><b>Project:</b> {!projectName}</td>
+            </tr>
+        </table>
+
+        <!-- Table Title -->
+        <!-- Table Title -->
+        <div style="font-size:14px; font-family: Arial, sans-serif; margin-top: 20px; margin-bottom: 10px;">
+            <b>Payment Terms</b>
+        </div>
+        <div style="border-bottom: 1px solid black; width:100%; margin-top: 8px;font-family: Trebuchet MS, sans-serif;"></div>
+        <!-- PDC Table -->
+        <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size:12px; text-align: center; -fs-table-paginate: paginate;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="padding: 8px; border: 1px solid #ddd;">Sl No</th>
+                    <!--<th style="padding: 8px; border: 1px solid #ddd;">Payment Method</th>-->
+                    <th style="padding: 8px; border: 1px solid #ddd;">Bank Name</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">A/c Holder</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Cheque No</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Cheque Date</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Amount</th>
+                    <!--<th style="padding: 8px; border: 1px solid #ddd;">Receipt Date</th>-->
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!receipts}" var="r">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.serialNumber}</td>
+                        <!--<td style="padding: 8px; border: 1px solid #ddd;">{!r.paymentMethod}</td>-->
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.bankName}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.accountHolder}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.chequeNo}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.maturityDate}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.amount} AED</td>
+                        <!--<td style="padding: 8px; border: 1px solid #ddd;">{!r.receiptDate}</td>-->
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        <div style="border-bottom: 1px solid black; width:100%; margin-top: 8px;font-family: Trebuchet MS, sans-serif;"></div>
+        <!-- Total -->
+        <table style="width: 100%; margin-top: 10px; font-family: Arial, sans-serif; font-size:12px;">
+            <tr>
+                <td colspan="6" style="text-align: right; font-weight: bold; padding: 8px; border: 1px solid #ddd;">Total</td>
+                <td style="text-align: center; font-weight: bold; padding: 8px; border: 1px solid #ddd;">
+                    
+                        <b>{!totalAmount} AED</b>
+                </td>
+            </tr>
+        </table>
+                
+        <table style="width: 100%; margin-top: 10px; font-family: Arial, sans-serif; font-size:12px;">
+            <br/>
+                        <b>Terms :</b>
+            <br/>
+            1.Customer hereby confirms that the above cheques are thoroughly verified by him before releasing and found correct in regards to date, signature and other aspects. {!CompanyName} is not liable at all if cheque is bounced or returned due to wrong date or missing signature. <br/>
+            2.All these cheques will be outsourced to our bank. Therefore it is not possible to replace any cheque. <br/>
+            3.The Outsourced cheques can be withdrawn by paying cash against cheques one week before the due date of cheques. charges for withdrawal of cheques are AED 50. - Per Cheque.<br/>
+            4.Bounced cheques will be charged AED. 500 - per cheque
+               
+        </table>
+               
+    </body>
+</apex:page>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Broker_Agent_NameAndUnregisterName_check</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(ISCHANGED(Lead_Sub_Status__c),NOT(ISCHANGED(Lead_Sub_Status__c))),
+OR(ISPICKVAL(Lead_Sub_Status__c,&quot;New - Registration Under Process&quot;),ISPICKVAL(Lead_Sub_Status__c ,&quot;Registration Completed&quot;)),OR(AND(ISCHANGED(Agency__c) ,ISBLANK(Agency__c)),AND(ISCHANGED(Unregistered_Broker_Name__c) , 
+ISBLANK(Unregistered_Broker_Name__c))),OR(AND(ISBLANK(Agency__c), ISBLANK(Unregistered_Broker_Name__c)),
+AND(NOT(ISBLANK(Agency__c)), NOT(ISBLANK(Unregistered_Broker_Name__c))))
+)</errorConditionFormula>
+    <errorMessage>Broker Name or Unregistered Broker Name is mandatory to be filled for the chosen Sub Status</errorMessage>
+</ValidationRule>

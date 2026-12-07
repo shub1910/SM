@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calling_List_Compact_Page</fullName>
+    <fields>RecordTypeId</fields>
+    <fields>Customer_Unit__c</fields>
+    <fields>Account__c</fields>
+    <fields>Call_Outcome__c</fields>
+    <fields>Investor_Unit__c</fields>
+    <fields>OwnerId</fields>
+    <label>Calling List Compact Page</label>
+</CompactLayout>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department_Division__c</fullName>
+    <label>Department Division</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agency Team</fullName>
+                <default>false</default>
+                <label>Agency Team</label>
+            </value>
+            <value>
+                <fullName>Sales Team</fullName>
+                <default>false</default>
+                <label>Sales Team</label>
+            </value>
+            <value>
+                <fullName>Sales Operations</fullName>
+                <default>false</default>
+                <label>Sales Operations</label>
+            </value>
+            <value>
+                <fullName>KYC Team</fullName>
+                <default>false</default>
+                <label>KYC Team</label>
+            </value>
+            <value>
+                <fullName>DER Team</fullName>
+                <default>false</default>
+                <label>DER Team</label>
+            </value>
+            <value>
+                <fullName>Collection</fullName>
+                <default>false</default>
+                <label>Collection</label>
+            </value>
+            <value>
+                <fullName>Telesales</fullName>
+                <default>false</default>
+                <label>Telesales</label>
+            </value>
+            <value>
+                <fullName>CRM</fullName>
+                <default>false</default>
+                <label>CRM</label>
+            </value>
+            <value>
+                <fullName>Team_1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Team_1</label>
+            </value>
+            <value>
+                <fullName>Team_2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Team_2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

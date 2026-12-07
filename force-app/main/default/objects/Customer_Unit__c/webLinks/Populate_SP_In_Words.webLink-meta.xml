@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Populate_SP_In_Words</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Populate SP In Words</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/flow/Update_Amount_in_Word?recordId={!Customer_Unit__c.Id}&amp;retURL=/{!Customer_Unit__c.Id}</url>
+</WebLink>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Type__c</fullName>
+    <label>Invoice Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>FGR</fullName>
+                <default>false</default>
+                <label>FGR</label>
+            </value>
+            <value>
+                <fullName>Customer Refund</fullName>
+                <default>false</default>
+                <label>Customer Refund</label>
+            </value>
+            <value>
+                <fullName>Commission Payables</fullName>
+                <default>false</default>
+                <label>Commission Payables</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Fund Transfer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

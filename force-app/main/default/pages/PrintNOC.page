@@ -1,0 +1,3 @@
+<apex:page standardController="Case" extensions="PrintNOCController" action="{!generatePDF}">
+   <apex:iframe src="{!URLFOR('/apex/GenerateNOC?id=' + recordId)}" width="100%" height="600" /> 
+</apex:page>

@@ -1,0 +1,54 @@
+.documents{
+	font-size: 15px;
+	margin-left: 6%;
+}
+
+.mainFileComp{
+	margin-top : 2%;
+}
+
+.fileBox {
+	width : 40%;
+	margin-left: 6%;
+	margin-bottom:2%;
+}
+
+.fileComp{
+	float:right;
+	margin-top : -6%;
+}
+
+.documentnames{
+	font-size: 15px;
+	margin-left: -6%;
+}
+.documentnames1{
+	font-size: 15px;
+	margin-left: 4%;
+}
+
+button.finalnext {
+	background: #ad9752;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+.btn_footer{
+	float:right;
+	margin-top:3rem;
+	margin-right:4rem;
+	margin-bottom:5rem;
+}
+
+button.btn:focus{
+	outline:none;
+	box-shadow:none;
+}

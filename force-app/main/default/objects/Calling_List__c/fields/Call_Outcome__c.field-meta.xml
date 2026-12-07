@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Outcome__c</fullName>
+    <label>Call Outcome</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Answered</fullName>
+                <default>false</default>
+                <label>Answered</label>
+            </value>
+            <value>
+                <fullName>Not Answered</fullName>
+                <default>false</default>
+                <label>Not Answered</label>
+            </value>
+            <value>
+                <fullName>Unreachable</fullName>
+                <default>false</default>
+                <label>Unreachable</label>
+            </value>
+            <value>
+                <fullName>Answered by Broker</fullName>
+                <default>false</default>
+                <label>Answered by Broker</label>
+            </value>
+            <value>
+                <fullName>Language Barrier</fullName>
+                <default>false</default>
+                <label>Language Barrier</label>
+            </value>
+            <value>
+                <fullName>Callback Request</fullName>
+                <default>false</default>
+                <label>Callback Request</label>
+            </value>
+            <value>
+                <fullName>Invalid Customer Information</fullName>
+                <default>false</default>
+                <label>Invalid Customer Information</label>
+            </value>
+            <value>
+                <fullName>Invalid Unit Information</fullName>
+                <default>false</default>
+                <label>Invalid Unit Information</label>
+            </value>
+            <value>
+                <fullName>Mobile Number Updated</fullName>
+                <default>false</default>
+                <label>Mobile Number Updated</label>
+            </value>
+            <value>
+                <fullName>Information Updated</fullName>
+                <default>false</default>
+                <label>Information Updated</label>
+            </value>
+            <value>
+                <fullName>Issue resolved</fullName>
+                <default>false</default>
+                <label>Issue resolved</label>
+            </value>
+            <value>
+                <fullName>Video Verification In Progress</fullName>
+                <default>false</default>
+                <label>Video Verification In Progress</label>
+            </value>
+            <value>
+                <fullName>Agent Verification Success</fullName>
+                <default>false</default>
+                <label>Agent Verification Success</label>
+            </value>
+            <value>
+                <fullName>Self-Verification Success</fullName>
+                <default>false</default>
+                <label>Self-Verification Success</label>
+            </value>
+            <value>
+                <fullName>Self-Verification Failed</fullName>
+                <default>false</default>
+                <label>Self-Verification Failed</label>
+            </value>
+            <value>
+                <fullName>Success</fullName>
+                <default>false</default>
+                <label>Success</label>
+            </value>
+            <value>
+                <fullName>Booking/URF Cancelled</fullName>
+                <default>false</default>
+                <label>Booking/URF Cancelled</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>Promise to Pay</fullName>
+                <default>false</default>
+                <label>Promise to Pay</label>
+            </value>
+            <value>
+                <fullName>Refuse to Pay</fullName>
+                <default>false</default>
+                <label>Refuse to Pay</label>
+            </value>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Wrong Number</fullName>
+                <default>false</default>
+                <label>Wrong Number</label>
+            </value>
+            <value>
+                <fullName>Mobile Updated</fullName>
+                <default>false</default>
+                <label>Mobile Updated</label>
+            </value>
+            <value>
+                <fullName>Paid</fullName>
+                <default>false</default>
+                <label>Paid</label>
+            </value>
+            <value>
+                <fullName>Partially Paid</fullName>
+                <default>false</default>
+                <label>Partially Paid</label>
+            </value>
+            <value>
+                <fullName>Claimed paid but POP not received</fullName>
+                <default>false</default>
+                <label>Claimed paid but POP not received</label>
+            </value>
+            <value>
+                <fullName>Promise to pay-OD</fullName>
+                <default>false</default>
+                <label>Promise to pay-OD</label>
+            </value>
+            <value>
+                <fullName>Promise to pay-Advance</fullName>
+                <default>false</default>
+                <label>Promise to pay-Advance</label>
+            </value>
+            <value>
+                <fullName>Promise to pay-Partial OD</fullName>
+                <default>false</default>
+                <label>Promise to pay-Partial OD</label>
+            </value>
+            <value>
+                <fullName>Broken Promise</fullName>
+                <default>false</default>
+                <label>Broken Promise</label>
+            </value>
+            <value>
+                <fullName>Call Back</fullName>
+                <default>false</default>
+                <label>Call Back</label>
+            </value>
+            <value>
+                <fullName>Not Contactable</fullName>
+                <default>false</default>
+                <label>Not Contactable</label>
+            </value>
+            <value>
+                <fullName>Refusal to pay</fullName>
+                <default>false</default>
+                <label>Refusal to pay</label>
+            </value>
+            <value>
+                <fullName>Stop Calling</fullName>
+                <default>false</default>
+                <label>Stop Calling</label>
+            </value>
+            <value>
+                <fullName>Approval Obtained-Pending system posting</fullName>
+                <default>false</default>
+                <label>Approval Obtained-Pending system posting</label>
+            </value>
+            <value>
+                <fullName>Exception case for approval</fullName>
+                <default>false</default>
+                <label>Exception case for approval</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>Dispute/legal/Enforcement</fullName>
+                <default>false</default>
+                <label>Dispute/legal/Enforcement</label>
+            </value>
+            <value>
+                <fullName>Request/Confirm to terminate</fullName>
+                <default>false</default>
+                <label>Request/Confirm to terminate</label>
+            </value>
+            <value>
+                <fullName>Terminated/Rejected</fullName>
+                <default>false</default>
+                <label>Terminated/Rejected</label>
+            </value>
+            <value>
+                <fullName>Deactivated – historical Calling List</fullName>
+                <default>false</default>
+                <label>Deactivated – historical Calling List</label>
+            </value>
+            <value>
+                <fullName>Paid OD/BTP</fullName>
+                <default>false</default>
+                <label>Paid OD/BTP</label>
+            </value>
+            <value>
+                <fullName>Invalid Phone No</fullName>
+                <default>false</default>
+                <label>Invalid Phone No</label>
+            </value>
+            <value>
+                <fullName>Customer not interested in deal</fullName>
+                <default>false</default>
+                <label>Customer not interested in deal</label>
+            </value>
+            <value>
+                <fullName>Successful Welcome Call</fullName>
+                <default>false</default>
+                <label>Successful Welcome Call</label>
+            </value>
+            <value>
+                <fullName>Discrepancy in Customer/Unit Details</fullName>
+                <default>false</default>
+                <label>Discrepancy in Customer/Unit Details</label>
+            </value>
+            <value>
+                <fullName>Discrepancy in Customer Contact Details</fullName>
+                <default>false</default>
+                <label>Discrepancy in Customer Contact Details</label>
+            </value>
+            <value>
+                <fullName>Rejected Deal</fullName>
+                <default>false</default>
+                <label>Rejected Deal</label>
+            </value>
+            <value>
+                <fullName>Ringing No Answer</fullName>
+                <default>false</default>
+                <label>Ringing No Answer</label>
+            </value>
+            <value>
+                <fullName>Switched Off</fullName>
+                <default>false</default>
+                <label>Switched Off</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,61 @@
+<template>
+    <template lwc:if={selectedInvoiceCount}>
+        <div class="slds-m-bottom_x-small">
+            <span class="slds-badge slds-badge_lightest">
+                <lightning-icon icon-name="utility:check" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                {selectedInvoiceCount} Debit Memo(s) Selected
+            </span>
+        </div>
+    </template>
+
+    <!-- Horizontal scroll wrapper -->
+    <div style="overflow-x: auto; width: 100%;">
+        <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="col-checkbox">
+                        <lightning-input lwc:ref="masterCheckbox" type="checkbox" variant="label-hidden"
+                            label=" " checked={isAllChecked} onchange={handleMasterCheckbox}>
+                        </lightning-input>
+                    </th>
+                    <th class="col-nowrap">Debit Memo</th>
+                    <th class="col-nowrap">Debit Memo Date</th>
+                    <th class="col-nowrap">Invoice</th>
+                    <th class="col-nowrap">Invoice Due Date</th>
+                    <th class="col-nowrap">Penalty Amount</th>
+                    <th class="col-nowrap">Debit Memo Category</th>
+                    <th class="col-nowrap">Debit Memo Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={_invoices} for:item="data">
+                    <tr key={data.Id}>
+                        <td>
+                            <lightning-input class="childCheckbox" type="checkbox"
+                                variant="label-hidden" label=" " checked={data.isChecked} name={data.Id}
+                                onchange={handleInvoiceCheckbox}>
+                            </lightning-input>
+                        </td>
+                        <td class="col-nowrap">
+                            <a href={data.debitMemoURL} target="_blank">{data.debitMemoName}</a>
+                        </td>
+                        <td class="col-center col-nowrap">{data.debitMemoDate}</td>
+                        <td class="col-nowrap">
+                            <a href={data.invoiceURL} target="_blank">{data.InvoiceName}</a>
+                        </td>
+                        <td class="col-center col-nowrap">{data.invoiceDueDate}</td>
+                        <td class="col-center col-nowrap">{data.penaltyAmount}</td>
+                        <td class="col-center col-nowrap">{data.debitMemoCategory}</td>
+                        <td class="col-center col-nowrap">{data.debitMemoStatus}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="slds-size_1-of-3 slds-p-around_x-small">
+        <lightning-input type="number" name="Total Penalty Amount" required
+            value={totalAmount} label="Total Penalty Amount" disabled="true" step=".01">
+        </lightning-input>
+    </div>
+</template>

@@ -1,0 +1,47 @@
+.selectedLeadsMaskedMobile {
+    width: 104px;
+  }
+.selectedLeadsMaskedEmail{
+    width: 104px;
+}
+.selectedLeadsTableHeader{
+  height:46px;
+}
+.leadsTable{
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #0176d3;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.header {
+  display: flex;
+  align-items: center;
+  background-color: #0176d3;
+  padding: 10px;
+  margin: 10px;
+}
+
+.header-text {
+  margin-left: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+}
+
+.custom-icon {
+  --sds-c-icon-color-foreground-default : white;
+}
+
+.checkBoxColumn{
+  width: 70px;
+}
+
+.shortWidth{
+  width:80px;
+}
+.fixedWidth{
+  width:134px;
+}

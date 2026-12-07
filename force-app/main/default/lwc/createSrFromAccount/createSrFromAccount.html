@@ -1,0 +1,679 @@
+<template>
+	<lightning-card>
+		<template if:true={showSpinner}>
+			<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+		</template>
+
+		<div class="slds-grid slds-wrap">
+			<div class="slds-col slds-size_9-of-12">
+				<div class="slds-grid slds-wrap slds-p-left_medium" style="margin-left : 5px;">
+					<div class="slds-col slds-size_3-of-8 slds-m-right_medium ">
+						<lightning-input type="text" disabled="true" name="Account" label="Account"
+							value={accountDetails.Name}>
+						</lightning-input>
+					</div>
+					<div class="slds-col slds-size_3-of-8">
+						<lightning-combobox name="SRS Request" label="Request type" value={selectedSRS}
+							placeholder="Select Request Type" options={srsValueset} onchange={srsRequestChanged}
+							class="slds-p-left_medium" disabled={disableSRRequest}>
+						</lightning-combobox>
+					</div>
+
+				</div> <br />
+				<template if:true={recordsNotFound}>
+					<template if:true={showNoCUMsg}>
+						<div class="slds-grid slds-wrap slds-p-around_xx-small">
+							<div class="slds-col slds-size_12-of-12">
+								<div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium"
+									role="alert">
+									<h2>
+										<b> No Eligible Records Found</b>
+									</h2>
+								</div>
+							</div>
+						</div>
+					</template>
+				</template>
+				<!-- Complaint type journeys -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showComplaint}
+							style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<!--<template if:true={showCUComplaint}>-->
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<template if:true={showForm}>
+											<c-customer-unit-complaint request-type={selectedSRS}
+												oncancel={resetRequestType} customer-unit={selectedCustomerUnit}
+												acc-id={recordId} doclist-complaint={documentlistForRecordtype} is-query-type={isQueryType}>
+											</c-customer-unit-complaint>
+										</template>
+									</div>
+								</div>
+								<!--<div class="slds-grid slds-wrap slds-p-top_medium">
+									<template if:true={selectedCustomerUnit}>
+										<div class="slds-col">
+											<template if:true={showForm}>
+												<c-early-settlement-discount request-type={selectedSRS} oncancel={resetRequestType} acc-id={recordId} customer-unit={selectedCustomerUnit}></c-early-settlement-discount>
+											</template>
+										</div>
+									</template>
+								</div>-->
+								<!--</template>-->
+							</template>
+						</div>
+					</div>
+				</div>
+				<!--early settlement Journey-->
+				<!-- Early Settlement Discount Journey -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showEarlySettlementDiscount} style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<!-- Customer Unit Dropdown -->
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<!-- Early Settlement Discount Component -->
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<template if:true={selectedCustomerUnit}>
+										<div class="slds-col">
+											<template if:true={showForm}>
+												<c-early-settlement-discount 
+													request-type={selectedSRS}
+													oncancel={resetRequestType} 
+													acc-id={recordId}
+													customer-unit={selectedCustomerUnit}
+													document-list={documentlistForRecordtype}>
+												</c-early-settlement-discount>
+											</template>
+										</div>
+									</template>
+								</div>
+							</template>
+							<template if:true={showNoCUMsg}>
+								<template if:false={showAssignmentJourney}>
+									<div class="slds-grid slds-wrap slds-p-around_xx-small">
+										<div class="slds-col slds-size_12-of-12">
+											<div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+												<h2><b>No Eligible Customer Units Found</b></h2>
+											</div>
+										</div>
+									</div>
+								</template>
+							</template>
+						</div>
+					</div>
+				</div>
+				<!--end of early settlement jouney -->
+				<!-- POP SR -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showPOPSR} style="margin-left : 5px;">
+							<template if:true={showPOPSR}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<c-crm-create-pop-sr  acc-id={recordId}>
+										</c-crm-create-pop-sr>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- upgrade-downgrade -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showUpgradeDowngrade}
+							style="margin-left : 5px;">
+							<template if:true={showUpgradeDowngrade}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<c-crm-upgrade-downgrade customerunit-options={customerUnitValueSet}
+											account-id={recordId}></c-crm-upgrade-downgrade>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Amending Layout -->
+				<!-- <div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showAmendingLayout} style="margin-left : 5px;" >
+							<template if:true={showAmendingLayout} >
+								<div class="slds-grid slds-wrap slds-p-top_medium" >
+										<div class="slds-col">
+											<c-crm-amending-layout customerunit-options={customerUnitValueSet} account-id={recordId}></c-crm-amending-layout>
+										</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>-->
+
+				<!-- merge-units -->
+				<!-- <div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large"
+							if:true={showMergeUnit} style="margin-left : 5px;" >
+							<template if:true={showMergeUnit} >
+								<div class="slds-grid slds-wrap slds-p-top_medium" >
+										<div class="slds-col">
+											<c-crm-merge-units customerunit-options={customerUnitValueSet} account-id={recordId}></c-crm-merge-units>
+										</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>-->
+
+
+
+
+				<!-- crm-payment-extension  -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showPaymentExtenstion}
+							style="margin-left : 5px;">
+							<template if:true={showPaymentExtenstion}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<template if:true={showForm}>
+											<c-crm-payment-extension customerunit-options={customerUnitValueSet}
+												record-id={recordId}>
+											</c-crm-payment-extension>
+										</template>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- POP SR -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showRefund}
+							style="margin-left : 5px;">
+							<template if:true={showRefund}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<!-- <c-create-refund account-id={recordId}>
+										</c-create-refund> -->
+										<c-create-refund-s-r account-id={recordId}>
+										</c-create-refund-s-r>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Rebate createRebate -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showRebate}
+							style="margin-left : 5px;">
+							<template if:true={showRebate}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<c-create-rebate customerunit-options={customerUnitValueSet}
+											account-id={recordId} oncancel={resetRequestType}>
+										</c-create-rebate>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Fund Transfer createFundTransfer -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showFundTransfer}
+							style="margin-left : 5px;">
+							<template if:true={showFundTransfer}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<!-- <c-create-rebate customerunit-options={customerUnitValueSet} account-id={recordId} oncancel={resetRequestType} >
+											</c-create-rebate> -->
+										<c-create-fund-transfer account-id={recordId}
+											onshowspinner={handleCompLoading}></c-create-fund-transfer>
+
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Rebate createRebate -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showPenaltyWaiver}
+							style="margin-left : 5px;">
+							<template if:true={showPenaltyWaiver}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<c-create-penalty-waiver customerunit-options={customerUnitValueSet}
+											account-id={recordId} oncancel={resetRequestType}>
+										</c-create-penalty-waiver>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Layout Amendment -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showLayoutAmendment}
+							style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<!--div class="slds-grid slds-wrap slds-p-top_medium" >
+										<div class="slds-col">
+											<c-customer-unit-layout-amendment request-type={selectedSRS} oncancel={resetRequestType} customer-unit={selectedCustomerUnit} acc-id={recordId} doclist-cocd={documentlistForRecordtype}>
+											</c-customer-unit-layout-amendment>
+										</div>
+								</div-->
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!-- Delay in unit handover -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showUnitHandover}
+							style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<template if:true={selectedCustomerUnit}>
+										<div class="slds-col">
+											<template if:true={showForm}>
+												<c-customer-delay-handover request-type={selectedSRS}
+													oncancel={resetRequestType} acc-id={recordId}
+													doclist-cocd={documentlistForRecordtype}
+													customer-unit={selectedCustomerUnit}></c-customer-delay-handover>
+											</template>
+										</div>
+									</template>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+				<!--Golden Visa-->
+				<!--<div class="slds-p-horizontal_small">
+						<div class="slds-grid slds-wrap">
+							<template if:true={showGoldenVisa} >
+								<c-customer-golden-visa request-type={selectedSRS} oncancel={resetRequestType} acc-id={recordId} document-list-for-golden-visa={documentlistForRecordtype}></c-customer-golden-visa>  
+							</template>
+						</div>
+				</div>-->
+
+				<!-- PDC Update - Create Case  -->
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showPDCUpdate}
+							style="margin-left : 5px;">
+							<template if:true={showPDCUpdate}>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<div class="slds-col">
+										<c-create-case-pdc-update account-id={recordId}
+											onshowspinner={handleCompLoading}></c-create-case-pdc-update>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!--ProjectNewsandUpdate-->
+
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={projectNews}
+							style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<template if:true={selectedCustomerUnit}>
+										<div class="slds-col">
+											<template if:true={showForm}>
+												<c-project-newsand-updates request-type={selectedSRS}
+													oncancel={resetRequestType} acc-id={recordId}
+													customer-unit={selectedCustomerUnit}
+													document-list-for-record-type={documentlistForRecordtype}></c-project-newsand-updates>
+											</template>
+										</div>
+									</template>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<!--litigation-->
+
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-wrap slds-p-top_large" if:true={showLitigation}
+							style="margin-left : 5px;">
+							<template if:false={showNoCUMsg}>
+								<div class="slds-grid slds-wrap">
+									<div class="slds-col slds-size_2-of-7" style="margin-left: 1.5%;">
+										<lightning-combobox name="Customer Units" label="Customer Unit"
+											value={selectedCustomerUnit} placeholder="Select Unit"
+											options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+											disabled={disableCU}>
+										</lightning-combobox>
+									</div>
+								</div>
+								<div class="slds-grid slds-wrap slds-p-top_medium">
+									<template if:true={selectedCustomerUnit}>
+										<div class="slds-col">
+											<template if:true={showForm}>
+												<c-customer-unit-litigation request-type={selectedSRS}
+													oncancel={resetRequestType} acc-id={recordId}
+													customer-unit={selectedCustomerUnit}></c-customer-unit-litigation>
+											</template>
+										</div>
+									</template>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+
+				<!-- DIV for Assignment type of journeys-->
+				<div class="slds-grid slds-wrap">
+
+					<div class="slds-col slds-wrap slds-p-top_large" if:true={showAssignmentJourney}
+						style="margin-left : 5px;">
+
+						<template if:false={showNoCUMsg}>
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_2-of-7">
+									<lightning-combobox name="Customer Units" label="Customer Unit"
+										value={selectedCustomerUnit} placeholder="Select Unit"
+										options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+										disabled={disableCU}>
+									</lightning-combobox>
+								</div>
+							</div>
+
+
+							<div class="slds-grid slds-wrap slds-p-top_medium">
+								<template if:true={selectedCustomerUnit}>
+									<div class="slds-col">
+										<template if:true={showForm}>
+											<c-crm_-cu-details cu-details={cuDetails}  selected-srs ={selectedSRS} can-proceed={canProceed}>
+											</c-crm_-cu-details>
+										</template>
+									</div>
+								</template>
+							</div>
+						</template>
+						<template if:true={showNoCUMsg}>
+							<template if:false={showAssignmentJourney}>
+								<div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+									<span class="slds-assistive-text">warning</span>
+									<span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+										<svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+											<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#warning"></use>
+										</svg>
+									</span>
+									<b>
+										<h2>No Eligible Customer Unit Available
+										</h2>
+									</b>
+								</div>
+							</template>
+						</template>
+					</div>
+
+
+					<div class="slds-col slds-wrap slds-p-left_medium slds-p-top_large"
+						if:true={showDeleteJointBuyerJourney} style="margin-left : 5px;">
+
+						<template if:false={showNoCUMsg}>
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_3-of-8 slds-m-right_medium ">
+									<lightning-combobox name="Customer Units" label="Customer Unit"
+										value={selectedCustomerUnit} placeholder="Select Unit"
+										options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+										disabled={disableCU}>
+									</lightning-combobox>
+								</div>
+								<template if:true={showForm}>
+									<!--<div class="slds-col slds-size_3-of-8 slds-p-horizontal_small slds-p-top_x-large">
+										<lightning-input type="checkbox" data-prop-name="customerPOA"
+											label="is Customer POA?" name="is Customer POA?"
+											onchange={handleCustomerPOAChange}></lightning-input>
+									</div>-->
+								</template>
+							</div>
+
+
+							<div class="slds-grid slds-wrap slds-p-top_medium">
+								<template if:true={selectedCustomerUnit}>
+									<div class="slds-col">
+										<template if:true={showForm}>
+											<c-delete-joint-buyers-from-customer-unit unit-id={selectedCustomerUnit}
+												is-customer-poa={isCustomerPOA} account-id={recordId}
+												can-proceed={canProceed}>
+											</c-delete-joint-buyers-from-customer-unit>
+										</template>
+									</div>
+								</template>
+							</div>
+						</template>
+						<template if:true={showNoCUMsg}>
+							<template if:false={showAssignmentJourney}>
+								<div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+									<span class="slds-assistive-text">warning</span>
+									<span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+										<svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+											<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#warning"></use>
+										</svg>
+									</span>
+									<b>
+										<h2>No Eligible Customer Unit Available
+										</h2>
+									</b>
+								</div>
+							</template>
+						</template>
+					</div>
+
+					<div class="slds-col slds-wrap slds-p-top_large" if:true={showAdditionOfJointBuyer}
+						style="margin-left : 5px;">
+
+						<template if:false={showNoCUMsg}>
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_2-of-7">
+									<lightning-combobox name="Customer Units" label="Customer Unit"
+										value={selectedCustomerUnit} placeholder="Select Unit"
+										options={customerUnitValueSet} onchange={handleCustomerUnitChange}
+										disabled={disableCU}>
+									</lightning-combobox>
+								</div>
+							</div>
+
+
+							<div class="slds-grid slds-wrap slds-p-top_medium">
+								<template if:true={selectedCustomerUnit}>
+									<div class="slds-col">
+										<c-crm_-cu-details cu-details={cuDetails} can-proceed={canProceed}>
+										</c-crm_-cu-details>
+									</div>
+								</template>
+							</div>
+						</template>
+						<template if:true={showNoCUMsg}>
+							<template if:false={showAssignmentJourney}>
+								<div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+									<span class="slds-assistive-text">warning</span>
+									<span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+										<svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+											<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#warning"></use>
+										</svg>
+									</span>
+									<b>
+										<h2>No Eligible Customer Unit Available
+										</h2>
+									</b>
+								</div>
+							</template>
+						</template>
+					</div>
+
+					<div if:true={showAOPTJourney} class="slds-col slds-wrap slds-p-top_large">
+						<c-create-s-r-for-a-o-p-t account-id={recordId} case-id={caseId}>
+						</c-create-s-r-for-a-o-p-t>
+					</div>
+
+					<div if:true={showCOCD} class="slds-col slds-wrap slds-p-top_large">
+						<template if:true={showForm}>
+							<c-create_-c-o-c-d_-form account-id={recordId} oncancel={resetRequestType}>
+							</c-create_-c-o-c-d_-form>
+						</template>
+					</div>
+
+					<div if:true={showEoiRefund} class="slds-col slds-wrap slds-p-top_large">
+						<c-create-e-o-i-refund account-id={recordId}>
+						</c-create-e-o-i-refund>
+					</div>
+
+					<!--<div if:true={showRepurchaseOfNewUnit}  class="slds-col slds-wrap slds-p-top_large">
+						<c-create-sr-for-repurchase-of-new-unit account-id={recordId} document-list-for-repurchase-of-new-unit={documentlistForRecordtype}>
+						</c-create-sr-for-repurchase-of-new-unit>
+					</div>-->
+				</div>
+
+
+
+			</div>
+			<div class="slds-col slds-size_3-of-12">
+				<!-- style="float:right;width:30%; margin-left: 55px;"-->
+				<c-crm_-customer-summary account-details={accountDetails}>
+				</c-crm_-customer-summary>
+			</div>
+		</div>
+		<!-- <template if:true={showComplaint}>
+
+			<c-customer-unit-complaint></c-customer-unit-complaint>
+
+		</template> -->
+		<!-- <template if:true={showComplaint} >
+				<template if:true={selectedCustomerUnit} >
+					
+					<c-buyer-details-lwc customer-unit-id = {selectedCustomerUnit} account-id={recordId}
+						case-record-type = {selectedSRS} cu-details={cuDetails}
+						drafted-case={draftedCase}
+					>
+					</c-buyer-details-lwc>
+					
+				</template>
+		</template> -->
+
+
+		<!--
+		<div  class="slds-box slds-box_small slds-p-around_large">
+			<div class="slds-box slds-box_small slds-p-around_large" >
+				<template if:true={showAssignmentJourney} >
+					<span><b>Outstanding Amount : </b> {cuDetails.Outstanding_Amont__c} </span>
+					<span  class="slds-p-left_x-large"> <b>Assignment Fee : </b> {cuDetails.Project__r.Assignment_Fee_Off_Plan__c} </span>
+				</template>
+			</div>
+		</div>-->
+		<!-- Buyer details-->
+		<template if:true={canProceed}>
+			<div if:true={showAssignmentJourney} class=" slds-p-around_medium">
+				<template if:true={selectedCustomerUnit}>
+					<template if:true={showForm}>
+						<c-buyer-details-lwc customer-unit-id={selectedCustomerUnit} account-id={recordId}
+							case-record-type={selectedSRS} cu-details={cuDetails} drafted-case={draftedCase}>
+						</c-buyer-details-lwc>
+					</template>
+				</template>
+			</div>
+		</template>
+
+		<template if:true={canProceed}>
+			<div if:true={showAdditionOfJointBuyer} class=" slds-p-around_medium">
+				<template if:true={selectedCustomerUnit}>
+					<template if:true={showForm}>
+						<c-customer-additionof-joint-buyer customer-unit-id={selectedCustomerUnit} account-id={recordId}
+							case-record-type={selectedSRS} cu-details={cuDetails} drafted-case={draftedCase}>
+						</c-customer-additionof-joint-buyer>
+					</template>
+				</template>
+			</div>
+		</template>
+
+		<template if:false={canProceed}>
+			<div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+				<span class="slds-assistive-text">warning</span>
+				<span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+					<svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+						<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#warning"></use>
+					</svg>
+				</span>
+				<b>
+					<h2>Customer Unit is not Elgible for SR creation because either there is a dispute or paid
+						percentage is less than {paidPercentageCheck}.
+					</h2>
+				</b>
+			</div>
+		</template>
+	</lightning-card>
+</template>

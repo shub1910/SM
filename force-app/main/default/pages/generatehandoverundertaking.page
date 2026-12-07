@@ -1,0 +1,221 @@
+<apex:page controller="generatehandoverundertakingController" showHeader="false" renderAs="pdf" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false"  >
+    <head>
+        <style>         
+            @page {
+            size: A4;
+            margin:35mm 10mm 10mm;
+            @bottom-left {
+            content: element(footer);
+            }
+            @top-left {
+            content: element(header);
+            }
+            @bottom-left {
+            content: "" counter(page) " | " " SAMANA INTERNATIONAL ";
+            font-size: 12px;
+            padding-right:5px;
+            }
+            }
+            @page:first {
+            @top-left {
+            content: element(header);
+            }
+            } 
+            
+            div.divFooter {
+            display: block;
+            padding: 5px 0px;
+            position: running(footer);
+            z-index:-2;
+            background: transparent;
+            }
+            div.divHeader {
+            margin:0px;
+            display: block;
+            padding: 5px 0px;
+            position: running(header);
+            }
+            body {
+            font-size:12px;
+            line-height:18px;
+            padding:0px;
+            margin:0px;
+            font-family: 'Open Sans', sans-serif;
+            }
+            div.divFooter {
+            display: block;
+            padding: 5px 0;
+            position: running(footer);
+            }
+            .contractTable{
+            border-collapse: collapse;
+            width: 99%;
+            margin:0 .5%;
+            }
+            .customtable, .top_table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0px;
+            }
+            .customtable tr th {
+            border: .5px solid #000;
+            padding: 8px;
+            color: #000;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            }
+            .customtable tr td {
+            border: .5px solid #000;
+            padding: 8px;
+            color: #000;
+            font-size: 12px;
+            vertical-align: top;            
+            text-align: center;
+            word-wrap: break-word;
+            word-break: break-word;
+            }
+            .top_table tr td {
+            padding: 0px 8px 0 0;
+            color: #000;
+            font-size: 18px;
+            line-height:24px;
+            vertical-align: top;
+            }
+            .heading{
+            font-size:20px;
+            font-weight:600;
+            margin:0px;
+            color:#286a9e;
+            }
+            ol.main-list {
+            margin-left: 10px;
+            padding-left: 20px;
+            }
+            ol.main-list > li {
+            margin-bottom: 8px;
+            }
+            ol.sub-list {
+            list-style-type: lower-alpha;
+            margin-left: 10px;
+            padding-left: 20px;
+            margin-top: 6px;
+            }
+            ol.sub-list > li {
+            margin-bottom: 4px;
+            }
+        </style>
+    </head>
+    
+    <div class="divHeader">
+        <table style="width:100%">
+            <tr>
+                <td align="left" width="50%" style="vertical-align: top;padding-top:16px;font-size:18px;">
+                    <div class="heading">
+                        {!businessUnit}
+                    </div>
+                </td>
+                <td align="left" width="50%" style="vertical-align: top;padding-top:16px;padding-left:133px">
+                    <div style="vertical-align: top;font-size:10px;line-height:16px">
+                        4th Floor , Building 7-Bay Square Business Bay,<br/>
+                        Dubai - United  Arab  Emirates<br/> 
+                        Email: {!SignatureEmail}<br/>
+                        Website: http://www.samanadevelopers.com Phone: 800726262<br/>
+                    </div>
+                </td>
+            </tr>      
+        </table> 
+    </div>
+    <div style="text-align:right">
+        <strong>Date: {!todayDate}</strong>
+    </div>
+    <table class="top_table" style="margin:20px 0 40px">
+        <tr>
+            <td width="20%"><strong>SUBJECT:</strong>
+            </td>
+            <td>
+                <strong><u>Undertaking Letter for Unit Handover in the Absence of Post-Dated Cheques.</u></strong>
+            </td>
+        </tr>
+    </table>
+    <div>
+        Respected Sir,<br/><br/>
+        I, the undersigned <strong>{!firstName} {!middleName} {!lastName}</strong>, holder of passport bearing number <strong>{!passportNumber}</strong>, residing at <strong>{!AddressLine1}</strong>, do hereby solemnly affirm, acknowledge and undertake the following in favour of Samana International Real Estate Development LLC ("<strong>Developer</strong>"):
+    </div>
+    <ol class="main-list">
+        <li>I acknowledge that I have purchased the below-mentioned residential unit ("<strong>Unit</strong>") directly from the Developer:
+            <table class="customtable" style="margin:16px 0;-fs-table-paginate: paginate;">
+                <tr>
+                    <th>Sr.</th>
+                    <th>Units Number</th>
+                    <th>Location<br/>(Project/Area/Emirate)</th>
+                    <th>Unit Type</th>
+                    <th>Size (Sq Ft)</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>{!customerUnitName}</td>
+                    <td>{!projectAddress}</td>
+                    <td>{!unitType}</td>
+                    <td>{!grossArea}</td>
+                </tr>
+            </table>
+        </li>
+        <li>I confirm that the Unit was sold to me pursuant to the Sales Purchase Agreement ("<strong>SPA</strong>") bearing reference number, which includes the post-handover payment plan (stipulated in Annexure I to this Undertaking). I acknowledge that I am obliged to issue post-dated cheques ("<strong>PDCs</strong>") as security for timely payment of all post-handover instalments as per the SPA and said payment plan.<br/><br/></li>
+        <li>As I do not currently maintain a UAE bank account, I hereby formally request the Developer to proceed with the handover of the Unit without collecting PDCs from me, strictly subject to the following conditions:
+            <ol class="sub-list">
+                <li>I irrevocably undertake to make all outstanding and future payments on or before their respective Due Dates; and</li>
+                <li>I acknowledge that this relaxation provided to me by the Developer does not waive, vary or prejudice any of my payment obligations under the SPA and the Developer's rights under the SPA, Dubai Land Department ("<strong>DLD</strong>"), Real Estate Regulatory Agency ("<strong>RERA</strong>") and applicable law.</li>
+            </ol>
+        </li>
+        <li>In the event I open a bank account in the UAE, I undertake to immediately provide the Developer with PDCs or enroll any other payment method agreed to in writing with the Developer.</li>
+        <li>I further acknowledge that all payments shall be made in United Arab Emirates Dirhams (AED) through bank transfer to the Developer's designated account, and I acknowledge that international transfer delays or foreign exchange limitations shall not constitute a valid excuse for late payment.</li>
+        <li>In the event that any post-handover payment/installment becomes overdue, even by one (1) day, I expressly agree and undertake to pay the Developer: (a) a delay penalty of Two Thousand Dirham (AED 2,000) per month (pro-rata daily calculation); and (b) all administrative costs, legal costs, collection expenses, and enforcement fees together with any other fee applicable under the SPA. Delay penalties under this Undertaking shall accrue automatically without the need for notice, demand or reminder from the Developer, and shall continue to accrue until full settlement of all overdue amounts.</li>
+        <li>I further acknowledge and agree that, the Developer shall have the right to:
+            <ol class="sub-list">
+                <li>suspend/withhold/delay/refuse access cards, keys, and services, issuance of any No Objection Certificates (NOCs), including resale, leasing, modification or utility NOCs, until all overdue payments, penalties and charges are fully settled;</li>
+                <li>request DLD to place a hold or block on my Unit's Oqood registration, Title Deed issuance, and any transfer procedures until all outstanding amounts have been cleared;</li>
+                <li>to exercise all remedies under the SPA, applicable laws and DLD regulations for persistent delay in payments which constitutes a material breach of the SPA.</li>
+            </ol>
+        </li>
+        <li>I acknowledge and understand that, upon signing the Release Form and Amendment to Sale and Purchase Agreement, the provisions contained therein shall apply including the provisions on post-handover payments. Accordingly, for persistent delays beyond thirty (30) days, all remaining installments shall become due and payable.</li>
+        <li>I declare and affirm that the contents of this Undertaking are true and correct and I acknowledge that I have signed this Undertaking voluntarily, after fully understanding its legal implications, and that the Developer may rely on it for all regulatory submissions before the DLD, RERA, and any competent authority.</li>
+        <li>Any notices, reminders or payment demands sent by the Developer to my registered email address provided in the SPA shall be deemed validly served and received, irrespective of whether such communication is actually accessed or read by me.</li>
+        <li>I hereby fully indemnify and hold the Developer harmless from any losses, penalties, claims, legal expenses or regulatory actions arising from my failure to maintain PDCs, failure to maintain a UAE bank account, or delay in making post-handover payments.</li>
+        <li>This Undertaking shall be governed by the laws of the Emirate of Dubai and the Federal Laws of the UAE, and the competent Dubai Courts shall have exclusive jurisdiction over any disputes arising from it.</li>
+        <li>This Undertaking together with its annexure(s) shall remain valid, binding and enforceable until the complete settlement of all post-handover instalments, penalties and charges relating to the Unit.</li>
+    </ol>
+        <div style="margin:40px 0 20px">
+            <span style="color: white; font-size: 1px;"><b>customer_sign</b></span>
+            …………………………………………………….<br/>
+            <span style="margin-left:80px">Signature</span><br/>
+            Name: {!firstName} {!middleName} {!lastName}<br/>
+            Passport No: {!passportNumber}<br/>
+            Date: {!todayDate}
+        </div>
+    <div style="margin-top:20px">
+        <div style="text-align:center;font-weight:bold;text-decoration:underline;margin-bottom:10px">ANNEXURE I</div>
+        <table class="customtable" style="margin:16px 0;-fs-table-paginate: paginate;">
+            <tr>
+                <th>Sr.</th>
+                <th>Date</th>
+                <th>Amount (AED)</th>
+            </tr>
+            <apex:repeat value="{!ppWrap}" var="pp">
+                <tr>
+                    <td>{!pp.installment}</td>
+                    <td>{!pp.planDate}</td>
+                    <td>{!pp.planAmount}</td>
+                </tr>
+            </apex:repeat>
+        </table>
+        <div style="margin:40px 0 20px">
+            <span style="color: white; font-size: 1px;"><b>customer_sign</b></span>
+            …………………………………………………….<br/>
+            <span style="margin-left:80px">Signature</span><br/>
+            Name: {!firstName} {!middleName} {!lastName}<br/>
+            Passport No: {!passportNumber}<br/>
+            Date: {!todayDate}
+        </div>
+    </div>
+</apex:page>

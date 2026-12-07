@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Populate_Passport_Field</fullName>
+    <active>false</active>
+    <description>Populate Passport, EID, Nationality fields</description>
+    <errorConditionFormula>/*AND(OR(ISCHANGED(Nationality__c),
+ISCHANGED(UAE_Resident__c)), 
+AND(UAE_Resident__c = true,  ISPICKVAL(Nationality__c,&quot;UAE&quot;) ,
+OR( ISBLANK(Passport__c), ISBLANK(Passport_Expiry_Date__c), ISBLANK(EID_Number__c), ISBLANK(  EID_Expiry_Date__c  )))
+)*/true</errorConditionFormula>
+    <errorMessage>Passport #, Passport Expiry Date &amp; Emirates ID, Emirate Expiry Date are mandatory fields for UAE nationals</errorMessage>
+</ValidationRule>

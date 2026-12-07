@@ -1,0 +1,64 @@
+/*styles
+.input-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 10px;
+}
+
+.input-container > lightning-input {
+  margin-right: 10px;
+  flex: 1;
+}*/
+
+.text{
+  color: black;
+  text-align: center;
+  font-weight: 600;
+}
+.box{
+  box-shadow: 5px 5px 10px 1px #6ce8ea;
+}
+.modal-container {
+  min-height: 300px !important;
+}
+.custom-toast {
+    background-color: #ff9800; /* Orange color for warning */
+    color: white;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000; /* Ensure it's above other content */
+    top: 50%; /* Move it to the center vertically */
+    left: 50%; /* Move it to the center horizontally */
+    transform: translate(-50%, -50%); /* This will ensure it's centered both vertically and horizontally */
+    border-radius: 5px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 300px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: add a little shadow for better visibility */
+}
+
+.warning-toast {
+    background-color: #ff9800; /* Orange color for warning */
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+.close-button:hover {
+    color: #ffeb3b; /* Yellow color when hovering over close button */
+}
+
+.lookup-container {
+  margin-bottom: 30px; /* Add space below lookup */
+  position: relative;
+  z-index: 5;
+}

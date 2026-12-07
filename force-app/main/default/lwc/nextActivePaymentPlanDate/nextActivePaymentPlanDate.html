@@ -1,0 +1,30 @@
+<template>
+    <div class="slds-card slds-p-around_medium">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <div class="slds-text-heading_small">
+                    <template if:true={hasNextPayment}>
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon icon-name="custom:custom57" size="small" alternative-text="Payment Date" class="slds-m-right_x-small"></lightning-icon>
+                            <span>Next Payment Date: {formattedNextPaymentDate}</span>
+                        </div>
+                    </template>
+                </div>
+                <template if:false={hasNextPayment}>
+                    <div class="slds-text-body_regular">
+                        <lightning-icon icon-name="custom:custom57" size="small" alternative-text="Payment Date" class="slds-m-right_x-small"></lightning-icon>
+                        <span>No upcoming payments scheduled</span>
+                    </div>
+                </template>
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-p-around_medium">
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <template if:true={error}>
+                    <div class="slds-text-color_error">{error}</div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

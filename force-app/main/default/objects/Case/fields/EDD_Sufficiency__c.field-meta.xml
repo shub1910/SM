@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EDD_Sufficiency__c</fullName>
+    <description>EDD Sufficiency for Receipt Allocation Cases</description>
+    <label>EDD Sufficiency</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sufficient</fullName>
+                <default>false</default>
+                <label>Sufficient</label>
+            </value>
+            <value>
+                <fullName>Insufficient</fullName>
+                <default>false</default>
+                <label>Insufficient</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

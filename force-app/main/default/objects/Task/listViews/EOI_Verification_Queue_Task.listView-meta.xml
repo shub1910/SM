@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EOI_Verification_Queue_Task</fullName>
+    <filterScope>Queue</filterScope>
+    <label>EOI Verification Queue</label>
+    <queue>EOI_Verification_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

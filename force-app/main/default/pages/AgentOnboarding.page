@@ -1,0 +1,126 @@
+<apex:page showHeader="false">
+    <style>
+    /* ── Force SamanaBot container to fixed position ── */
+    #samanaBot_container {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 24px !important;
+        z-index: 99999 !important;
+        width: auto !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    /* ── Force bot-root inside the container ── */
+    #samanaBot_container .bot-root,
+    #samanaBot_container [class*="bot-root"] {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 24px !important;
+        z-index: 99999 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        gap: 12px !important;
+    }
+
+    /* ── FAB button ── */
+    #samanaBot_container .fab,
+    #samanaBot_container [class*="fab"] {
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #B8975A, #7A5E2A) !important;
+        border: none !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 6px 20px rgba(184,151,90,.5) !important;
+        position: relative !important;
+        color: #fff !important;
+    }
+
+    /* ── FAB SVG icon ── */
+    #samanaBot_container .fab svg,
+    #samanaBot_container [class*="fab"] svg {
+        width: 22px !important;
+        height: 22px !important;
+        display: block !important;
+        color: #fff !important;
+        stroke: #fff !important;
+    }
+
+    /* ── Chat window ── */
+    #samanaBot_container .chat-window,
+    #samanaBot_container [class*="chat-window"] {
+        background: #0A0F1A !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(184,151,90,.25) !important;
+        box-shadow: 0 24px 64px rgba(0,0,0,.6) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+    #samanaBot_container svg {
+        display: inline-block !important;
+        overflow: visible !important;
+        fill: none !important;
+    }
+    #samanaBot_container .fab svg path,
+    #samanaBot_container .fab svg line,
+    #samanaBot_container .fab svg polygon {
+        stroke: #ffffff !important;
+    }
+</style>
+    <apex:slds />
+    <apex:includeLightning />
+    
+    <div id="loading">
+        <div role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+            <span class="slds-assistive-text">Loading...</span>
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+    <!-- SamanaBot floating bot mount point -->
+    <div id="samanaBot_container"></div>
+    <div id="lightningvf" />
+    <script>
+    $Lightning.use("c:AgentOnboardingApp", function() {
+        $Lightning.createComponent("c:agentOnboarding",
+                                   {
+                                        reqNum : '{!$CurrentPage.parameters.reqnum}',
+                                       "toast" : showToast
+                                   },
+                                   "lightningvf",
+                                   function(cmp) {
+                                       console.log("Lwc Component added");
+                                       document.getElementById('loading').style.display = 'none';
+                                   });
+                                   
+                                   // ── SamanaBot floating button (new) ──────────────────────────────
+                                        $Lightning.createComponent(
+                                            "c:samanaBot",
+                                            {},
+                                            "samanaBot_container",
+                                            function(cmp, status, err) {
+                                                if (status !== "SUCCESS") console.error("SamanaBot:", err);
+                                            }
+                                        );                            
+    });
+    
+    function showToast(type, message) {
+        console.log('::InVF page::'+type);
+        if(typeof sforce != 'undefined' && sforce && sforce.one) {
+            sforce.one.showToast({
+                
+                "message": message,
+                
+                "type": type
+                
+            });
+        }
+    }
+    </script>
+</apex:page>

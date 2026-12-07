@@ -1,0 +1,112 @@
+.main-container {
+    padding: 24px;
+}
+.header-section {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 16px;
+}
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #eff4ff;
+    border-radius: 12px;
+}
+.header-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #2563eb;
+}
+.header-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+.header-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+}
+.required-asterisk {
+    color: #dc2626;
+}
+.custom-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #ffffff;
+}
+.custom-card:hover {
+    border-color: #2563eb;
+    background-color: #f8fafc;
+}
+.custom-card.full-width {
+    width: 100%;
+}
+.card-left {
+    display: flex;
+    align-items: center;
+}
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.chk-icon {
+    background-color: #eff6ff;
+}
+.chk-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #2563eb;
+}
+.eft-icon {
+    background-color: #f0fdf4;
+}
+.eft-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #16a34a;
+}
+.dds-icon {
+    background-color: #fff7ed;
+}
+.dds-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #ea580c;
+}
+input[type="radio"], input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+.pdc-fallback {
+    padding: 16px;
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+.pdc-message {
+    font-size: 13px;
+    color: #374151;
+}
+.pdc-create-action {
+    padding-top: 22px;
+}

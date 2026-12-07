@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resume_Draft</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <hasMenubar>false</hasMenubar>
+    <hasScrollbars>true</hasScrollbars>
+    <hasToolbar>false</hasToolbar>
+    <height>600</height>
+    <isResizable>true</isResizable>
+    <linkType>url</linkType>
+    <masterLabel>Resume Draft</masterLabel>
+    <openType>newWindow</openType>
+    <position>none</position>
+    <protected>false</protected>
+    <showsLocation>false</showsLocation>
+    <showsStatus>false</showsStatus>
+    <url>/one/one.app?caseRecordId={!CASESAFEID( Case.Id)}&amp;requestType={!Case.RecordType}#eyJjb21wb25lbnREZWYiOiJjOmNyZWF0ZVNyRnJvbUFjY291bnQiLCJhdHRyaWJ1dGVzIjp7fSwic3RhdGUiOnt9fQ==</url>
+</WebLink>

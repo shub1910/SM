@@ -1,0 +1,296 @@
+<apex:page renderAs="PDF" title="Generate Invoice" standardController="Invoice__c" extensions="generateInvoiceController"
+           applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false">
+   
+    <head>
+        <style>
+            @page {
+            size: A4 Potrait;
+           
+            margin-top: 110px;
+            margin-bottom: 40px;
+         
+            
+            @top-left {
+            content: element(header);
+            }
+            
+            @bottom-center {   
+            content: element(footer);
+            }   
+            
+            }
+            .dubai-wr {
+    color:black;
+    font-size: 20px;
+}
+            
+            div.header {
+            position: running(header);
+            margin-right: 10px;
+            width: 100%;   
+            }
+            div.footer {
+            position: running(footer);
+            }
+            
+            tr {
+            page-break-inside: avoid;
+            }
+            
+            .pagenumber:before {
+            content: counter(page);
+            }
+            
+            .footerLeft {                  
+            position: running(footerLeft);
+            }
+            .footerCenter {                  
+            position: running(footerCenter);
+            }
+            .footerRight {                  
+            position: running(footerRight);
+            text-align: right;
+            }
+            .footer-table {
+            border: 0.5px solid black;
+            border-spacing: 0px;
+            }
+            
+            .arabic-font-family {
+            font-family: Arial Unicode MS, sans-serif;
+            }
+            table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            
+            }
+            table.custom-table, table.custom-table th, table.custom-table td {
+            border: 1px solid #000; /* Adds border to the table, headers, and cells */
+            padding: 8px;
+            text-align: center;
+            }
+            table.custom-table th {
+            font-weight: bold;
+            font-size :14px;   
+            }
+            
+            @media print {
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            thead { display: table-header-group; } /* Repeat the header on each page */
+            tfoot { display: table-footer-group; }
+            div.footer {
+            position: fixed;
+            bottom: 0;
+            }
+            }  
+            
+        </style>
+    </head>
+    
+   
+   
+
+   <apex:outputPanel rendered="{!invoiceCategory == 'Proforma'}" >
+        
+
+
+    <div class="header">
+        <table>
+            <td style="width:50%; font-family: 'Lato', sans-serif; ">
+                <table>
+                    <tr><td style="font-size:15px; color: #024579; "><b>{!operatingUnitName}</b></td></tr>
+                    
+                </table>
+                
+            </td>
+            <td style="10%;font-family: 'Lato', sans-serif;"></td>
+            <td style="width:40%">
+                <table>
+                    <tr><td style="font-size: 11px;text-align:left">{!addressLine1}</td></tr>
+                    <tr><td style="font-size: 11px;text-align:left">Email: {!buEmail} Website:</td></tr>
+                    <tr><td style="font-size: 11px;text-align:left">http://www.samanadevelopers.com</td></tr>
+                </table>
+                
+            </td>
+        </table>
+        
+        
+    </div>
+  
+
+<table style="width: 100%; font-size: 11px; margin-bottom: 20px; font-family: 'Lato', sans-serif;">
+   
+    <tr>
+        <td style="text-align: left;">
+            <b>Ref:</b>{!invoiceRec.name} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;<span style="margin-left: 10px;"><b>Date:</b> 
+                <apex:outputText value="{0,date, dd-MM-yyyy}">
+                    <apex:param value="{!invoiceRec.CreatedDate}" />
+                </apex:outputText>
+            </span>
+        </td>
+    </tr><br/>
+    
+    <tr>
+        <td style="font-size: 11px; text-align: left;">
+            Address: {!addressLine1}<br/><br/>
+            Mobile: {!buMobile}
+        </td>
+        <td style="text-align: right;font-size: 11px; font-family: 'Lato', sans-serif;" >
+                <apex:outputText rendered="{!invoiceCategory == 'Proforma'}">
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              <b style="color: red;">{!proformaHeader}</b>
+                </apex:outputText>
+                <apex:outputText rendered="{!invoiceCategory != 'Proforma'}">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{!taxHeader}</b>
+                </apex:outputText>
+            </td>
+        
+        
+    </tr>
+           
+</table>
+
+<!-- Logo -->
+<table style="width: 100%; margin-top: 20px;">
+    <tr>
+        <td style="text-align: center;">
+            <apex:image url="{!URLFOR($Resource.CompanyLogoSamana)}" height="100px" width="100px"/>
+        </td>
+    </tr>
+</table>
+
+
+<table style="width: 100%; border-spacing: 0; font-family: lato, sans-serif; font-size: 9px; margin-top: 20px;">
+    <tr>
+        <td style="width: 20%; ">TO</td>
+        <td style="width: 80%;"></td>
+    </tr><br/>
+    <tr>
+        <td style="font-family: lato, sans-serif;font-size: 11px">NAME:{!buyerName}</td>
+        
+      </tr>
+    <!--<tr>
+        <td style="font-family: lato, sans-serif;font-size: 11px">MOBILE:{!buyerMobile}</td>
+        
+    </tr>-->
+    <tr>
+        <td style="font-family: lato, sans-serif;font-size: 11px">ADDRESS:{!buyerAddress}</td>
+        <td></td>
+    </tr>
+</table>
+
+
+<table class="custom-table" style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Lato, sans-serif; font-size: 9px;border: 1px solid #000;">
+    <thead>
+        <tr style="text-align: center;">
+            <th style="font-size: 11px; border-bottom: 1px solid #000; padding: 5px;">Description</th>
+            <th style="font-size: 11px; border-bottom: 1px solid #000; padding: 5px;">AED</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+         <tr>
+            <td style="font-size: 11px; text-align: left;">PAYMENT {!invoiceRec.Customer_Unit__r.Project_Name__c} Unit{!invoiceRec.Customer_Unit__r.Inventory__r.Unit_Code__c} </td>
+            <td style="text-align: center; "><apex:outputText value="{0, number, ###,###,###,##0.00}">
+                <apex:param value="{!invoiceRec.Due_Amount__c}"/>
+                </apex:outputText></td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px; text-align: left;">DLD FEES</td>
+            <td style="text-align: center; "><apex:outputText value="{0, number, ###,###,###,##0.00}">
+                <apex:param value="{!invoiceRec.Customer_Unit__r.Inventory__r.DLD_Registration_Fees__c}"/>
+                </apex:outputText> </td>                                                                                                    
+        </tr>
+        <tr>
+            <td style="font-size: 11px; text-align: left; ">ADMIN FEE</td>
+            <td style="text-align: center; ">{!adminFee}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px; text-align: left;">ADVANCE</td>
+            <td style="text-align: center;">-</td>
+        </tr>
+        <tr>
+            <td style="font-size: 11px; text-align: center;">Total</td>
+            <td style="text-align: center;"><apex:outputText value="{0, number, ###,###,###,##0.00}">
+                <apex:param value="{!totalProAmount}"/></apex:outputText></td>
+        </tr>
+           </tbody>
+</table>
+
+
+<table border="0" cellspacing="0" cellpadding="0" style="width: 100%; margin-top: 20px; text-align: left;font-family: Lato, sans-serif;">
+    <tr>
+    <td colspan="3" style="font-size: 9px; text-align: left;text-decoration: underline;">
+        <span style="color: black;">NOTE:</span> 
+        <span style="color: red;">Receipt will be issued for actual funds received in AED (Excluding bank charges).</span>
+    </td>
+</tr><br/>
+    <tr>
+        <td colspan="3" style="font-size: 9px; font-family: Lato, sans-serif; text-align: left;">
+            FOR {!operatingUnitName}
+        </td>
+    </tr><br/>
+    <tr>
+        
+        <td colspan="3" style="font-size: 9px; text-align: left;">
+            
+            <table border="0" cellspacing="0" cellpadding="1" style="width: 100%; text-align: left; border-collapse: collapse;font-family: Lato, sans-serif;">
+                <tr>
+                    <td style="width: 40%;">Bank Name:{!invoiceRec.Customer_Unit__r.Project__r.Bank_Name__c}</td>
+                    </tr>
+                <tr>
+                    <td style="width: 40%;">Swift Code:{!invoiceRec.Customer_Unit__r.Project__r.Swift_Code__c}</td>
+                   
+                </tr>
+                <tr>
+                    <td style="width: 40%;">Account No.:{!invoiceRec.Customer_Unit__r.Project__r.Bank_Account_Number__c}</td>
+                                   
+                </tr>
+                <tr>
+                    <td style="width: 40%;">IBAN:{!invoiceRec.Customer_Unit__r.Project__r.Account_IBAN__c}</td>
+                                       
+                </tr>
+              
+            </table><br/>
+            <br/>
+            <br/>
+                    
+        </td>
+    </tr>
+   
+       </table><br/>
+        <br/>
+            <br/>
+        <br/>
+            <br/>
+        
+       <div id="footer" style="width: 100%; text-align: center; margin-top: 20px; font-size: 9px;font-family: Lato, sans-serif;">
+                <span>Thank you for your business!</span><br/>
+                <span>System Generated Document, Stamp Not Required</span>
+            </div>
+            <div style="border-bottom: 1px solid black; width:100%; margin-top: 10px;">
+       
+       </div>
+       
+ 
+   <p style="width: 100%; text-align: left; margin-top: 5px; font-size: 9px;font-family: Lato, sans-serif;" >1 | SAMANA INTERNATIONAL</p>  
+    </apex:outputPanel>
+     <apex:outputPanel rendered="{!OR(invoiceCategory == 'Advance', invoiceCategory == 'Actual')}">
+    <apex:include pageName="TaxInvoice" />
+    </apex:outputPanel>
+</apex:page>

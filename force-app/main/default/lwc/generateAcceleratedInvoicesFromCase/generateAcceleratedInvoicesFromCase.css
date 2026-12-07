@@ -1,0 +1,14 @@
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.table-container {
+    padding: 1rem;
+}
+
+.button-section {
+    padding: 1rem;
+    text-align: right;
+}

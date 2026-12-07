@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Task_Reopen</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISCHANGED(Status),
+  NOT(
+    OR(
+      OR(
+        $Profile.Name = &quot;Sales Operations&quot;,
+        $Profile.Name = &quot;Finance&quot;,
+        $Profile.Name = &quot;System Administrator&quot;,
+        $Profile.Name = &quot;Agency Operation Team&quot;,
+        $Profile.Name = &quot;Sales Admin&quot;,
+$Profile.Name = &quot;Head of Agency&quot;
+
+      ),
+      ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
+      AND(
+        $Profile.Name = &quot;Finance&quot;,
+        ISPICKVAL(Task_Type__c, &quot;POP&quot;),
+        ISPICKVAL(PRIORVALUE(Status), &quot;Not Yet Realised in Bank&quot;)
+      ),
+      AND(
+        ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
+        ISPICKVAL(Status, &quot;Auto Rejected&quot;)
+      ),
+      AND(
+        ISPICKVAL(PRIORVALUE(Status), &quot;Auto Rejected&quot;),
+        ISPICKVAL(Status, &quot;Open&quot;)
+      ),
+      AND(
+        ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
+        ISPICKVAL(Status, &quot;Completed&quot;)
+      )
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Only Admins can reopen tasks.</errorMessage>
+</ValidationRule>

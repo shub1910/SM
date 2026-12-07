@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Day_Field_Mandate_on_Days_EventType</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(AND((Milestone_Event__c &lt;&gt; &quot;Due On&quot;),ISPICKVAL(Event_Type__c, &quot;Days&quot;), ISBLANK(TEXT(Days__c))), true, false)</errorConditionFormula>
+    <errorMessage>If Event type selected is days then Days field is mandatory</errorMessage>
+</ValidationRule>

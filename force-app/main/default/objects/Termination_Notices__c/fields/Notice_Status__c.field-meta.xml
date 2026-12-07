@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notice_Status__c</fullName>
+    <label>Notice Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Notice_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Initiated</fullName>
+                <default>false</default>
+                <label>Initiated</label>
+            </value>
+            <value>
+                <fullName>Notice Generated</fullName>
+                <default>false</default>
+                <label>Notice Generated</label>
+            </value>
+            <value>
+                <fullName>Email Sent</fullName>
+                <default>false</default>
+                <label>Email Sent</label>
+            </value>
+            <value>
+                <fullName>Notice Couriered</fullName>
+                <default>false</default>
+                <label>Notice Couriered</label>
+            </value>
+            <value>
+                <fullName>Notice Delivered</fullName>
+                <default>false</default>
+                <label>Notice Delivered</label>
+            </value>
+            <value>
+                <fullName>Delivered to Customer</fullName>
+                <default>false</default>
+                <label>Delivered to Customer</label>
+            </value>
+            <value>
+                <fullName>Objected by Customer</fullName>
+                <default>false</default>
+                <label>Objected by Customer</label>
+            </value>
+            <value>
+                <fullName>Approved by DLD</fullName>
+                <default>false</default>
+                <label>Approved by DLD</label>
+            </value>
+            <value>
+                <fullName>Under Initial Approval</fullName>
+                <default>false</default>
+                <label>Under Initial Approval</label>
+            </value>
+            <value>
+                <fullName>Notification Period</fullName>
+                <default>false</default>
+                <label>Notification Period</label>
+            </value>
+            <value>
+                <fullName>Public Announcement</fullName>
+                <default>false</default>
+                <label>Public Announcement</label>
+            </value>
+            <value>
+                <fullName>Notification Delivered</fullName>
+                <default>false</default>
+                <label>Notification Delivered</label>
+            </value>
+            <value>
+                <fullName>Under Final Approval</fullName>
+                <default>false</default>
+                <label>Under Final Approval</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Developer Notice Sent</fullName>
+                <default>false</default>
+                <label>Developer Notice Sent</label>
+            </value>
+            <value>
+                <fullName>Pending for Issuance</fullName>
+                <default>false</default>
+                <label>Pending for Issuance</label>
+            </value>
+            <value>
+                <fullName>On Hold by Finance</fullName>
+                <default>false</default>
+                <label>On Hold by Finance</label>
+            </value>
+            <value>
+                <fullName>On Hold by Collection</fullName>
+                <default>false</default>
+                <label>On Hold by Collection</label>
+            </value>
+            <value>
+                <fullName>On Hold</fullName>
+                <default>false</default>
+                <label>On Hold</label>
+            </value>
+            <value>
+                <fullName>Developer Notice Generated</fullName>
+                <default>false</default>
+                <label>Developer Notice Generated</label>
+            </value>
+            <value>
+                <fullName>Initial approval (Pending with DLD)</fullName>
+                <default>false</default>
+                <label>Initial approval (Pending with DLD)</label>
+            </value>
+            <value>
+                <fullName>DLD Notification sent to the customer</fullName>
+                <default>false</default>
+                <label>DLD Notification sent to the customer</label>
+            </value>
+            <value>
+                <fullName>DLD Notification Delivered</fullName>
+                <default>false</default>
+                <label>DLD Notification Delivered</label>
+            </value>
+            <value>
+                <fullName>Announcement done</fullName>
+                <default>false</default>
+                <label>Announcement done</label>
+            </value>
+            <value>
+                <fullName>Under DLD Final Approval</fullName>
+                <default>false</default>
+                <label>Under DLD Final Approval</label>
+            </value>
+            <value>
+                <fullName>Termination Completed</fullName>
+                <default>false</default>
+                <label>Termination Completed</label>
+            </value>
+            <value>
+                <fullName>Under DLD Submission</fullName>
+                <default>false</default>
+                <label>Under DLD Submission</label>
+            </value>
+            <value>
+                <fullName>Pending with Finance – Discrepancy in escrow account (Paid Amount)</fullName>
+                <default>false</default>
+                <label>Pending with Finance – Discrepancy in escrow account (Paid Amount)</label>
+            </value>
+            <value>
+                <fullName>Remedy Notice Sent</fullName>
+                <default>false</default>
+                <label>Remedy Notice Sent</label>
+            </value>
+            <value>
+                <fullName>Hold - Legal Dispute Case</fullName>
+                <default>false</default>
+                <label>Hold - Legal Dispute Case</label>
+            </value>
+            <value>
+                <fullName>Hold - Management Deal</fullName>
+                <default>false</default>
+                <label>Hold - Management Deal</label>
+            </value>
+            <value>
+                <fullName>Hold - JV Unit</fullName>
+                <default>false</default>
+                <label>Hold - JV Unit</label>
+            </value>
+            <value>
+                <fullName>Payment Plan Related to Post Handover</fullName>
+                <default>false</default>
+                <label>Payment Plan Related to Post Handover</label>
+            </value>
+            <value>
+                <fullName>Hold – Lease Management Agreement</fullName>
+                <default>false</default>
+                <label>Hold – Lease Management Agreement</label>
+            </value>
+            <value>
+                <fullName>Hold - Case is with TOP Management, Waiting for management decision</fullName>
+                <default>false</default>
+                <label>Hold - Case is with TOP Management, Waiting for management decision</label>
+            </value>
+            <value>
+                <fullName>Hold – Resale Case</fullName>
+                <default>false</default>
+                <label>Hold – Resale Case</label>
+            </value>
+            <value>
+                <fullName>Hold - Hold - Issue in SOA - following up with finance</fullName>
+                <default>false</default>
+                <label>Hold - Issue in SOA - following up with finance</label>
+            </value>
+            <value>
+                <fullName>Default Notice Sent</fullName>
+                <default>false</default>
+                <label>Default Notice Sent</label>
+            </value>
+            <value>
+                <fullName>Property has been sold after project completion date</fullName>
+                <default>false</default>
+                <label>Property has been sold after project completion date</label>
+            </value>
+            <value>
+                <fullName>Notary Public Issued</fullName>
+                <default>false</default>
+                <label>Notary Public Issued</label>
+            </value>
+            <value>
+                <fullName>Court Case</fullName>
+                <default>false</default>
+                <label>Court Case</label>
+            </value>
+            <value>
+                <fullName>Deceased Case</fullName>
+                <default>false</default>
+                <label>Deceased Case</label>
+            </value>
+            <value>
+                <fullName>Under Resale Process</fullName>
+                <default>false</default>
+                <label>Under Resale Process</label>
+            </value>
+            <value>
+                <fullName>On Hold - COO approved to unblock</fullName>
+                <default>false</default>
+                <label>On Hold - COO approved to unblock</label>
+            </value>
+            <value>
+                <fullName>On Hold - COO approved to Hold</fullName>
+                <default>false</default>
+                <label>On Hold - COO approved to Hold</label>
+            </value>
+            <value>
+                <fullName>On Hold - CRM</fullName>
+                <default>false</default>
+                <label>On Hold - CRM</label>
+            </value>
+            <value>
+                <fullName>On Hold - Sales Operation</fullName>
+                <default>false</default>
+                <label>On Hold - Sales Operation</label>
+            </value>
+            <value>
+                <fullName>On Hold - Management</fullName>
+                <default>false</default>
+                <label>On Hold - Management</label>
+            </value>
+            <value>
+                <fullName>On Hold - Notary Public Issued</fullName>
+                <default>false</default>
+                <label>On Hold - Notary Public Issued</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <valueName>Developer Notice Sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Pending for Issuance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>On Hold by Finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>On Hold by Collection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>On Hold</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <valueName>Developer Notice Generated</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Pending with Finance – Discrepancy in escrow account (Paid Amount)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold - Legal Dispute Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold - Management Deal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold - JV Unit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Payment Plan Related to Post Handover</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold – Lease Management Agreement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold - Case is with TOP Management, Waiting for management decision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold – Resale Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Hold - Hold - Issue in SOA - following up with finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <valueName>Property has been sold after project completion date</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <valueName>Notary Public Issued</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <valueName>Court Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <valueName>Deceased Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Under Resale Process</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>On Hold - COO approved to unblock</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>On Hold - COO approved to Hold</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>On Hold - CRM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>On Hold - Sales Operation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Developer Notice</controllingFieldValue>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>On Hold - Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>Initial approval (Pending with DLD)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>DLD Notification sent to the customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>DLD Notification Delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>Announcement done</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>Under DLD Final Approval</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>Termination Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>Under DLD Submission</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DLD Notice</controllingFieldValue>
+            <valueName>On Hold - Notary Public Issued</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Final Termination</controllingFieldValue>
+            <valueName>Initiated</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Final Termination</controllingFieldValue>
+            <valueName>Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Final Termination</controllingFieldValue>
+            <valueName>Approved</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Final Termination</controllingFieldValue>
+            <valueName>Rejected</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Remedy Notice</controllingFieldValue>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Remedy Notice Sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Default Notice</controllingFieldValue>
+            <valueName>Default Notice Sent</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

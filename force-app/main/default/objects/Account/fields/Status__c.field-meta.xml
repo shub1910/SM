@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Under KYC</fullName>
+                <default>false</default>
+                <label>Under KYC</label>
+            </value>
+            <value>
+                <fullName>KYC Approved</fullName>
+                <default>false</default>
+                <label>KYC Approved</label>
+            </value>
+            <value>
+                <fullName>KYC Rejected</fullName>
+                <default>false</default>
+                <label>KYC Rejected</label>
+            </value>
+            <value>
+                <fullName>KYC On hold</fullName>
+                <default>false</default>
+                <label>KYC On hold</label>
+            </value>
+            <value>
+                <fullName>Active</fullName>
+                <default>false</default>
+                <label>Active</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

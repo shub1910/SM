@@ -1,0 +1,369 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <lightning-card title="PDC Management" icon-name="custom:custom66">
+        <div class="button-container">
+            <lightning-button label="Update Selected" variant="brand" class="slds-p-horizontal_medium"
+                onclick={handleUpdateSelected} disabled={isSaveDisabled}>
+            </lightning-button>
+            <!--lightning-button label="Save PDCs" 
+                              variant="brand" 
+                              onclick={handleSave} 
+                              disabled={isSaveDisabled}>
+            </lightning-button-->
+            <lightning-button label="Print PDCs" variant="brand" class="slds-p-horizontal_medium"
+                onclick={openPrintModal} disabled={disablePrint}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-record-picker if:true={resetRecPick} label="Sales Booking" placeholder="Search Sales Booking"
+                    object-api-name="Sales_Booking__c" matching-info={matchingInfoSalesBooking} display-info={displayInfoSalesBooking}
+                    onchange={handleFilterChanged} name="sbId" value={selectedSB}>
+                </lightning-record-picker>
+            </div>
+
+            <div class="slds-col slds-size_2-of-12">
+                <!--<lightning-record-picker if:true={resetRecPick} label="Customer Unit" placeholder="Search Customer Unit"
+                    object-api-name="Customer_Unit__c" matching-info={matchingInfo} display-info={displayInfo}
+                    onchange={handleFilterChanged} name="cuId" value={selectedCU} disabled="true">
+                </lightning-record-picker>-->
+                <lightning-record-picker 
+                    if:true={resetRecPick}
+                    label="Customer Unit"
+                    value={selectedCU}
+                    object-api-name="Customer_Unit__c"
+                    disabled="true">
+                </lightning-record-picker>
+
+            </div>
+
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input type="date" label="From Date" name="fromDate" onchange={handleFilterChanged}
+                    value={filterObj.fromDate}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input type="date" label="To Date" name="toDate" onchange={handleFilterChanged}
+                    value={filterObj.toDate}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-combobox name="status" label="Status" value={filterObj.status} placeholder="Select Status"
+                    options={pickListOptions} onchange={handleStatusFilterChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-record-picker if:true={resetRecPick} label="Receipt Method"
+                    placeholder="Search Receipt Method" object-api-name="Receipt_Method__c"
+                    matching-info={matchingInfoRecMethod} display-info={displayInfoRecMethod}
+                    onchange={handleFilterChanged} name="recMethodId" value={selectedRecMethod}>
+                </lightning-record-picker>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input type="text" label="Customer Name" name="custName" onchange={handleFilterChanged}
+                    value={filterObj.custName}></lightning-input>
+            </div>
+
+
+
+
+        <div class="slds-col slds-size_2-of-12">
+                <lightning-record-picker if:true={resetRecPick} label="Project" placeholder="Search Customer Project"
+                    object-api-name="Project__c" matching-info={matchingInfoProject} display-info={displayInfoProject}
+                    onchange={handleFilterChanged} name="projectId" value={selectedProject}>
+                </lightning-record-picker>
+            </div>
+
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input type="text" label="Cheque #" name="chequeNo" onchange={handleFilterChanged}
+                    value={filterObj.chequeNo}></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input type="text" label="Batch No." name="batchNo" onchange={handleFilterChanged}
+                    value={filterObj.batchNo}></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-12">
+                <div style="margin-top:20px;">
+                    <lightning-button variant="brand" label="Search" icon-name="utility:search" onclick={applyFilter}>
+                    </lightning-button>
+                </div>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <div style="margin-top:20px;">
+                    <lightning-button variant="brand-outline" label="Clear Filter" icon-name="utility:clear"
+                        onclick={clearFilter}>
+                    </lightning-button>
+
+                </div>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1">
+            <div class="slds-text-heading_small slds-m-left_medium">Selected Records Count: {selectedPdcIds.length}
+            </div>
+        </div>
+        <template if:true={pdcList.length}>
+            <div class="slds-scrollable_x" style="width: 100%;">
+
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                    <thead>
+                        <tr class="">
+                            <!--<th class="" scope="col">
+                            <div class="slds-truncate" title="Select Rows">Select</div>
+                        </th> -->
+                            <th scope="col">
+                                <div class="slds-truncate">
+                                    <lightning-input checked={isAllSelected} onchange={handleSelectAll} type="checkbox">
+                                    </lightning-input>
+                                </div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Name">Name</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="PDC Batch No">PDC Batch No</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Receipt Method">Receipt Method Name</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Cheque Amount">Cheque Amount</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Sales Booking">Sales Booking</div>
+                            </th>
+                            <th style="width: 180px;" scope="col">
+                                <div class="wrap-text" title="Customer Unit">Customer Unit</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Receipt">Receipt</div>
+                            </th>
+                            <th class="" scope="col" data-name="Cheque__c" onclick={handleColumnNameClick} width="80">
+                                <div class="slds-truncate chequeNo" title="Cheque #">
+                                    Cheque #
+                                    <span class="chequeNo-hover-text" style="color: black;" if:true={columnSortObj.showChequeNoIcon}>&nbsp;&#8593;</span>
+                                    <span style="color: black;" if:true={columnSortObj.showChequeNoUpIcon}>&nbsp;&#8593;</span>
+                                    <span style="color: black;" if:true={columnSortObj.showChequeNoDownIcon}>&nbsp;&#8595;</span>
+                                </div>
+                            </th>
+                            <th class="" scope="col" data-name="chequeDate" onclick={handleColumnNameClick} width="120">
+                                <div class="slds-truncate chequeDate" title="Cheque Date">
+                                    Cheque Date
+                                    <span class="chequeDate-hover-text" style="color: black;" if:true={columnSortObj.showChequeDateIcon}>&nbsp;&#8593;</span>
+                                    <span style="color: black;" if:true={columnSortObj.showChequeDateUpIcon}>&nbsp;&#8593;</span>
+                                    <span style="color: black;" if:true={columnSortObj.showChequeDateDownIcon}>&nbsp;&#8595;</span>
+                                </div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Inventory cheque status">Inventory cheque status</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="wrap-text" title="Remarks">Remarks</div>
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={pdcList} for:item="pdc">
+                            <tr key={pdc.Id}>
+                                <td data-id={pdc.Id}>
+                                    <lightning-input type="checkbox" checked={pdc.isSelected} data-id={pdc.Id}
+                                        class="checkbox" onchange={handleRowSelection} disabled={pdc.isDisabled}>
+                                    </lightning-input>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <a href={pdc.recordLink} class="row-link" target="_blank">{pdc.Name}</a>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    {pdc.qrBatch}
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    {pdc.receiptMethodName}
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    {pdc.Cheque_Amount__c}
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <a href={pdc.sbLink} class="row-link"
+                                        target="_blank">{pdc.sbNumber}</a>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <a href={pdc.customerUnitLink} class="row-link wrap-text"
+                                        target="_blank">{pdc.customerUnitName}</a>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <a href={pdc.ReceiptLink} class="row-link" target="_blank">{pdc.ReceiptName}</a>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    {pdc.Cheque__c}
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    {pdc.chequeDate}
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <lightning-combobox data-id={pdc.Id} value={pdc.Inventory_cheque_status__c}
+                                        placeholder="Status" options={pickListOptions}
+                                        onchange={handleRowInventoryStatusChange} disabled="true">
+                                        <!-- disabled={pdc.isDisabled}> -->
+                                    </lightning-combobox>
+                                </td>
+                                <td data-id={pdc.Id}>
+                                    <lightning-input type="text" class="wrap-text" data-id={pdc.Id} value={pdc.Remarks__c}
+                                        onchange={handleRowRemarkChange} disabled="true"></lightning-input>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <div class="slds-p-around_medium">
+            <template if:false={pdcList.length}>
+                <center>
+                    <p class="description-text">No Over Due PDCs to display.</p>
+                </center>
+            </template>
+        </div>
+    </lightning-card>
+    <template if:true={showUpdateSelectedModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <lightning-button-icon class="modal_close_custom" icon-name="utility:close" variant="border-filled"
+                    alternative-text="Cancel and close" title="Cancel and close" onclick={handleUpdateSelectedCancel}>
+                </lightning-button-icon>
+                <!-- <button class="slds-button slds-button_icon slds-modal__close" onclick={handleUpdateSelectedCancel}>
+                    <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Cancel and close</span>
+                </button> -->
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">Update Selected
+                        PDCs</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox value={selectedChequeStatus} placeholder="Select cheque status..."
+                                label="Inventory cheque status" options={pickListOptions}
+                                onchange={handleSelectedInventoryStatusChange}>
+                            </lightning-combobox>
+                            <template lwc:if={glDateVisibility}>
+                                <lightning-input type="date" label="GL Date" value={selectedGlDate}
+                                    onchange={handleSelectedGlDateChange}></lightning-input>
+                            </template>
+                        </div>
+                        <!--<template if:false={showBounceReason}> -->
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="text" label="Remarks" value={selectedRemarks}
+                                    onchange={handleSelectedRemarkChange}></lightning-input>
+                            </div>
+                        <!--</template> -->
+
+                    </div>
+                    <template lwc:if={showDepoistBlock}>
+                        <div class="slds-grid slds-gutters slds-p-horizontal_medium">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox value={selectedEscrowMethod} placeholder="Select cheque status..."
+                                    label="Escrow Receipt Methods" options={escrowRecMethodOptions}
+                                    onchange={handleEscrowMethodChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox value={selectedCorporateMethod}
+                                    placeholder="Select cheque status..." label="Corporate Receipt Methods"
+                                    options={corporateRecMethodOptions} onchange={handleCorporateMethodChange}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-gutters slds-p-horizontal_medium">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="date" label="Deposit Date" name="depositField"
+                                    value={selectedDepositDate} onchange={handleDateChange}>
+                                </lightning-input>
+                            </div>
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                <lightning-input 
+                                    type="date" 
+                                    label="GL Date" 
+                                    name="glField" 
+                                    value={selectedGLDate} 
+                                    onchange={handleDateChange}>
+                                </lightning-input>
+                            </div>-->
+                        </div>
+                    </template>
+                    <!--div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                        <div class="slds-col slds-size_2-of-2">
+                            <lightning-input type="text" label="Bounce Reason" value={selectedReason4Bounce} onchange={handleselectedReason4BounceChange}></lightning-input>
+                        </div>
+                    </div-->
+
+
+
+                    <template if:true={showBounceReason}>
+                        <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                            <div class="slds-col slds-size_2-of-2">
+                                <lightning-combobox label="Bounce Reason" options={BounceReasonOptions}
+                                    value={selectedReason4Bounce} placeholder="Select Bounce Reason"
+                                    onchange={handleselectedReason4BounceChange}>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <template if:true={OthershowBounceReason}>
+                            <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                                <div class="slds-col slds-size_2-of-2">
+                                    <lightning-input type="text" label="Other Bounce Reason"
+                                        value={OtherReason4BounceValue} onchange={handleOtherReason4BounceChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </template>
+
+                    </template>
+                </div>
+                <div class="slds-modal__footer slds-modal__footer_directional">
+                    <button class="slds-button slds-button_neutral" onclick={handleUpdateSelectedCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleUpdateSelectedSubmit}>Update</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Added by Vikas -->
+    <template if:true={showPrintModal}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title">Print PDC by Batch</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-record-picker 
+                    label="Sales Booking" 
+                    object-api-name="Sales_Booking__c" 
+                    value={selectedSB}
+                    disabled="true">
+                </lightning-record-picker>
+
+                <lightning-combobox
+                    name="batchNumber"
+                    label="Select Batch Number"
+                    value={selectedBatchForPrint}
+                    options={batchOptions}
+                    onchange={handleBatchChange}
+                    placeholder="Select Batch Number">
+                </lightning-combobox>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={closePrintModal}>Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={handleFinalPrint} disabled={isPrintActionDisabled}>Print</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

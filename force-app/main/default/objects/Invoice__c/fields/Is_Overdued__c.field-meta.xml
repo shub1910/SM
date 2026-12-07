@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdued__c</fullName>
+    <formula>IF(AND( BalanceToPay__c &gt;0, Cancelled__c =false,  ISPICKVAL( Invoice_Category__c , &apos;Actual&apos;) ,  Invoice_Due_Date__c &lt; today()), true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Overdued?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

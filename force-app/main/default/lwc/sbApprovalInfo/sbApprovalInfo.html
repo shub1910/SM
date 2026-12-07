@@ -1,0 +1,103 @@
+<template>
+    <!-- Record Details Section -->
+    <lightning-card title="Customer Details" icon-name="action:record" class="custom-card-title">
+        <template if:true={salesBookingDetails}>
+            <div class="slds-grid slds-wrap slds-p-around_large record-details-section">
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Customer Name:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.customerName}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Customer Email:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.customerEmail}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Customer Mobile:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.customerMobile}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Project:</p>
+                    <p>{salesBookingDetails.project}</p>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Project Country:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.projectCountry}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Project Currency:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.projectCurrency}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Total Selling Price:</p>
+                    <p class="slds-m-bottom_small">{salesBookingDetails.totalSellingPrice}</p>
+                    <p class="slds-text-title_bold slds-m-bottom_x-small">Sales Type:</p>
+                    <p>{salesBookingDetails.salesType}</p>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+
+    <!-- Approval History Section -->
+    <lightning-card title="Approval History" icon-name="action:approval" class="custom-card-title">
+        <div class="slds-m-around_large">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered approval-table">
+                <thead>
+                    <tr>
+                        <th>Approver</th>
+                        <th>Status</th>
+                        <th>Comment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={approvalHistory} for:item="approval">
+                        <tr key={approval.id}>
+                            <td>{approval.approver}</td>
+                            <td>{approval.status}</td>
+                            <td>{approval.comment}</td>
+                            <td>
+                                <div class="slds-button-group" role="group">
+                                    <lightning-button
+                                        label="Approve"
+                                        variant="brand"
+                                        class="slds-m-right_small"
+                                        onclick={handleApprove}
+                                        data-id={approval.id}
+                                        disabled={approval.disabled}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        label="Reject"
+                                        variant="destructive"
+                                        class="slds-m-right_small"
+                                        onclick={handleReject}
+                                        data-id={approval.id}
+                                        disabled={approval.disabled}>
+                                    </lightning-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <!-- Comment Modal -->
+                    <template if:true={isModalOpen}>
+                        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                                </header>
+                                <div class="slds-modal__content slds-p-around_medium">
+                                    <lightning-textarea 
+                                        label="Add your comment" 
+                                        value={userComment} 
+                                        onchange={handleCommentChange}>
+                                    </lightning-textarea>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <div class="slds-button-group" role="group">
+                                    <lightning-button class="slds-m-right_small" label="Cancel" onclick={handleModalCancel}></lightning-button>
+                                    <lightning-button 
+                                        class="slds-m-right_small"
+                                        label={modalAction} 
+                                        variant="brand" 
+                                        onclick={handleModalSubmit}>
+                                    </lightning-button>
+                                </div>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </lightning-card>
+</template>

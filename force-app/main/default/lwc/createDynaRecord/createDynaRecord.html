@@ -1,0 +1,186 @@
+<template>
+    <template if:true={finalRecord}>
+        <lightning-record-edit-form object-api-name={objectApiName} density="comfy" record-type-id={recordTypeId}>
+
+            <div class={containerClass}>
+                <template for:each={finalRecord} for:item="section">
+                    <div key={section.key} class="accordion-section">
+
+                        <template if:false={isrelatedlist}>
+                            <div class="accordion-header" data-section={section.label} onclick={handleAccordionToggle}>
+                                <lightning-icon icon-name={section.iconName} size="small" class="accordion-icon">
+                                </lightning-icon>
+                                <h3 class="accordion-title">{section.label}</h3>
+                                <lightning-icon icon-name="utility:chevrondown" size="x-small"
+                                    class={section.chevronClass}>
+                                </lightning-icon>
+                            </div>
+                        </template>
+
+                        <div class={section.bodyClass} data-section={section.label}>
+                            <lightning-layout class="slds-grid slds-wrap slds-p-around_small">
+
+                                <template for:each={section.fields} for:item="field">
+                                    <template if:true={field.show}>
+                                        <lightning-layout-item key={field.key} size={field.size}>
+
+                                            <template if:true={field.isField}>
+                                                <template if:true={field.label}>
+                                                    <label class="custom-label">
+                                                        <template if:true={field.required}>
+                                                            <span class="required-asterisk">*</span>
+                                                        </template>
+                                                        {field.label}
+                                                    </label>
+                                                </template>
+
+                                                <lightning-input-field field-name={field.api} value={field.value}
+                                                    variant={field.variant} required={field.required}
+                                                    disabled={field.disabled} data-field={field.api} class={field.class}
+                                                    onchange={fieldchange}>
+                                                </lightning-input-field>
+
+                                                <template if:true={field.error}>
+                                                    <div class="custom-error slds-text-color_error slds-m-top_xx-small">
+                                                        {field.error}
+                                                    </div>
+                                                </template>
+                                            </template>
+
+                                            <template if:true={field.isFile}>
+                                                <c-dyna-file-upload label={field.label}
+                                                    document-type={field.documentType}
+                                                    max-file-size-m-b={field.maxSizeMB}
+                                                    accepted-formats={field.acceptedFormats}
+                                                    allow-multiple={field.allowMultiple} data-label={field.label}
+                                                    required={field.required} disabled={field.disabled}
+                                                    uploaded-files={field.files} onfilechange={handleFileChange}>
+                                                </c-dyna-file-upload>
+
+                                            </template>
+
+
+                                            <template if:true={field.isLkp}>
+                                                <div class="zindex-wrapper">
+                                                    <lightning-record-picker label={field.label}
+                                                        placeholder={field.placeholder}
+                                                        object-api-name={field.objectApiName} value={field.value}
+                                                        required={field.required} disabled={field.disabled}
+                                                        display-info={field.displayInfo}
+                                                        matching-info={field.matchingInfo} filter={field.filter}
+                                                        data-field={field.api} onchange={fieldchange}>
+                                                    </lightning-record-picker>
+                                                </div>
+                                                <template if:true={field.error}>
+                                                    <div class="custom-error slds-text-color_error slds-m-top_xx-small">
+                                                        {field.error}
+                                                    </div>
+                                                </template>
+                                            </template>
+
+
+                                            <template if:true={field.isPc}>
+                                                <c-dyna-pick-list-values object-api-name={objectApiName}
+                                                    record-type-id={recordTypeId} controller-field-api-name={field.api}
+                                                    controller-field-label={field.label} controller-value={field.value}
+                                                    required={field.required} disabled={field.disabled}
+                                                    variant={field.variant} hlp-txt={field.helpText}
+                                                    bypass-values={field.bypassValues}
+                                                    options-config={field.optionsConfig}
+                                                    parent-record-data={field.parentRecordData} mode="controller"
+                                                    data-field={field.api} onchange={fieldchange}>
+                                                </c-dyna-pick-list-values>
+                                                <template if:true={field.error}>
+                                                    <div class="custom-error slds-text-color_error slds-m-top_xx-small">
+                                                        {field.error}</div>
+                                                </template>
+                                            </template>
+
+                                            <template if:true={field.isDpPc}>
+                                                <c-dyna-pick-list-values object-api-name={objectApiName}
+                                                    record-type-id={recordTypeId}
+                                                    controller-field-api-name={field.controllerApi}
+                                                    controller-field-label={field.controllerLabel}
+                                                    controller-value={field.controllerValue}
+                                                    dependent-field-api-name={field.api}
+                                                    dependent-field-label={field.label} dependent-value={field.value}
+                                                    required={field.required} disabled={field.disabled}
+                                                    variant={field.variant} hlp-txt={field.helpText}
+                                                    bypass-values={field.bypassValues} 
+                                                    options-config={field.optionsConfig}
+                                                    parent-record-data={field.parentRecordData} mode="dependent"
+                                                    data-field={field.api} onchange={fieldchange}>
+                                                </c-dyna-pick-list-values>
+                                                <template if:true={field.error}>
+                                                    <div class="custom-error slds-text-color_error slds-m-top_xx-small">
+                                                        {field.error}</div>
+                                                </template>
+                                            </template>
+
+                                            <template if:true={field.relatedList}>
+                                                <div class="relatedList slds-m-top_medium">
+
+                                                    <div class="slds-page-header slds-page-header_record-home">
+                                                        <div class="slds-grid slds-grid_vertical-align-center">
+                                                            <div class="slds-col slds-has-flexi-truncate">
+                                                                <div class="slds-media slds-no-space slds-grow">
+                                                                    <div class="slds-media__body">
+                                                                        <h2
+                                                                            class="slds-text-heading_small slds-truncate">
+                                                                            {field.label}
+                                                                        </h2>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="slds-col slds-no-flex slds-grid slds-align-top">
+                                                                <lightning-button label="Add" variant="brand"
+                                                                    icon-name="utility:add" data-api={field.api}
+                                                                    onclick={addChildRow}>
+                                                                </lightning-button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="slds-m-top_x-small">
+                                                        <template for:each={field.childRows} for:item="row">
+                                                            <div key={row.key} class="related-list-row-wrapper">
+
+                                                                <template if:true={row.canDelete}>
+                                                                    <div class="delete-button-container">
+                                                                        <lightning-button-icon
+                                                                            icon-name="utility:delete"
+                                                                            alternative-text="Delete" title="Delete Row"
+                                                                            variant="border-filled" size="small"
+                                                                            data-api={field.api} data-index={row.index}
+                                                                            onclick={deleteChildRow}>
+                                                                        </lightning-button-icon>
+                                                                    </div>
+                                                                </template>
+
+                                                                <c-create-dyna-record
+                                                                    object-api-name={field.objectApiName}
+                                                                    fields-config={field.fieldsConfig}
+                                                                    isrelatedlist=true parent-api={field.api}
+                                                                    row-data={row.data} row-index={row.index}
+                                                                    parent-record-data={recordData}
+                                                                    onchildrecordchange={handleChildRecordChange}>
+                                                                </c-create-dyna-record>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </template>
+
+                                        </lightning-layout-item>
+                                    </template>
+                                </template>
+
+                            </lightning-layout>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </lightning-record-edit-form>
+    </template>
+</template>

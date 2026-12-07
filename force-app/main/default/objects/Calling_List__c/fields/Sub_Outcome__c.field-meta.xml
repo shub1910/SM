@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Outcome__c</fullName>
+    <label>Sub Outcome</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Call_Outcome__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pay Next Week</fullName>
+                <default>false</default>
+                <label>Pay Next Week</label>
+            </value>
+            <value>
+                <fullName>Pay Next Month</fullName>
+                <default>false</default>
+                <label>Pay Next Month</label>
+            </value>
+            <value>
+                <fullName>Wrong Number</fullName>
+                <default>false</default>
+                <label>Wrong Number</label>
+            </value>
+            <value>
+                <fullName>Phone Switched Off</fullName>
+                <default>false</default>
+                <label>Phone Switched Off</label>
+            </value>
+            <value>
+                <fullName>Call Back Requested</fullName>
+                <default>false</default>
+                <label>Call Back Requested</label>
+            </value>
+            <value>
+                <fullName>Refuse to Pay</fullName>
+                <default>false</default>
+                <label>Refuse to Pay</label>
+            </value>
+            <value>
+                <fullName>Promise to Pay</fullName>
+                <default>false</default>
+                <label>Promise to Pay</label>
+            </value>
+            <value>
+                <fullName>Ringing No Answer</fullName>
+                <default>false</default>
+                <label>Ringing No Answer</label>
+            </value>
+            <value>
+                <fullName>Allocated in SOA</fullName>
+                <default>false</default>
+                <label>Allocated in SOA</label>
+            </value>
+            <value>
+                <fullName>POP received-pending Allocation</fullName>
+                <default>false</default>
+                <label>POP received-pending Allocation</label>
+            </value>
+            <value>
+                <fullName>Current Month</fullName>
+                <default>false</default>
+                <label>Current Month</label>
+            </value>
+            <value>
+                <fullName>Next Month</fullName>
+                <default>false</default>
+                <label>Next Month</label>
+            </value>
+            <value>
+                <fullName>Became no response</fullName>
+                <default>false</default>
+                <label>Became no response</label>
+            </value>
+            <value>
+                <fullName>Postponement of payment date-not confirmed</fullName>
+                <default>false</default>
+                <label>Postponement of payment date-not confirmed</label>
+            </value>
+            <value>
+                <fullName>Not going to pay now</fullName>
+                <default>false</default>
+                <label>Not going to pay now</label>
+            </value>
+            <value>
+                <fullName>Negotiation ongoing but not finalized</fullName>
+                <default>false</default>
+                <label>Negotiation ongoing but not finalized</label>
+            </value>
+            <value>
+                <fullName>Negotiation not initiated (busy/unavailable)</fullName>
+                <default>false</default>
+                <label>Negotiation not initiated (busy/unavailable)</label>
+            </value>
+            <value>
+                <fullName>Language barrier</fullName>
+                <default>false</default>
+                <label>Language barrier</label>
+            </value>
+            <value>
+                <fullName>Wrong No</fullName>
+                <default>false</default>
+                <label>Wrong No</label>
+            </value>
+            <value>
+                <fullName>Funds not available</fullName>
+                <default>false</default>
+                <label>Funds not available</label>
+            </value>
+            <value>
+                <fullName>Looking for buyer/Resale</fullName>
+                <default>false</default>
+                <label>Looking for buyer/Resale</label>
+            </value>
+            <value>
+                <fullName>Funds transfer Issue</fullName>
+                <default>false</default>
+                <label>Funds transfer Issue</label>
+            </value>
+            <value>
+                <fullName>SPA related issue</fullName>
+                <default>false</default>
+                <label>SPA related issue</label>
+            </value>
+            <value>
+                <fullName>Project Progress update</fullName>
+                <default>false</default>
+                <label>Project Progress update</label>
+            </value>
+            <value>
+                <fullName>Viewing/snagging/AV/Design Issue</fullName>
+                <default>false</default>
+                <label>Viewing/snagging/AV/Design Issue</label>
+            </value>
+            <value>
+                <fullName>Promotion/rebate/waiver not applied</fullName>
+                <default>false</default>
+                <label>Promotion/rebate/waiver not applied</label>
+            </value>
+            <value>
+                <fullName>Misled allegation</fullName>
+                <default>false</default>
+                <label>Misled allegation</label>
+            </value>
+            <value>
+                <fullName>Request declined (PW/Waiver)</fullName>
+                <default>false</default>
+                <label>Request declined (PW/Waiver)</label>
+            </value>
+            <value>
+                <fullName>FT pending</fullName>
+                <default>false</default>
+                <label>FT pending</label>
+            </value>
+            <value>
+                <fullName>ACD delay</fullName>
+                <default>false</default>
+                <label>ACD delay</label>
+            </value>
+            <value>
+                <fullName>No OD as per SOA</fullName>
+                <default>false</default>
+                <label>No OD as per SOA</label>
+            </value>
+            <value>
+                <fullName>Do not call as per Management</fullName>
+                <default>false</default>
+                <label>Do not call as per Management</label>
+            </value>
+            <value>
+                <fullName>Deactivated – historical Calling List</fullName>
+                <default>false</default>
+                <label>Deactivated – historical Calling List</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Paid</controllingFieldValue>
+            <controllingFieldValue>Partially Paid</controllingFieldValue>
+            <controllingFieldValue>Paid OD/BTP</controllingFieldValue>
+            <valueName>Allocated in SOA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Paid</controllingFieldValue>
+            <controllingFieldValue>Partially Paid</controllingFieldValue>
+            <controllingFieldValue>Paid OD/BTP</controllingFieldValue>
+            <valueName>POP received-pending Allocation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Promise to pay-OD</controllingFieldValue>
+            <controllingFieldValue>Promise to pay-Advance</controllingFieldValue>
+            <controllingFieldValue>Promise to pay-Partial OD</controllingFieldValue>
+            <valueName>Current Month</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Promise to pay-OD</controllingFieldValue>
+            <controllingFieldValue>Promise to pay-Advance</controllingFieldValue>
+            <controllingFieldValue>Promise to pay-Partial OD</controllingFieldValue>
+            <valueName>Next Month</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Broken Promise</controllingFieldValue>
+            <valueName>Became no response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Broken Promise</controllingFieldValue>
+            <valueName>Postponement of payment date-not confirmed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Broken Promise</controllingFieldValue>
+            <valueName>Not going to pay now</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Back</controllingFieldValue>
+            <valueName>Negotiation ongoing but not finalized</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Back</controllingFieldValue>
+            <valueName>Negotiation not initiated (busy/unavailable)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Back</controllingFieldValue>
+            <valueName>Language barrier</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Contactable</controllingFieldValue>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Wrong Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Contactable</controllingFieldValue>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Phone Switched Off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Contactable</controllingFieldValue>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Ringing No Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Funds not available</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Looking for buyer/Resale</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Funds transfer Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>SPA related issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Project Progress update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Viewing/snagging/AV/Design Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Promotion/rebate/waiver not applied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Misled allegation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>Request declined (PW/Waiver)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>FT pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refusal to pay</controllingFieldValue>
+            <valueName>ACD delay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Stop Calling</controllingFieldValue>
+            <valueName>No OD as per SOA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Stop Calling</controllingFieldValue>
+            <valueName>Do not call as per Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Answered</controllingFieldValue>
+            <valueName>Call Back Requested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Answered</controllingFieldValue>
+            <valueName>Refuse to Pay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Answered</controllingFieldValue>
+            <valueName>Promise to Pay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Promise to Pay</controllingFieldValue>
+            <valueName>Pay Next Week</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Promise to Pay</controllingFieldValue>
+            <valueName>Pay Next Month</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deactivated – historical Calling List</controllingFieldValue>
+            <valueName>Deactivated – historical Calling List</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

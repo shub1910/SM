@@ -1,0 +1,114 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner size="small" variant="brand" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <div class="slds-form-element slds-p-bottom_small">
+        <label class="slds-form-element__label">
+            <template if:true={required}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+            {label}
+        </label>
+
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+
+                <div class={comboboxClass}
+                     role="combobox"
+                     aria-expanded={showDropdown}
+                     aria-haspopup="listbox">
+
+                    <!-- Selected value -->
+                    <template if:true={selectedValue}>
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                            <template if:false={isDisabled}>
+
+                            <input type="text" readonly
+                                   aria-autocomplete="list"
+                                   aria-controls="listbox-01"
+                                   aria-expanded={showDropdown}
+                                   class="slds-input slds-combobox__input slds-combobox__input-value"
+                                   value={selectedLabel}
+                                   placeholder="Select Campaign" />
+                            <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                    title="Remove selected campaign"
+                                    onclick={removeSelection}>
+                                <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                <span class="slds-assistive-text">Remove selected campaign</span>
+                            </button>
+                        </template>
+
+                            <template if:true={isDisabled}>
+                                <input type="text" disabled
+                                aria-autocomplete="list"
+                                aria-controls="listbox-01"
+                                aria-expanded={showDropdown}
+                                class="slds-input slds-combobox__input slds-combobox__input-value"
+                                value={selectedLabel}
+                                placeholder="Select Campaign" />
+                            </template>
+
+
+                        </div>
+                    </template>
+
+                    <!-- Search input -->
+                    <template if:false={selectedValue}>
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right">
+                            <input type="text"
+                                   class="slds-input slds-combobox__input"
+                                   placeholder="Search Campaigns"
+                                   value={searchKey}
+                                   onkeyup={handleSearch}
+                                   onfocus={handleFocus}
+                                   onblur={handleBlur}
+                                   disabled={isDisabled} />
+                            <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                <lightning-icon icon-name="utility:search" size="xx-small"></lightning-icon>
+                            </span>
+                        </div>
+                    </template>
+
+                    <!-- Dropdown -->
+                    <template if:true={showDropdown}>
+                        <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template if:true={hasFilteredOptions}>
+                                    <template for:each={filteredOptions} for:item="item">
+                                        <li key={item.value}
+                                        class="slds-listbox__item compact-item"
+                                        role="presentation"
+                                        data-value={item.value}
+                                        data-label={item.label}
+                                        onmousedown={handleSelect}>
+                                    
+                                        <div class="slds-listbox__option slds-listbox__option_plain slds-p-vertical_xx-small slds-p-horizontal_small">
+                                            <div class="slds-truncate">{item.label}</div>
+                                            <div class="slds-text-body_small slds-text-color_weak slds-truncate">
+                                                &nbsp;{item.secondLabel}
+                                            </div>
+                                        </div>
+                                    </li>
+                                    </template>
+                                </template>
+                                <template if:false={hasFilteredOptions}>
+                                    <li class="slds-listbox__item" style="padding: 0.5rem 1rem; color: #666;">
+                                        No campaign found
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+
+                </div>
+
+                <!-- Error message -->
+                <template if:true={errorMessage}>
+                    <div class="slds-text-color_error slds-m-top_xx-small">{errorMessage}</div>
+                </template>
+
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Handover_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( NOT(ISBLANK(Handover_Date__c)) &amp;&amp;    TEXT(Handover__c)=&apos;Yes&apos;,&apos;Unit Handed over&apos;,
+IF(ISBLANK(Handover_Date__c) &amp;&amp;  NOT(ISBLANK(Handover_Notice_Sent_Date__c)), &apos;Handover Notice Sent&apos;,
+IF(ISBLANK(Handover_Date__c) &amp;&amp; ISBLANK(Handover_Notice_Sent_Date__c) &amp;&amp; Handover_Notice_Generated__c, &apos;Handover Notice Generated&apos;,
+&apos;Not Handed Over&apos;)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Handover Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

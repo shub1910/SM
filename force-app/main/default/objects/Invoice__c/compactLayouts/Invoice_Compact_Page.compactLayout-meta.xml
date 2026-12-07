@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Compact_Page</fullName>
+    <fields>Name</fields>
+    <fields>Sales_Booking__c</fields>
+    <fields>Customer_Unit__c</fields>
+    <fields>Invoice_Category__c</fields>
+    <fields>BalanceToPay__c</fields>
+    <fields>Invoice_Due_Date__c</fields>
+    <fields>Invoice_Status__c</fields>
+    <label>Invoice Compact Page</label>
+</CompactLayout>

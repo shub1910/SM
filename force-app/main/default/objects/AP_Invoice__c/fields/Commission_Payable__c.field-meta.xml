@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission_Payable__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Commission Payable</label>
+    <referenceTo>CommissionPayable__c</referenceTo>
+    <relationshipLabel>AP Invoices</relationshipLabel>
+    <relationshipName>AP_Invoices</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

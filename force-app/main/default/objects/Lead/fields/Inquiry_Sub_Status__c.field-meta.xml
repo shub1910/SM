@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inquiry_Sub_Status__c</fullName>
+    <label>Inquiry Sub Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Inquiry_Status__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Voicemail/Diverted</fullName>
+                <default>false</default>
+                <label>Voicemail/Diverted</label>
+            </value>
+            <value>
+                <fullName>Ringing with no Answer</fullName>
+                <default>false</default>
+                <label>Ringing with no Answer</label>
+            </value>
+            <value>
+                <fullName>Voice breakage</fullName>
+                <default>false</default>
+                <label>Voice breakage</label>
+            </value>
+            <value>
+                <fullName>Customer hung up</fullName>
+                <default>false</default>
+                <label>Customer hung up</label>
+            </value>
+            <value>
+                <fullName>No voice</fullName>
+                <default>false</default>
+                <label>No voice</label>
+            </value>
+            <value>
+                <fullName>Call back with pitch</fullName>
+                <default>false</default>
+                <label>Call back with pitch</label>
+            </value>
+            <value>
+                <fullName>Call back with no pitch</fullName>
+                <default>false</default>
+                <label>Call back with no pitch</label>
+            </value>
+            <value>
+                <fullName>Emailed</fullName>
+                <default>false</default>
+                <label>Emailed</label>
+            </value>
+            <value>
+                <fullName>WhatsApp delivered</fullName>
+                <default>false</default>
+                <label>WhatsApp delivered</label>
+            </value>
+            <value>
+                <fullName>SMS delivered</fullName>
+                <default>false</default>
+                <label>SMS delivered</label>
+            </value>
+            <value>
+                <fullName>Rejected the call</fullName>
+                <default>false</default>
+                <label>Rejected the call</label>
+            </value>
+            <value>
+                <fullName>Number out of service</fullName>
+                <default>false</default>
+                <label>Number out of service</label>
+            </value>
+            <value>
+                <fullName>Incorrect Contact Details</fullName>
+                <default>false</default>
+                <label>Incorrect Contact Details</label>
+            </value>
+            <value>
+                <fullName>Switched off</fullName>
+                <default>false</default>
+                <label>Switched off</label>
+            </value>
+            <value>
+                <fullName>Wrong Number</fullName>
+                <default>false</default>
+                <label>Wrong Number</label>
+            </value>
+            <value>
+                <fullName>Language Barrier</fullName>
+                <default>false</default>
+                <label>Language Barrier</label>
+            </value>
+            <value>
+                <fullName>Line busy</fullName>
+                <default>false</default>
+                <label>Line busy</label>
+            </value>
+            <value>
+                <fullName>Immediate Call</fullName>
+                <default>false</default>
+                <label>Immediate Call</label>
+            </value>
+            <value>
+                <fullName>WhatsApp only</fullName>
+                <default>false</default>
+                <label>WhatsApp only</label>
+            </value>
+            <value>
+                <fullName>Discount Details</fullName>
+                <default>false</default>
+                <label>Discount Details</label>
+            </value>
+            <value>
+                <fullName>Project Details</fullName>
+                <default>false</default>
+                <label>Project Details</label>
+            </value>
+            <value>
+                <fullName>Meeting Schedule</fullName>
+                <default>false</default>
+                <label>Meeting Schedule</label>
+            </value>
+            <value>
+                <fullName>Broker/Agent</fullName>
+                <default>false</default>
+                <label>Broker/Agent</label>
+            </value>
+            <value>
+                <fullName>Do not disturb</fullName>
+                <default>false</default>
+                <label>Do not disturb</label>
+            </value>
+            <value>
+                <fullName>Not interested</fullName>
+                <default>false</default>
+                <label>Not interested</label>
+            </value>
+            <value>
+                <fullName>Job seeker</fullName>
+                <default>false</default>
+                <label>Job seeker</label>
+            </value>
+            <value>
+                <fullName>Shopper/Onlooker</fullName>
+                <default>false</default>
+                <label>Shopper/Onlooker</label>
+            </value>
+            <value>
+                <fullName>Existing customer</fullName>
+                <default>false</default>
+                <label>Existing customer</label>
+            </value>
+            <value>
+                <fullName>Invested with another developer</fullName>
+                <default>false</default>
+                <label>Invested with another developer</label>
+            </value>
+            <value>
+                <fullName>Requires leasing or Rental</fullName>
+                <default>false</default>
+                <label>Requires leasing or Rental</label>
+            </value>
+            <value>
+                <fullName>Registered by mistake</fullName>
+                <default>false</default>
+                <label>Registered by mistake</label>
+            </value>
+            <value>
+                <fullName>Did not register</fullName>
+                <default>false</default>
+                <label>Did not register</label>
+            </value>
+            <value>
+                <fullName>Already in contact with Property Consultant</fullName>
+                <default>false</default>
+                <label>Already in contact with Property Consultant</label>
+            </value>
+            <value>
+                <fullName>Looking for marketing opportunities(Advertising/PR)</fullName>
+                <default>false</default>
+                <label>Looking for marketing opportunities(Advertising/PR)</label>
+            </value>
+            <value>
+                <fullName>Budget Constraint</fullName>
+                <default>false</default>
+                <label>Budget Constraint</label>
+            </value>
+            <value>
+                <fullName>Location Constraint</fullName>
+                <default>false</default>
+                <label>Location Constraint</label>
+            </value>
+            <value>
+                <fullName>Product Constraint</fullName>
+                <default>false</default>
+                <label>Product Constraint</label>
+            </value>
+            <value>
+                <fullName>Postponed Plan to buy</fullName>
+                <default>false</default>
+                <label>Postponed Plan to buy</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Immediate Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>WhatsApp only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Discount Details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Project Details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Meeting Schedule</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Future Opportunity</controllingFieldValue>
+            <valueName>Budget Constraint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Future Opportunity</controllingFieldValue>
+            <valueName>Location Constraint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Future Opportunity</controllingFieldValue>
+            <valueName>Product Constraint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Future Opportunity</controllingFieldValue>
+            <valueName>Postponed Plan to buy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Broker/Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Do not disturb</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Not interested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Job seeker</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Shopper/Onlooker</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Existing customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Invested with another developer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Requires leasing or Rental</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Registered by mistake</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Did not register</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Already in contact with Property Consultant</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Qualified</controllingFieldValue>
+            <valueName>Looking for marketing opportunities(Advertising/PR)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Voicemail/Diverted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Ringing with no Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Voice breakage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Customer hung up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>No voice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Call back with pitch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Call back with no pitch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Emailed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>WhatsApp delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>SMS delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Rejected the call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Number out of service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Incorrect Contact Details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Switched off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Wrong Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Language Barrier</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unreachable</controllingFieldValue>
+            <valueName>Line busy</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

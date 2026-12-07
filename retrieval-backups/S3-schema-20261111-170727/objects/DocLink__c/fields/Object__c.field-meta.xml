@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Object__c</fullName>
+    <description>Stores the name of the related object</description>
+    <label>Object Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Account</fullName>
+                <default>false</default>
+                <label>Account</label>
+            </value>
+            <value>
+                <fullName>Activity</fullName>
+                <default>false</default>
+                <label>Activity</label>
+            </value>
+            <value>
+                <fullName>Additional Charge Line Item</fullName>
+                <default>false</default>
+                <label>Additional Charge Line Item</label>
+            </value>
+            <value>
+                <fullName>Additional Charges</fullName>
+                <default>false</default>
+                <label>Additional Charges</label>
+            </value>
+            <value>
+                <fullName>Advance</fullName>
+                <default>false</default>
+                <label>Advance</label>
+            </value>
+            <value>
+                <fullName>Agency</fullName>
+                <default>false</default>
+                <label>Agency</label>
+            </value>
+            <value>
+                <fullName>Agency Campaign</fullName>
+                <default>false</default>
+                <label>Agency Campaign</label>
+            </value>
+            <value>
+                <fullName>Agency Employee</fullName>
+                <default>false</default>
+                <label>Agency Employee</label>
+            </value>
+            <value>
+                <fullName>Agency Entity</fullName>
+                <default>false</default>
+                <label>Agency Entity</label>
+            </value>
+            <value>
+                <fullName>Agency Onboarding</fullName>
+                <default>false</default>
+                <label>Agency Onboarding</label>
+            </value>
+            <value>
+                <fullName>Agency Partner</fullName>
+                <default>false</default>
+                <label>Agency Partner</label>
+            </value>
+            <value>
+                <fullName>Agent Work</fullName>
+                <default>false</default>
+                <label>Agent Work</label>
+            </value>
+            <value>
+                <fullName>Agreement Configuration</fullName>
+                <default>false</default>
+                <label>Agreement Configuration</label>
+            </value>
+            <value>
+                <fullName>Amenity</fullName>
+                <default>false</default>
+                <label>Amenity</label>
+            </value>
+            <value>
+                <fullName>Analysis Summary</fullName>
+                <default>false</default>
+                <label>Analysis Summary</label>
+            </value>
+            <value>
+                <fullName>AP Invoice</fullName>
+                <default>false</default>
+                <label>AP Invoice</label>
+            </value>
+            <value>
+                <fullName>Applied Discount</fullName>
+                <default>false</default>
+                <label>Applied Discount</label>
+            </value>
+            <value>
+                <fullName>Appointment</fullName>
+                <default>false</default>
+                <label>Appointment</label>
+            </value>
+            <value>
+                <fullName>Approval</fullName>
+                <default>false</default>
+                <label>Approval</label>
+            </value>
+            <value>
+                <fullName>Approval Submission</fullName>
+                <default>false</default>
+                <label>Approval Submission</label>
+            </value>
+            <value>
+                <fullName>Approval Submission Detail</fullName>
+                <default>false</default>
+                <label>Approval Submission Detail</label>
+            </value>
+            <value>
+                <fullName>Approval Work Item</fullName>
+                <default>false</default>
+                <label>Approval Work Item</label>
+            </value>
+            <value>
+                <fullName>Asset</fullName>
+                <default>false</default>
+                <label>Asset</label>
+            </value>
+            <value>
+                <fullName>Asset Relationship</fullName>
+                <default>false</default>
+                <label>Asset Relationship</label>
+            </value>
+            <value>
+                <fullName>Assignment Resource</fullName>
+                <default>false</default>
+                <label>Assignment Resource</label>
+            </value>
+            <value>
+                <fullName>Associated Location</fullName>
+                <default>false</default>
+                <label>Associated Location</label>
+            </value>
+            <value>
+                <fullName>Bank Branch</fullName>
+                <default>false</default>
+                <label>Bank Branch</label>
+            </value>
+            <value>
+                <fullName>Bank Master</fullName>
+                <default>false</default>
+                <label>Bank Master</label>
+            </value>
+            <value>
+                <fullName>Bank Transaction</fullName>
+                <default>false</default>
+                <label>Bank Transaction</label>
+            </value>
+            <value>
+                <fullName>Booking Batch</fullName>
+                <default>false</default>
+                <label>Booking Batch</label>
+            </value>
+            <value>
+                <fullName>Broker Agreement</fullName>
+                <default>false</default>
+                <label>Broker Agreement</label>
+            </value>
+            <value>
+                <fullName>Building</fullName>
+                <default>false</default>
+                <label>Building</label>
+            </value>
+            <value>
+                <fullName>Building Commission Scheme</fullName>
+                <default>false</default>
+                <label>Building Commission Scheme</label>
+            </value>
+            <value>
+                <fullName>Business Alert</fullName>
+                <default>false</default>
+                <label>Business Alert</label>
+            </value>
+            <value>
+                <fullName>Business Alert Status</fullName>
+                <default>false</default>
+                <label>Business Alert Status</label>
+            </value>
+            <value>
+                <fullName>Business Brand</fullName>
+                <default>false</default>
+                <label>Business Brand</label>
+            </value>
+            <value>
+                <fullName>Business Unit</fullName>
+                <default>false</default>
+                <label>Business Unit</label>
+            </value>
+            <value>
+                <fullName>Buyer</fullName>
+                <default>false</default>
+                <label>Buyer</label>
+            </value>
+            <value>
+                <fullName>Calling List</fullName>
+                <default>false</default>
+                <label>Calling List</label>
+            </value>
+            <value>
+                <fullName>Calling List Assignment</fullName>
+                <default>false</default>
+                <label>Calling List Assignment</label>
+            </value>
+            <value>
+                <fullName>Campaign</fullName>
+                <default>false</default>
+                <label>Campaign</label>
+            </value>
+            <value>
+                <fullName>Campaign.</fullName>
+                <default>false</default>
+                <label>Campaign.</label>
+            </value>
+            <value>
+                <fullName>Campaign Member</fullName>
+                <default>false</default>
+                <label>Campaign Member</label>
+            </value>
+            <value>
+                <fullName>Case</fullName>
+                <default>false</default>
+                <label>Case</label>
+            </value>
+            <value>
+                <fullName>Case Related Issue</fullName>
+                <default>false</default>
+                <label>Case Related Issue</label>
+            </value>
+            <value>
+                <fullName>Case Unit</fullName>
+                <default>false</default>
+                <label>Case Unit</label>
+            </value>
+            <value>
+                <fullName>City</fullName>
+                <default>false</default>
+                <label>City</label>
+            </value>
+            <value>
+                <fullName>Commission Detail</fullName>
+                <default>false</default>
+                <label>Commission Detail</label>
+            </value>
+            <value>
+                <fullName>Commission Payable</fullName>
+                <default>false</default>
+                <label>Commission Payable</label>
+            </value>
+            <value>
+                <fullName>Commission Payment</fullName>
+                <default>false</default>
+                <label>Commission Payment</label>
+            </value>
+            <value>
+                <fullName>Commission Scheme</fullName>
+                <default>false</default>
+                <label>Commission Scheme</label>
+            </value>
+            <value>
+                <fullName>Commission Slab</fullName>
+                <default>false</default>
+                <label>Commission Slab</label>
+            </value>
+            <value>
+                <fullName>Contact</fullName>
+                <default>false</default>
+                <label>Contact</label>
+            </value>
+            <value>
+                <fullName>Credit Memo</fullName>
+                <default>false</default>
+                <label>Credit Memo</label>
+            </value>
+            <value>
+                <fullName>Customer</fullName>
+                <default>false</default>
+                <label>Customer</label>
+            </value>
+            <value>
+                <fullName>Customer Ownership</fullName>
+                <default>false</default>
+                <label>Customer Ownership</label>
+            </value>
+            <value>
+                <fullName>Customer Unit</fullName>
+                <default>false</default>
+                <label>Customer Unit</label>
+            </value>
+            <value>
+                <fullName>Deal Exception Request</fullName>
+                <default>false</default>
+                <label>Deal Exception Request</label>
+            </value>
+            <value>
+                <fullName>Debit Memo</fullName>
+                <default>false</default>
+                <label>Debit Memo</label>
+            </value>
+            <value>
+                <fullName>DER Unit</fullName>
+                <default>false</default>
+                <label>DER Unit</label>
+            </value>
+            <value>
+                <fullName>Discount</fullName>
+                <default>false</default>
+                <label>Discount</label>
+            </value>
+            <value>
+                <fullName>Eligible Discount</fullName>
+                <default>false</default>
+                <label>Eligible Discount</label>
+            </value>
+            <value>
+                <fullName>Employee</fullName>
+                <default>false</default>
+                <label>Employee</label>
+            </value>
+            <value>
+                <fullName>EOI</fullName>
+                <default>false</default>
+                <label>EOI</label>
+            </value>
+            <value>
+                <fullName>Events Team</fullName>
+                <default>false</default>
+                <label>Events Team</label>
+            </value>
+            <value>
+                <fullName>Expression</fullName>
+                <default>false</default>
+                <label>Expression</label>
+            </value>
+            <value>
+                <fullName>Expression Set</fullName>
+                <default>false</default>
+                <label>Expression Set</label>
+            </value>
+            <value>
+                <fullName>FGR Payment Schedule</fullName>
+                <default>false</default>
+                <label>FGR Payment Schedule</label>
+            </value>
+            <value>
+                <fullName>Fixed Guaranteed Returns</fullName>
+                <default>false</default>
+                <label>Fixed Guaranteed Returns</label>
+            </value>
+            <value>
+                <fullName>Floor</fullName>
+                <default>false</default>
+                <label>Floor</label>
+            </value>
+            <value>
+                <fullName>Fund transfer Unit</fullName>
+                <default>false</default>
+                <label>Fund transfer Unit</label>
+            </value>
+            <value>
+                <fullName>Furniture Package</fullName>
+                <default>false</default>
+                <label>Furniture Package</label>
+            </value>
+            <value>
+                <fullName>GL Period Master</fullName>
+                <default>false</default>
+                <label>GL Period Master</label>
+            </value>
+            <value>
+                <fullName>Hide Inventory</fullName>
+                <default>false</default>
+                <label>Hide Inventory</label>
+            </value>
+            <value>
+                <fullName>Inventory</fullName>
+                <default>false</default>
+                <label>Inventory</label>
+            </value>
+            <value>
+                <fullName>Inventory Allocation</fullName>
+                <default>false</default>
+                <label>Inventory Allocation</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>Invoice Item</fullName>
+                <default>false</default>
+                <label>Invoice Item</label>
+            </value>
+            <value>
+                <fullName>Joint Buyer</fullName>
+                <default>false</default>
+                <label>Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>Lead</fullName>
+                <default>false</default>
+                <label>Lead</label>
+            </value>
+            <value>
+                <fullName>Mode Of Payment</fullName>
+                <default>false</default>
+                <label>Mode Of Payment</label>
+            </value>
+            <value>
+                <fullName>Payment Milestone</fullName>
+                <default>false</default>
+                <label>Payment Milestone</label>
+            </value>
+            <value>
+                <fullName>Payment Plan</fullName>
+                <default>false</default>
+                <label>Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Payment Schedule</fullName>
+                <default>false</default>
+                <label>Payment Schedule</label>
+            </value>
+            <value>
+                <fullName>Payment Status</fullName>
+                <default>false</default>
+                <label>Payment Status</label>
+            </value>
+            <value>
+                <fullName>Payment Term</fullName>
+                <default>false</default>
+                <label>Payment Term</label>
+            </value>
+            <value>
+                <fullName>PDC</fullName>
+                <default>false</default>
+                <label>PDC</label>
+            </value>
+            <value>
+                <fullName>Penaty Waiver Request</fullName>
+                <default>false</default>
+                <label>Penaty Waiver Request</label>
+            </value>
+            <value>
+                <fullName>Person Account</fullName>
+                <default>false</default>
+                <label>Person Account</label>
+            </value>
+            <value>
+                <fullName>POP Bank Detail</fullName>
+                <default>false</default>
+                <label>POP Bank Detail</label>
+            </value>
+            <value>
+                <fullName>Project</fullName>
+                <default>false</default>
+                <label>Project</label>
+            </value>
+            <value>
+                <fullName>Receipt</fullName>
+                <default>false</default>
+                <label>Receipt</label>
+            </value>
+            <value>
+                <fullName>Receipt Method</fullName>
+                <default>false</default>
+                <label>Receipt Method</label>
+            </value>
+            <value>
+                <fullName>Recipient</fullName>
+                <default>false</default>
+                <label>Recipient</label>
+            </value>
+            <value>
+                <fullName>Record</fullName>
+                <default>false</default>
+                <label>Record</label>
+            </value>
+            <value>
+                <fullName>Relationship</fullName>
+                <default>false</default>
+                <label>Relationship</label>
+            </value>
+            <value>
+                <fullName>Roster</fullName>
+                <default>false</default>
+                <label>Roster</label>
+            </value>
+            <value>
+                <fullName>Sales Booking</fullName>
+                <default>false</default>
+                <label>Sales Booking</label>
+            </value>
+            <value>
+                <fullName>Sales Offer</fullName>
+                <default>false</default>
+                <label>Sales Offer</label>
+            </value>
+            <value>
+                <fullName>Sales Target</fullName>
+                <default>false</default>
+                <label>Sales Target</label>
+            </value>
+            <value>
+                <fullName>Scorecard</fullName>
+                <default>false</default>
+                <label>Scorecard</label>
+            </value>
+            <value>
+                <fullName>Scorecard Association</fullName>
+                <default>false</default>
+                <label>Scorecard Association</label>
+            </value>
+            <value>
+                <fullName>Scorecard Metric</fullName>
+                <default>false</default>
+                <label>Scorecard Metric</label>
+            </value>
+            <value>
+                <fullName>Task</fullName>
+                <default>false</default>
+                <label>Task</label>
+            </value>
+            <value>
+                <fullName>Termination Milestone</fullName>
+                <default>false</default>
+                <label>Termination Milestone</label>
+            </value>
+            <value>
+                <fullName>Termination Notice</fullName>
+                <default>false</default>
+                <label>Termination Notice</label>
+            </value>
+            <value>
+                <fullName>Trade-in</fullName>
+                <default>false</default>
+                <label>Trade-in</label>
+            </value>
+            <value>
+                <fullName>Unit Payment Plan</fullName>
+                <default>false</default>
+                <label>Unit Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Unit Preference</fullName>
+                <default>false</default>
+                <label>Unit Preference</label>
+            </value>
+            <value>
+                <fullName>User</fullName>
+                <default>false</default>
+                <label>User</label>
+            </value>
+            <value>
+                <fullName>Exceptional Approval Request</fullName>
+                <default>false</default>
+                <label>Exceptional Approval Request</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

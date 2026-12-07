@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Account Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Escrow Account</fullName>
+                <default>true</default>
+                <label>Escrow Account</label>
+            </value>
+            <value>
+                <fullName>Corporate Account</fullName>
+                <default>false</default>
+                <label>Corporate Account</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

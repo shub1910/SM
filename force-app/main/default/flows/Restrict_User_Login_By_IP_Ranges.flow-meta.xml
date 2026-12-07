@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>validateNetwork</name>
+        <label>validate Network</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>NetworkAccessValidator</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Unauthorized_Network</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>ipAddresses</name>
+            <value>
+                <elementReference>inputIPAddress</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>NetworkAccessValidator</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>canLogin</assignToReference>
+            <name>output</name>
+        </outputParameters>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <decisions>
+        <description>If IP Range is not in authorized Network</description>
+        <name>Unauthorized_Network</name>
+        <label>Unauthorized Network?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Continue to Login</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>canLogin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Unauthorized_Screen</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>To restirct the user by loggin into SF by unauthorized IP address for Specific Profiles</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Email Subject</description>
+        <name>emailSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;Unauthorized access by: &quot;
+&amp; {!$User.FirstName}
+&amp; &quot; &quot;
+&amp; {!$User.LastName}
+&amp; &quot; from IP: &quot;
+&amp; {!User_Login_history.SourceIp}
+&amp; &quot; Country: &quot;
+&amp; {!User_Login_history.LoginGeo.Country}</expression>
+    </formulas>
+    <formulas>
+        <name>inputIPAddress</name>
+        <dataType>String</dataType>
+        <expression>{!User_Login_history.SourceIp}</expression>
+    </formulas>
+    <interviewLabel>Restrict User Login By IP {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Restrict User Login By IP Ranges</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <description>Based on the user login history trying to restrict the users login</description>
+        <name>User_Login_history</name>
+        <label>User Login history</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>validateNetwork</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>UserId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>LoginHistory</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>SourceIp</queriedFields>
+        <sortField>LoginTime</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Unauthorized_Screen</name>
+        <label>Unauthorized Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>WarningMessage</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(218, 10, 10); font-size: 20px;&quot;&gt;&lt;u&gt;Unauthorized Login Access:&lt;/u&gt;&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(225, 51, 51);&quot;&gt;Access from unauthorized networks or devices is blocked. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(225, 51, 51);&quot;&gt;Please contact the IT Helpdesk for assistance.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>User_Login_history</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>canLogin</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>notifyemail</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>prasad.badithala@samana-group.com</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>validationResults</name>
+        <dataType>Boolean</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

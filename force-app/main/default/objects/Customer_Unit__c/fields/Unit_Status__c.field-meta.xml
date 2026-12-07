@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Status__c</fullName>
+    <label>Unit Status-NIU</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SPA Executed</fullName>
+                <default>false</default>
+                <label>SPA Executed</label>
+            </value>
+            <value>
+                <fullName>SPA Generated</fullName>
+                <default>false</default>
+                <label>SPA Generated</label>
+            </value>
+            <value>
+                <fullName>SPA Generated and Sent to Customer</fullName>
+                <default>false</default>
+                <label>SPA Generated and Sent to Customer</label>
+            </value>
+            <value>
+                <fullName>DP Pending</fullName>
+                <default>false</default>
+                <label>DP Pending</label>
+            </value>
+            <value>
+                <fullName>DP Paid</fullName>
+                <default>false</default>
+                <label>DP Paid</label>
+            </value>
+            <value>
+                <fullName>Token Paid</fullName>
+                <default>false</default>
+                <label>Token Paid</label>
+            </value>
+            <value>
+                <fullName>Cancelled by Sales Admin</fullName>
+                <default>false</default>
+                <label>Cancelled by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Terminated and Released</fullName>
+                <default>false</default>
+                <label>Terminated and Released</label>
+            </value>
+            <value>
+                <fullName>Agreement Transferred</fullName>
+                <default>false</default>
+                <label>Agreement Transferred</label>
+            </value>
+            <value>
+                <fullName>Token Pending</fullName>
+                <default>true</default>
+                <label>Token Pending</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,4 @@
+Object_API__c,Object_Name__c,Field_API__c,Is_Active__c
+Receipt__c,Receipt,Third_Party__c,true
+Receipt__c,Receipt,Third_Party_Validation_Requested__c,true
+Customer_Unit__c,Customer Unit,Eligible_For_Commission__c,true

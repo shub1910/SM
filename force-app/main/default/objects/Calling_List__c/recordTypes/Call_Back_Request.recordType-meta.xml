@@ -1,0 +1,2493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Back_Request</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Calling_List_Compact_Page</compactLayoutAssignment>
+    <label>Call Back Request</label>
+    <picklistValues>
+        <picklist>AI_Campaign_Status_Robo__c</picklist>
+        <values>
+            <fullName>Campaign Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Push to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Pushed To Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deleted From Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Aging_Bucket__c</picklist>
+        <values>
+            <fullName>0-30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>180-360</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30-60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>360%2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60-90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90-180</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Alternate_Mobile_Country_Code__c</picklist>
+        <values>
+            <fullName>Afghanistan%3A 93</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Albania%3A 355</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Algeria%3A 213</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>American Samoa%3A 1684</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Andorra%3A 376</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Angola%3A 244</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anguilla%3A 1264</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antarctica%3A 672</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antigua and Barbuda%3A 1268</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Argentina%3A 54</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Armenia%3A 374</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aruba%3A 297</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Australia%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Austria%3A 43</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Azerbaijan%3A 994</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bahamas%3A 1242</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bahrain%3A 973</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bangladesh%3A 880</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Barbados%3A 1246</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belarus%3A 375</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belgium%3A 32</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belize%3A 501</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Benin%3A 229</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bermuda%3A 1441</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bhutan%3A 975</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bolivia%3A 591</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bonaire%3A 599</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bosnia and Herzegovina%3A 387</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Botswana%3A 267</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil%3A 55</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>British Indian Ocean Territory%3A 246</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>British Virgin Islands%3A 1284</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brunei%3A 673</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bulgaria%3A 359</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Burkina Faso%3A 226</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Burundi%3A 257</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cabo Verde%3A 238</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cambodia%3A 855</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cameroon%3A 237</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cayman Islands%3A 1345</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central African Republic%3A 236</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chad%3A 235</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chile%3A 56</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China%3A 86</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Christmas Island%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cocos%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Colombia%3A 57</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comoros%3A 269</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congo%3A 242</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congo%3A 243</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cook Islands%3A 682</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Costa Rica%3A 506</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Croatia%3A 385</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cuba%3A 53</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Curaçao%3A 599</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cyprus%3A 357</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Czech Republic%3A 420</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Côte d%E2%80%99Ivoire%3A 225</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denmark%3A 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Djibouti%3A 253</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dominica%3A 1767</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dominican Republic%3A 849</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ecuador%3A 593</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Egypt%3A 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>El Salvador%3A 503</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equatorial Guinea%3A 240</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eritrea%3A 291</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Estonia%3A 372</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eswatini%3A 268</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ethiopia%3A 251</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Falkland Islands%3A 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Faroe Islands%3A 298</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fiji%3A 679</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finland%3A 358</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>France%3A 33</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>French Guiana%3A 594</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>French Polynesia %3A 689</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gabon%3A 241</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gambia%3A 220</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Georgia%3A 995</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Germany%3A 49</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ghana%3A 233</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gibraltar%3A 350</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Greece%3A 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Greenland%3A 299</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grenada%3A 1473</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guadeloupe%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guam%3A 1671</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guatemala%3A 502</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guernsey%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guinea%3A 224</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guinea-Bissau%3A 245</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guyana%3A 592</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Haiti%3A 509</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honduras%3A 504</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hong Kong%3A 852</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hungary%3A 36</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iceland%3A 354</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India%3A 91</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia%3A 62</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iran%3A 98</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iraq%3A 964</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ireland%3A 353</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Isle of Man%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Israel%3A 972</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Italy%3A 39</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jamaica%3A 1876</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan%3A 81</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jersey%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jordan%3A 962</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kazakhstan%3A 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kenya%3A 254</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kiribati%3A 686</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kuwait%3A 965</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kyrgyzstan%3A 996</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Laos%3A 856</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Latvia%3A 371</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lebanon%3A 961</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lesotho%3A 266</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liberia%3A 231</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Libya%3A 218</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liechtenstein%3A 423</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lithuania%3A 370</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Luxembourg%3A 352</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Macau%3A 853</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Madagascar%3A 261</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malawi%3A 265</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malaysia%3A 60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maldives%3A 960</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mali%3A 223</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malta%3A 356</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marshall Islands%3A 692</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Martinique%3A 596</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mauritania%3A 222</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mauritius%3A 230</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mayotte%3A 262</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mexico%3A 52</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Micronesia%3A 691</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moldova%3A 373</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monaco%3A 377</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mongolia%3A 976</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Montenegro%3A 382</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Montserrat%3A 1664</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Morocco%3A 212</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mozambique%3A 258</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Myanmar%3A 95</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Namibia%3A 264</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nauru%3A 674</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nepal%3A 977</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Netherlands%3A 31</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Caledonia%3A 687</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Zealand%3A 64</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nicaragua%3A 505</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Niger%3A 227</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nigeria%3A 234</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Niue%3A 683</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norfolk Island%3A 672</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North Korea%3A 850</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North Macedonia%3A 389</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northern Mariana Islands%3A 1670</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norway%3A 47</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oman%3A 968</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pakistan%3A 92</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Palau%3A 680</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Palestine%3A 970</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Panama%3A 507</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Papua New Guinea%3A 675</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paraguay%3A 595</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Peru%3A 51</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Philippines%3A 63</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pitcairn%3A 64</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Poland%3A 48</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portugal%3A 351</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Puerto Rico%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qatar%3A 974</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Romania%3A 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Russia%3A 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rwanda%3A 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Réunion%3A 262</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Barthélemy%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Helena%3A 290</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Kitts and Nevis%3A 1869</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Lucia%3A 1758</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Martin%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Pierre and Miquelon%3A 508</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Vincent and the Grenadines%3A 1784</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Samoa%3A 685</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>San Marino%3A 378</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saudi Arabia%3A 966</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scotland%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senegal%3A 221</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Serbia%3A 381</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seychelles%3A 248</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sierra Leone%3A 232</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Singapore%3A 65</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sint Maarten%3A 1721</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Slovakia%3A 421</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Slovenia%3A 386</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solomon Islands%3A 677</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Somalia%3A 252</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Africa%3A 27</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Korea%3A 82</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Sudan%3A 211</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spain%3A 34</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sri Lanka%3A 94</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sudan%3A 249</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suriname%3A 597</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sweden%3A 46</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Switzerland%3A 41</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syria%3A 963</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>São Tomé and Príncipe%3A 239</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taiwan%3A 886</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tajikistan%3A 992</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tanzania%3A 255</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Thailand%3A 66</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timor-Leste%3A 670</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Togo%3A 228</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tokelau%3A 690</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tonga%3A 676</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trinidad and Tobago%3A 1868</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tunisia%3A 216</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turkey%3A 90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turkmenistan%3A 993</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turks and Caicos Islands%3A 1649</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tuvalu%3A 688</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U%2ES%2E Virgin Islands%3A 1340</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uganda%3A 256</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ukraine%3A 380</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Arab Emirates%3A 971</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Kingdom%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United States%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uruguay%3A 598</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uzbekistan%3A 998</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vanuatu%3A 678</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vatican City%3A 379</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venezuela%3A 58</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vietnam%3A 84</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wales%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wallis and Futuna%3A 681</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Western Sahara%3A 212</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yemen%3A 967</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zambia%3A 260</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zimbabwe%3A 263</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Åland Islands%3A 358</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Appointment_Status__c</picklist>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirmed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Requested</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Call_Outcome__c</picklist>
+        <values>
+            <fullName>Answered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deactivated %E2%80%93 historical Calling List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Answered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promise to Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refuse to Pay</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Campaign_Status_Preview__c</picklist>
+        <values>
+            <fullName>Campaign Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Push to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Pushed To Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deleted from Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Campaign_Status_Robo__c</picklist>
+        <values>
+            <fullName>Campaign Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Push to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign Pushed To Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deleted From Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Contact_Deletion_Status_Robo__c</picklist>
+        <values>
+            <fullName>Contact Deleted from Genesys</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion Initiated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Deletion to Genesys Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customer_Preferred_Language__c</picklist>
+        <values>
+            <fullName>Arabic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>English</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Others</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Department__c</picklist>
+        <values>
+            <fullName>CRM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Handover</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payments and Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Receipt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Snagging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Inquiry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispatch_Status__c</picklist>
+        <values>
+            <fullName>Delivered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispatched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Returned Undelivered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dispatched_Via__c</picklist>
+        <values>
+            <fullName>Aramex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DHL</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Other_Mobile_Country_Code__c</picklist>
+        <values>
+            <fullName>Afghanistan%3A 93</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Albania%3A 355</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Algeria%3A 213</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>American Samoa%3A 1684</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Andorra%3A 376</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Angola%3A 244</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anguilla%3A 1264</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antarctica%3A 672</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antigua and Barbuda%3A 1268</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Argentina%3A 54</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Armenia%3A 374</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aruba%3A 297</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Australia%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Austria%3A 43</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Azerbaijan%3A 994</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bahamas%3A 1242</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bahrain%3A 973</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bangladesh%3A 880</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Barbados%3A 1246</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belarus%3A 375</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belgium%3A 32</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belize%3A 501</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Benin%3A 229</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bermuda%3A 1441</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bhutan%3A 975</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bolivia%3A 591</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bonaire%3A 599</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bosnia and Herzegovina%3A 387</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Botswana%3A 267</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil%3A 55</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>British Indian Ocean Territory%3A 246</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>British Virgin Islands%3A 1284</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brunei%3A 673</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bulgaria%3A 359</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Burkina Faso%3A 226</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Burundi%3A 257</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cabo Verde%3A 238</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cambodia%3A 855</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cameroon%3A 237</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cayman Islands%3A 1345</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central African Republic%3A 236</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chad%3A 235</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chile%3A 56</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China%3A 86</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Christmas Island%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cocos%3A 61</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Colombia%3A 57</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comoros%3A 269</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congo%3A 242</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Congo%3A 243</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cook Islands%3A 682</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Costa Rica%3A 506</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Croatia%3A 385</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cuba%3A 53</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Curaçao%3A 599</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cyprus%3A 357</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Czech Republic%3A 420</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Côte d%E2%80%99Ivoire%3A 225</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denmark%3A 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Djibouti%3A 253</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dominica%3A 1767</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dominican Republic%3A 849</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ecuador%3A 593</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Egypt%3A 20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>El Salvador%3A 503</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equatorial Guinea%3A 240</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eritrea%3A 291</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Estonia%3A 372</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eswatini%3A 268</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ethiopia%3A 251</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Falkland Islands%3A 500</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Faroe Islands%3A 298</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fiji%3A 679</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finland%3A 358</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>France%3A 33</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>French Guiana%3A 594</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>French Polynesia %3A 689</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gabon%3A 241</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gambia%3A 220</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Georgia%3A 995</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Germany%3A 49</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ghana%3A 233</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gibraltar%3A 350</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Greece%3A 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Greenland%3A 299</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grenada%3A 1473</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guadeloupe%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guam%3A 1671</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guatemala%3A 502</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guernsey%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guinea%3A 224</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guinea-Bissau%3A 245</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guyana%3A 592</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Haiti%3A 509</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honduras%3A 504</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hong Kong%3A 852</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hungary%3A 36</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iceland%3A 354</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India%3A 91</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia%3A 62</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iran%3A 98</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iraq%3A 964</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ireland%3A 353</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Isle of Man%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Israel%3A 972</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Italy%3A 39</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jamaica%3A 1876</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan%3A 81</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jersey%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jordan%3A 962</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kazakhstan%3A 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kenya%3A 254</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kiribati%3A 686</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kuwait%3A 965</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kyrgyzstan%3A 996</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Laos%3A 856</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Latvia%3A 371</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lebanon%3A 961</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lesotho%3A 266</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liberia%3A 231</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Libya%3A 218</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liechtenstein%3A 423</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lithuania%3A 370</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Luxembourg%3A 352</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Macau%3A 853</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Madagascar%3A 261</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malawi%3A 265</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malaysia%3A 60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maldives%3A 960</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mali%3A 223</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malta%3A 356</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marshall Islands%3A 692</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Martinique%3A 596</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mauritania%3A 222</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mauritius%3A 230</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mayotte%3A 262</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mexico%3A 52</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Micronesia%3A 691</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moldova%3A 373</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monaco%3A 377</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mongolia%3A 976</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Montenegro%3A 382</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Montserrat%3A 1664</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Morocco%3A 212</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mozambique%3A 258</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Myanmar%3A 95</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Namibia%3A 264</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nauru%3A 674</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nepal%3A 977</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Netherlands%3A 31</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Caledonia%3A 687</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Zealand%3A 64</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nicaragua%3A 505</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Niger%3A 227</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nigeria%3A 234</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Niue%3A 683</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norfolk Island%3A 672</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North Korea%3A 850</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>North Macedonia%3A 389</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northern Mariana Islands%3A 1670</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norway%3A 47</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oman%3A 968</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pakistan%3A 92</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Palau%3A 680</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Palestine%3A 970</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Panama%3A 507</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Papua New Guinea%3A 675</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paraguay%3A 595</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Peru%3A 51</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Philippines%3A 63</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pitcairn%3A 64</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Poland%3A 48</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portugal%3A 351</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Puerto Rico%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qatar%3A 974</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Romania%3A 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Russia%3A 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rwanda%3A 250</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Réunion%3A 262</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Barthélemy%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Helena%3A 290</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Kitts and Nevis%3A 1869</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Lucia%3A 1758</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Martin%3A 590</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Pierre and Miquelon%3A 508</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saint Vincent and the Grenadines%3A 1784</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Samoa%3A 685</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>San Marino%3A 378</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saudi Arabia%3A 966</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scotland%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senegal%3A 221</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Serbia%3A 381</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seychelles%3A 248</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sierra Leone%3A 232</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Singapore%3A 65</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sint Maarten%3A 1721</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Slovakia%3A 421</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Slovenia%3A 386</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solomon Islands%3A 677</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Somalia%3A 252</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Africa%3A 27</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Korea%3A 82</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Sudan%3A 211</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spain%3A 34</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sri Lanka%3A 94</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sudan%3A 249</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suriname%3A 597</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sweden%3A 46</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Switzerland%3A 41</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syria%3A 963</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>São Tomé and Príncipe%3A 239</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taiwan%3A 886</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tajikistan%3A 992</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tanzania%3A 255</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Thailand%3A 66</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timor-Leste%3A 670</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Togo%3A 228</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tokelau%3A 690</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tonga%3A 676</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trinidad and Tobago%3A 1868</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tunisia%3A 216</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turkey%3A 90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turkmenistan%3A 993</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turks and Caicos Islands%3A 1649</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tuvalu%3A 688</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U%2ES%2E Virgin Islands%3A 1340</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uganda%3A 256</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ukraine%3A 380</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Arab Emirates%3A 971</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United Kingdom%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>United States%3A 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uruguay%3A 598</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uzbekistan%3A 998</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vanuatu%3A 678</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vatican City%3A 379</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venezuela%3A 58</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vietnam%3A 84</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wales%3A 44</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wallis and Futuna%3A 681</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Western Sahara%3A 212</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yemen%3A 967</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zambia%3A 260</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zimbabwe%3A 263</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Åland Islands%3A 358</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Purpose__c</picklist>
+        <values>
+            <fullName>Handover</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Non_Payment__c</picklist>
+        <values>
+            <fullName>ACD delay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FT pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Funds not available</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Funds transfer Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Looking for buyer%2FResale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Reason</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misled allegation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Progress update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotion%2Frebate%2Fwaiver not applied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request declined %28PW%2FWaiver%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SPA related issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Viewing%2Fsnagging%2FAV%2FDesign Issue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_s_remarks__c</picklist>
+        <values>
+            <fullName>EID expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inaccurate Address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Documents expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passport expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Location</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Floor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Layout %28rooms%2Fbathrooms%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Price</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Size</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit View</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Repush_Campaign__c</picklist>
+        <values>
+            <fullName>Churn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fresh</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intermediate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unreachable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Outcome__c</picklist>
+        <values>
+            <fullName>Call Back Requested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deactivated %E2%80%93 historical Calling List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pay Next Month</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pay Next Week</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Switched Off</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong Number</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Purpose__c</picklist>
+        <values>
+            <fullName>Key Handover</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unit Snagging</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Task_Status__c</picklist>
+        <values>
+            <fullName>Penalize the Salesperson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send the Bank details to customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verify The Customer Details</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Time_Slot__c</picklist>
+        <values>
+            <fullName>09%3A00-10%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>09%3A30-10%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%3A00-11%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%3A30-11%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11%3A00-12%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11%3A30-12%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12%3A00-13%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12%3A30-13%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13%3A00-14%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13%3A30-14%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14%3A00-15%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14%3A30-15%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15%3A00-16%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15%3A30-16%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16%3A00-17%3A00</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16%3A30-17%3A30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>17%3A00-18%3A00</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type__c</picklist>
+        <values>
+            <fullName>DP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

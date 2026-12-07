@@ -1,0 +1,11 @@
+/* Styling for the description text */
+.description-text {
+    font-size: 1.25rem; /* Make text larger */
+    font-weight: 400;
+    margin-bottom: 1rem; /* Add spacing below text */
+}
+
+/* Align the button to the right */
+.button-container {
+    text-align: right;
+}

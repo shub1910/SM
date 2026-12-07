@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Id_Validation</fullName>
+    <active>true</active>
+    <description>Validate email id 
+Old Rule - NOT(
+    REGEX(
+        Email, 
+        &quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;
+    )
+)</description>
+    <errorConditionFormula>NOT(
+    REGEX(
+        Email, 
+        &quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(?:\\.[A-Za-z]{2,})*$&quot;
+    )
+)</errorConditionFormula>
+    <errorMessage>Please enter a valid email address with a valid domain.</errorMessage>
+</ValidationRule>

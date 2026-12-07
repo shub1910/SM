@@ -1,0 +1,7 @@
+.buttonClass{
+    margin-right:0.5rem;
+}
+.buttonAlign{
+    justify-content: end;
+    display: flex;
+}

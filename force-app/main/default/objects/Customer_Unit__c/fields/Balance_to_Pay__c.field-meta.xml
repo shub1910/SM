@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Balance_to_Pay__c</fullName>
+    <inlineHelpText>Invoiced and Not Paid (excluding proforma and not validated+cancelled+reversed invoices)</inlineHelpText>
+    <label>Total Overdue Amount_ Dont use</label>
+    <summarizedField>Invoice__c.BalanceToPay__c</summarizedField>
+    <summaryFilterItems>
+        <field>Invoice__c.Invoice_Category__c</field>
+        <operation>equals</operation>
+        <value>Actual</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Cancelled__c</field>
+        <operation>notEqual</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Reversal_Invoice__c</field>
+        <operation>notEqual</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Invoice__c.Customer_Unit__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

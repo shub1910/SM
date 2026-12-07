@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPA_Status__c</fullName>
+    <label>SPA Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending SPA Generation</fullName>
+                <default>false</default>
+                <label>Pending SPA Generation</label>
+            </value>
+            <value>
+                <fullName>SPA Generated</fullName>
+                <default>false</default>
+                <label>SPA Generated</label>
+            </value>
+            <value>
+                <fullName>SPA Sent for Buyer Signature</fullName>
+                <default>false</default>
+                <label>SPA Sent for Buyer Signature</label>
+            </value>
+            <value>
+                <fullName>SPA Signed By Buyer</fullName>
+                <default>false</default>
+                <label>SPA Signed By Buyer</label>
+            </value>
+            <value>
+                <fullName>SPA Verified By Document Control</fullName>
+                <default>false</default>
+                <label>SPA Verified By Document Control</label>
+            </value>
+            <value>
+                <fullName>SPA Signed By Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Signed By Sales Admin</label>
+            </value>
+            <value>
+                <fullName>SPA Signed</fullName>
+                <default>false</default>
+                <label>SPA Signed</label>
+            </value>
+            <value>
+                <fullName>SPA Verified</fullName>
+                <default>false</default>
+                <label>SPA Verified</label>
+            </value>
+            <value>
+                <fullName>Signed SPA Received by Buyer</fullName>
+                <default>false</default>
+                <label>Signed SPA Received by Buyer</label>
+            </value>
+            <value>
+                <fullName>Pending for SPA Execution</fullName>
+                <default>false</default>
+                <label>Pending for SPA Execution</label>
+            </value>
+            <value>
+                <fullName>Pending SPA Execution</fullName>
+                <default>false</default>
+                <label>Pending SPA Execution</label>
+            </value>
+            <value>
+                <fullName>SPA Executed</fullName>
+                <default>false</default>
+                <label>SPA Executed</label>
+            </value>
+            <value>
+                <fullName>Executed SPA sent to Buyer</fullName>
+                <default>false</default>
+                <label>Executed SPA sent to Buyer</label>
+            </value>
+            <value>
+                <fullName>SPA Sent for Developer Signature</fullName>
+                <default>false</default>
+                <label>SPA Sent for Developer Signature</label>
+            </value>
+            <value>
+                <fullName>Signed SPA Received by Developer</fullName>
+                <default>false</default>
+                <label>Signed SPA Received by Developer</label>
+            </value>
+            <value>
+                <fullName>SPA Executed sent to Buyer</fullName>
+                <default>false</default>
+                <label>SPA Executed sent to Buyer</label>
+            </value>
+            <value>
+                <fullName>SPA Pending for Verification</fullName>
+                <default>false</default>
+                <label>SPA Pending for Verification</label>
+            </value>
+            <value>
+                <fullName>Pending Verification for Signed SPA</fullName>
+                <default>false</default>
+                <label>Pending Verification for Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Signed SPA Dispatched</fullName>
+                <default>false</default>
+                <label>Signed SPA Dispatched</label>
+            </value>
+            <value>
+                <fullName>SPA Rejected</fullName>
+                <default>false</default>
+                <label>SPA Rejected</label>
+            </value>
+            <value>
+                <fullName>Signed Oqood Dispatched</fullName>
+                <default>false</default>
+                <label>Signed Oqood Dispatched</label>
+            </value>
+            <value>
+                <fullName>Oqood Clearance</fullName>
+                <default>false</default>
+                <label>Oqood Clearance</label>
+            </value>
+            <value>
+                <fullName>SPA Ready for Final Execution</fullName>
+                <default>false</default>
+                <label>SPA Ready for Final Execution</label>
+            </value>
+            <value>
+                <fullName>SPA Under Execution - Verified by Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Under Execution - Verified by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Verified by Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Generated - Verified by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Under Verification by Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Generated - Under Verification by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

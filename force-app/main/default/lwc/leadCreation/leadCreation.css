@@ -1,0 +1,18 @@
+.center-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full height of the viewport */
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for modal */
+}
+
+/* Custom modal box */
+.custom-modal {
+    background-color: #fff; /* White background for content */
+    border-radius: 10px; /* Rounded corners */
+    padding: 20px 30px; /* Padding inside the modal */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    max-width: 700px; /* Limit the width of the content */
+    margin: auto; /* Center modal */
+    font-family: 'Arial', sans-serif; /* Modern font */
+}

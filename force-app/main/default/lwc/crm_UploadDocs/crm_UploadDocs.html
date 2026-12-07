@@ -1,0 +1,147 @@
+<template>
+    <!-- <div class="slds-clearfix">
+        <div class="slds-float_right" style="margin-right:20px">
+            <lightning-button variant="brand" if:true={isOtherDocumentButtonClicked} label="Upload Other Documents" title="Upload Other Documents" onclick={handleClick}></lightning-button>
+            <template if:false={isOtherDocumentButtonClicked}>
+            <lightning-combobox if:true={isResale} name="DocType" label="Document Type" value={value} 
+                placeholder="Select document type" options={additionalDocTypesCopy} onchange={handleChangeAdditionalDocs}>
+            </lightning-combobox>
+        </template>
+        </div>
+    </div> -->
+    <template if:true={isAdditionalDoc}>
+        <div class="slds-card custom-card">
+            <div class="custom-header">
+                <div class="title-with-icon">
+                    <lightning-icon icon-name="doctype:pdf" size="small" class="doc-icon"></lightning-icon>
+                    <h2>Documents</h2>
+                </div>
+                <lightning-button class="upload-btn" onclick={addAdditionalDocuments} icon-name="utility:add"
+                    label="Additional Documents" variant="brand">
+                </lightning-button>
+            </div>
+        </div>
+    </template>
+    <div class="slds-is-relative">
+        <div class="slds-grid slds-wrap">
+            <!-- <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                <lightning-button class="slds-float_right slds-p-top_x-small"
+                    variant="neutral" name="addDocuments" label="Add Additional Documents"
+                    title="Add Additional Documents" icon-name="utility:add"
+                    onclick={addAdditionalDocuments}></lightning-button>
+            </div> -->
+            <template if:true={showSpinner}>
+                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+            </template>
+
+            <template for:each={documentList} for:item="doc" for:index="indx">
+                <div class={clmnDiv} key={doc.seq}>
+
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_3-of-12">
+                            <div class="slds-p-top_medium">
+                                <label class="slds-form-element__label" for="form-element-03"> {doc.docName}
+                                    <abbr if:true={doc.required} class="slds-required" title="required">* </abbr>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_5-of-12">
+                            <lightning-file-upload name="fileUploader" data-index={indx} data-doc={doc.docName}
+                                data-parent={parent} data-req={doc.required} data-additional="false"
+                                class="slds_float_left ReqDocument BuyerDoc" disabled={doc.disabled}
+                                onuploadfinished={handleDocUploadFinished}>
+                            </lightning-file-upload>
+                            <div class="slds-grid slds-gutters" style="padding-top: 5px;">
+                                <div class="slds-col slds-size_3-of-3">
+                                    <span style="text-align:center">
+                                        {doc.docFileName}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <template if:false={doc.showError}>
+                            <div class="slds-col slds-size_1-of-12">
+                                <div class="slds-p-top_large">
+                                    <lightning-icon if:true={doc.uploaded} class="slds-float_left" data-index={indx}
+                                        icon-name="action:approval" alternative-text="Approved" title="Approved"
+                                        size="xx-small">
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12" if:true={doc.view}>
+                                <div class="slds-p-top_large">
+                                    <lightning-icon if:true={doc.view} class="slds-float_left" data-index={indx}
+                                        data-id={doc.docId} icon-name="action:preview" alternative-text="view"
+                                        title="View" size="xx-small" onclick={viewDocument}>
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12">
+                                <div class="slds-p-top_large">
+                                    <lightning-icon if:true={doc.view} class="slds-float_left" data-index={indx}
+                                        icon-name="action:delete" alternative-text="Delete" title="View" size="xx-small"
+                                        onclick={deleteDocument}>
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                        </template>
+                        <div class="slds-col slds-size_3-of-12" if:true={doc.showError}>
+                            <span style="text-align:left" class="slds-form-element slds-has-error">
+                                <div class="slds-form-element__help slds-p-top_medium" style="text-align:left"> ! Please
+                                    upload</div>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </template>
+
+
+            <template if:true={showModal}>
+                <section role="dialog" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h1>Upload Additional Docs</h1>
+                            <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModal}>
+                                <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                            </button>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <div class="slds-grid">
+                                <div class="slds-col">
+                                    <lightning-combobox label="Document Type" value={documenttype}
+                                        placeholder="-- Select -- " options={doctypePickVal}
+                                        onchange={handleDocumentType} required></lightning-combobox>
+                                </div>
+                                <template if:true={showfileUpload}>
+                                    <div class="slds-col">
+                                        <div class="slds-p-top_medium">
+                                            <label class="slds-form-element__label" for="form-element-03">
+                                                {newDocument.docName}
+                                                <abbr if:true={newDocument.required} class="slds-required"
+                                                    title="required">*
+                                                </abbr>
+                                            </label>
+                                        </div>
+                                        <lightning-file-upload name="fileUploader" data-index={newDocument.seq}
+                                            data-doc={newDocument.docName} data-parent={newDocument.parent}
+                                            class="slds_float_left ReqDocument BuyerDoc" data-req={newDocument.required}
+                                            onuploadfinished={handleDocUploadFinished} data-additional="true">
+                                        </lightning-file-upload>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                            <!-- <button class="slds-button slds-button_brand" disabled={disableConfirm} onclick={confirmUpload}>Confirm</button> -->
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </div>
+    </div>
+</template>

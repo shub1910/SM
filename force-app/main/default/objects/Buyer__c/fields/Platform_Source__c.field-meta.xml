@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Platform_Source__c</fullName>
+    <label>Platform Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Channel__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agents</fullName>
+                <default>false</default>
+                <label>Agents</label>
+            </value>
+            <value>
+                <fullName>Bangalore Event</fullName>
+                <default>false</default>
+                <label>Bangalore Event</label>
+            </value>
+            <value>
+                <fullName>Bentley</fullName>
+                <default>false</default>
+                <label>Bentley</label>
+            </value>
+            <value>
+                <fullName>CRM/KSA</fullName>
+                <default>false</default>
+                <label>CRM/KSA</label>
+            </value>
+            <value>
+                <fullName>CRM/UAE</fullName>
+                <default>false</default>
+                <label>CRM/UAE</label>
+            </value>
+            <value>
+                <fullName>Dar Al Arkan Website</fullName>
+                <default>false</default>
+                <label>Dar Al Arkan Website</label>
+            </value>
+            <value>
+                <fullName>Dar Global Website</fullName>
+                <default>false</default>
+                <label>Dar Global Website</label>
+            </value>
+            <value>
+                <fullName>Eloqua</fullName>
+                <default>false</default>
+                <label>Eloqua</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Exhibition (Oman-AIDA)</fullName>
+                <default>false</default>
+                <label>Exhibition (Oman-AIDA)</label>
+            </value>
+            <value>
+                <fullName>Google - Display</fullName>
+                <default>false</default>
+                <label>Google - Display</label>
+            </value>
+            <value>
+                <fullName>Google - P. Max</fullName>
+                <default>false</default>
+                <label>Google - P. Max</label>
+            </value>
+            <value>
+                <fullName>Google - Youtube</fullName>
+                <default>false</default>
+                <label>Google - Youtube</label>
+            </value>
+            <value>
+                <fullName>Inbound Calls</fullName>
+                <default>false</default>
+                <label>Inbound Calls</label>
+            </value>
+            <value>
+                <fullName>Magazine - Octane</fullName>
+                <default>false</default>
+                <label>Magazine - Octane</label>
+            </value>
+            <value>
+                <fullName>OBG database</fullName>
+                <default>false</default>
+                <label>OBG database</label>
+            </value>
+            <value>
+                <fullName>Programmatic</fullName>
+                <default>false</default>
+                <label>Programmatic</label>
+            </value>
+            <value>
+                <fullName>Property Portals - A Place in the Sun</fullName>
+                <default>false</default>
+                <label>Property Portals - A Place in the Sun</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Bayut</fullName>
+                <default>false</default>
+                <label>Property Portals - Bayut</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Domiporta</fullName>
+                <default>false</default>
+                <label>Property Portals - Domiporta</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Dubizzle</fullName>
+                <default>false</default>
+                <label>Property Portals - Dubizzle</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Housearch/Yandex</fullName>
+                <default>false</default>
+                <label>Property Portals - Housearch/Yandex</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Idealista</fullName>
+                <default>false</default>
+                <label>Property Portals - Idealista</label>
+            </value>
+            <value>
+                <fullName>Property Portals - James Edition</fullName>
+                <default>false</default>
+                <label>Property Portals - James Edition</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Magicbricks</fullName>
+                <default>false</default>
+                <label>Property Portals - Magicbricks</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Properstar</fullName>
+                <default>false</default>
+                <label>Property Portals - Properstar</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Property Finder</fullName>
+                <default>false</default>
+                <label>Property Portals - Property Finder</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Rightmove</fullName>
+                <default>false</default>
+                <label>Property Portals - Rightmove</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Wasalt</fullName>
+                <default>false</default>
+                <label>Property Portals - Wasalt</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Zameen</fullName>
+                <default>false</default>
+                <label>Property Portals - Zameen</label>
+            </value>
+            <value>
+                <fullName>Prospect DB</fullName>
+                <default>false</default>
+                <label>Prospect DB</label>
+            </value>
+            <value>
+                <fullName>Referral</fullName>
+                <default>false</default>
+                <label>Referral</label>
+            </value>
+            <value>
+                <fullName>Social - Facebook</fullName>
+                <default>false</default>
+                <label>Social - Facebook</label>
+            </value>
+            <value>
+                <fullName>Social - Instagram</fullName>
+                <default>false</default>
+                <label>Social - Instagram</label>
+            </value>
+            <value>
+                <fullName>Social - Linkedin</fullName>
+                <default>false</default>
+                <label>Social - Linkedin</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Facebook</fullName>
+                <default>false</default>
+                <label>Social Organic - Facebook</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Instagram</fullName>
+                <default>false</default>
+                <label>Social Organic - Instagram</label>
+            </value>
+            <value>
+                <fullName>Social Organic - LinkedIn</fullName>
+                <default>false</default>
+                <label>Social Organic - LinkedIn</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Twitter</fullName>
+                <default>false</default>
+                <label>Social Organic - Twitter</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Website</fullName>
+                <default>false</default>
+                <label>Social Organic - Website</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Whatsapp</fullName>
+                <default>false</default>
+                <label>Social Organic - Whatsapp</label>
+            </value>
+            <value>
+                <fullName>Social - Snapchat</fullName>
+                <default>false</default>
+                <label>Social - Snapchat</label>
+            </value>
+            <value>
+                <fullName>Social - TikTok</fullName>
+                <default>false</default>
+                <label>Social - TikTok</label>
+            </value>
+            <value>
+                <fullName>Social - Twitter</fullName>
+                <default>false</default>
+                <label>Social - Twitter</label>
+            </value>
+            <value>
+                <fullName>Social Website - Facebook</fullName>
+                <default>false</default>
+                <label>Social Website - Facebook</label>
+            </value>
+            <value>
+                <fullName>Social Website - Linkedin</fullName>
+                <default>false</default>
+                <label>Social Website - Linkedin</label>
+            </value>
+            <value>
+                <fullName>Social - WhatsApp</fullName>
+                <default>false</default>
+                <label>Social - WhatsApp</label>
+            </value>
+            <value>
+                <fullName>Social - Youtube</fullName>
+                <default>false</default>
+                <label>Social - Youtube</label>
+            </value>
+            <value>
+                <fullName>Stand</fullName>
+                <default>false</default>
+                <label>Stand</label>
+            </value>
+            <value>
+                <fullName>TMC</fullName>
+                <default>false</default>
+                <label>TMC</label>
+            </value>
+            <value>
+                <fullName>Vendome Mall</fullName>
+                <default>false</default>
+                <label>Vendome Mall</label>
+            </value>
+            <value>
+                <fullName>Verloop</fullName>
+                <default>false</default>
+                <label>Verloop</label>
+            </value>
+            <value>
+                <fullName>Walk-In</fullName>
+                <default>false</default>
+                <label>Walk-In</label>
+            </value>
+            <value>
+                <fullName>Bloomsbury Website</fullName>
+                <default>false</default>
+                <label>Bloomsbury Website</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Affiliates</fullName>
+                <default>false</default>
+                <label>Affiliates</label>
+            </value>
+            <value>
+                <fullName>EDM</fullName>
+                <default>false</default>
+                <label>EDM</label>
+            </value>
+            <value>
+                <fullName>Event</fullName>
+                <default>false</default>
+                <label>Event</label>
+            </value>
+            <value>
+                <fullName>Google - Search</fullName>
+                <default>false</default>
+                <label>Google - Search</label>
+            </value>
+            <value>
+                <fullName>Partnership</fullName>
+                <default>false</default>
+                <label>Partnership</label>
+            </value>
+            <value>
+                <fullName>Property Portals - 99acres</fullName>
+                <default>false</default>
+                <label>Property Portals - 99acres</label>
+            </value>
+            <value>
+                <fullName>Social - Meta</fullName>
+                <default>false</default>
+                <label>Social - Meta</label>
+            </value>
+            <value>
+                <fullName>Social Organic - Linktree</fullName>
+                <default>false</default>
+                <label>Social Organic - Linktree</label>
+            </value>
+            <value>
+                <fullName>Social - Perf Max</fullName>
+                <default>false</default>
+                <label>Social - Perf Max</label>
+            </value>
+            <value>
+                <fullName>Social - GSP</fullName>
+                <default>false</default>
+                <label>Social - GSP</label>
+            </value>
+            <value>
+                <fullName>Social - Experimental</fullName>
+                <default>false</default>
+                <label>Social - Experimental</label>
+            </value>
+            <value>
+                <fullName>Social - Display</fullName>
+                <default>false</default>
+                <label>Social - Display</label>
+            </value>
+            <value>
+                <fullName>Property Portals - Zoopla</fullName>
+                <default>false</default>
+                <label>Property Portals - Zoopla</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Event</controllingFieldValue>
+            <valueName>Event</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Walk-In</controllingFieldValue>
+            <valueName>Walk-In</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agents</controllingFieldValue>
+            <valueName>Agents</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Prospect DB</controllingFieldValue>
+            <valueName>Prospect DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Stand</controllingFieldValue>
+            <valueName>Bentley</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Referral</controllingFieldValue>
+            <valueName>Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Center</controllingFieldValue>
+            <valueName>Inbound Calls</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Dar Al Arkan Website</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Dar Global Website</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Eloqua</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Google - Display</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Google - P. Max</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Google - Youtube</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Magazine - Octane</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>OBG database</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Programmatic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - A Place in the Sun</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Bayut</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Domiporta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Dubizzle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Housearch/Yandex</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Idealista</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - James Edition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Magicbricks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Properstar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Property Finder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Rightmove</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Wasalt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Zameen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Instagram</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Linkedin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - Facebook</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - Instagram</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - LinkedIn</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - Twitter</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - Website</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Organic - Whatsapp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Snapchat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - TikTok</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Twitter</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Website - Facebook</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social Website - Linkedin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - WhatsApp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Youtube</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>TMC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Verloop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Bloomsbury Website</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Affiliates</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>EDM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Google - Search</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Partnership</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - 99acres</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Meta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Perf Max</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - GSP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Experimental</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Social - Display</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital</controllingFieldValue>
+            <valueName>Property Portals - Zoopla</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Conventional</controllingFieldValue>
+            <valueName>Exhibition (Oman-AIDA)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>CRM/KSA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CRM</controllingFieldValue>
+            <valueName>CRM/UAE</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Roadshow</controllingFieldValue>
+            <valueName>Bangalore Event</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

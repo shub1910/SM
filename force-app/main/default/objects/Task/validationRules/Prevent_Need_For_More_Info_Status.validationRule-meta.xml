@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Need_For_More_Info_Status</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Need More Information&quot;), 
+    OR(
+        Subject = &quot;Need For More Information&quot;, 
+        Subject = &quot;Need More Information&quot;
+    )
+)</errorConditionFormula>
+    <errorMessage>This Task cannot have its status set to &quot;Need for More Info.&quot;</errorMessage>
+</ValidationRule>

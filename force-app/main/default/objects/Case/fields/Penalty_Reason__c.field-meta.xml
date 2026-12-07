@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Penalty_Reason__c</fullName>
+    <label>Penalty Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Foreign Remittance Delay</fullName>
+                <default>false</default>
+                <label>Foreign Remittance Delay</label>
+            </value>
+            <value>
+                <fullName>Backdate Booking</fullName>
+                <default>false</default>
+                <label>Backdate Booking</label>
+            </value>
+            <value>
+                <fullName>PDC Secured</fullName>
+                <default>false</default>
+                <label>PDC Secured</label>
+            </value>
+            <value>
+                <fullName>Legal Dispute</fullName>
+                <default>false</default>
+                <label>Legal Dispute</label>
+            </value>
+            <value>
+                <fullName>Resale Flag</fullName>
+                <default>false</default>
+                <label>Resale Flag</label>
+            </value>
+            <value>
+                <fullName>Advance Payment</fullName>
+                <default>false</default>
+                <label>Advance Payment</label>
+            </value>
+            <value>
+                <fullName>Grace Period Exceeded</fullName>
+                <default>false</default>
+                <label>Grace Period Exceeded</label>
+            </value>
+            <value>
+                <fullName>Bounced Cheque</fullName>
+                <default>false</default>
+                <label>Bounced Cheque</label>
+            </value>
+            <value>
+                <fullName>Payment Plan Change</fullName>
+                <default>false</default>
+                <label>Payment Plan Change</label>
+            </value>
+            <value>
+                <fullName>Termination</fullName>
+                <default>false</default>
+                <label>Termination</label>
+            </value>
+            <value>
+                <fullName>Mortgage Case</fullName>
+                <default>false</default>
+                <label>Mortgage Case</label>
+            </value>
+            <value>
+                <fullName>Client Delay</fullName>
+                <default>false</default>
+                <label>Client Delay</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

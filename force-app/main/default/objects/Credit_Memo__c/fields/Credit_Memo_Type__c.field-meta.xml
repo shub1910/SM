@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Memo_Type__c</fullName>
+    <label>Credit Memo Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>KYC Fees</fullName>
+                <default>false</default>
+                <label>KYC Fees</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <label>Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>Investor/JV Unit Credit Memo</fullName>
+                <default>false</default>
+                <label>Investor/JV Unit Credit Memo</label>
+            </value>
+            <value>
+                <fullName>FGR Credit Memo</fullName>
+                <default>false</default>
+                <label>FGR Credit Memo</label>
+            </value>
+            <value>
+                <fullName>Invoice Reversal</fullName>
+                <default>false</default>
+                <label>Invoice Reversal</label>
+            </value>
+            <value>
+                <fullName>NOC for resale</fullName>
+                <default>false</default>
+                <label>NOC for resale</label>
+            </value>
+            <value>
+                <fullName>NOC for Pre-title deed Invoice</fullName>
+                <default>false</default>
+                <label>NOC for Pre-title deed Invoice</label>
+            </value>
+            <value>
+                <fullName>NOC for Title Deed Invoice</fullName>
+                <default>false</default>
+                <label>NOC for Title Deed Invoice</label>
+            </value>
+            <value>
+                <fullName>FGR Units Credit Note</fullName>
+                <default>false</default>
+                <label>FGR Units Credit Note</label>
+            </value>
+            <value>
+                <fullName>Transfer from Other Unit CN</fullName>
+                <default>false</default>
+                <label>Transfer from Other Unit CN</label>
+            </value>
+            <value>
+                <fullName>Broker deal credit note</fullName>
+                <default>false</default>
+                <label>Broker deal credit note</label>
+            </value>
+            <value>
+                <fullName>Investor deal credit note</fullName>
+                <default>false</default>
+                <label>Investor deal credit note</label>
+            </value>
+            <value>
+                <fullName>Early settlement Discount JV</fullName>
+                <default>false</default>
+                <label>Early settlement Discount JV</label>
+            </value>
+            <value>
+                <fullName>Penalty Invoice</fullName>
+                <default>false</default>
+                <label>Penalty invoice</label>
+            </value>
+            <value>
+                <fullName>KYC Invoice</fullName>
+                <default>false</default>
+                <label>KYC Invoice</label>
+            </value>
+            <value>
+                <fullName>Payment plan Invoices</fullName>
+                <default>false</default>
+                <label>Payment plan Invoices</label>
+            </value>
+            <value>
+                <fullName>Service Charges</fullName>
+                <default>false</default>
+                <label>Service Charges</label>
+            </value>
+            <value>
+                <fullName>Furniture Pack Invoice</fullName>
+                <default>false</default>
+                <label>Furniture Pack Invoice</label>
+            </value>
+            <value>
+                <fullName>Admin fee Invoice</fullName>
+                <default>false</default>
+                <label>Admin fee Invoice</label>
+            </value>
+            <value>
+                <fullName>Partial/Full Credit Note</fullName>
+                <default>false</default>
+                <label>Partial/Full Credit Note</label>
+            </value>
+            <value>
+                <fullName>Other Charges Invoice (If any)</fullName>
+                <default>false</default>
+                <label>Other Charges Invoice (If any)</label>
+            </value>
+            <value>
+                <fullName>Oqood Invoice</fullName>
+                <default>false</default>
+                <label>Oqood Invoice</label>
+            </value>
+            <value>
+                <fullName>Hand Over Invoic</fullName>
+                <default>false</default>
+                <label>Hand Over Invoic</label>
+            </value>
+            <value>
+                <fullName>FGR Fund Transfer</fullName>
+                <default>false</default>
+                <label>FGR Fund Transfer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

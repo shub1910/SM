@@ -1,0 +1,127 @@
+<template>
+    <!-- Sales Booking Picklist -->
+    <lightning-combobox
+        name="salesBooking"
+        label="Select Sales Booking"
+        value={selectedSalesBooking}
+        placeholder="Select one"
+        options={salesBookingOptions}
+        onchange={handleSalesBookingChange}>
+    </lightning-combobox>
+
+    
+    <br/><br/>
+    <template if:true={errormsg}>
+        <div class="slds-text-color_error slds-p-around_medium">
+             {errormsg}
+        </div>
+    </template>
+
+    <!-- Show PDC Table -->
+    <template if:true={pdcRecords}>
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout pdc-table">
+            <thead>
+                <tr>
+                    <th class="" scope="col">
+                        <div class="slds-truncate">
+                            <lightning-input checked={isAllSelected} onchange={handleSelectAll}
+                                type="checkbox"></lightning-input>
+                        </div>
+                    </th>
+                    <th>Name</th>                    
+                    <th>Cheque Number</th>
+                    <th>Cheque Date</th>
+                    <th>Cheque amount</th>
+                    <th>Inventory Cheque Status</th>
+                    <th>Status (requested)</th>
+                    <th>Hold till date</th>
+                    <th>PDC Replacement </th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={pdcRecords} for:item="row">
+                    <tr key={row.Id}>
+                        <td data-id={row.Id}>
+                            <lightning-input type="checkbox" checked={row.isSelected} data-id={row.Id}
+                                class="checkbox" onchange={handleCheckboxChange}></lightning-input>
+                        </td>
+                        <!-- Name link -->
+                        <td>
+                            <a href={row.recordUrl} target="_blank">{row.Name}</a>
+                        </td>
+                        <td>{row.Cheque__c}</td>
+                        <td>
+                        <lightning-formatted-date-time 
+                            value={row.Cheque_Date__c} 
+                            year="numeric" 
+                            month="short" 
+                            day="2-digit">
+                        </lightning-formatted-date-time>
+                    </td>
+                        <td>{row.Cheque_Amount__c}</td>
+                        <td>{row.Inventory_cheque_status__c}</td>
+                        <!-- UI Status picklist -->
+                        <td>
+                            <lightning-combobox data-id={row.Id}
+                                value={row.Status}
+                                options={statusOptions}
+                                onchange={handleInputChange}>
+                            </lightning-combobox>
+                        </td>
+                        <!-- Editable Hold Date -->
+                        <td>
+                            <lightning-input type="date" value={row.Hold_till_date__c}
+                                data-id={row.Id} onchange={handleInputChange} 
+                                min={today}
+                                disabled={row.holdDisabled}
+                                ></lightning-input>
+                        </td>
+                        <!-- Find PDC lookup -->
+                        <td>
+                            <div class="lookup">
+                                <lightning-input type="search" placeholder="Search PDC..." 
+                                    value={row.Cheque_replacement_copyName}
+                                    data-id={row.Id}
+                                    onchange={handlePdcSearch}
+                                    disabled={row.chequeReplaceDisabled}>
+                                </lightning-input>
+
+                                <template if:true={row.showDropdown}>
+                                    <ul class="slds-box slds-m-around_xx-small">
+                                        <template for:each={row.searchResults} for:item="opt">
+                                            <li key={opt.Id} class="slds-p-around_x-small slds-border_bottom"
+                                                onclick={handlePdcSelect} data-id={row.Id} data-value={opt.Id} data-label={opt.Name}>
+                                                {opt.Name}
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </div>
+                        </td>
+                        <!-- UI Comment -->
+                        <td>
+                            <lightning-input type="text" value={row.Comment}
+                                data-id={row.Id} onchange={handleInputChange}></lightning-input>
+                        </td>
+                    </tr>
+                </template>
+               </tbody>
+            </table>
+
+            <div class="slds-p-around_x-small">
+                <div class="slds-grid slds-gutters">
+                    <lightning-card title="PDC Update Documents">
+                        <c-crm_-upload-docs parent="PDC" document-list={doclistCOCD} class="CustomerPOA"
+                            onupdatetomap={handleUpdateToMap}
+                            onaddtomap={handleAddToMap} onloading={spinnerHandler}>
+                        </c-crm_-upload-docs>
+                    </lightning-card>
+                </div>
+            </div>            
+        
+        <div class="slds-align_absolute-center"> 
+             <lightning-button variant="brand" label="Create SR" onclick={sendJson} disabled={buttonflag} class="slds-m-top_medium"></lightning-button>
+        </div>
+    </template>
+</template>

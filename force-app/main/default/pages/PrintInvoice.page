@@ -1,0 +1,8 @@
+<apex:page standardController="Invoice__c" extensions="PrintInvoiceController" action="{!generatePDF}">
+    <apex:outputText rendered="{!country == 'Saudi Arabia'}">
+<apex:iframe src="{!URLFOR('/apex/KSAVFPage?id=' + recordId)}" width="100%" height="600" />
+</apex:outputText>
+<apex:outputText rendered="{!country != 'Saudi Arabia'}">
+    <apex:iframe src="{!URLFOR('/apex/generateInvoice?id=' + recordId)}" width="100%" height="600" />
+</apex:outputText>
+</apex:page>

@@ -1,0 +1,26 @@
+<template>
+    <div class="slds-p-horizontal_small">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Alternate Mobile Number" disabled value={buyerDetails.Alternate_Mobile_Number__c}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input name="Alternate_Mobile_Number__c" type="text" label="Alternate Mobile Number" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Secondary Email" disabled value={buyerDetails.Secondary_Email__c}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Secondary_Email__c"  label="Secondary Email" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

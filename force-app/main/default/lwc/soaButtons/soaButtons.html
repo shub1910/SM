@@ -1,0 +1,34 @@
+<template>
+    <div class="slds-card slds-p-around_medium slds-is-relative">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+        
+        <!-- <div class="slds-text-heading_small slds-p-bottom_small">Document Actions</div> -->
+        
+        <div class="slds-button-group slds-p-top_x-small" role="group">
+            <lightning-button 
+                label="Send SOA" 
+                icon-name="utility:email" 
+                onclick={handleClick} 
+                variant="brand-outline" 
+                class="slds-m-right_x-small">
+            </lightning-button>
+            
+            <lightning-button 
+                label="Send Invoice" 
+                icon-name="utility:file" 
+                onclick={handleInvoiceClick} 
+                variant="brand-outline"
+                class="slds-m-right_x-small">
+            </lightning-button>
+            
+            <lightning-button 
+                label="Send Handover Notice" 
+                icon-name="utility:email" 
+                onclick={handleSendHandoverNoticeClick} 
+                variant="brand-outline">
+            </lightning-button>
+        </div>
+    </div>
+</template>

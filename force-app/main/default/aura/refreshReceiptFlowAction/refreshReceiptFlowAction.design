@@ -1,0 +1,3 @@
+<design:component label="Refresh Receipt Page">
+    <design:attribute name="recordId" label="Receipt Record ID" description="Original Receipt record to reload in the current browser tab." />
+</design:component>

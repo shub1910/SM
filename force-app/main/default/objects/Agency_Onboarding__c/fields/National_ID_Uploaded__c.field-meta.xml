@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>National_ID_Uploaded__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Stage 1 - Marketing NOC Documents For confirming the upload</description>
+    <label>National ID Uploaded?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

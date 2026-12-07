@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="E-Invoice Validation" icon-name="standard:orders">
+        <div slot="actions">
+            <lightning-button
+                label="Refresh"
+                icon-name="utility:refresh"
+                class="slds-m-right_x-small"
+                onclick={handleRefresh}
+                disabled={isBusy}>
+            </lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Validate"
+                onclick={handleValidate}
+                disabled={isValidateDisabled}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <lightning-combobox
+                class="slds-m-bottom_medium"
+                name="documentType"
+                label="Type"
+                value={selectedType}
+                options={typeOptions}
+                onchange={handleTypeChange}
+                disabled={isBusy}>
+            </lightning-combobox>
+            <template if:true={isBusy}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:true={hasRecords}>
+                <p class="slds-m-bottom_small slds-text-color_weak">
+                    {selectedCount} of {totalCount} selected ({records.length} loaded)
+                </p>
+                <div class="table-container">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={records}
+                        columns={columns}
+                        selected-rows={selectedRowIds}
+                        disabled-rows={disabledRowIds}
+                        enable-infinite-loading={hasMoreRecords}
+                        onloadmore={handleLoadMore}
+                        is-loading={isLoading}
+                        onrowselection={handleRowSelection}>
+                    </lightning-datatable>
+                </div>
+                <template if:true={loadingLimitReached}>
+                    <p class="slds-m-top_small">More records are available. Use the table header checkbox to select eligible records beyond the scrolling limit.</p>
+                </template>
+            </template>
+
+            <template if:false={hasRecords}>
+                <template if:false={isBusy}>
+                    <p class="slds-p-vertical_large slds-text-align_center slds-text-color_weak">
+                        {emptyMessage}
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

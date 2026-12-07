@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Arabic_Buyer_Name__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+ISPICKVAL(Buyer_Type__c, &apos;Individual&apos;),
+TRIM(
+First_Name_Arabic__c &amp;
+IF(NOT(ISBLANK(Middle_Name_In_Arabic__c)), &quot; &quot; &amp; Middle_Name_In_Arabic__c, &quot;&quot;) &amp;
+IF(NOT(ISBLANK(Arabic_Last_Name__c)), &quot; &quot; &amp; Arabic_Last_Name__c, &quot;&quot;)
+),
+Arabic_Company_Name__c
+)</formula>
+    <label>Arabic Buyer Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

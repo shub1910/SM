@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Similar_Projects__c</fullName>
+    <description>Used for Marketing Purpose</description>
+    <label>Similar Projects</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SAMANA LAKE VIEWS 2</fullName>
+                <default>false</default>
+                <label>SAMANA LAKE VIEWS 2</label>
+            </value>
+            <value>
+                <fullName>SAMANA LAKE VIEWS</fullName>
+                <default>false</default>
+                <label>SAMANA LAKE VIEWS</label>
+            </value>
+            <value>
+                <fullName>SAMANA SKYROS</fullName>
+                <default>false</default>
+                <label>SAMANA SKYROS</label>
+            </value>
+            <value>
+                <fullName>SAMANA MYKONOS</fullName>
+                <default>false</default>
+                <label>SAMANA MYKONOS</label>
+            </value>
+            <value>
+                <fullName>SAMANA WAVES 2</fullName>
+                <default>false</default>
+                <label>SAMANA WAVES 2</label>
+            </value>
+            <value>
+                <fullName>SAMANA MIAMI</fullName>
+                <default>false</default>
+                <label>SAMANA MIAMI</label>
+            </value>
+            <value>
+                <fullName>SAMANA Waves</fullName>
+                <default>false</default>
+                <label>SAMANA Waves</label>
+            </value>
+            <value>
+                <fullName>SAMANA PARK MEADOWS</fullName>
+                <default>false</default>
+                <label>SAMANA PARK MEADOWS</label>
+            </value>
+            <value>
+                <fullName>SAMANA AVENUE</fullName>
+                <default>false</default>
+                <label>SAMANA AVENUE</label>
+            </value>
+            <value>
+                <fullName>SAMANA Hills</fullName>
+                <default>false</default>
+                <label>SAMANA Hills</label>
+            </value>
+            <value>
+                <fullName>Demo Project-1Nov24</fullName>
+                <default>false</default>
+                <label>Demo Project-1Nov24</label>
+            </value>
+            <value>
+                <fullName>Demo Samana Project</fullName>
+                <default>false</default>
+                <label>Demo Samana Project</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Broker_Status__c</fullName>
+    <label>Broker Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Terminated</fullName>
+                <default>false</default>
+                <label>Terminated</label>
+            </value>
+            <value>
+                <fullName>Blacklisted</fullName>
+                <default>false</default>
+                <label>Blacklisted</label>
+            </value>
+            <value>
+                <fullName>EXISTING (RENEWED)</fullName>
+                <default>false</default>
+                <label>EXISTING (RENEWED)</label>
+            </value>
+            <value>
+                <fullName>NEW REGISTRATION</fullName>
+                <default>false</default>
+                <label>NEW REGISTRATION</label>
+            </value>
+            <value>
+                <fullName>DORMANT</fullName>
+                <default>false</default>
+                <label>DORMANT</label>
+            </value>
+            <value>
+                <fullName>EXISTING (FOR RENEWAL) - UNDER REVIEW &amp; VERIFICATION</fullName>
+                <default>false</default>
+                <label>EXISTING (FOR RENEWAL) - UNDER REVIEW &amp; VERIFICATION</label>
+            </value>
+            <value>
+                <fullName>DORMANT - LONG OVERDUE - FOR RENEWAL</fullName>
+                <default>false</default>
+                <label>DORMANT - LONG OVERDUE - FOR RENEWAL</label>
+            </value>
+            <value>
+                <fullName>DORMANT - LONG OVERDUE</fullName>
+                <default>false</default>
+                <label>DORMANT - LONG OVERDUE</label>
+            </value>
+            <value>
+                <fullName>EXISTING (FOR RENEWAL) - PENDING DOCS</fullName>
+                <default>false</default>
+                <label>EXISTING (FOR RENEWAL) - PENDING DOCS</label>
+            </value>
+            <value>
+                <fullName>EXISTING (FOR RENEWAL)</fullName>
+                <default>false</default>
+                <label>EXISTING (FOR RENEWAL)</label>
+            </value>
+            <value>
+                <fullName>FOR REGISTRATION - PENDING DOCS</fullName>
+                <default>false</default>
+                <label>FOR REGISTRATION - PENDING DOCS</label>
+            </value>
+            <value>
+                <fullName>EXISTING (FOR RENEWAL) - ON HOLD</fullName>
+                <default>false</default>
+                <label>EXISTING (FOR RENEWAL) - ON HOLD</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

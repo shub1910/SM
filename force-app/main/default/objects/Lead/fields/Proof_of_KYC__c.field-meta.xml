@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proof_of_KYC__c</fullName>
+    <label>Proof of KYC</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>National ID</fullName>
+                <default>false</default>
+                <label>National ID</label>
+            </value>
+            <value>
+                <fullName>Both</fullName>
+                <default>false</default>
+                <label>Both</label>
+            </value>
+            <value>
+                <fullName>Passport of Authorized Person</fullName>
+                <default>false</default>
+                <label>Passport of Authorized Person</label>
+            </value>
+            <value>
+                <fullName>National ID of Authorized Person</fullName>
+                <default>false</default>
+                <label>National ID of Authorized Person</label>
+            </value>
+            <value>
+                <fullName>Both of Authorized person</fullName>
+                <default>false</default>
+                <label>Both of Authorized person</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

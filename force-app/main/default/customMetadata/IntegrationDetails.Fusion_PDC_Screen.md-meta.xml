@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>FInal Fusion_PDC_Screen</label>
+    <protected>false</protected>
+    <values>
+        <field>ClientID__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ClientSecret__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Endpoint__c</field>
+        <value xsi:type="xsd:string">https://samana-oic-dev-axe3ukorejyp-dx.adb.me-dubai-1.oraclecloudapps.com/ords/WKSP_XXCUST/XXSH_SF_PROPRTY_MASTER/PM_PDC_STG</value>
+    </values>
+    <values>
+        <field>Scope__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Usename__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>password__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

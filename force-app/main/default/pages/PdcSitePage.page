@@ -1,0 +1,142 @@
+<apex:page renderAs="PDF" standardController="PDC__c" extensions="PDCQrController"
+           applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false">
+    
+    <head>
+        <style>
+            @page {
+            size: A4 Potrait;
+            
+            margin-top: 110px;
+            margin-bottom: 40px;
+            
+            
+            @top-left {
+            content: element(header);
+            }
+            
+            @bottom-center {   
+            content: element(footer);
+            }   
+            
+            }
+            .dubai-wr {
+            color:black;
+            font-size: 20px;
+            }
+            
+            div.header {
+            position: running(header);
+            margin-right: 10px;
+            width: 100%;   
+            }
+            div.footer {
+            position: running(footer);
+            }
+            
+            tr {
+            page-break-inside: avoid;
+            }
+            
+            .pagenumber:before {
+            content: counter(page);
+            }
+            
+            .footerLeft {                  
+            position: running(footerLeft);
+            }
+            .footerCenter {                  
+            position: running(footerCenter);
+            }
+            .footerRight {                  
+            position: running(footerRight);
+            text-align: right;
+            }
+            .footer-table {
+            border: 0.5px solid black;
+            border-spacing: 0px;
+            }
+            
+            .arabic-font-family {
+            font-family: Arial Unicode MS, sans-serif;
+            }
+            table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            
+            }
+            table.custom-table, table.custom-table th, table.custom-table td {
+            border: 1px solid #000; /* Adds border to the table, headers, and cells */
+            padding: 8px;
+            text-align: center;
+            }
+            table.custom-table th {
+            font-weight: bold;
+            font-size :14px;   
+            }
+            
+            @media print {
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            thead { display: table-header-group; } /* Repeat the header on each page */
+            tfoot { display: table-footer-group; }
+            div.footer {
+            position: fixed;
+            bottom: 0;
+            }
+            }  
+            
+        </style> 
+    </head>
+    <table style="width: 100%; font-size: 15px; margin-bottom: 20px;">
+        
+        <tr>
+            <td style="font-size: 20px; text-align:Center ;" >PDC ACKNOWLEDGEMENT
+                
+            </td>
+            <td style="text-align: right; padding: 0; width: 90px; vertical-align: middle;">
+                
+                <div style="display: inline-block; transform: rotate(-85deg); width: 150px; height: 60px; overflow: hidden; position: relative;">
+                    
+                    <img src="{!URLFOR($Resource.QRVerified)}" height="60px" width="90px" style="display: block;"/>
+                </div>
+            </td>
+            
+        </tr>
+    </table>
+    
+   <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size:12px; text-align: center; -fs-table-paginate: paginate;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="padding: 8px; border: 1px solid #ddd;">Sl No</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Bank Name</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">A/c Holder</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Cheque No</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Cheque Date</th>
+                    <th style="padding: 8px; border: 1px solid #ddd;">Amount</th>
+            </tr> 
+            </thead>
+        <tbody>
+                <apex:repeat value="{!receipts}" var="r">
+                <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.serialNumber}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.bankName}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.accountHolder}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.chequeNo}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.maturityDate}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">{!r.amount} AED</td>
+                </tr> 
+            </apex:repeat>
+        </tbody>
+    </table>
+        
+        <div style="border-bottom: 1px solid black; width:100%; margin-top: 8px; font-family: Trebuchet MS, sans-serif;"></div>
+        
+    <table style="width: 100%; margin-top: 10px; font-family: Arial, sans-serif; font-size:12px;">
+        <tr>
+                <td colspan="5" style="text-align: right; font-weight: bold; padding: 8px; border: 1px solid #ddd;">Total</td>
+            <td style="text-align: center; font-weight: bold; padding: 8px; border: 1px solid #ddd;">
+                <b>{!totalAmount} AED</b>
+            </td>
+        </tr>
+    </table>
+</apex:page>

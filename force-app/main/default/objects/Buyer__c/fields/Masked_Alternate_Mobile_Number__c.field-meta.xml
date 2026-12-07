@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Masked_Alternate_Mobile_Number__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Alternate_Mobile_Number__c = &quot;&quot;, &quot;&quot;, &apos;******&apos;+RIGHT(Alternate_Mobile_Number__c,3))</formula>
+    <label>Masked Alternate Mobile Number</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

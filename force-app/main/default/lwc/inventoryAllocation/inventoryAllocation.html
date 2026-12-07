@@ -1,0 +1,742 @@
+<template>
+    <lightning-card class="slds-p-around_medium">
+        <div class="header">
+            <div class="slds-align_absolute-center">
+                <lightning-icon icon-name="utility:sync" size="small" alternative-text="Sync"
+                    class="custom-icon"></lightning-icon>
+                <h1 class="header-text">Allocate Inventory</h1>
+            </div>
+        </div>
+        <lightning-spinner if:true={showSpinner} alternative-text="Loading" size="medium">
+        </lightning-spinner>
+
+        <div class="slds-grid slds-gutters slds-p-around_small">
+
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-combobox name="selectProject" label="Select a Project" value={project}
+                    placeholder="Select Project" options={projectList} onchange={handleProjectChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-combobox name="selectBuilding" label="Select Building" value={building}
+                    placeholder="Select Building" options={buildingList} onchange={handleBuildingChange}>
+                </lightning-combobox>
+            </div>
+
+            <template if:false={userRoleHeadOfSales}>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox name="selectInvStatus" label="Select Inventory Status" value={invStatus}
+                        placeholder="Select Inventory Status" options={invStatusList} onchange={handleInvStatusChange}>
+                    </lightning-combobox>
+                </div>
+                <template if:true={ShowCategoryFilter}>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-combobox name="selectCategoryFilter" label="Reason Category" value={ReasonChangeCategoryFilter} placeholder="Select Reason Category"
+                            options={reasonCategoryValues} onchange={handleReasonCategoryChangeFilter} >
+                        </lightning-combobox>
+                    </div>
+                </template>
+            </template>
+
+
+            <!-- <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="selectCountry" label="Select a Country" value={countryValue} placeholder="Select Country"
+                    options={countryValues} onchange={handleCountryChange} >
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12">
+                <lightning-combobox name="selectOperatingUnits" label="Select a Unit" value={selectedUnit} placeholder="Select Operating Unit"
+                    options={operatingUnits} onchange={handleUnitsChange} >
+                </lightning-combobox>
+            </div> -->
+            <!-- <div class="slds-col slds-size_2-of-12"></div>
+            <div class="slds-col slds-size_4-of-12">
+                <lightning-combobox name="selectProject" label="Select a Project" value={project}
+                    placeholder="Select Project" options={projectList} onchange={handleProjectChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_4-of-12">
+                <lightning-combobox name="selectBuilding" label="Select Building" value={building}
+                    placeholder="Select Building" options={buildingList} onchange={handleBuildingChange}>
+                </lightning-combobox>
+            </div> -->
+            <template if:false={userRoleHeadOfSales}>
+                <!-- <div class="slds-col slds-size_4-of-12">
+                    <lightning-combobox name="selectInvStatus" label="Select Inventory Status" value={invStatus}
+                        placeholder="Select Inventory Status" options={invStatusList} onchange={handleInvStatusChange}>
+                    </lightning-combobox>
+                </div> -->
+                <div class="slds-col slds-size_2-of-12 slds-m-top_medium">
+                    <lightning-input type="checkbox" label="Generic Inventory Queue" name="input1"
+                        checked={isGenericInventoryQueue}
+                        onchange={genericInventoryQueueCheckHandler}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-input type="text" label="Search Inventory" value={searchValue}
+                        onchange={searchInventoryChangeHandler}></lightning-input>
+                </div>
+            </template>
+        </div>
+        <!--div class="slds-grid slds-gutters slds-p-around_small">
+            
+        </div-->
+        <div class="slds-col slds-size_2-of-12"></div>
+        <div class="slds-align_absolute-center" style="margin-top:20px;">
+            <div class="slds-p-right_medium">
+                <lightning-button variant="brand" label="Show Inventory" title="Show Inventory" onclick={showInventory}>
+                </lightning-button>
+            </div>
+            <div class="slds-p-left_medium">
+                <lightning-button icon-name="utility:refresh" variant="brand-outline" label="Clear Filter"
+                    title="Clear Filter" onclick={clearAppliedFilters}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-4 slds-p-horizontal_medium">
+            </div>
+            <div class="slds-col slds-size_2-of-4 slds-p-horizontal_medium">
+                <template if:true={showPaginationButtons}>
+                    <div>
+                        <div class="slds-align_absolute-center">
+                            <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                            <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium"
+                                variant="brand-outline" label="Previous" title="Previous" disabled={disablePrev}
+                                onclick={handlePrevious}>
+                            </lightning-button>
+                            <lightning-button icon-name="utility:forward" icon-position="right"
+                                class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                disabled={disableNext} onclick={handleNext}>
+                            </lightning-button>
+                            <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                    {inventoryList.length}</b></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <template if:true={showTable}>
+            <div class="slds-grid slds-wrap slds-p-around_medium">
+                <div class="slds-col slds-p-horizontal_medium">
+                </div>
+                <div class="slds-col slds-size_10-of-12 slds-p-horizontal_medium">
+                    <div class="slds-float_right">
+                        <!--template if:true={showOtherButton}-->
+                            <template if:false={userRoleHeadOfSales}>
+                                <!--template if:true={showUnreleasedButton}-->
+                                    <lightning-button icon-name="utility:buyer_group_qualifier"
+                                        class="slds-p-right_medium" variant="brand" label="Unreleased"
+                                        title="Unreleased" onclick={unreleasedHandler}>
+                                    </lightning-button>
+                                <!--/template-->
+                                <lightning-button icon-name="utility:buyer_group_qualifier" class="slds-p-right_medium"
+                                    variant="brand" label="Release as Generic" title="Release as Generic"
+                                    onclick={releaseAsGenericHandler}>
+                                </lightning-button>
+                                <lightning-button class="slds-p-right_medium" variant="brand"
+                                    disabled={isNotSalesVP} label="Restrict Inventory" title="Restrict Inventory"
+                                    onclick={showRestrictReasonHandler}>
+                                </lightning-button>
+                            </template>
+                            <lightning-button icon-name="utility:reassign" class="slds-p-right_medium" variant="brand"
+                                disabled={disableReassign} label="Allocate Inventory" title="Allocate Inventory"
+                                onclick={allocateInventoryHandler}>
+                            </lightning-button>
+                            <!--mo change-->
+                            <template if:true={showExtentionButton}>
+                                <lightning-button icon-name="utility:reassign" class="slds-p-right_medium slds-p-left_medium slds-float_right" variant="brand"
+                                    disabled={disableExtendDateButton} label="Extend Allocated End Date" title="Extend Allocated End Date"
+                                    onclick={ExtendAllocateEndDateHandler}>
+                                </lightning-button>
+                            </template>
+                            <!--mo change-->
+                        <!--/template-->
+                        <!--template if:true={showReleaseButton}-->
+                            <template if:false={userRoleHeadOfSales}>
+                                <lightning-button icon-name="utility:replace" class="slds-float_right" variant="brand"
+                                    label="Release Inventory" title="Release Inventory"
+                                    onclick={releaseInventoryHandler}>
+                                </lightning-button>
+                            </template>
+                        <!--/template-->
+                    </div>
+                </div>
+            </div>
+            <div class="slds-p-around_small slds-grid slds-gutters">
+                <div class="slds-p-vertical_medium slds-p-around_small slds-col slds-size_4-of-4"
+                    style="overflow-x:auto !important; overflow-y:auto !important;">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="inventoryTable checkBoxColumn">
+                                    <lightning-input type="checkbox" variant="label-hidden"
+                                        onchange={checkboxValueChanged} name="masterCheckbox"
+                                        checked={masterCheckBoxChecked} label=" "></lightning-input>
+                                </th>
+                                <template for:each={columnDetails} for:item="col">
+                                    <th key={col} scope="col" class={col.css} title={col.name}>
+                                        {col.name}
+                                    </th>
+                                </template>
+                                <!--th title="View More" class="inventoryTable shortWidth">
+                                    View more
+                                </th-->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={paginatedInventoryList} for:item="inventory">
+                                <tr class="slds-hint-parent" key={inventory.Id}>
+                                    <td>
+                                        <lightning-input type="checkbox" variant="label-hidden" name={inventory.Id}
+                                            checked={inventory.isChecked} onchange={checkboxValueChanged}>
+                                        </lightning-input>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Name}>
+                                            <a href={inventory.redirectToRecord} tabindex="-1">
+                                                {inventory.Name}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Unit_Code__c}>
+                                            {inventory.Unit_Code__c}
+                                        </div>
+                                    </td>
+                                    <!--td scope="row">
+                                        <div class="slds-truncate" title={inventory.Last_Allocated_Date__c}>
+                                            {inventory.Last_Allocated_Date__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Building__c}>
+                                            {inventory.BuildingName}
+                                        </div>
+                                    </td-->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Floor1__c}>
+                                            {inventory.FloorName}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Area_sqft__c}>
+                                            {inventory.Area_sqft__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.No_of_Bedrooms__c}>
+                                            {inventory.No_of_Bedrooms__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Inventory_Status__c}>
+                                            {inventory.Inventory_Status__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Unit_View__c}>
+                                            {inventory.Unit_Type__c}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.User__c}>
+                                            {inventory.SalesExecutive}
+                                        </div>
+                                    </td>
+
+                                    <!--td scope="row">
+                                        <div class="slds-truncate" title={inventory.User__c}>
+                                            {inventory.OwnerName}
+                                        </div>
+                                    </td-->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Publish_to_Broker__c}>
+                                            {inventory.Publish_to_Broker__c}
+                                        </div>
+                                    </td>
+                                    <!--td scope="row">
+                                        <div class="slds-truncate" title={inventory.Publish_to_Broker__c}>
+                                            {inventory.Publish_to_Website__c}
+                                        </div>
+                                    </td-->
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Broker_Name__c}>
+                                            {inventory.BrokerName}
+                                        </div>
+                                    </td>
+                                    <td scope="row">
+                                        <div class="slds-truncate" title={inventory.Restriction_Reason__c}>
+                                            {inventory.Restriction_Reason__c}
+                                        </div>
+                                    </td>
+                                    <!--td scope="row">
+                                        <div class="slds-truncate" title="View Inventory">
+                                            <lightning-icon icon-name="utility:preview" data-id={inventory.Id}
+                                                alternative-text="View" title="View" size="small"
+                                                onclick={handlePreview}></lightning-icon>
+                                        </div>
+                                    </td-->
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slds-p-around_small slds-grid slds-gutters">
+                <div class="slds-p-vertical_medium slds-col slds-size_4-of-4">
+                    <template if:true={showPaginationButtons}>
+                        <div>
+                            <div class="slds-align_absolute-center">
+                                <lightning-combobox class="slds-p-right_medium" label="Page Size" value={itemsPerPage}
+                                    options={pageSizes} onchange={handlePageSizeChange}></lightning-combobox>
+                                <lightning-button icon-name="utility:back" class="slds-p-right_medium slds-p-top_medium"
+                                    variant="brand-outline" label="Previous" title="Previous" disabled={disablePrev}
+                                    onclick={handlePrevious}>
+                                </lightning-button>
+                                <lightning-button icon-name="utility:forward" icon-position="right"
+                                    class="slds-p-top_medium" variant="brand" label="Next" title="Next"
+                                    disabled={disableNext} onclick={handleNext}>
+                                </lightning-button>
+                                <p class="slds-p-left_medium slds-p-top_medium"><b>{startRecord} - {endRecord} of
+                                        {inventoryList.length}</b></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+        </template>
+
+        <template if:true={showNoRecordsMessage}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records for specified criteria </b>
+                    </h2>
+                </div>
+            </div>
+        </template>
+
+
+        <template if:true={showReassignmentModal}>
+
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_full">
+                <div class="slds-modal__container">
+
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                            Allocate Selected Inventories
+                        </h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <template if:true={userRoleHeadOfSales}>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-col slds-size_1-of-3 slds-p-around_medium">
+                                    <lightning-combobox name="selectAssignments" label="Select an Assignment"
+                                        value={assign} placeholder="Select Assignment" options={assignmentss}
+                                        onchange={handleAssignmentChange}>
+                                    </lightning-combobox>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-wrap">
+                                <template if:true={showRolesnCountry}>
+                                    <div class="slds-col slds-col slds-size_1-of-3 slds-p-around_medium">
+                                        <lightning-dual-listbox name="Country" label="Select Country"
+                                            source-label="Available" selected-label="Selected"
+                                            field-level-help="Select your preferred Country"
+                                            options={countryPicklistValues} onchange={onMultipleCountrySelection}>
+                                        </lightning-dual-listbox>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-3 slds-p-around_medium"
+                                        style="padding-top: 37px;">
+                                        <lightning-combobox name="Roles" label="Roles" placeholder="Select an role"
+                                            value={role} options={rolesDropdown} onchange={onSelectRoles}>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-3 slds-p-around_medium">
+                                        <lightning-dual-listbox name="User" label="Select User" source-label="Available"
+                                            selected-label="Selected" field-level-help="Select your preferred User"
+                                            options={userValueSetForHos} onchange={onMultipleOwnerSelection}>
+                                        </lightning-dual-listbox>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate start date time" type="datetime" value={startDatetime} onchange={handleStartDateChange} readonly class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate end date time" type="datetime" value={endDatetime} onchange={handleEndDateChange} class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={userRoleHeadOfSales}>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                    <lightning-combobox name="selectAssignments" label="Select an Assignment"
+                                        value={assign} placeholder="Select Assignment" options={assignments}
+                                        onchange={handleAssignmentChange}>
+                                    </lightning-combobox>
+                                </div>
+                                <template if:true={showPublishDropdowns}>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-combobox name="Publish" label="Publish"
+                                            placeholder="Select an option" value={publish} options={publishDropdowns}
+                                            onchange={onSelectPublish}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                                <template if:true={showBroker}>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <!-- <lightning-combobox name="Broker" label="Broker" placeholder="Select a broker" value={broker}
+                                            options={brokerValues} onchange={onBrokerSelection}>
+                                        </lightning-combobox> -->
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:stage"
+                                            s-object-api-name="Agency__c" label="Search Broker Name"
+                                            style="padding-top: 32px;" onlookupupdate={onBrokerSelection}
+                                            placeholder="type broker name here...">
+                                        </c-custom-lookup-l-w-c-component>
+                                    </div>
+                                </template>
+                                <template if:true={showCountryList}>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-combobox name="Country" label="Country"
+                                            placeholder="Select a country" value={newCountryId}
+                                            options={countryPicklistValues} onchange={onCountrySelection}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+                                <template if:true={showUsersListForSalesTeam}>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-combobox name="User" label="User" placeholder="Select an Option"
+                                            value={newOwnerId} options={userValueSetForSalesTeam}
+                                            onchange={onNewOwnerSelection}>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate start date time" type="datetime" value={startDatetime} onchange={handleStartDateChange} readonly class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate end date time" type="datetime" value={endDatetime} onchange={handleEndDateChange} class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-3 slds-p-around_medium">
+                                        <lightning-input label="Auto Release" type="checkbox" checked onchange={handleIsAutoReleaseChange} class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_2-of-3 slds-p-around_medium">
+                                        <lightning-input label="Reason of Assignment" type="Text" onchange={handleReasonOfAssignmentChange} class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                <template if:true={showUsersList}>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-combobox name="User" label="User" placeholder="Select an Option"
+                                            value={newOwnerId} options={userValueSet} onchange={onNewOwnerSelection}>
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate start date time" type="datetime" value={startDatetime} onchange={handleStartDateChange} readonly class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-col slds-size_1-of-4 slds-p-around_medium">
+                                        <lightning-input label="Allocate end date time" type="datetime" value={endDatetime} onchange={handleEndDateChange} class="slds-p-right_small">
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1">
+                                <template if:true={ra_showPaginationButtons}>
+                                    <div class="slds-p-around_x-small">
+                                        <div class="slds-align_absolute-center">
+                                            <lightning-button class="slds-p-right_medium" variant="brand-outline"
+                                                label="Previous" title="Previous" disabled={ra_disablePrev}
+                                                onclick={ra_handlePrevious}>
+                                            </lightning-button>
+                                            <lightning-button variant="brand" label="Next" title="Next"
+                                                disabled={ra_disableNext} onclick={ra_handleNext}>
+                                            </lightning-button>
+                                            <p class="slds-p-left_medium"><b>{ra_startRecord} - {ra_endRecord} of
+                                                    {selectedInventoryList.length}</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <!-- Selected Inventories Table -->
+                            <div class="slds-col slds-size_1-of-1"
+                                style="overflow-x:auto !important; overflow-y:auto !important;">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered ">
+                                    <!-- slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered -->
+                                    <!-- slds-table_striped slds-table_fixed-layout -->
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <template for:each={columnDetails} for:item="col">
+                                                <th key={col.name} scope="col" class="selectedInventoriesTableHeader">
+                                                    {col.name}
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={ra_paginatedInventoryList} for:item="inventory"
+                                            for:index="indx">
+                                            <tr class="slds-hint-parent" key={inventory.Id}>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Name}>
+                                                        <a href={inventory.redirectToRecord} tabindex="-1">
+                                                            {inventory.Name}
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Unit_Code__c}>
+                                                        {inventory.Unit_Code__c}
+                                                    </div>
+                                                </td>
+                                                <!--td scope="row"> 
+                                                    <div class="slds-truncate" title={inventory.Last_Allocated_Date__c}>
+                                                        {inventory.Last_Allocated_Date__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Building__c}>
+                                                        {inventory.BuildingName}
+                                                    </div>
+                                                </td-->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Floor1__c}>
+                                                        {inventory.FloorName}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Area_sqft__c}>
+                                                        {inventory.Area_sqft__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.No_of_Bedrooms__c}>
+                                                        {inventory.No_of_Bedrooms__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Inventory_Status__c}>
+                                                        {inventory.Inventory_Status__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Unit_Type__c}>
+                                                        {inventory.Unit_Type__c}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.User__c}>
+                                                        {inventory.SalesExecutive}
+                                                    </div>
+                                                </td>
+                                                <!--td scope="row">
+                                                    <div class="slds-truncate" title={inventory.User__c}>
+                                                        {inventory.OwnerName}
+                                                    </div>
+                                                </td-->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Publish_to_Broker__c}>
+                                                        {inventory.Publish_to_Broker__c}
+                                                    </div>
+                                                </td>
+                                                <!--td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Publish_to_Website__c}>
+                                                        {inventory.Publish_to_Website__c}
+                                                    </div>
+                                                </td-->
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Broker_Name__c}>
+                                                        {inventory.BrokerName}
+                                                    </div>
+                                                </td>
+                                                <td scope="row">
+                                                    <div class="slds-truncate" title={inventory.Restriction_Reason__c}>
+                                                        {inventory.Restriction_Reason__c}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1">
+                                <template if:true={ra_showPaginationButtons}>
+                                    <div class="slds-p-around_x-small">
+                                        <div class="slds-align_absolute-center">
+                                            <lightning-button class="slds-p-right_medium" variant="brand-outline"
+                                                label="Previous" title="Previous" disabled={ra_disablePrev}
+                                                onclick={ra_handlePrevious}>
+                                            </lightning-button>
+                                            <lightning-button variant="brand" label="Next" title="Next"
+                                                disabled={ra_disableNext} onclick={ra_handleNext}>
+                                            </lightning-button>
+                                            <p class="slds-p-left_medium"><b>{ra_startRecord} - {ra_endRecord} of
+                                                    {selectedInventoryList.length}</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning-button class="slds-p-right_medium" variant="brand-outline" label="Cancel"
+                            title="Cancel" onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Save" disabled={disableSave} title="Save"
+                            onclick={updateInventoryRecords}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <!--mo change-->
+        <template if:true={showDateExtendModal}>
+
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_full">
+                <div class="slds-modal__container">
+
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-04" class="slds-modal__title slds-hyphenate">
+                            Extend Allocated End Date
+                        </h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                        <div class="slds-p-around_medium">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="inventoryTable shortWidth" title="Unit Code">
+                                            Unit Code
+                                        </th>
+                                        <th class="inventoryTable shortWidth" title="Allocated End Date">
+                                            Allocated Start Date
+                                        </th>
+                                        <th class="inventoryTable shortWidth" title="Allocated End Date">
+                                            Allocated End Date
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={selectedInventoryList} for:item="inventory">
+                                        <tr class="slds-hint-parent" key={inventory.Id}>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.Unit_Code__c}>
+                                                    {inventory.Unit_Code__c}
+                                                </div>
+                                            </td>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.Allocate_start_date_time__c}>
+                                                    <lightning-formatted-date-time value={inventory.Allocate_start_date_time__c} year="2-digit" month="short" day="2-digit" hour="numeric"
+                                                    weekday="long"></lightning-formatted-date-time>
+                                                </div>
+                                            </td>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.Allocate_end_date_time__c}>
+                                                    <lightning-formatted-date-time value={inventory.Allocate_end_date_time__c} year="2-digit" month="short" day="2-digit" hour="numeric"
+                                                    weekday="long"></lightning-formatted-date-time>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-col slds-size_1-of-2 slds-p-around_medium">
+                                <lightning-input required label="Allocate end date time" type="datetime" onchange={handleEndDateChangePopUp} class="slds-p-right_small">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-col slds-size_1-of-2 slds-p-around_medium">
+                                <lightning-textarea required label="Enter reason for End Date change" onchange={handleEndDateReasonChange} class="slds-p-right_small">
+                                </lightning-textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning-button class="slds-p-right_medium" variant="brand-outline" label="Cancel"
+                            title="Cancel" onclick={handleCancel}>
+                        </lightning-button>
+                        <lightning-button variant="brand" label="Save" disabled={disableSaveForExtenstion} title="Save"
+                            onclick={updateInventoryRecordsForDateExtension}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--mo change-->
+        <!-- popup for restriction of inventories -->
+        <template if:true={showRestrictReasonPopup}>
+
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-03"
+                class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-03" class="slds-modal__title slds-hyphenate">Inventory Restriction Modal
+                        </h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-wrap">
+                                <!--div class="slds-col slds-size_1-of-3 slds-p-around_medium">
+                                    <template if:true={showErrorPtag}>
+                                        <p style="color:#0176d3;"> Please Select a Restriction Reason.</p>
+                                    </template>
+                                    <lightning-combobox name="Restriction Reason" label="Select Restriction Reason"
+                                        placeholder="Please select a Restriction Reason..." value={restrictionReasonValue}
+                                        options={restrictionDropdown} onchange={restrictionReasonHandler}>
+                                    </lightning-combobox>
+                                </div-->
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                                    <lightning-combobox name="selectCategory" label="Select Reason Category" value={ReasonChangeCategory} placeholder="Select Reason Category"
+                                        options={reasonCategoryValues} onchange={handleReasonCategoryChange} >
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                                    <lightning-combobox name="RestrictedByUser" label="Restriction Requested By User" placeholder="Select an User"
+                                        value={restrictedByUser} options={userValueSetForRestrictionUser}
+                                        onchange={handleRestrictedByUser}>
+                                    </lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                                    <lightning-input label="Restricted start date time" type="datetime" value={startDatetime} onchange={handleStartDateChange} readonly class="slds-p-right_small">
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                                    <lightning-input label="Restricted end date time" type="datetime" value={endDatetimeRestricted} onchange={handleEndDateRestrcitedChange} class="slds-p-right_small">
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                            onclick={handleCancel}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={deleteInventoryHandler}>Save</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!--  -->
+        <template if:true={showPopup}>
+            <c-inventory-allocation-popup onhidepopup={hidePopup}
+                get-inventory-id={passInventoryAllocationId}></c-inventory-allocation-popup>
+        </template>
+    </lightning-card>
+</template>

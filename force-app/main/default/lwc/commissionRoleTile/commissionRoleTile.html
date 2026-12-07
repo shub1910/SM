@@ -1,0 +1,183 @@
+<!-- commissionRoleTile.html -->
+<template>
+    <div class={tileClass}>
+        <div class="slds-grid slds-wrap">
+            <!-- Header Section -->
+            <div class="slds-col slds-size_1-of-1">
+                <div class="tile-header slds-p-around_medium">
+                    <lightning-icon icon-name={iconName} size="small" class="slds-m-right_medium"></lightning-icon>
+                    <span class="slds-text-heading_medium">{title}</span>
+                </div>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1 slds-p-horizontal_large slds-p-vertical_medium">
+                <div class="slds-grid slds-wrap">
+                    <!-- Person/Agency Name and Type -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="primary-info">
+                                    <div class="label">{nameLabel}</div>
+                                    <div class="value highlight-value">{commission.name}</div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="primary-info">
+                                    <div class="label">Agent Type</div>
+                                    <div class="value highlight-value">{commissionType}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Commission Details with adaptive layout -->
+                    <div class="slds-col slds-size_1-of-1 slds-p-top_small">
+                        <!-- Using adaptive grid -->
+                        <div class="adaptive-grid">
+                            <!-- Always visible core fields -->
+                            <div class="info-item">
+                                <div class="commission-info">
+                                    <div class="label">Commission(%)</div>
+                                    <div class="value highlight-value">{commission.commissionPercent}</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Conditionally displayed fields - no placeholders -->
+                            <template if:true={unhideOption.showAgentDiscountPercentage}>
+                                <div class="info-item">
+                                    <div class="commission-info">
+                                        <div class="label">Agent Discount(%)</div>
+                                        <div class="value highlight-value">{commission.agentDiscount}</div>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                            <div class="info-item">
+                                <div class="commission-info">
+                                    <div class="label">Net Commission(%)</div>
+                                    <div class="value highlight-value">{commission.netCommissionPercent}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="commission-info">
+                                    <div class="label">Total Commission</div>
+                                    <div class="value highlight-value">{commission.totalCommissionAmount}</div>
+                                </div>
+                            </div>
+                            
+                            <template if:true={unhideOption.showVatPercentage}>
+                                <div class="info-item">
+                                    <div class="commission-info">
+                                        <div class="label">VAT(%)</div>
+                                        <div class="value highlight-value">Purchase VAT {commission.vatRate}.00%</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="info-item">
+                                    <div class="commission-info">
+                                        <div class="label">VAT Amount</div>
+                                        <div class="value highlight-value">{commission.vatAmount}</div>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                            <template if:true={unhideOption.showWithVat}>
+                                <div class="info-item">
+                                    <div class="commission-info">
+                                        <div class="label">Total Commission With VAT</div>
+                                        <div class="value highlight-value">{commission.totalCommissionAmountWithVAT}</div>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                            <div class="info-item">
+                                <div class="commission-info">
+                                    <div class="label">Commission Paid</div>
+                                    <div class="value highlight-value">{commission.totalCommissionPaid}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="commission-info">
+                                    <div class="label">Balance Commission</div>
+                                    <div class="value highlight-value">{commission.balanceCommission}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Details Section - also using adaptive grid -->
+                    <div class="slds-col slds-size_1-of-1 slds-p-top_small">
+                        <div class="adaptive-grid">
+                            <template if:true={unhideOption.showLatestInvoiceDate}>
+                                <div class="info-item">
+                                    <div class="balance-info">
+                                        <div class="label">Latest Invoice Date</div>
+                                        <div class="value highlight-value">{commission.latestInvoiceDate}</div>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                            <template if:true={unhideOption.showInvoiceAmount}>
+                                <div class="info-item">
+                                    <div class="balance-info">
+                                        <div class="label">Invoice Amount</div>
+                                        <div class="value highlight-value">{commission.invoiceAmount}</div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Commission Payable Advise Section - Using adaptive design -->
+            <div class="slds-col slds-size_1-of-1">
+                <div class="payable-section slds-p-horizontal_medium slds-p-vertical_small">
+                    <!-- Section Header -->
+                    <div class="payable-header slds-p-bottom_x-small">Commission Payable Details</div>
+                    
+                    <!-- Commission Payable Advise Number - Full Width -->
+                    <div class="slds-form-element slds-form-element_stacked slds-m-bottom_small">
+                        <span class="slds-form-element__label">Commission Payable Invoice Number</span>
+                        <div class="slds-form-element__control">
+                            <div class="slds-form-element__static">
+                                <template if:true={commission.commissionPayableAdviseUrl}>
+                                    <a href={commission.commissionPayableAdviseUrl} target="_blank">{commission.commissionPayableAdviseNumber}</a>
+                                </template>
+                                <template if:false={commission.commissionPayableAdviseUrl}>
+                                    {commission.commissionPayableAdviseNumber}
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payable Details using adaptive layout -->
+                    <div class="adaptive-grid payable-grid">
+                        <div class="info-item">
+                            <div class="payable-info">
+                                <div class="label">Payable Amount</div>
+                                <div class="value highlight-value">{commission.commissionPayableAdviseAmount}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="payable-info">
+                                <div class="label">Invoice Date</div>
+                                <div class="value highlight-value">{commission.commissionPayableAdviseDate}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="payable-info">
+                                <div class="label">Status</div>
+                                <div class="value highlight-value">{commission.commissionPayableAdviseStatus}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

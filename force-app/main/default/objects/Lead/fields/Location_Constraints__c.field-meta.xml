@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Location_Constraints__c</fullName>
+    <label>Location Constraints</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fujairah</fullName>
+                <default>false</default>
+                <label>Fujairah</label>
+            </value>
+            <value>
+                <fullName>World Islands</fullName>
+                <default>false</default>
+                <label>World Islands</label>
+            </value>
+            <value>
+                <fullName>Al Qusais Industrial</fullName>
+                <default>false</default>
+                <label>Al Qusais Industrial</label>
+            </value>
+            <value>
+                <fullName>Location Constraint Others</fullName>
+                <default>false</default>
+                <label>Location Constraint Others</label>
+            </value>
+            <value>
+                <fullName>Al Furjan</fullName>
+                <default>false</default>
+                <label>Al Furjan</label>
+            </value>
+            <value>
+                <fullName>DIFC</fullName>
+                <default>false</default>
+                <label>DIFC</label>
+            </value>
+            <value>
+                <fullName>Dubai Silicon Oasis</fullName>
+                <default>false</default>
+                <label>Dubai Silicon Oasis</label>
+            </value>
+            <value>
+                <fullName>International City</fullName>
+                <default>false</default>
+                <label>International City</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Golf Estates</fullName>
+                <default>false</default>
+                <label>Jumeirah Golf Estates</label>
+            </value>
+            <value>
+                <fullName>The Lakes</fullName>
+                <default>false</default>
+                <label>The Lakes</label>
+            </value>
+            <value>
+                <fullName>Jumeirah</fullName>
+                <default>false</default>
+                <label>Jumeirah</label>
+            </value>
+            <value>
+                <fullName>Dubai Marina</fullName>
+                <default>false</default>
+                <label>Dubai Marina</label>
+            </value>
+            <value>
+                <fullName>Iraq</fullName>
+                <default>false</default>
+                <label>Iraq</label>
+            </value>
+            <value>
+                <fullName>Dubai Investment Park</fullName>
+                <default>false</default>
+                <label>Dubai Investment Park</label>
+            </value>
+            <value>
+                <fullName>Emirates Hills</fullName>
+                <default>false</default>
+                <label>Emirates Hills</label>
+            </value>
+            <value>
+                <fullName>Al Rashidiya</fullName>
+                <default>false</default>
+                <label>Al Rashidiya</label>
+            </value>
+            <value>
+                <fullName>Bur Dubai</fullName>
+                <default>false</default>
+                <label>Bur Dubai</label>
+            </value>
+            <value>
+                <fullName>Dubai Healthcare City</fullName>
+                <default>false</default>
+                <label>Dubai Healthcare City</label>
+            </value>
+            <value>
+                <fullName>The Lagoons Dubai Creek Harbour</fullName>
+                <default>false</default>
+                <label>The Lagoons Dubai Creek Harbour</label>
+            </value>
+            <value>
+                <fullName>Al Quoz</fullName>
+                <default>false</default>
+                <label>Al Quoz</label>
+            </value>
+            <value>
+                <fullName>Trade Center SZR</fullName>
+                <default>false</default>
+                <label>Trade Center SZR</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Village Triangle JVT</fullName>
+                <default>false</default>
+                <label>Jumeirah Village Triangle JVT</label>
+            </value>
+            <value>
+                <fullName>Mirdif</fullName>
+                <default>false</default>
+                <label>Mirdif</label>
+            </value>
+            <value>
+                <fullName>Al Safa</fullName>
+                <default>false</default>
+                <label>Al Safa</label>
+            </value>
+            <value>
+                <fullName>UK</fullName>
+                <default>false</default>
+                <label>UK</label>
+            </value>
+            <value>
+                <fullName>Mohammed Bin Rashid City MBR City</fullName>
+                <default>false</default>
+                <label>Mohammed Bin Rashid City MBR City</label>
+            </value>
+            <value>
+                <fullName>Jebel Ali</fullName>
+                <default>false</default>
+                <label>Jebel Ali</label>
+            </value>
+            <value>
+                <fullName>Umm Ramool</fullName>
+                <default>false</default>
+                <label>Umm Ramool</label>
+            </value>
+            <value>
+                <fullName>Al Barsha South</fullName>
+                <default>false</default>
+                <label>Al Barsha South</label>
+            </value>
+            <value>
+                <fullName>Nad Al Sheba</fullName>
+                <default>false</default>
+                <label>Nad Al Sheba</label>
+            </value>
+            <value>
+                <fullName>Dubai Technology Park</fullName>
+                <default>false</default>
+                <label>Dubai Technology Park</label>
+            </value>
+            <value>
+                <fullName>Al Mina</fullName>
+                <default>false</default>
+                <label>Al Mina</label>
+            </value>
+            <value>
+                <fullName>The Hills</fullName>
+                <default>false</default>
+                <label>The Hills</label>
+            </value>
+            <value>
+                <fullName>Al Qusais</fullName>
+                <default>false</default>
+                <label>Al Qusais</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Bay Island</fullName>
+                <default>false</default>
+                <label>Jumeirah Bay Island</label>
+            </value>
+            <value>
+                <fullName>The Greens and The Views</fullName>
+                <default>false</default>
+                <label>The Greens and The Views</label>
+            </value>
+            <value>
+                <fullName>Al Wasl</fullName>
+                <default>false</default>
+                <label>Al Wasl</label>
+            </value>
+            <value>
+                <fullName>Al Mizhar</fullName>
+                <default>false</default>
+                <label>Al Mizhar</label>
+            </value>
+            <value>
+                <fullName>Green Community DIP</fullName>
+                <default>false</default>
+                <label>Green Community DIP</label>
+            </value>
+            <value>
+                <fullName>Nad Al Hamar</fullName>
+                <default>false</default>
+                <label>Nad Al Hamar</label>
+            </value>
+            <value>
+                <fullName>Al Warsan</fullName>
+                <default>false</default>
+                <label>Al Warsan</label>
+            </value>
+            <value>
+                <fullName>Downtown Dubai</fullName>
+                <default>false</default>
+                <label>Downtown Dubai</label>
+            </value>
+            <value>
+                <fullName>The Springs and The Meadows</fullName>
+                <default>false</default>
+                <label>The Springs and The Meadows</label>
+            </value>
+            <value>
+                <fullName>Motor City</fullName>
+                <default>false</default>
+                <label>Motor City</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Park</fullName>
+                <default>false</default>
+                <label>Jumeirah Park</label>
+            </value>
+            <value>
+                <fullName>Barsha Heights</fullName>
+                <default>false</default>
+                <label>Barsha Heights</label>
+            </value>
+            <value>
+                <fullName>Ras Al Khaimah</fullName>
+                <default>false</default>
+                <label>Ras Al Khaimah</label>
+            </value>
+            <value>
+                <fullName>Reem Island Abu Dhabi</fullName>
+                <default>false</default>
+                <label>Reem Island Abu Dhabi</label>
+            </value>
+            <value>
+                <fullName>Al Manara</fullName>
+                <default>false</default>
+                <label>Al Manara</label>
+            </value>
+            <value>
+                <fullName>Business Bay</fullName>
+                <default>false</default>
+                <label>Business Bay</label>
+            </value>
+            <value>
+                <fullName>Bluewaters Island</fullName>
+                <default>false</default>
+                <label>Bluewaters Island</label>
+            </value>
+            <value>
+                <fullName>Dubai Festival City</fullName>
+                <default>false</default>
+                <label>Dubai Festival City</label>
+            </value>
+            <value>
+                <fullName>Muhaisanah</fullName>
+                <default>false</default>
+                <label>Muhaisanah</label>
+            </value>
+            <value>
+                <fullName>Al Tawar</fullName>
+                <default>false</default>
+                <label>Al Tawar</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Village Circle JVC</fullName>
+                <default>false</default>
+                <label>Jumeirah Village Circle JVC</label>
+            </value>
+            <value>
+                <fullName>Dubai Waterfront</fullName>
+                <default>false</default>
+                <label>Dubai Waterfront</label>
+            </value>
+            <value>
+                <fullName>Tecom Business Park Al Sufouh</fullName>
+                <default>false</default>
+                <label>Tecom Business Park Al Sufouh</label>
+            </value>
+            <value>
+                <fullName>Umm Al Sheif</fullName>
+                <default>false</default>
+                <label>Umm Al Sheif</label>
+            </value>
+            <value>
+                <fullName>Dubai Land</fullName>
+                <default>false</default>
+                <label>Dubai Land</label>
+            </value>
+            <value>
+                <fullName>Dubai Harbour</fullName>
+                <default>false</default>
+                <label>Dubai Harbour</label>
+            </value>
+            <value>
+                <fullName>Culture Village</fullName>
+                <default>false</default>
+                <label>Culture Village</label>
+            </value>
+            <value>
+                <fullName>Al Warqaa</fullName>
+                <default>false</default>
+                <label>Al Warqaa</label>
+            </value>
+            <value>
+                <fullName>Al Twar</fullName>
+                <default>false</default>
+                <label>Al Twar</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Islands</fullName>
+                <default>false</default>
+                <label>Jumeirah Islands</label>
+            </value>
+            <value>
+                <fullName>Al Quoz Industrial</fullName>
+                <default>false</default>
+                <label>Al Quoz Industrial</label>
+            </value>
+            <value>
+                <fullName>Dubai Industrial City</fullName>
+                <default>false</default>
+                <label>Dubai Industrial City</label>
+            </value>
+            <value>
+                <fullName>Arabian Ranches</fullName>
+                <default>false</default>
+                <label>Arabian Ranches</label>
+            </value>
+            <value>
+                <fullName>Dubai International Academic City DIAC</fullName>
+                <default>false</default>
+                <label>Dubai International Academic City DIAC</label>
+            </value>
+            <value>
+                <fullName>Al Jadaf</fullName>
+                <default>false</default>
+                <label>Al Jadaf</label>
+            </value>
+            <value>
+                <fullName>Palm Jebel Ali</fullName>
+                <default>false</default>
+                <label>Palm Jebel Ali</label>
+            </value>
+            <value>
+                <fullName>Dubai Studio City</fullName>
+                <default>false</default>
+                <label>Dubai Studio City</label>
+            </value>
+            <value>
+                <fullName>Umm Al Quain</fullName>
+                <default>false</default>
+                <label>Umm Al Quain</label>
+            </value>
+            <value>
+                <fullName>Al Sufouh</fullName>
+                <default>false</default>
+                <label>Al Sufouh</label>
+            </value>
+            <value>
+                <fullName>Dubai South Dubai World Central</fullName>
+                <default>false</default>
+                <label>Dubai South Dubai World Central</label>
+            </value>
+            <value>
+                <fullName>Deira</fullName>
+                <default>false</default>
+                <label>Deira</label>
+            </value>
+            <value>
+                <fullName>Dubai Science Park Dubiotech</fullName>
+                <default>false</default>
+                <label>Dubai Science Park Dubiotech</label>
+            </value>
+            <value>
+                <fullName>Meydan City</fullName>
+                <default>false</default>
+                <label>Meydan City</label>
+            </value>
+            <value>
+                <fullName>Business Bay 1</fullName>
+                <default>false</default>
+                <label>Business Bay 1</label>
+            </value>
+            <value>
+                <fullName>Ras Al Khor</fullName>
+                <default>false</default>
+                <label>Ras Al Khor</label>
+            </value>
+            <value>
+                <fullName>Al Rowaiyah</fullName>
+                <default>false</default>
+                <label>Al Rowaiyah</label>
+            </value>
+            <value>
+                <fullName>Al Khawaneej</fullName>
+                <default>false</default>
+                <label>Al Khawaneej</label>
+            </value>
+            <value>
+                <fullName>Dubai Production City IMPZ</fullName>
+                <default>false</default>
+                <label>Dubai Production City IMPZ</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Lake Towers</fullName>
+                <default>false</default>
+                <label>Jumeirah Lake Towers</label>
+            </value>
+            <value>
+                <fullName>Others Abu Dhabi</fullName>
+                <default>false</default>
+                <label>Others Abu Dhabi</label>
+            </value>
+            <value>
+                <fullName>Dubai Sports City</fullName>
+                <default>false</default>
+                <label>Dubai Sports City</label>
+            </value>
+            <value>
+                <fullName>Palm Jumeirah</fullName>
+                <default>false</default>
+                <label>Palm Jumeirah</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Heights</fullName>
+                <default>false</default>
+                <label>Jumeirah Heights</label>
+            </value>
+            <value>
+                <fullName>Umm Suqeim</fullName>
+                <default>false</default>
+                <label>Umm Suqeim</label>
+            </value>
+            <value>
+                <fullName>Jebel Ali Industrial</fullName>
+                <default>false</default>
+                <label>Jebel Ali Industrial</label>
+            </value>
+            <value>
+                <fullName>Al Barsha</fullName>
+                <default>false</default>
+                <label>Al Barsha</label>
+            </value>
+            <value>
+                <fullName>Al Ain</fullName>
+                <default>false</default>
+                <label>Al Ain</label>
+            </value>
+            <value>
+                <fullName>Sharjah</fullName>
+                <default>false</default>
+                <label>Sharjah</label>
+            </value>
+            <value>
+                <fullName>Discovery Gardens</fullName>
+                <default>false</default>
+                <label>Discovery Gardens</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

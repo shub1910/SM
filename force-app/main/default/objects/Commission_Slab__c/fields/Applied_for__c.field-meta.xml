@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applied_for__c</fullName>
+    <inlineHelpText>Apply Slabs for Broker Types/ PC Commission Type</inlineHelpText>
+    <label>Applicable for</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Local Individual</fullName>
+                <default>false</default>
+                <label>Local Individual</label>
+            </value>
+            <value>
+                <fullName>Local Agency</fullName>
+                <default>false</default>
+                <label>Local Agency</label>
+            </value>
+            <value>
+                <fullName>International Agency</fullName>
+                <default>false</default>
+                <label>International Agency</label>
+            </value>
+            <value>
+                <fullName>PC Direct Deal</fullName>
+                <default>false</default>
+                <label>PC Direct Deal</label>
+            </value>
+            <value>
+                <fullName>PC Via Agent</fullName>
+                <default>false</default>
+                <label>PC Via Agent</label>
+            </value>
+            <value>
+                <fullName>International Individual</fullName>
+                <default>false</default>
+                <label>International Individual</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>

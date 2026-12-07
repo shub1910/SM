@@ -1,0 +1,90 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </template>
+    <lightning-modal-header label="Mark Milestone Complete"></lightning-modal-header>
+    <lightning-modal-body>
+		<!-- Added by Rahul Salunke -->
+		<div class="slds-grid slds-wrap">
+			<div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+				<div style="border: 1px solid #ececec;">
+					<div class="header">
+						<lightning-icon icon-name="standard:contract_payment" size="medium"
+							></lightning-icon><!-- class="custom-icon" -->
+						<h1 class="header-text">Payment Milestones</h1>
+					</div>
+					<div class="slds-p-around_large">
+						<table class="customers">
+							<thead>
+								<tr class="slds-line-height_reset">
+									<th>Milestone Event</th>
+									<th>Completion Date</th>
+									<th>Create Invoice</th>
+								</tr>
+							</thead>
+							<tbody>
+								<template for:each={paymentMilestoneArray} for:item="milestone">
+									<tr key={milestone.Id}>
+										<td>{milestone.milestoneEvent}</td>
+										<td><!-- <input type="date" value={milestone.date} /> -->
+											<lightning-input data-id={milestone.Id} type="date" variant="label-hidden" value={milestone.date}
+											onchange={handleCompletionDateChange} style="width: 50%;"></lightning-input>
+										</td>
+										<td style="text-align: center;">
+											<lightning-icon icon-name="utility:record_create" size="small"></lightning-icon>
+										</td>
+									</tr>
+								</template>
+							</tbody>
+						</table>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<!-- Added by harshal for other charges table -->
+		<div class="slds-grid slds-wrap">
+			<div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+				<div style="border: 1px solid #ececec;">
+					<div class="header">
+						<lightning-icon icon-name="standard:contract_payment" size="medium"
+							></lightning-icon><!-- class="custom-icon" -->
+						<h1 class="header-text">Other Charges Payment Milestones</h1>
+					</div>
+					<div class="slds-p-around_large">
+						<table class="customers">
+							<thead>
+								<tr class="slds-line-height_reset">
+									<th>Milestone Event</th>
+									<th>Completion Date</th>
+									<th>Create Invoice</th>
+								</tr>
+							</thead>
+							<tbody>
+								<template for:each={OtherChargespaymentMilestoneArray} for:item="milestone">
+									<tr key={milestone.Id}>
+										<td>{milestone.milestoneEvent}</td>
+										<td><!-- <input type="date" value={milestone.date} /> -->
+											<lightning-input data-id={milestone.Id} type="date" variant="label-hidden" value={milestone.date}
+											onchange={handleOtherChargeCompletionDateChange} style="width: 50%;"></lightning-input>
+										</td>
+										<td style="text-align: center;">
+											<lightning-icon icon-name="utility:record_create" size="small"></lightning-icon>
+										</td>
+									</tr>
+								</template>
+							</tbody>
+						</table>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+    </lightning-modal-body>
+	<lightning-modal-footer>
+		<button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+		<lightning-button variant="brand" label="Submit" title="Submit" onclick={handleSave} 
+			class="slds-m-left_x-small"></lightning-button><!-- disabled={disableSubmit} -->
+	</lightning-modal-footer>
+    
+</template>

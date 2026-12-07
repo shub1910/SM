@@ -1,0 +1,92 @@
+<apex:page renderAs="pdf" applyBodyTag="false" controller="BankConfirmationLetterController">
+    <table style="width:100%;">
+            <tr>
+                <td style="text-align:Center;" width="100">
+                    <!-- <apex:image url="{!URLFOR($Resource.Swank_Logo)}" height="100px" width="250px"/> need to add samana logo -->
+                </td>
+            </tr>
+        </table>
+    <br/><br/>
+    <center>
+        <u><b>Bank Account Confirmation Letter</b></u>
+    </center><br/>
+    <p class="dateStyle" style="float:right;">
+        Date: &nbsp;
+        <apex:outputText value="{0,date,dd/MM/yyyy}">
+            
+            <apex:param value="{!TODAY()}" />
+            
+        </apex:outputText>
+    </p><br/><br/><br/><br/>
+    
+    <p style="width:50%;">
+        From: {!agencyName}<br/>
+        Address : &nbsp; {!signAddress1} &nbsp;
+        {!signAddress2} &nbsp;
+        {!country},&nbsp;{!city},&nbsp;{!poNumber}
+    </p><br/>
+    <p>
+        To: &nbsp;SAMANA Development L.L.C <br/>
+    </p>
+    <p>
+        We hereby confirm that the information provided herein is accurate, correct and complete and that 
+        the authorize signatory of the company has signed
+    </p><br/>
+    <p>
+        Bank Details:
+    </p>
+    <div>
+        <table border="1" style="border-collapse:collapse;width:100%">
+            <tbody>
+                <tr>
+                    <td style="width:50%">
+                        Bank Name
+                    </td>
+                    <td style="width:50%">{!bankName}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">Bank Address</td>
+                    <td style="width:50%">{!bankAddress}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">Bank Branch</td>
+                    <td style="width:50%">{!bankBranch}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">Beneficiary Name</td>
+                    <td style="width:50%">{!bankAccName}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">Account Number</td>
+                    <td style="width:50%">{!accNumber}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">IBAN </td>
+                    <td style="width:50%">{!IBAN}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">SWIFT Code</td>
+                    <td style="width:50%">{!swiftCode}</td>
+                </tr>
+                <tr>
+                    <td style="width:50%">Currency</td>
+                    <td style="width:50%">{!currencyType}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div><br/><br/><br/>
+    <div style="display: flex;">    
+        <div style="float:left;">
+            ______________________________<br/>
+            Agency Authorized Person Signature
+        </div>
+        <div style="float:right;">
+            _____________________<br/>
+            Agency Company Stamp
+        </div>  
+    </div>
+    <br/><br/><br/>
+    <center>
+        <!-- <apex:image url="{!URLFOR($Resource.FinalAgreement_Footer)}" height="90px" width="760px"/> -->
+    </center>
+</apex:page>

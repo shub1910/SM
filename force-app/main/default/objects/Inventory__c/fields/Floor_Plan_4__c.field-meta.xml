@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Floor_Plan_4__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(AND(Unit_Plan_Name__c != null,NOT(ISPICKVAL(Unit_Type__c, &apos;&apos;)),Project__r.Project_Code__c = &apos;TV&apos;,ISPICKVAL(Unit_Type__c, &apos;Villa&apos;))	
+,HYPERLINK(&apos;https://objectstorage.me-dubai-1.oraclecloud.com/n/axwle7solxcy/b/Property-Inv-Dev/o/BROKER_PORTAL%2FUNIT_LAYOUTS%2F&apos;+   Unit_Plan_Name__c  +&apos;-4.jpg&apos;, &apos;floor plan&apos; ),
+&apos;NA&apos; )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Floor Plan 4</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

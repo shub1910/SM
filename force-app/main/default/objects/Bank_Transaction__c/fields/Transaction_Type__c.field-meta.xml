@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Type__c</fullName>
+    <label>Transaction Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>MT940-Bank Transaction</fullName>
+                <default>false</default>
+                <label>MT940-Bank Transaction</label>
+            </value>
+            <value>
+                <fullName>MT940 Cheque Transaction</fullName>
+                <default>false</default>
+                <label>MT940 Cheque Transaction</label>
+            </value>
+            <value>
+                <fullName>Credit Card Merchant Statement</fullName>
+                <default>false</default>
+                <label>Credit Card Merchant Statement</label>
+            </value>
+            <value>
+                <fullName>MT940 Transactions</fullName>
+                <default>false</default>
+                <label>MT940 Transactions</label>
+            </value>
+            <value>
+                <fullName>DDS Merchant Statement</fullName>
+                <default>false</default>
+                <label>DDS Merchant Statement</label>
+            </value>
+            <value>
+                <fullName>Cheque</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cheque</label>
+            </value>
+            <value>
+                <fullName>EFT</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>EFT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

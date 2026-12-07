@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Receipt_Cancelation</fullName>
+    <active>false</active>
+    <description>If Receipt has applied/Refund/FT amount, It cant be cancelled/ Reversed/ Bounced.</description>
+    <errorConditionFormula>IF( AND(OR( Applied_Amount_Number__c &gt;0, Fund_Transfer_Amount__c&gt;0, Refund_Amount__c&gt;0) , OR(ISPICKVAL( Oracle_Receipt_Status__c , &apos;CANCELLED&apos;) ,ISPICKVAL( Oracle_Receipt_Status__c , &apos;BOUNCED&apos;) ,ISPICKVAL( Oracle_Receipt_Status__c , &apos;REJECTED&apos;) ,ISPICKVAL( Oracle_Receipt_Status__c , &apos;REVERSED&apos;) )) , true, false)</errorConditionFormula>
+    <errorMessage>If Receipt has applied/Refund/FT amount, It cant be cancelled/ Reversed/ Bounced.</errorMessage>
+</ValidationRule>

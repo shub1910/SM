@@ -1,0 +1,47 @@
+<template>
+    <lightning-quick-action-panel title="Create DDS Mandate">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Processing" size="medium"></lightning-spinner>
+        </template>
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input type="date" label="Start Date" value={startDate} onchange={handleFieldChange} data-field="startDate" required></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleFieldChange} data-field="endDate" required></lightning-input>
+                </div>
+            </div>
+            
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox label="Type" value={ddsType} options={typeOptions} onchange={handleFieldChange} data-field="ddsType" required></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox label="DDS Secure Type" value={secureType} options={secureTypeOptions} onchange={handleFieldChange} data-field="secureType" required></lightning-combobox>
+                </div>
+            </div>
+            
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input type="text" label="Originator's Reference Number" value={originatorRefNo} onchange={handleFieldChange} data-field="originatorRefNo" required></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input type="text" label="Originator's Identification Code" value={originatorIdCode} onchange={handleFieldChange} data-field="originatorIdCode" required></lightning-input>
+                </div>
+            </div>
+            
+            <div class="slds-box slds-m-top_medium">
+                <c-document-uploader 
+                    button-label="Add Document" 
+                    filter-by-dds="true" 
+                    onupdatefilesuploaded={handleFilesUploaded}>
+                </c-document-uploader>
+            </div>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button label="Save" variant="brand" onclick={handleSave} class="slds-m-left_small"></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

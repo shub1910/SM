@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_to_Reject__c</fullName>
+    <label>Reason to Reject</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>POP Incomplete</fullName>
+                <default>false</default>
+                <label>POP Incomplete</label>
+            </value>
+            <value>
+                <fullName>Wrong Payment Method</fullName>
+                <default>false</default>
+                <label>Wrong Payment Method</label>
+            </value>
+            <value>
+                <fullName>Not Received</fullName>
+                <default>false</default>
+                <label>Not Received, Provide SWIFT/ MT103</label>
+            </value>
+            <value>
+                <fullName>Duplicate SR</fullName>
+                <default>false</default>
+                <label>Duplicate SR</label>
+            </value>
+            <value>
+                <fullName>Amount Wrong</fullName>
+                <default>false</default>
+                <label>Amount Wrong</label>
+            </value>
+            <value>
+                <fullName>Wrong Bank Selected</fullName>
+                <default>false</default>
+                <label>Wrong Bank Selected</label>
+            </value>
+            <value>
+                <fullName>Wrong Tagging</fullName>
+                <default>false</default>
+                <label>Wrong Tagging</label>
+            </value>
+            <value>
+                <fullName>Wrong POP</fullName>
+                <default>false</default>
+                <label>Wrong POP</label>
+            </value>
+            <value>
+                <fullName>Payment Split POP/FT</fullName>
+                <default>false</default>
+                <label>Payment Split POP/FT</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>POA Document Is not Avilable</fullName>
+                <default>false</default>
+                <label>POA Document Is not Avilable</label>
+            </value>
+            <value>
+                <fullName>Amount Short</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Amount Short</label>
+            </value>
+            <value>
+                <fullName>Provide SWIFT/ MT103</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Provide SWIFT/ MT103</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

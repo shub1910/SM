@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Accounts</fullName>
+    <columns>ACCOUNT.RECORDTYPE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Masked_Mobile_Number__c</columns>
+    <columns>Email_Address_Masked__c</columns>
+    <columns>Status__c</columns>
+    <columns>Nationality__c</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Accounts</label>
+    <sharedTo>
+        <role>CRM_Executive</role>
+        <role>CRM_HOD</role>
+        <role>CRM_Manager</role>
+        <role>Collection_Executive</role>
+        <role>Collection_Manager</role>
+        <role>Collections_Admin</role>
+    </sharedTo>
+</ListView>

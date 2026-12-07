@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_Notices_Read_Only</fullName>
+    <columns>NAME</columns>
+    <columns>Notice_Type__c</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Notice_Status__c</columns>
+    <columns>Const_Completion_Percentage__c</columns>
+    <columns>Project_Status__c</columns>
+    <columns>Overdue_Percent__c</columns>
+    <columns>Next_Stage__c</columns>
+    <columns>Next_Stage_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Termination Notices Read Only</label>
+    <sharedTo>
+        <role>Collection_Manager</role>
+    </sharedTo>
+</ListView>

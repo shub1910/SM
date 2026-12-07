@@ -1,0 +1,33 @@
+<template>
+    <div class="page-wrapper">
+        <div class="heading-container">Roadshow Campaign</div>
+
+        <!-- Spinner while loading form JSON -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading form..." size="medium" variant="brand"></lightning-spinner>
+        </template>
+
+        <!-- Dynamic Form -->
+        <template if:false={isLoading}>
+            <c-create-dyna-record
+                object-api-name="Campaign__c"
+                fields-config={campaignJson}>
+            </c-create-dyna-record>
+
+            <!-- Submit Button -->
+            <div class="slds-m-top_large slds-align_absolute-center">
+                <lightning-button
+                    variant="brand"
+                    label="Submit"
+                    onclick={handleSubmit}
+                    disabled={isCreating}>
+                </lightning-button>
+
+                <!-- Spinner while creating -->
+                <template if:true={isCreating}>
+                    <lightning-spinner alternative-text="Creating campaign..." size="small" variant="brand"></lightning-spinner>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

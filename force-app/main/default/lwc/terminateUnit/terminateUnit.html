@@ -1,0 +1,55 @@
+<template>
+    <lightning-modal-header label="Cancel  Booking"></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:true={showLoading}>
+            <lightning-spinner alternative-text="Loading" size="small" class="spinnerClass"></lightning-spinner>
+        </template>
+    <lightning-input type="checkbox" label="Full Cancellation" name="input3" checked={cancelBookingChecked} 
+        disabled={cancelBookingCheckBoxDisabled} onchange={handleCancelSalesBooking}></lightning-input><br/>
+
+    <template lwc:if={cancelSalesBooking}>
+        <lightning-combobox name="rejectionReasons" label="Cancellation Rejection Reason" options={rejectionReasonOptions} value={selectedRejectionReason} onchange={handleRejectionReasonChange} required></lightning-combobox>
+        <!--<lightning-checkbox-group name="rejectionReasons" label="Booking Rejection Reasons" options={rejectionReasonOptions} value={selectedRejectionReasons} onchange={handleRejectionReasonChange} required></lightning-checkbox-group>--> 
+        <lightning-textarea name="cancelbooking" label="Enter the Reason for Cancellation" required="true"
+        value={bookingCancellationReason} onchange={handleChange} class="cancelBookingTextArea" max-length="255"></lightning-textarea>
+
+    </template>
+
+    <br/>
+    <!--<lightning-input type="checkbox" label="Partial Cancellation" name="input4" checked={cancelSpecificUnitsChecked} 
+    disabled={cancelUnitsCheckBoxDisabled} onchange={handleSpecificCustomerUnit}></lightning-input>
+    <br/>-->
+
+    <template lwc:if={enableSpecificCustomerUnits}>  
+
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+            <thead>
+                <tr>
+                    <template for:each={tableHeaders} for:item="header">
+                        <th key={header}>
+                            {header}
+                        </th>
+                    </template>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={data} for:item="row">
+                    <tr key={row.Id} class={row.rowClass} data-id={row.Id}>
+                        <td>
+                            <lightning-input type="checkbox" name={row.Id} onchange={handleCustomerUnitCheckboxChange}></lightning-input>
+                        </td>
+                        <td>{row.Name}</td>
+                        <td>
+                            <lightning-textarea name={row.Id} disabled={cancelunitsReasonDisabled} class="text-Area-class" required={cancelunitsReasonRequired} onblur={validateCancellationReason}
+                            onchange={handleUnitChange} max-length="255" ></lightning-textarea>   
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </template>
+    </lightning-modal-body>
+<lightning-modal-footer>
+    <lightning-button variant="brand" label="Confirm" title="Primary action" onclick={saveCancellationReason} class="slds-m-left_x-small" disabled={confirmButtonDisabled}></lightning-button>
+</lightning-modal-footer>
+</template>

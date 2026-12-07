@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Call_outcome_paid</fullName>
+    <active>true</active>
+    <description>created this validation rule to prevent the collections to update the field callout come on calling list</description>
+    <errorConditionFormula>AND(
+  OR(
+    CONTAINS(LOWER($Profile.Name), &apos;collection&apos;),
+    CONTAINS(LOWER($Profile.Name), &apos;collections&apos;)
+  ),
+  RecordType.DeveloperName = &apos;Collection_List&apos;,
+  ISPICKVAL(Call_Outcome__c, &apos;Paid&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>Call_Outcome__c</errorDisplayField>
+    <errorMessage>To save this calling list, please select &apos;Paid OD/BTP&apos;.</errorMessage>
+</ValidationRule>

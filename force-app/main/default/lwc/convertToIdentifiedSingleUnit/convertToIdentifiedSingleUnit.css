@@ -1,0 +1,12 @@
+.dummy{
+	color : black;
+}
+
+.custom-error {
+    color: #d0021b; /* Salesforce red */
+    font-weight: 700; /* bold */
+    font-size: 0.95rem; /* optional */
+    display: block;
+    margin-top: 0.25rem;
+	text-align: center;  
+}

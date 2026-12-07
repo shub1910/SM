@@ -1,0 +1,295 @@
+<template>
+    <template if:false={cancel}>
+        <div class="spinner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+            </template>
+        </div>
+
+        <template if:true={isEligible}>
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <div class="slds-text-heading_medium slds-m-bottom_small">Unit Details</div>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <dl class="slds-dl_horizontal">
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak">Booking Number:</dt>
+                            <dd class="slds-dl_horizontal__detail">{bookingNumber}</dd>
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak">Project:</dt>
+                            <dd class="slds-dl_horizontal__detail">{projectName}</dd>
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak">Unit Name:</dt>
+                            <dd class="slds-dl_horizontal__detail">{unitName}</dd>
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak">Account Name:</dt>
+                            <dd class="slds-dl_horizontal__detail">{accountName}</dd>
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak">Joint Buyer Account:</dt>
+                            <dd class="slds-dl_horizontal__detail">{jointBuyerAccount}</dd>
+                             <dt class="slds-dl_horizontal__label slds-text-color_weak">Collection Agent:</dt>
+                            <dd class="slds-dl_horizontal__detail">{bookingDetails.collectAgentName}</dd>
+                           <dt class="slds-dl_horizontal__label slds-text-color_weak">Total Collection (AED):</dt>
+                            <dd class="slds-dl_horizontal__detail">
+                                <lightning-formatted-number value={unitResult.totalCollection} format-style="currency" currency-code="AED"></lightning-formatted-number>&nbsp;
+                                | <lightning-formatted-number value={unitResult.totalCollectionPercent} format-style="percent" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </dd> 
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <dl class="slds-dl_horizontal">
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Selling Price(AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value">
+                                <lightning-formatted-number value={sellingPrice} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label  other-label slds-text-color_weak">Amount Received (Realized Collections)(AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value">
+                                <lightning-formatted-number value={totalCollection} format-style="currency" currency-code="AED"></lightning-formatted-number>&nbsp;
+                                | <lightning-formatted-number value={paidPercentage} format-style="percent" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </dd>
+                          <!--   <dt class="slds-dl_horizontal__label slds-text-color_weak">Balance Due Collection(AED):</dt>
+                            <dd class="slds-dl_horizontal__detail">
+                                <lightning-formatted-number value={balanceDue} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd> -->
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Balance Due Collection (Property)(AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value ">
+                                <lightning-formatted-number value={unitResult.balDueCollection} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd>
+                             <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Balance Due Collection (Other)(AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value">
+                                <lightning-formatted-number value={unitResult.balDueCollOtherWithPenal} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd>
+
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Total Penalty Amount (AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value ">
+                                <lightning-formatted-number value={totalPenaltyAmount} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd>  
+                            <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Total Due Within 15 Days (AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value ">
+                                <lightning-formatted-number value={unitResult.totalDueWithin15Days} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </dd>  
+
+                          <dt class="slds-dl_horizontal__label slds-text-color_weak other-label">Unrealized Collections (AED):</dt>
+                            <dd class="slds-dl_horizontal__detail other-value ">
+                                 <lightning-formatted-number value={unitResult.unrealizeCollection} format-style="currency" currency-code="AED"></lightning-formatted-number>&nbsp;
+                                | <lightning-formatted-number value={unitResult.unrealizeCollectionPercent}  format-style="percent" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </dd>   
+
+
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-box slds-theme_alert-texture slds-m-bottom_medium">
+                <p>Please note that you can select fully paid invoices from the below section.</p>
+            </div>
+            
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <div class="slds-text-heading_medium slds-m-bottom_small">Installments</div>
+                <template for:each={paymentPlans} for:item="plan">
+                    <section key={plan.id} class="slds-box slds-m-bottom_small">
+                        <h3>{plan.name} <!--- Total Due: -->
+                            <!--<lightning-formatted-number value={totalDueAmount} format-style="currency" currency-code="AED"></lightning-formatted-number>-->
+                        </h3>
+                        <lightning-datatable key-field="id" data={plan.lineItems} columns={lineItemColumns} selected-rows={plan.selectedRows}
+                            onrowselection={handleLineItemSelection} data-plan-id={plan.id}>
+                        </lightning-datatable>
+                    </section>
+                </template>
+            </div>
+            
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <div class="slds-text-heading_medium slds-m-bottom_small">Discount Information</div>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="slds-form-element slds-m-bottom_medium">
+                            <label class="slds-form-element__label" for="totalDueDisplay">Total Due (AED)</label>
+                            <div class="slds-form-element__control" id="totalDueDisplay">
+                                <lightning-formatted-number value={totalDueAmount} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                            </div>
+                        </div>
+
+                        <lightning-radio-group name="discountType"
+                            label="Discount Type"
+                            options={discountTypeOptions}
+                            value={selectedDiscountType}
+                             data-key="isDiscountType"
+                            onchange={handleDiscountTypeChange}
+                            required>
+                        </lightning-radio-group>
+                        
+                        <template if:true={isPercentageDiscount}>
+                            <lightning-input type="number" 
+                                label="Eligible Discount %" 
+                                name="discountPercentage"
+                                value={discountPercentage}
+                                onchange={handleDiscountChange}
+                                onkeypress={restrictDecimals}
+                                onpaste={restrictDecimals}
+                                step="0.01"
+                                  data-key="isPercentageDiscount"
+                                min="0"
+                                max="100"
+                                required>
+                            </lightning-input>
+                            <div class="slds-form-element slds-m-top_x-small">
+                                <label class="slds-form-element__label">Calculated Discount Amount</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-text-color_default">
+                                        <lightning-formatted-number value={calculatedDiscountAmount} format-style="currency" currency-code="AED"></lightning-formatted-number>
+                                        <span class="slds-p-left_x-small">({discountPercentage}% of Total Eligible Amount)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <template if:true={isAmountDiscount}>
+                            <lightning-input type="number" 
+                                label="Eligible Discount Amount(AED)" 
+                                name="discountAmount"
+                                data-key="isAmountDiscount"
+                                value={discountAmount}
+                                onchange={handleDiscountChange}
+                                onkeypress={restrictDecimals}
+                                onpaste={restrictDecimals}
+                                step="0.01"
+                                min="0"
+                                max={totalEligibleAmount}
+                                message-when-range-overflow="Value cannot exceed Total Eligible Amount"
+                                required>
+                            </lightning-input>
+                        </template>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="slds-form-element">
+                        <lightning-input type="number" 
+                            label="Total Eligible Amount(AED)" 
+                            value={totalEligibleAmount} 
+                            onchange={handleTotalEligibleAmountChange} 
+                            onkeypress={restrictDecimals}
+                            onbeforeinput={handleBeforeInput}
+                            min="0" 
+                            data-key="totalEligibleAmount"
+                            step="0.01" 
+                            message-when-range-underflow="Value cannot be negative" 
+                            required>
+                        </lightning-input>
+                    </div>
+                        <div class="slds-form-element slds-m-top_medium">
+                            <label class="slds-form-element__label" for="totalDiscountedAmount">Settled Amount (AED)</label>
+                            <div class="slds-form-element__control">
+                                <lightning-formatted-number 
+                                    value={totalDiscountedAmount} 
+                                    format-style="currency" 
+                                    currency-code="AED">
+                                </lightning-formatted-number>
+                            </div>
+                        </div>
+                        <!--Changes for period calculated-->
+                        <div class="slds-form-element slds-m-top_medium">
+                            <label class="slds-form-element__label" for="totalDiscountedAmount">Period calculated</label>
+                            <!--<div class="slds-form-element__control">
+                                <lightning-formatted-number 
+                                    value={totalDiscountedAmount} 
+                                    format-style="currency" 
+                                    currency-code="AED">
+                                </lightning-formatted-number>
+                            </div>-->
+                            <template if:true={calculatedPeriod}>
+                                <div class="slds-text-body_regular slds-m-bottom_small">
+                                    <strong>Total Calculated Period:</strong> {calculatedPeriod}
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="slds-form-element">
+                             <lightning-input
+                                type="checkbox"
+                                label="BCP ES"
+                                checked={bcpesValue}
+                                onchange={handleCheckboxChange}
+                            ></lightning-input>
+                        </div>
+                        
+                        <div class="slds-m-around_medium">
+                            <lightning-input
+                                label="Payment Month (MM/YYYY)"
+                                type="text"
+                                value={paymentMonthValue}
+                                placeholder="MM/YYYY"
+                                onblur={handleMonthChange}
+                                required
+                            ></lightning-input>
+                        </div>
+
+                        <div class="slds-m-around_medium">
+                            <lightning-input
+                                label="Remarks"
+                                type="text"
+                                value={remarksValue}
+                                onchange={handleRemarksChange}
+                            ></lightning-input>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <div class="slds-text-heading_medium slds-m-bottom_small">Select Receipts</div>
+                <lightning-dual-listbox
+                    name="receiptMultiSelect"
+                    label="Select Receipts"
+                    source-label="Available Receipts"
+                    selected-label="Selected Receipts"
+                    options={receiptOptions}
+                    value={selectedReceiptIds}
+                    onchange={handleReceiptMultiSelectChange}>
+                </lightning-dual-listbox>
+            </div>
+            
+            <div class="slds-box slds-theme_default slds-m-bottom_medium">
+                <div class="slds-text-heading_medium slds-m-bottom_small">Documents</div>
+                <template if:true={caseCreated}>
+                    <div class="slds-box slds-theme_success slds-m-bottom_medium">
+                        <p>Case #{caseNumber} has been created successfully. Please upload any required documents and click "Finish" when done.</p>
+                    </div>
+                </template>
+                <!--<div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                    </div>
+                </div>-->
+                
+                <div class="slds-p-around_x-small">
+                    <c-crm_-upload-docs 
+                        document-list={documentlistForES}
+                        parent={caseId}
+                        onupdatetomap={handleUpdateToMap} 
+                        onaddtomap={handleAddToMap}
+                        onupdatereflist={handleUpdateRefList}
+                        onloading={spinnerHandler}>
+                    </c-crm_-upload-docs> <!--document-list={documentList} parent={caseId}-->
+                </div>
+            </div>
+            <!--Submit/Finish button section-->
+            <div class="slds-grid slds-wrap slds-m-top_medium">
+                <div class="slds-col slds-size_12-of-12 slds-text-align_center">
+                    <lightning-button 
+                        variant="neutral" 
+                        label="Cancel" 
+                        onclick={handleCancel} 
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        variant="brand" 
+                        label={submitButtonLabel}
+                        onclick={handleSubmit} 
+                        disabled={isSubmitDisabled}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={isEligible}>
+            <div class="slds-box slds-theme_error slds-text-align_center">
+                <div class="slds-text-heading_medium">Unit is not eligible for Early Settlement Discount</div>
+                <p class="slds-m-top_small">Down Payment has not been paid for this unit.</p>
+            </div>
+        </template>
+    </template>
+</template>

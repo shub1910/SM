@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Agent_Lead_Source_For_TSO_DS</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(LeadSource, &apos;Agents&apos;),
+    $Profile.Name = &apos;Telesales Agents&apos; || $Profile.Name = &apos;Digital Team Managers&apos;
+)</errorConditionFormula>
+    <errorMessage>TSO/DS profiles are not allowed to select &apos;Agent&apos; as the Lead Source.</errorMessage>
+</ValidationRule>

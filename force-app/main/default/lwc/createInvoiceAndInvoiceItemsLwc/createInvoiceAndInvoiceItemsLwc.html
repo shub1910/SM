@@ -1,0 +1,237 @@
+<template>
+  <lightning-card>
+    <lightning-spinner if:true={loading} alternative-text="Loading" size="medium"></lightning-spinner>
+    <h3 slot="title">
+      <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small"> </lightning-icon>
+      &nbsp;Invoice
+    </h3> <template if:true={showFullInvError}>
+      <lightning-card variant="Narrow">
+        <div
+          class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+          <lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> The selected
+          Installment is already fully Invoiced.
+        </div>
+      </lightning-card>
+    </template> <template if:true={showClosedError}>
+      <div
+        class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+        <lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> Invoice cannot be
+        processed because the GL date does not fall within an open financial period.
+      </div>
+    </template> <template if:false={glBlEqual}>
+      <div
+        class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+        <lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> The Billing Date
+        and GL Date should always be the same.
+      </div>
+    </template> <template if:false={ksaEqual}>
+      <lightning-card variant="Narrow">
+        <div
+          class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+          <lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> The Billing
+          Date,Creation Date and GL Date should always be the same.
+        </div>
+      </lightning-card>
+    </template>
+    <div class="recordFormClass slds-p-horizontal_large">
+      <lightning-record-edit-form class="invoiceRecordForm" object-api-name="Invoice__c" density="comfy"
+        onload={handleOnLoad} onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError}>
+        <div class="slds-grid slds-wrap ">
+          <div class="slds-col slds-size_1-of-1">
+            <lightning-button class="slds-float_right slds-p-horizontal_medium" onclick={handleCancel} label="Cancel">
+            </lightning-button>
+            <lightning-button disabled={disableSaveButton} class="slds-float_right" type="submit" label="Save"
+              variant="Brand"></lightning-button>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field field-name="Sales_Booking__c" value={salesBookingId} onchange={handleSalesBookingChange}
+            disabled = {salesBookingMode}>
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2"> 
+            <!--<template if:false={salesBookingMode}>
+              <lightning-input-field field-name="Customer_Unit__c" dropdown-alignment="left" value={customerUnitValue}
+                disabled={disableCustomerUnitField} onchange={customerUnitChanged} class="singleCustomerUnit">
+              </lightning-input-field>
+            </template> 
+            <template if:true={salesBookingMode}> 
+              <template if:true={showCustomer}>-->
+                <!--<abbr title="required" class="slds-required">*</abbr>
+                <lightning-formatted-text class="slds-p-left_xx-small" value="Customer Unit"></lightning-formatted-text>
+                <lightning-combobox name="CustomerUnit" label="Customer Unit" options={customerUnitList}
+                  onchange={customerUnitChanged} value={customerUnitValue} variant="label-hidden" required="true" disabled="true"
+                  class="ReqField"> </lightning-combobox>
+              </template> 
+            </template> -->
+            <lightning-input-field field-name="Customer_Unit__c" value={customerUnitValue} required disabled="true"> </lightning-input-field>
+          </div>
+          <!--<lightning-input-field field-name="Customer_Unit__c" dropdown-alignment="left" value={customerUnitValue} disabled={disableCustomerUnitField} onchange={customerUnitChanged} class="singleCustomerUnit"> </lightning-input-field>-->
+          <!--<div class="slds-col slds-size_1-of-2">
+            <lightning-input-field field-name="Invoice_Type__c" required disabled="true"> </lightning-input-field>
+          </div>-->
+          <!--<div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small"> <lightning-input label="Billing Date" name="Billing Date" type="Date" disabled="true" value={billingDate} ></lightning-input> </div>-->
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input-field field-name="Billing_Date__c" value={BDateValue} onchange={handleBillingDateChange}>
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input label="Due Date" name="Due Date" type="Date" class="ReqField" value={dueDate}
+              disabled={dueDateDisabled} onchange={handleChangeOnDueDate}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input-field field-name="Currency__c" value={currencyValue} disabled={currencyDisabled}
+              onchange={handleCurrencyChange} required> </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input-field field-name="GL_Date__c" required="true" value={glDateValue}
+              onchange={handleGLDateChange}> </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input-field field-name="Invoice_Category__c" value={invoiceCategoryValue}
+              disabled={disableInvoiceCategory} class="invoiceCategory" onchange={invoiceCategoryChangeHandler}>
+            </lightning-input-field>
+          </div> <template if:true={isProformaCategory}> <template if:true={showBank}>
+              <div class="slds-col slds-size_1-of-2">
+                <!--<lightning-input-field field-name="Bank_Master__c" > </lightning-input-field>-->
+                <lightning-combobox name="BankMaster" label="Bank Master" options={bankMasterList}
+                  onchange={handleBankMasterChange} value={bankValue} class="porField"> </lightning-combobox>
+              </div>
+            </template> </template>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small">
+            <lightning-input-field field-name="Invoice_Description__c"> </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-p-horizontal_xx-small"> <template if:false={salesBookingMode}>
+              <lightning-combobox if:true={advanceMode} name="Select Payment Term" label="Payment For"
+                placeholder="Select a Installment/other charges to go with" options={paymentLineItemsValueSet}
+                onchange={handlePaymentLineItemChangedForAdvance} required class="ReqField"></lightning-combobox>
+              <lightning-combobox if:true={receiptMode} name="Select Payment Term" label="Payment For"
+                placeholder="Select a Installment/other charges to go with" options={paymentLineItemsValueSet}
+                onchange={handlePaymentLineItemChangedForReceipt} required class="ReqField"> </lightning-combobox>
+            </template> <template if:false={isProformaCategory}>
+             <!-- <lightning-combobox if:true={salesBookingMode} name="Select Payment Term" label="Payment For"
+                placeholder="Select a Installment/other charges to go with" options={paymentLineItemsValueSet}
+                onchange={handlePaymentLineItemChangedForBooking}> </lightning-combobox>-->
+            </template> </div>
+        </div>
+      </lightning-record-edit-form>
+    </div>
+    <footer class="slds-card__footer">
+      <lightning-card>
+        <h3 slot="title">
+          <lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small"> </lightning-icon> &nbsp;
+          Invoice Items
+        </h3>
+        <!--<template if:true={isProformaCategory}>--> <template if:true={isProformaCategoryAndCustUnitSelected}>
+          <lightning-button if:true={isProformaCategoryAndCustUnitSelected} icon-name="action:new"
+            alternative-text="Add Row" size="small" title="Add Item" onclick={addInvoiceLineItem} label="Add Item"
+            slot="actions" style="cursor: pointer;" disabled={disableAddILineItem}> </lightning-button>
+        </template> <template for:each={invItemsList} for:item="invItem" for:index="indx">
+          <div class="slds-grid slds-gutters slds-p-right_medium" key={invItem.index}>
+            <div class="slds-col slds-size_1-of-8">
+              <lightning-combobox name="Item_Type__c" label="Item Type" data-id={indx} options={itemTypeList}
+                onchange={handleInvoiceItemChange} value={invItem.Item_Type__c} disabled={lineItemDisable}
+                class="ReqField" required> </lightning-combobox>
+            </div> <template if:false={isPaymentPlan}> <template if:false={isOqoodORAdmin}>
+                <div class="slds-col slds-size_1-of-8"> <template if:true={invItem.showPli}>
+                    <lightning-combobox name="Selected_PLI__c" label="Payment Terms" data-id={indx}
+                      value={invItem.Selected_PLI__c} options={installmentOptions} placeholder="Select an installment"
+                      onchange={handleInstallmentChange}> </lightning-combobox>
+                  </template> </div>
+                <div class="slds-col slds-size_1-of-8"> <template if:false={showDueAmount}>
+                    <lightning-input type="number" step={StepDecimal} name="Paid_Amount__c" label="Amount to be paid"
+                      data-id={indx} variant="label-stacked" onchange={handleInvoiceItemChange}
+                      value={invItem.Paid_Amount__c} onblur={checkDiscountEligiblity} min="0" class="ReqField" required>
+                    </lightning-input>
+                  </template> <template if:true={showDueAmount}>
+                    <lightning-input type="number" step={StepDecimal} name="Due_Amount_Number__c" label="Due Amount"
+                      data-id={indx} variant="label-stacked" onchange={handleInvoiceItemChange}
+                      value={invItem.Due_Amount_Number__c} onblur={checkDiscountEligiblity} min="0" class="ReqField"
+                      required> </lightning-input>
+                  </template> </div>
+                <div class="slds-col slds-size_1-of-8 custom-width-vat">
+                  <lightning-input type="number" step={StepDecimal} name="VAT__c" label="VAT %" required min="0"
+                    max="100" data-id={indx} variant="label-stacked" class="ReqField" onchange={handleInvoiceItemChange}
+                    value={invItem.VAT__c} disabled={invItem.Selected_PLI_c}> </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-8">
+                  <lightning-input type="number" step={StepDecimal} name="Discount_Number__c" label="Discount"
+                    data-id={indx} variant="label-stacked" onchange={handleInvoiceItemChange}
+                    value={invItem.Discount_Number__c} onblur={checkDiscountEligiblity} min="0" class="ReqField">
+                  </lightning-input>
+                </div>
+                <!--Item GL Date & Apply Date to Map to Transaction starts--> <template if:false={salesBookingMode}>
+                  <div class="slds-col slds-size_1-of-8">
+                    <lightning-input type="date" name="GLDate" label="Transaction GL Date" data-id={indx}
+                      variant="label-stacked" onchange={handleInvoiceItemChange} value={glDate}> </lightning-input>
+                  </div>
+                  <div class="slds-col slds-size_1-of-8">
+                    <lightning-input type="date" name="ApplyDate" label="Apply Date" data-id={indx}
+                      variant="label-stacked" onchange={handleInvoiceItemChange} value={applyDate}> </lightning-input>
+                  </div>
+                </template> <!-- GL Date & Apply Date Ends-->
+              </template>
+              <div class="slds-col slds-size_1-of-8 custom-width-description">
+                <lightning-input name="Description__c" label="Description" data-id={indx} variant="label-stacked"
+                  onchange={handleInvoiceItemChange} value={invItem.Description__c} disabled={itemDesDisable}>
+                </lightning-input>
+              </div>
+            </template>
+            <div class="slds-col slds-size_1-of-8 custom-width-installment-amount"> <template
+                if:false={salesBookingMode}>
+                <lightning-input if:true={advInstalmentSelected} type="number" step={StepDecimal}
+                  label="Installment Amount (Inclsuive VAT)" variant="label-stacked"
+                  value={invItem.installmentDueAmount} disabled="true" class="no-wrap-label"> </lightning-input>
+              </template> <template if:false={isProformaCategory}>
+                <lightning-input if:true={sbInstalmentSelected} type="number" step={StepDecimal}
+                  label="Installment Amount (Inclsuive VAT)" variant="label-stacked"
+                  value={invItem.installmentDueAmount} disabled="true" class="no-wrap-label"> </lightning-input>
+              </template>
+              <lightning-input if:true={instalmentSelected} type="number" step={StepDecimal}
+                label="Installment Amount (Inclsuive VAT)" variant="label-stacked" value={invItem.installmentDueAmount}
+                disabled="true" class="no-wrap-label"> </lightning-input> <template if:true={isProformaCategory}>
+                <div class="slds-p-top_large slds-p-left_medium" if:true={salesBookingMode}>
+                  <lightning-icon icon-name="action:delete" data-id={indx} alternative-text="Delete Row" size="x-small"
+                    title="Remove Item" onclick={deleteRow} style="cursor: pointer;" class="slds-float_left ">
+                  </lightning-icon>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template> <br> <template if:true={isPaymentPlan}>
+          <lightning-datatable key-field="Id" data={paymentPlanData} columns={columns} show-row-number-column
+            onrowselection={handleRowSelection}>
+          </lightning-datatable>
+          <div class="slds-m-top_small slds-p-around_small slds-box slds-theme_default">
+            <div class="slds-grid slds-wrap slds-text-title_bold">
+              <div class="slds-col slds-size_1-of-3">
+                Total no of UPT: {totalRecords}
+              </div>
+              <div class="slds-col slds-size_1-of-3">
+                No of Selected UPT: {selectedRecordsCount}
+              </div>
+              <div class="slds-col slds-size_1-of-3">
+                Total amount of selected UPT: {selectedAmountTotal}
+              </div>
+            </div>
+          </div>
+          <lightning-record-edit-form class="invoiceRecordForm" object-api-name="Invoice__c" density="comfy"
+            onload={handleOnLoad} onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError}>
+            <div class="slds-grid slds-wrap ">
+              <div class="slds-col slds-size_1-of-1">
+                <lightning-button disabled={disableSaveButton} class="slds-float_right" type="submit" label="Save"
+                  variant="Brand">
+                </lightning-button>
+                <lightning-button class="slds-float_right slds-p-horizontal_medium" onclick={handleCancel}
+                  label="Cancel">
+                </lightning-button>
+              </div>
+            </div>
+          </lightning-record-edit-form>
+
+        </template>
+      </lightning-card>
+    </footer>
+  </lightning-card>
+</template>

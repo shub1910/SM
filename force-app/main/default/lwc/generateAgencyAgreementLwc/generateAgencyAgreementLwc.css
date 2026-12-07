@@ -1,0 +1,13 @@
+.spinnerClass{
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+}
+.custom-spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}

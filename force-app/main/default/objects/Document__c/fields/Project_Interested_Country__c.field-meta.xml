@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Interested_Country__c</fullName>
+    <label>Project Interested Country</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Doha-Qatar</fullName>
+                <default>false</default>
+                <label>Doha-Qatar</label>
+            </value>
+            <value>
+                <fullName>Marbella-Spain</fullName>
+                <default>false</default>
+                <label>Marbella-Spain</label>
+            </value>
+            <value>
+                <fullName>Dubai-UAE</fullName>
+                <default>false</default>
+                <label>Dubai-UAE</label>
+            </value>
+            <value>
+                <fullName>London-UK</fullName>
+                <default>false</default>
+                <label>London-UK</label>
+            </value>
+            <value>
+                <fullName>Muscat-Oman</fullName>
+                <default>false</default>
+                <label>Muscat-Oman</label>
+            </value>
+            <value>
+                <fullName>Orlando-US</fullName>
+                <default>false</default>
+                <label>Orlando-US</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

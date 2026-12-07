@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>creator</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>bongiwe.mkhize@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>julius.cacho@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>lester.lao@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>omer.hamad@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>panawalage.perera@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>saima.sultan@samanadevelopers.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Payment_Plan_Type__c</field>
+        <field>Marketing_Name__c</field>
+        <field>Marketing_Description__c</field>
+        <field>Project__c</field>
+        <field>Building__c</field>
+        <field>Default_Plan__c</field>
+        <field>Installment__c</field>
+        <field>End_Date__c</field>
+        <field>Owner</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <approvalActions>
+            <action>
+                <name>In_Progress_Audit_CAO</name>
+                <type>FieldUpdate</type>
+            </action>
+        </approvalActions>
+        <assignedApprover>
+            <approver>
+                <name>amit.bansal@samana-group.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>lester.lao@samanadevelopers.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Sales Admin HOD Approval</label>
+        <name>Sales_Admin_HOD_Approval</name>
+        <rejectionActions>
+            <action>
+                <name>Rejected_by_Sales_Admin_HOD</name>
+                <type>FieldUpdate</type>
+            </action>
+        </rejectionActions>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <approvalActions>
+            <action>
+                <name>Approved_by_AuditCAO</name>
+                <type>FieldUpdate</type>
+            </action>
+        </approvalActions>
+        <assignedApprover>
+            <approver>
+                <name>anas.kamal@samana-group.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>previous approver =&gt; Om Shanker Singh &lt;om.singh@samana-group.com&gt;
+
+previous approver =&gt; &quot;Anas Kamal&quot; &lt;anas.kamal@samana-group.com&gt;
+
+previous approver =&gt; &quot;Hafiz Abdullah Khan Khalil&quot; &lt;hafiz.abdullah@samana-group.com&gt;
+
+new approver =&gt; &quot;Anas Kamal&quot; &lt;anas.kamal@samana-group.com&gt;</description>
+        <label>Audit HOD Approval</label>
+        <name>Audit_HOD_Approval</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+        <rejectionActions>
+            <action>
+                <name>Rejected_by_Audit_CAO</name>
+                <type>FieldUpdate</type>
+            </action>
+        </rejectionActions>
+    </approvalStep>
+    <description>Latest version Approval process to be initiated when payment plan is created2</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Payment_Plan__c.DP_Plan__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Mark_Approve</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Mark_StatusActive</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Final_rejection_update_check_on_parent</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Submitted_for_Sales_Admin_HOD_Approval</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Approval for Payment Plan Creation DLD</label>
+    <processOrder>2</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

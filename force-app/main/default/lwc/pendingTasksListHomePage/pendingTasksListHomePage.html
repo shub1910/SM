@@ -1,0 +1,50 @@
+<template>
+    <lightning-card>
+        <template lwc:if={showContent}>
+            <div class="container" lwc:if={showContent}>
+                <lightning-spinner class="spinner slds-is-relative" if:true={showSpinner}></lightning-spinner>
+                <div class="slds-var-m-bottom_medium slds-p-left_x-small">
+                    <b>
+                        <h2> My Tasks</h2>
+                    </b>
+                </div>
+                <table
+                    class="slds-m-top_medium slds-table slds-table_bordered slds-no-row-hover slds-table--fixed-layout slds-max-medium-table--stacked-horizontal">
+                    <thead>
+                        <tr class="slds-line-height--reset">
+                            <td class="slds-truncate sld-col" title="Request No"><b>Request No</b></td>
+                            <td class="slds-truncate slds-col" title="Task"><b>Process</b></td>
+                            <td class="slds-truncate slds-col" title="Task"><b>Task</b></td>
+                            <!-- <th class="slds-truncate slds-col" title="Unit"><b>List of Units</b></th> -->
+                            <td class="slds-truncate slds-col" title="Created Date"><b>Created Date</b></td>
+                        </tr></b>
+                    </thead>
+                </table>
+                <div class="slds-scrollable_y table-wrap" style="height:24rem" tabindex="0">
+                    <table
+                        class="slds-m-top_medium slds-table slds-table_bordered slds-no-row-hover slds-table--fixed-layout slds-max-medium-table--stacked-horizontal">
+
+                        <tbody>
+                            <template for:each={taskList} for:item="task" for:index="index">
+                                <tr key={task.id}>
+                                    <td class="slds-truncate slds-col" title={task.relatedToName}><a
+                                            href={task.relatedTolink}>{task.relatedToName}</a></td>
+                                            <td class="slds-truncate slds-col" title={task.processName}>{task.processName}</td>
+                                    <td class="slds-truncate slds-col" title={task.subject}><a
+                                            href={task.tasklink}>{task.subject}</a></td>
+                                    <!-- <td class="slds-truncate slds-col" title={task.assignedToName}>{task.relatedToUnits}</td> -->
+                                    <!--<td class="slds-truncate slds-col" title={task.status}>{task.status}</td>-->
+                                    <td class="slds-truncate slds-col" title={task.createdDate}>{task.createdDate}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+        <template lwc:else>
+            <!-- Content visible to other users -->
+            <p>Access Denied: Your profile does not have access to this content.</p>
+        </template>
+    </lightning-card>
+</template>

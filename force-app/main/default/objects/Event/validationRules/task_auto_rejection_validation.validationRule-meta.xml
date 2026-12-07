@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>task_auto_rejection_validation</fullName>
+    <active>false</active>
+    <errorConditionFormula>IF( $Profile.Name = &apos;Property Consultant&apos; &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(Status)=&apos;Auto Rejected&apos;, true,false
+
+)</errorConditionFormula>
+    <errorMessage>You are not authorized to select auto rejected !!</errorMessage>
+</ValidationRule>

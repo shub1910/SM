@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WaitingForLitigationSettlementTaskClosur</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Task_Type__c, &apos;Litigation&apos;),
+    CONTAINS(Subject, &apos;Waiting for Litigation settlement&apos;),
+    ISPICKVAL(Status, &apos;Completed&apos;),
+    NOT(ISPICKVAL(Dispute__c, &apos;Settled&apos;)) 
+)</errorConditionFormula>
+    <errorMessage>Ensures Dispute must be &apos;Settled&apos; and Comments before closing this task.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,283 @@
+<template>
+    <div class="slds-is-relative">
+
+        <lightning-spinner if:true={isLoaded} size="medium" variant="brand">
+        </lightning-spinner>
+
+        <lightning-card>
+            <!-- <template if:true={hasDocumentList}> -->
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_12-of-12 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                    <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                        <div class="slds-size_12-of-12 slds-p-right_small">
+                            <div style="border: 1px solid #ececec;">
+                                <div class="headerApproval">
+                                    <!-- <template if:false={calledFromCreateLeadsLwc}> -->
+                                    <lightning-icon icon-name="custom:custom19" size="small"></lightning-icon>
+                                    <h1 class="header-textSB">Documents</h1>
+                                    <!-- </template> -->
+                                    <template if:false={calledFromCreateLeadsLwc}>
+                                        <template if:true={showFileUploadButton}>
+                                            <span class="slds-m-left_small right-align header-textSB">
+                                                <lightning-button disabled={isLoaded} variant="brand" label="Documents"
+                                                    title="Documents" onclick={showModalBox}
+                                                    class="slds-float_right"></lightning-button>
+                                            </span>
+                                        </template>
+                                        <template if:true={showEOIDocuementsUpload}>
+                                            <span class="slds-m-left_small right-align header-textSB">
+                                                <lightning-button disabled={isLoaded} variant="brand" label="EOI Documents"
+                                                    title="EOI Documents" onclick={showModalBoxEOI}
+                                                    class="slds-float_right"></lightning-button>
+                                            </span>
+                                        </template>
+                                    </template>
+
+
+                                </div>
+                                <template if:true={showFileUploadColumn}>
+                                    <template if:true={disclaimerMSG}>
+                                        <div style="margin : 10px 10px 0px 0px;" class="slds-grid slds-wrap">
+                                            <div class="slds-size_12-of-12">
+                                                <span class="slds-float_right"
+                                                    style="font-weight: bold;color:#ff7534">{disclaimerMSG}</span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-size_12-of-12 slds-p-around_small">
+                                        <table class="records-table" style="border: 1px solid rgb(217, 219, 221);">
+                                            <thead>
+                                                <tr class="slds-text-title">
+                                                    <th
+                                                        class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                        File Name</th>
+                                                    <th
+                                                        class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                        Type</th>
+                                                    <template if:true={isBookingDocumentsFound}>
+                                                        <th
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            Unit Name</th>
+                                                    </template>
+                                                    <template if:true={showFileUploadColumn}>
+                                                        <th
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            Action</th>
+                                                    </template>
+                                                    <th
+                                                        class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                        Preview</th>
+                                                    <th
+                                                        class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                        Created By</th>
+                                                    <th
+                                                        class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                        Created Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={uploadedDocList} for:item="row">
+                                                    <tr key={row.name}>
+                                                        <td
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            <!-- <a href={row.name}> {row.name} </a> -->
+                                                            {row.name}
+                                                        </td>
+                                                        <td
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            {row.documentType}</td>
+                                                        <template if:true={isBookingDocumentsFound}>
+                                                            <!-- <td class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12" >{row.UnitName}</td> -->
+                                                        </template>
+                                                        <template if:true={showFileUploadColumn}>
+                                                            <td
+                                                                class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                                <div class="slds-media slds-media_center">
+                                                                    <div class="slds-media__figure">
+                                                                        <!-- <template if:true={row.documentName}>
+                                                                                <lightning-icon icon-name="action:approval" size="xx-small" alternative-text="Approved" title="Approved"></lightning-icon>
+                                                                            </template> -->
+                                                                    </div>
+                                                                    <div class="slds-media__body">
+                                                                        <lightning-input type="file" variant="standard"
+                                                                            name={row.name}
+                                                                            data-doctype={row.documentType}
+                                                                            onclick={onclickHandler}
+                                                                            label="Upload Files"
+                                                                            data-id={row.documentID}
+                                                                            record-id={recordId}
+                                                                            accept={acceptedFormats}
+                                                                            onchange={openfileUploadNew}>
+                                                                        </lightning-input>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </template>
+                                                        <td
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            <template if:true={row.documentID}>
+                                                                <lightning-icon icon-name="utility:preview" size="small"
+                                                                    data-id={row.documentID}
+                                                                    onclick={documentPreviewHandler}></lightning-icon>
+                                                            </template>
+                                                        </td>
+                                                        <td
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            {row.createdByName}
+                                                        </td>
+                                                        <td
+                                                            class="slds-col slds-size_3-of-12 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                                                            <lightning-formatted-date-time value={row.createdDate}
+                                                                year="numeric" month="numeric" day="numeric"
+                                                                hour="2-digit"
+                                                                minute="2-digit"></lightning-formatted-date-time></p>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- </template> -->
+        </lightning-card>
+
+        <!-- modal start -->
+        <template if:true={isShowModal}>
+
+
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={hideModalBox}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Upload Documents
+                        </h2>
+                    </header>
+
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                        <!-- <lightning-record-edit-form object-api-name="ContentVersion"  onsuccess={handleSuccess} onerror={handleError} onsubmit={handleSubmit}>
+                       
+                                              
+                        <lightning-messages>
+                        </lightning-messages>
+                        <lightning-input-field required field-name="Document_Type__c" onchange={handleDocTypeChange}>
+                        </lightning-input-field> -->
+                        <!-- <template if:true={displayOtherBankValue}>
+                            <lightning-input label="Other attribute name" class='otherBankValue' type="text" value={otherBankValue} onchange={otherBankValueHandler} required={displayOtherBankValue}></lightning-input>
+                        </template>
+                        <template if:true={showProofOfPayment}>
+                            <lightning-input-field required field-name="Sub_Type__c" onchange={handleSubTypeChange}>
+                            </lightning-input-field>
+                        </template>
+                        <template if:true={newUploadedFileName}>
+                            <p> <lightning-icon icon-name="action:approval" alternative-text="Approved" title="Approved"></lightning-icon> &nbsp;&nbsp;Uploaded File - {newUploadedFileName}</p>
+                        </template> -->
+                        <template if:true={doctypePickVal}>
+                            <lightning-combobox label="Document Type" value={documenttype} placeholder="-Select-"
+                                options={doctypePickVal} onchange={handleDocumentType}></lightning-combobox>
+                        </template>
+                        <template if:false={newUploadedFileName}>
+
+                            <lightning-file-upload label="Attach File" record-id={recordId} accept={acceptedFormats}
+                                onuploadfinished={handleUploadFinished}>
+                            </lightning-file-upload>
+                        </template>
+
+                        <footer class="slds-modal__footer">
+                            <lightning-button disabled={invalidData} class="slds-m-top_small" variant="brand"
+                                onclick={uploadDocHandler} name="Upload" label="Upload" data-name="Generic">
+                            </lightning-button>
+                            <button disabled={isLoaded} class="slds-button slds-button_neutral"
+                                onclick={hideModalBox}>Cancel</button>
+                        </footer>
+                        <!-- </lightning-record-edit-form>  -->
+                    </div>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:false={isShowModal}>
+            <template if:true={isShowModalEOI}>
+
+
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                    aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <!-- modal header start -->
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                title="Close" onclick={hideModalBox}>
+                                <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                    size="small"></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Upload EOI Required Documents
+                            </h2>
+                        </header>
+
+                        <!-- modal body start -->
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+
+                            <!-- <lightning-record-edit-form object-api-name="ContentVersion"  onsuccess={handleSuccess} onerror={handleError} onsubmit={handleSubmit}>
+                        
+                                                
+                            <lightning-messages>
+                            </lightning-messages>
+                            <lightning-input-field required field-name="Document_Type__c" onchange={handleDocTypeChange}>
+                            </lightning-input-field> -->
+                            <!-- <template if:true={displayOtherBankValue}>
+                                <lightning-input label="Other attribute name" class='otherBankValue' type="text" value={otherBankValue} onchange={otherBankValueHandler} required={displayOtherBankValue}></lightning-input>
+                            </template>
+                            <template if:true={showProofOfPayment}>
+                                <lightning-input-field required field-name="Sub_Type__c" onchange={handleSubTypeChange}>
+                                </lightning-input-field>
+                            </template>
+                            <template if:true={newUploadedFileName}>
+                                <p> <lightning-icon icon-name="action:approval" alternative-text="Approved" title="Approved"></lightning-icon> &nbsp;&nbsp;Uploaded File - {newUploadedFileName}</p>
+                            </template> -->
+                            <template if:true={doctypePickValEOI}>
+                                <lightning-combobox label="Document Type" value={documenttype} placeholder="-Select-" name="EOI"
+                                    options={doctypePickValEOI} onchange={handleDocumentType}></lightning-combobox>
+                            </template>
+                            <template if:false={newUploadedFileName}>
+
+                                <lightning-file-upload label="Attach File" record-id={recordId} accept={acceptedFormats}
+                                    onuploadfinished={handleUploadFinished} name="EOI">
+                                </lightning-file-upload>
+                            </template>
+
+                            <footer class="slds-modal__footer">
+                                <lightning-button disabled={invalidData} class="slds-m-top_small" variant="brand"
+                                    onclick={uploadDocHandler} name="Upload" label="Upload" data-name="EOI">
+                                </lightning-button>
+                                <button disabled={isLoaded} class="slds-button slds-button_neutral"
+                                    onclick={hideModalBox}>Cancel</button>
+                            </footer>
+                            <!-- </lightning-record-edit-form>  -->
+                        </div>
+
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+        </template>
+        <!-- modal end -->
+    </div>
+</template>

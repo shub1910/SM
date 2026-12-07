@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TestURL__c</fullName>
+    <defaultValue>(&apos;https://objectstorage.me-dubai-1.oraclecloud.com/n/axwle7solxcy/b/Property-Inv-Dev/o/BROKER_PORTAL%2FIMAGES%2FPL_TOC_INT1.jpg&apos;)</defaultValue>
+    <description>https://objectstorage.me-dubai-1.oraclecloud.com/n/axwle7solxcy/b/Property-Inv-Dev/o/BROKER_PORTAL%2FIMAGES%2FPL_TOC_INT1.jpg</description>
+    <inlineHelpText>https://objectstorage.me-dubai-1.oraclecloud.com/n/axwle7solxcy/b/Property-Inv-Dev/o/BROKER_PORTAL%2FIMAGES%2FPL_TOC_INT1.jpg</inlineHelpText>
+    <label>TestImgURL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

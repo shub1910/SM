@@ -1,0 +1,40 @@
+.description-text {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.25rem 1rem;
+    position: relative;
+    top: -2rem;
+    margin-bottom: 0;
+}
+
+.modal_close_custom{
+    margin-left: auto;
+    position: relative;
+    background-color: transparent;
+}
+
+.chequeNo-hover-text {
+    display: none;
+}
+
+.chequeNo:hover .chequeNo-hover-text {
+    display: contents;
+}
+
+.chequeDate-hover-text {
+    display: none;
+}
+
+.chequeDate:hover .chequeDate-hover-text {
+    display: contents;
+}
+
+.wrap-text {
+    white-space: normal;   /* allow wrapping */
+    word-wrap: break-word; /* break long words */
+}

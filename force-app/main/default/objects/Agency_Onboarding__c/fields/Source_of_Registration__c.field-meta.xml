@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_of_Registration__c</fullName>
+    <description>To capture Source of Agency</description>
+    <label>Source of Registration</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SALES TEAM</fullName>
+                <default>false</default>
+                <label>SALES TEAM</label>
+            </value>
+            <value>
+                <fullName>AGENCY TEAM</fullName>
+                <default>false</default>
+                <label>AGENCY TEAM</label>
+            </value>
+            <value>
+                <fullName>E-MAIL</fullName>
+                <default>false</default>
+                <label>E-MAIL</label>
+            </value>
+            <value>
+                <fullName>DIRECT FROM ODOO</fullName>
+                <default>false</default>
+                <label>DIRECT FROM ODOO</label>
+            </value>
+            <value>
+                <fullName>CALL</fullName>
+                <default>false</default>
+                <label>CALL</label>
+            </value>
+            <value>
+                <fullName>MARKETING</fullName>
+                <default>false</default>
+                <label>MARKETING</label>
+            </value>
+            <value>
+                <fullName>RECEPTION / WALK-IN</fullName>
+                <default>false</default>
+                <label>RECEPTION / WALK-IN</label>
+            </value>
+            <value>
+                <fullName>DIRECT FROM SALES FORCE</fullName>
+                <default>false</default>
+                <label>DIRECT FROM SALES FORCE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

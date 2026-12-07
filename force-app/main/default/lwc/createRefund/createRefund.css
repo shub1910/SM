@@ -1,0 +1,20 @@
+.edit-button {
+    background-color: #0070d2;
+    color: white;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.edit-button:hover {
+    background-color: #005bb5;
+    transform: scale(1.05);
+}
+
+.edit-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 114, 255, 0.5);
+}

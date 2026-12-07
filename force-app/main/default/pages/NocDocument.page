@@ -1,0 +1,326 @@
+<apex:page showHeader="false" renderAs="pdf" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false" controller="NOCController">
+    <html>
+        <head>
+            <style>
+                @page {
+                size: A4;
+                margin: 10mm;
+                }
+                body {
+                font-family: 'Open Sans', sans-serif;
+                }
+                .arabic-header {
+                text-align: right;
+                font-size: 8px;
+                font-weight: bold;
+                }
+                
+                .table-header {
+                text-align: left;
+                width:50%;
+                text-decoration: underline;
+                }
+                .table-header-arabic {
+                text-align: right;
+                font-weight: bold;
+                width:50%;
+                text-decoration: underline;
+                }
+                .arabic-font-family {
+                font-family: Arial Unicode MS, sans-serif;
+                font-size: 12px;
+                }
+                .table-data-style {
+                font-size: 12px;
+                text-align:center;
+                }
+                .footer {
+                position: fixed;
+                width: 100%;
+                }
+                
+                .label {
+                font-size: 10px;
+                color: #000;
+                font-weight: bold;
+                }
+                .labelheading {
+                font-size: 11px;
+                color: #000;
+                font-weight: bold;
+                margin-bottom:5px;
+                }
+                
+                .value{
+                font-size: 10px;
+                color: #000;
+                opacity: 0.5;
+                }
+                
+                .arabicvalue{
+                font-size: 11px;
+                color: #000;
+                opacity: 0.5;
+                text-align: right;
+                font-family: 'Open Sans', sans-serif; 
+                }
+                p{
+                margin:0px;
+                }
+                
+                .customtable, .customtable_inner {
+                width: 100%;
+                border-collapse: collapse;
+                border-spacing: 0px;
+                }
+                .customtable tr td {
+                border-left: .5px solid #000;
+                border-right: .5px solid #000;
+                padding: 5px;
+                color: #000;
+                font-size: 11px;
+                vertical-align: top;
+                line-height:18px;
+                }
+                .customtable_inner tr td div.arabic-header,
+                .customtable tr td div.arabic-header{
+                font-size: 10px;
+                line-height:18px;
+                }
+                .customtable_inner tr td{
+                border: 0px solid #000!important;
+                padding: 0px;
+                color: #000;
+                font-size: 11px;
+                vertical-align: top;
+                line-height:18px;
+                }
+                body {
+                font-family: 'Open Sans', sans-serif;                
+                }
+                
+                .arabic-headerheading {
+                text-align: right;
+                font-size: 5px;
+                font-weight: 900!important;
+                margin-bottom:10px;
+                }
+            </style>
+        </head>
+        <body >
+            <table>
+                <tr>
+                    <td width="65%">
+                        <div>
+                            <div style="left:43px;bottom:1141px;letter-spacing:-0.19px; font-size: 27px;  color: #1B75BC;">
+                                SAMANA SIGNATURE REAL ESTATE DEVELOPMENT L.L.C.
+                            </div>
+                        </div>
+                    </td>
+                    <td width="35%">
+                        <div>
+                            <div style="right:43px;bottom:1141px;letter-spacing:-0.19px; font-size: 12px;">
+                                4th Floor, Building 7-Bay Square Business Bay, 
+                                Dubai - United Arab Emirates P.O. Box 44026
+                                Email: {!SignatureEmail} 
+                                Website: www.samanadevelopers.com
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            
+            <!-- Info Table -->
+            <table class="customtable" style="-fs-table-paginate: paginate;border-top: .5px solid #000;border-bottom: .5px solid #000;">
+                
+                <tr >
+                    <td width="50%">
+                        <table class="customtable_inner">
+                            <tr>
+                                <td class="label" width="30%">Date:</td>
+                                <td class="value">
+                                    <apex:outputText value="{0,date,dd'th' MMMM yyyy}">
+                                        <apex:param value="{!TODAY()}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label">Ref No:</td>
+                                <td class="value">{!refNo}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">To:</td>
+                                <td class="value">DUBAI LAND DEPARTMENT<br/>Dubai, UAE</td>
+                            </tr>
+                        </table>
+                        
+                    </td>
+                    <td width="50%"  style="text-align:right;">
+                        <table class="customtable_inner" align="right">
+                            <tr>
+                                <td class="arabicvalue">
+                                    <apex:outputText value="{0,date,dd'th' MMMM yyyy}">
+                                        <apex:param value="{!TODAY()}" />
+                                    </apex:outputText>
+                                </td>
+                                <td width="30%"><div class="arabic-header arabic-font-family"><b>تاريخ</b></div></td>
+                            </tr>
+                            <tr> 
+                                <td class="arabicvalue">{!refNo}</td>
+                                <td class="arabic-header arabic-font-family">الرقم المرجعي</td>
+                            </tr>
+                            <tr>
+                                <td class="arabicvalue">DUBAI LAND DEPARTMENT<br/>Dubai, UAE</td>
+                                <td class="arabic-header arabic-font-family">ل:</td>
+                            </tr>
+                        </table>                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <!-- Subject -->
+                        <div class="labelheading">Subject</div>
+                        <div class="value"> <u> NOC regarding transfer of ownership to the new buyer, Apartment no. {!unitNumber} in {!projectName}.</u> </div>
+                    </td>
+                    <td>
+                        <!-- Subject -->
+                        <div class="arabic-header arabic-font-family">موضوع</div>
+                        <div class="arabic-header arabic-font-family "> <u>رسالة عدم ممانعة بشأن نقل الملكية إلى المشتري الجديد، الشقة رقم {!unitNumber} في {!projectName}. </u> </div>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <!-- Body -->
+                        <div class="labelheading"> Dear Sir/Madam,</div>
+                        <div class="value"> We have no objection to the transfer of ownership to the new buyer of apartment no {!unitNumber} in {!projectName}, as per the following details.</div>
+                        
+                    </td>
+                    <td>
+                        <!-- Body -->
+                        <div class="arabic-header arabic-font-family">عزيزي السيد/السيدة،</div>
+                        <div class="arabic-header arabic-font-family"> ليس لدينا أي اعتراض على نقل الملكية إلى المشتري الجديد للشقة رقم {!unitNumber} في {!projectName}، وفقًا للتفاصيل التالية.</div>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <!-- Project Details Table -->
+                        <div class="labelheading">Project details</div>
+                        <table class="customtable_inner">
+                            <tr>
+                                <td class="label" width="30%">Developer Name:</td>
+                                <td class="value">{!DeveloperName}</td></tr>
+                            <tr><td class="label">Project Name:</td><td class="value">{!projectName}</td></tr>
+                            <tr><td class="label">Developer ID:</td><td class="value">1229</td></tr>
+                            <tr><td class="label">Plot No:</td><td class="value">{!ProjectPlotNo}</td></tr>
+                            <tr><td class="label">Project Location:</td><td class="value">{!projectLocation}</td></tr>
+                        </table>
+                    </td>
+                    <td>
+                        <!-- Project Details Table -->
+                        <div class="arabic-header arabic-font-family">تفاصيل المشروع</div>
+                        <table class="customtable_inner">
+                            <tr>
+                                <td class="arabic-header arabic-font-family">{!DeveloperNameArabic}</td>
+                                <td width="30%" class="arabic-header arabic-font-family">:المطوراسم</td></tr>
+                            <tr><td class="arabic-header arabic-font-family">{!projectNameArabic}</td><td class="arabic-header arabic-font-family">:اسم المشروع</td></tr>
+                            <tr><td class="arabicvalue">1229</td><td class="arabic-header arabic-font-family">:معرف المطور</td></tr>
+                            <tr><td class="arabicvalue">{!ProjectPlotNo}</td><td class="arabic-header arabic-font-family">:رقم القطعة</td></tr>
+                            <tr><td class="arabic-header arabic-font-family">{!projectLocationArabic}</td><td class="arabic-header arabic-font-family">:موقع المشروع</td></tr>
+                        </table>
+                        <br/>
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <!-- Seller Details Table -->
+                        <div class="labelheading">Seller Details</div>
+                        <apex:repeat value="{!SellerDetails}" var="seller">
+                            <table  class="customtable_inner">
+                                <tr><td class="label" width="30%">Seller Name:</td><td class="value">{!seller.Name}</td></tr>
+                                <tr><td class="label">Nationality:</td><td class="value">{!seller.Nationality__c}</td></tr>
+                                <tr><td class="label">Passport Number:</td><td class="value">{!seller.Passport_Number__c}</td></tr>
+                                <tr><td class="label">Email:</td><td class="value">{!seller.PersonEmail}</td></tr>
+                                <tr><td class="label">Contact Number:</td><td class="value">{!seller.personMobilePhone}</td></tr>
+                            </table>
+                            <br/>
+                        </apex:repeat>
+                    </td>
+                    <td>
+                        <!-- Seller Details Table -->
+                        <div class="arabic-header arabic-font-family">اسم البائع</div>
+                        <apex:repeat value="{!SellerDetails}" var="seller">
+                            <table  class="customtable_inner" style="margin-left: auto;  margin-right: 0;">
+                                <tr><td class="arabic-header arabic-font-family">{!seller.Arabic_Last_Name__c} &nbsp; {!seller.Arabic_First_Name__c}</td><td width="30%" class="arabic-header arabic-font-family">:اسم البائع</td></tr>
+                                <tr><td class="arabic-header arabic-font-family">{!seller.Arabic_Nationality__c}</td><td class="arabic-header arabic-font-family">:جنسية</td></tr>
+                                <tr><td class="arabicvalue">{!seller.Passport_Number__c}</td><td class="arabic-header arabic-font-family">:رقم جواز السفر</td></tr>
+                                <tr><td class="arabicvalue">{!seller.PersonEmail}</td><td class="arabic-header arabic-font-family">:بريد إلكتروني</td></tr>
+                                <tr><td class="arabicvalue">{!seller.personMobilePhone}</td><td class="arabic-header arabic-font-family">:رقم الاتصال </td></tr>
+                            </table>
+                            <br/>
+                        </apex:repeat>
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <!-- Buyer Details Table -->
+                        <div class="labelheading">Buyer Details</div>
+                        <apex:repeat value="{!BuyerDetails}" var="buyer">
+                            <table class="customtable_inner">
+                                <tr><td class="label" width="30%">Buyer Name:</td><td class="value">{!buyer.Name}</td></tr>
+                                <tr><td class="label">Nationality:</td><td class="value">{!buyer.Nationality__c}</td></tr>
+                                <tr><td class="label">Passport Number:</td><td class="value">{!buyer.Passport_Number__c}</td></tr>
+                                <tr><td class="label">Email:</td><td class="value">{!buyer.PersonEmail}</td></tr>
+                                <tr><td class="label">Contact Number:</td><td class="value">{!buyer.personMobilePhone}</td></tr>
+                            </table>
+                            <br/>
+                        </apex:repeat></td>
+                    <td>
+                        <!-- Buyer Details Table -->
+                        <div class="arabic-header arabic-font-family">تفاصيل المشتري</div>
+                        <apex:repeat value="{!BuyerDetails}" var="buyer">
+                            <table  class="customtable_inner" style="margin-left: auto;  margin-right: 0;">
+                                <tr><td class="arabic-header arabic-font-family">{!buyer.Arabic_Last_Name__c} &nbsp; {!buyer.Arabic_First_Name__c}</td><td width="30%" class="arabic-header arabic-font-family">: اسم المشتري</td></tr>
+                                <tr><td class="arabic-header arabic-font-family">{!buyer.Arabic_Nationality__c}</td><td class="arabic-header arabic-font-family">:جنسية</td></tr>
+                                <tr><td class="arabicvalue">{!buyer.Passport_Number__c}</td><td class="arabic-header arabic-font-family">:رقم جواز السفر</td></tr>
+                                <tr><td class="arabicvalue">{!buyer.PersonEmail}</td><td class="arabic-header arabic-font-family">:بريد إلكتروني</td></tr>
+                                <tr><td class="arabicvalue">{!buyer.personMobilePhone}</td><td class="arabic-header arabic-font-family">:رقم الاتصال</td></tr>
+                            </table>
+                            <br/>
+                        </apex:repeat>
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <div class="label">This NOC is issued at the request of the buyer and shall be considered binding and valid for 20 days from the date of issuance.</div>
+                        <br/><div class="label">The contents of this letter are true to the best of our knowledge and belief, given in good faith and are legally enforceable.</div>
+                    </td>
+                    <td>
+                        <div class="arabic-header arabic-font-family" style="text-align:right;">يتم إصدار هذه الشهادة بناءً على طلب المشتري، وتعتبر ملزمة وصالحة لمدة 20 يومًا من تاريخ الإصدار.</div>
+                        <br/> <div class="arabic-header arabic-font-family" style="text-align:right;">إن محتوى هذه الرسالة صحيح على حد علمنا ومعتقدنا، وقد أُعطي بحسن نية، وهو قابل للتنفيذ قانونًا.</div>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        <!-- Signature and Stamp -->
+                        <div class="label">
+                            Regards,<br/><br/><br/><br/>
+                            
+                        </div>
+                        
+                    </td>
+                    <td>
+                        <!-- Signature and Stamp -->
+                        <div class="arabic-header arabic-font-family" style="text-align:right;">
+                            يعتبر,<br/><br/><br/><br/>
+						</div>
+                    </td>
+                </tr>
+                
+            </table>
+            
+        </body>
+    </html>
+</apex:page>

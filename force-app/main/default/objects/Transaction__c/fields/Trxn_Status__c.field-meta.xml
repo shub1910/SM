@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trxn_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF((NOT(ISNULL(Advance__c)) || NOT(ISNULL(Credit_Memo__c))|| NOT(ISNULL(Receipt__c))&amp;&amp; Amount_Number__c&gt;0 ), &apos;Success&apos;,&apos;NA&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Trxn Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

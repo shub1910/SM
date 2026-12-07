@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZiwoS__Call_Disposition__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Call Disposition</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>User Busy</fullName>
+                <default>false</default>
+                <label>User Busy</label>
+            </value>
+            <value>
+                <fullName>Test1</fullName>
+                <default>false</default>
+                <label>Answered</label>
+            </value>
+            <value>
+                <fullName>Test2</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Test3</fullName>
+                <default>false</default>
+                <label>Disconnected / Invalid Number</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

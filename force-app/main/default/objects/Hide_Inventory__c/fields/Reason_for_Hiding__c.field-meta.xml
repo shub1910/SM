@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_Hiding__c</fullName>
+    <label>Reason for Hiding</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AML Rejected</fullName>
+                <default>false</default>
+                <label>AML Rejected</label>
+            </value>
+            <value>
+                <fullName>KYC Rejected</fullName>
+                <default>false</default>
+                <label>KYC Rejected</label>
+            </value>
+            <value>
+                <fullName>Finance Rejected</fullName>
+                <default>false</default>
+                <label>Finance Rejected</label>
+            </value>
+            <value>
+                <fullName>Rejected by Project HOD</fullName>
+                <default>false</default>
+                <label>Rejected by Project HOD</label>
+            </value>
+            <value>
+                <fullName>POP Rejected</fullName>
+                <default>false</default>
+                <label>POP Rejected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

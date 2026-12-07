@@ -1,0 +1,29 @@
+.profilePic {
+	border-radius: 5rem;
+    width: 7rem;
+	height: 7rem;
+    margin-left: 1.5rem;
+}
+
+.details {
+	font-size: 15px;
+}
+
+.heading {
+	font-weight: 700;
+}
+
+.sqContainer{
+	background : white;
+	height : 105px;
+	overflow: auto;	
+	padding-left: 5px;
+	margin-left:4px;
+}
+
+.marginLeft{
+	margin-left: 5px;
+}
+.marginRight{
+	margin-right: 5px;
+}

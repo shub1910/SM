@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_Exclusion_Remarks__c</fullName>
+    <description>Please provide remarks related to Reason for Exclusion</description>
+    <inlineHelpText>Enter the detailed reason for exclusion. Ensure the remarks clearly justify why this record is excluded from termination.</inlineHelpText>
+    <label>Termination Exclusion Remarks</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

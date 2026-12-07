@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Change_Request_Type__c</fullName>
+    <label>Change Request Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Primary Contact</fullName>
+                <default>false</default>
+                <label>Primary Contact</label>
+            </value>
+            <value>
+                <fullName>Additional Contact</fullName>
+                <default>false</default>
+                <label>Additional Contact</label>
+            </value>
+            <value>
+                <fullName>Passport Details</fullName>
+                <default>false</default>
+                <label>Passport Details</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

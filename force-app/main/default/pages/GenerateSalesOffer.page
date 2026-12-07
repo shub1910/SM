@@ -1,0 +1,328 @@
+<apex:page renderAs="PDF" standardController="Sales_Offer__c" extensions="GenerateSOController"
+           applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false" standardStylesheets="false">
+    <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8"/>
+            <style>
+                @page {
+                header: header;
+                footer: footer;
+                size: A4;
+                margin-top: 5cm;  
+                margin-bottom: 3cm; 
+                
+                @top-center {
+                content: element(header);
+                }
+                
+                @bottom-center {
+                content: element(footer);
+                }
+                }
+                
+                body, .content, .footer, .footer-top, .footer-bottom, table, td, th, {
+                color: #13294a;
+                }
+                
+                .header {
+                position: running(header);
+                height: auto;
+                background-color: #13294a;
+                color: white;
+                padding: 10px 20px;
+                font-family: Arial, sans-serif;
+                }
+                
+                .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 18px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                }
+                
+                .header-details {
+                font-size: 13px;
+                font-weight: normal;
+                line-height: 1.6;
+                }
+                
+                .header-details div {
+                margin-bottom: 2px;
+                }
+                .footer {
+                position: running(footer);
+                height: 2cm;
+                background-color: white;
+                color: black;
+                font-size: 10px;
+                padding: 5px 20px;
+                font-family: Arial, sans-serif;
+                }
+                
+                .footer-top {
+                text-align: center;
+                margin-bottom: 5px;
+                line-height: 1.3;
+                }
+                
+                .footer-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-top: 1px solid #ccc;
+                padding-top: 5px;
+                }
+                .content {
+                margin-top: 3cm;  
+                margin-bottom: 3cm;
+                }
+                
+                table {
+                width: 100%;
+                border-collapse: collapse;
+                }
+                
+                th {
+                border: 1px solid black;
+                padding: 1px;
+                white-space: nowrap; 
+                }
+                
+                tr {
+                page-break-inside: avoid; 
+                }
+                th {
+                background-color: white;
+                }
+                td {
+                border: none; /* Remove inner cell borders */
+                padding: 8px;
+                white-space: nowrap;
+                }
+                .rtl {
+                direction: rtl;
+                text-align: right;
+                }
+                
+            </style>
+        </head>
+        
+        <apex:outputPanel layout="none">
+            <div class="header">
+                
+                <div class="header-top">
+                    <span>Details</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    
+                    <apex:image url="{!URLFOR($Resource.salesofferLogo)}" height="50px" width="100px" />
+                </div>
+                
+                
+                <div class="header-details">
+                    <div><strong>Project Name:</strong> {!so.Inventory__r.Project__r.Name}</div>
+                    <div><strong>Property Type:</strong> {!so.Inventory__r.Unit_Type__c}</div>
+                    <div><strong>Print Date:</strong> 
+                        <apex:outputText value="{0,date,dd-MMM-yyyy}">
+                            <apex:param value="{!todayDate}" />
+                        </apex:outputText>
+                    </div>
+                    <div><strong>Location Link:</strong> {!so.Project__r.Google_Location_Map__c}</div>
+                </div>
+            </div>
+        </apex:outputPanel>
+        
+        <apex:outputPanel layout="none">
+            <div class="footer" id="footer">
+                <div class="footer-top">
+                    Valid for one day only from the print date. The price and payment plan are subject to change without prior notice.This layout is for indicative purposes and the final layout is subject to DLD, Consultant, and Authority approvals.
+                </div>
+                
+                <div class="footer-bottom">
+                    <table style="width:100%; Arial, sans-serif; font-size:10px; border-collapse: collapse;">
+                        <tr>
+                            <td style="text-align:left;">
+                                <strong>Date : </strong>
+                                <apex:outputText value="{!todayDateTime}" />
+                            </td>
+                            <td style="text-align:center;">
+                                www.samanadevelopers.com
+                            </td>
+                            <td style="text-align:right;">
+                                <apex:outputText value="{!so.Name}"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="padding-top:1px;">
+                                <strong>Generated By : </strong>
+                                <apex:outputText value="{!createdByFooter}" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </apex:outputPanel>
+        
+        
+        <p>
+            PROPERTY DETAILS  
+        </p>
+        <table border="1" style="width:100%; text-align: center; font-size: 8px; border-collapse: collapse;">
+            <tr>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 100px;">Project</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 80px;">Unit</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 120px;">Unit Type</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 100px;">Car Parking Space (s)</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 130px;">Saleable Area (Sq ft)</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 130px;">Selling Price ({!targetCurrency})</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 90px;">Discount</th>
+                <th style="padding: 5px; word-wrap: break-word; max-width: 130px;">Discounted Price ({!targetCurrency})</th>
+            </tr>
+            <tr>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(NOT(ISBLANK(so.Inventory__r.Project__r.Name)), so.Inventory__r.Project__r.Name, 'N/A')}</td>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(NOT(ISBLANK(so.Inventory__r.Unit_Name__c)), so.Inventory__r.Unit_Name__c, 'N/A')}</td>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(NOT(ISBLANK(so.Inventory__r.Unit_Type__c)), so.Inventory__r.Unit_Type__c, 'N/A')}</td>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(OR(ISBLANK(so.Inventory__r.Parking_slot__c), so.Inventory__r.Parking_slot__c == 0), '-', so.Inventory__r.Parking_slot__c)}</td>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(NOT(ISBLANK(so.Inventory__r.Gross_Area__c)), so.Inventory__r.Gross_Area__c, 'N/A')}</td>
+                <td style="padding: 5px; word-wrap: break-word;">
+                    <apex:outputText value="{0, number, ##,##0.00}" rendered="{!NOT(ISBLANK(so.Inventory__r.Unit_Price_Number__c))}">
+                        <apex:param value="{!convertedUnitPrice}" />
+                    </apex:outputText>
+                    <apex:outputText value="N/A" rendered="{!ISBLANK(so.Inventory__r.Unit_Price_Number__c)}" />
+                </td>
+                <td style="padding: 5px; word-wrap: break-word;">{!IF(NOT(ISBLANK(so.Discount_Per__c)), so.Discount_Per__c, 'N/A')}</td>
+                <td style="padding: 5px; word-wrap: break-word;">
+                    <apex:outputText value="{0, number, ##,##0.00}" rendered="{!NOT(ISBLANK(so.Selling_Price__c))}">
+                        <apex:param value="{!convertedSellingPrice}" />
+                    </apex:outputText>
+                    <apex:outputText value="N/A" rendered="{!ISBLANK(so.Selling_Price__c)}" />
+                </td>
+            </tr>
+        </table>
+        
+    </html>
+    
+    <hr style="height: 1px; background-color: black; border: none; width: 100%; margin: 40px auto;"/>
+    
+    <p style="font-size: 12px; font-weight: bold; text-align: left; margin: 0;">
+        * APPLICABLE FEES TO DUBAI LAND DEPARTMENT ARE 4% OF THE PROPERTY NET PRICE + {!targetCurrency} <apex:outputText value="{0, number, ##,##0.00}"><apex:param value="{!convertedAdminFee}" /></apex:outputText> ADMIN FEE
+    </p>
+
+    <!-- Section displayed only when currency is NOT AED -->
+    <apex:outputPanel rendered="{!targetCurrency != 'AED'}">
+        <p style="font-size: 10.5px; font-weight: bold; text-align: left; margin: 0;">
+            * The official currency for this Sales Offer is United Arab Emirates Dirhams (AED). All payments shall be made in AED only. Any amounts 
+            expressed in foreign currencies are illustrative and non-binding. The AED equivalent shall be calculated using the exchange rate prevailing on the 
+            payment date. In case of any discrepancy, AED amounts shall prevail.
+        </p>
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!isPDC}">
+        <p style="font-size: 10.5px; font-weight: bold; text-align: left; margin: 0; padding-left: 10px; text-indent: -10px;">
+            * <span style="color: rgb(0,0,245);">
+                This offer is issued under a Post Dated Cheque (PDC) payment plan. Issuance and submission of all required PDCs is mandatory. Failure to provide the required PDCs shall constitute a default under the URF and shall result in termination of the URF, along with the consequences set out therein.
+            </span>
+        </p>
+    </apex:outputPanel>
+
+    <p>
+        Payment plan ({!targetCurrency})
+    </p>
+    
+    <table style="width:100%; border-collapse: collapse; font-size: 8px; text-align: center;">
+        <tr style="background-color: #f2f2f2; font-weight: bold;">
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Payments Type</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Date</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Percentage</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Number of Payments</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Payment Amount ({!targetCurrency})</th>
+        </tr>
+        <tr>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!dpPayment.Installment__c}</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;"><apex:outputText value="{0,date, dd/MM/yyyy}"><apex:param value="{!so.CreatedDate}"/></apex:outputText></td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!dpPayment.Percent__c}</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!dpcount}</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">
+                <apex:outputText value="{0, number, ##,##0.00}">
+                    <apex:param value="{!convertedDpAmount}" />
+                </apex:outputText></td>
+        </tr>
+        <tr>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">DLD Registration Fees</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;"><apex:outputText value="{0,date, dd/MM/yyyy}"><apex:param value="{!so.CreatedDate}"/></apex:outputText></td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">4%</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">1</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">
+                <apex:outputText value="{0, number, ##,##0.00}">
+                    <apex:param value="{!convertedRegFee}" />
+                </apex:outputText></td>
+        </tr>
+        <tr>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Administration Fees</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;"><apex:outputText value="{0,date, dd/MM/yyyy}"><apex:param value="{!so.CreatedDate}"/></apex:outputText></td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">-</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">1</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">
+                <apex:outputText value="{0, number, ##,##0.00}">
+                    <apex:param value="{!convertedAdminFee}" />
+                </apex:outputText>
+            </td>
+        </tr>
+        <tr>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Remaining Fees</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">-</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!so.Remaining_Installmet_Per__c}</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!so.Remaining_no_of_Payments__c}</td>
+            <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">
+                <apex:outputText value="{0, number, ##,##0.00}">
+                    <apex:param value="{!convertedRemainingAmount}" />
+                </apex:outputText>
+            </td>
+        </tr>
+        
+    </table><br/>
+    
+    <p >
+        PAYMENT PLAN FOR EXPECTED DEAL DATE: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<apex:outputText value="{0,date, dd/MM/yyyy}"><apex:param value="{!so.CreatedDate}"/></apex:outputText>
+    </p>
+    
+    <table style="width:100%; border-collapse: collapse; text-align: center; font-size: 8px;">
+        <tr style="background-color: #0070A9; color: black; font-weight: bold;">
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Installment</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Milestone</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">% of Payment</th>
+            <th style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">Amount ({!targetCurrency})</th>
+        </tr>
+        <apex:repeat value="{!allPaymentWrappers}" var="wrap">
+            <tr>
+                <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!wrap.item.Installment__c}</td>
+                <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!wrap.item.Payment_Milestone__c}</td>
+                <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">{!wrap.item.Percent__c}%</td>
+                <td style="border-top: 1px solid black; border-bottom: 1px solid black; padding: 8px;">
+                    <apex:outputText value="{0, number, ##,##0.00}">
+                        <apex:param value="{!wrap.convertedAmount}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+        </apex:repeat>
+    </table>
+    <body>
+        
+        <div style="page-break-before: always;"></div> 
+        
+        <apex:outputPanel rendered="{!NOT(ISBLANK(so.Inventory__r.Unit_Plan_URL__c))}">
+            <div style="page-break-before: always; text-align: center;">
+                <h2>Unit Plan</h2>
+                <img src="{!so.Inventory__r.Unit_Plan_URL__c}" 
+                     alt="Unit Plan"
+                     style="width: 500px; height: auto; display: block; margin: auto; border: 1px solid #ddd; padding: 5px;" />
+            </div>
+        </apex:outputPanel>
+    </body>
+</apex:page>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inventory_cheque_status__c</fullName>
+    <label>Inventory cheque status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Collected</fullName>
+                <default>true</default>
+                <label>Collected</label>
+            </value>
+            <value>
+                <fullName>Deposited</fullName>
+                <default>false</default>
+                <label>Deposited</label>
+            </value>
+            <value>
+                <fullName>Hold</fullName>
+                <default>false</default>
+                <label>Hold</label>
+            </value>
+            <value>
+                <fullName>Replaced</fullName>
+                <default>false</default>
+                <label>Replaced</label>
+            </value>
+            <value>
+                <fullName>Returned</fullName>
+                <default>false</default>
+                <label>Returned</label>
+            </value>
+            <value>
+                <fullName>Bounced</fullName>
+                <default>false</default>
+                <label>Bounced</label>
+            </value>
+            <value>
+                <fullName>Cleared and Posted</fullName>
+                <default>false</default>
+                <label>Cleared and Posted</label>
+            </value>
+            <value>
+                <fullName>Cleared and Bounced</fullName>
+                <default>false</default>
+                <label>Cleared and Bounced</label>
+            </value>
+            <value>
+                <fullName>Settled</fullName>
+                <default>false</default>
+                <label>Settled</label>
+            </value>
+            <value>
+                <fullName>Withdrawable</fullName>
+                <default>false</default>
+                <label>Withdrawable</label>
+            </value>
+            <value>
+                <fullName>Warehoused</fullName>
+                <default>false</default>
+                <label>Warehoused</label>
+            </value>
+            <value>
+                <fullName>Un-Warehoused</fullName>
+                <default>false</default>
+                <label>Un-Warehoused</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>Withdraw</fullName>
+                <default>false</default>
+                <label>Withdraw</label>
+            </value>
+            <value>
+                <fullName>Submitted to Finance</fullName>
+                <default>false</default>
+                <label>Submitted to Finance</label>
+            </value>
+            <value>
+                <fullName>Submitted to Cashier</fullName>
+                <default>false</default>
+                <label>Submitted to Cashier</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

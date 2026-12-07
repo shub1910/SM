@@ -1,0 +1,36 @@
+<template>
+    <lightning-quick-action-panel header="Create DDS Schedule">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        
+        <template if:false={isLoading}>
+            <template if:true={hasData}>
+                <div class="slds-m-bottom_medium">
+                    <p>The following Payment Line Items match the DDS Mandate date range and type. Select the ones you want to create a DDS Schedule for.</p>
+                </div>
+                
+                <div style="height: 300px;">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={plis}
+                        columns={columns}
+                        onrowselection={handleRowSelection}
+                        selected-rows={preSelectedRows}>
+                    </lightning-datatable>
+                </div>
+            </template>
+            
+            <template if:false={hasData}>
+                <div class="slds-align_absolute-center slds-m-top_medium">
+                    <p>No matching Payment Line Items found for this Mandate's criteria.</p>
+                </div>
+            </template>
+        </template>
+
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={handleCancel} class="slds-m-right_small"></lightning-button>
+            <lightning-button label="Create" variant="brand" onclick={handleCreate} disabled={isCreateDisabled}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

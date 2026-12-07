@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Percentage_Excluding_VAT__c</fullName>
+    <description>Installment Paid percentage excluding VAT</description>
+    <inlineHelpText>Paid Amount Excluding VAT ÷ (Selling Price (exclusive of VAT)).</inlineHelpText>
+    <label>Installment Paid Percentage (Excl VAT)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

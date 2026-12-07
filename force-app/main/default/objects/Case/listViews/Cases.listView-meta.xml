@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>Mode_of_payment__c</columns>
+    <columns>Existing_Customer_Unit__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Amount__c</columns>
+    <columns>Bank_Name__c</columns>
+    <columns>Project__c</columns>
+    <columns>Remarks__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>contains</operation>
+        <value>pdc</value>
+    </filters>
+    <label>All Cases (In Progress)</label>
+    <sharedTo>
+        <role>CRM_Manager</role>
+        <role>Collection_Manager</role>
+        <role>Collections_Admin</role>
+        <role>Finance_Manager</role>
+        <role>Finance_Team</role>
+    </sharedTo>
+</ListView>

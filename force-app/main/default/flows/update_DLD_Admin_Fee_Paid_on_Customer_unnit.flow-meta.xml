@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_type</name>
+        <label>check type</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Admin_Fee_type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Description__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Admin Fee</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>admin_fee_update</targetReference>
+            </connector>
+            <label>Admin Fee type</label>
+        </rules>
+        <rules>
+            <name>Oqood_Fee_type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Description__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Oqood Fee</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DLD_fee_update</targetReference>
+            </connector>
+            <label>Oqood Fee type</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>update DLD/Admin Fee Paid on Customer unnit {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>update DLD/Admin Fee Paid on Customer unit</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>admin_fee_update</name>
+        <label>admin fee update</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Customer_Unit__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Admin_Fee_Paid__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Customer_Unit__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>DLD_fee_update</name>
+        <label>DLD fee update</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Customer_Unit__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>DLD_Fee_Paid__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Customer_Unit__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_type</targetReference>
+        </connector>
+        <filterFormula>AND (
+OR ( ISNEW(), ISCHANGED({!$Record.Invoice_Status__c}) ),
+{!$Record.Invoice_Status__c} = &apos;Paid&apos; 
+)</filterFormula>
+        <object>Invoice__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

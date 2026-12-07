@@ -1,0 +1,50 @@
+<template>
+    <lightning-card class="slds-p-around_medium">
+        <h2 class="slds-align_absolute-center" style="font-size: 20px;"> <b>Update Lead Sub Status</b> </h2>
+        <hr style="margin-bottom: auto">
+
+        <template if:true={recordId}>
+            <lightning-record-edit-form object-api-name="Lead" record-id={recordId} density="comfy" onsuccess={handleSuccess}>
+                <lightning-messages>
+                </lightning-messages>
+                <div class="slds-grid slds-gutters slds-p-around_small">
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-input-field field-name="Status"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-input-field field-name="Lead_Sub_Status__c"></lightning-input-field>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters slds-p-around_small">
+                    <div class="slds-col slds-size_6-of-12">
+                        <lightning-input-field field-name="Lead_Disposition_Status__c"></lightning-input-field>
+                    </div>
+                </div>
+                <div class="slds-col slds-align_absolute-center slds-p-around_medium">
+                    <lightning-button class="slds-float_right slds-p-horizontal_medium" onclick={handleCancel}
+                        label="Cancel"></lightning-button>
+                    <lightning-button class="slds-float_right" type="submit" label="Save"
+                        variant="Brand"></lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </template>
+
+
+        <!-- <div class="slds-grid slds-gutters slds-p-around_small slds-align_absolute-center">
+
+            <div class="slds-col slds-size_6-of-12 ">
+                <lightning-combobox name="Lead Sub Status" label="Lead Sub Status" placeholder="none..."
+                    value={substatusValue} options={statusOptions} onchange={statusChange} required="true">
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_3-of-12" style="margin-top:auto;">
+                <lightning-button icon-name="utility:save" variant="brand" label="Save" title="Save" onclick={saveLead}>
+                </lightning-button>
+            </div>
+        </div> -->
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    </lightning-card>
+
+
+
+</template>

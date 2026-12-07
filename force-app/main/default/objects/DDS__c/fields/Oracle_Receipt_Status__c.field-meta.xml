@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oracle_Receipt_Status__c</fullName>
+    <description>Tracks the Oracle Receipt status for this DDS record. Updated to BOUNCED if DDS is reversed. Added by Akshay.</description>
+    <externalId>false</externalId>
+    <label>Oracle Receipt Status</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

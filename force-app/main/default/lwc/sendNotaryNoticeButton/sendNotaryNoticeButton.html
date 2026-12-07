@@ -1,0 +1,24 @@
+<template>
+    <div class="slds-align_absolute-center slds-p-around_medium">
+        <div class="slds-text-align_center">
+            <p class="slds-m-bottom_small slds-text-heading_medium slds-text-weight-bold">
+                Are you sure you want to send the Notary Notice Email?
+            </p>
+            <div class="slds-button-group slds-justify_center" role="group">
+                <lightning-button
+                    label="Yes"
+                    variant="brand"
+                    onclick={confirmSend}
+                    disabled={isLoading}>
+                </lightning-button>
+                <lightning-button
+                    label="No"
+                    variant="neutral"
+                    onclick={cancelSend}
+                    class="slds-m-left_small"
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

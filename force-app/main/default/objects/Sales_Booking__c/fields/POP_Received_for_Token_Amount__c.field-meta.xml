@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>POP_Received_for_Token_Amount__c</fullName>
+    <label>POP Received for Token Amount</label>
+    <summarizedField>Customer_Unit__c.POP_Token_Amount__c</summarizedField>
+    <summaryForeignKey>Customer_Unit__c.Sales_Booking__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

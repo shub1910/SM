@@ -1,0 +1,29 @@
+<template>
+    <lightning-quick-action-panel header="Convert EOI Receipt">
+
+        <div class="slds-p-around-medium">
+            <lightning-record-picker required="true"
+                    label="Select Customer Unit: "
+                    object-api-name="Customer_Unit__c"
+                    filter={filter}
+                    display-info={displayInfoForCustomerUnit}
+                    onchange={handleCustomerUnitChange}
+                    class = "validate">
+            </lightning-record-picker>
+        </div>
+        <div class="slds-p-around-medium">
+            <lightning-combobox name="ReceiptMethod" label="Receipt Method" options={receiptMethodList}
+							onchange={handleReceiptMethodChange} value={receiptMethodValue} 
+							field-level-help="Select the receipt method for the customer unit."
+							required="true" class = "validate">
+		</lightning-combobox>
+        </div>
+		
+        <div slot="footer">
+            <lightning-button variant="neutral" class="slds-var-m-left_x-small" label="Cancel" onclick={closeHandler}></lightning-button>
+            <lightning-button variant="brand" class="slds-var-m-left_x-small" label="Save" onclick={handleSave} ></lightning-button>
+       </div>
+
+    </lightning-quick-action-panel>
+    
+</template>

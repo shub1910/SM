@@ -1,0 +1,262 @@
+<template>
+    <div class="slds-p-horizontal_medium">
+        <div class="">
+            <lightning-spinner if:true={loading} alternative-text="loading..." size="medium"></lightning-spinner>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    <lightning-combobox name="Refund Type" label="Refund Type" placeholder="Refund Type"
+                        options={refundTypeOptions} onchange={refundTypeChange} value={refundType}>
+                    </lightning-combobox>
+                </div>
+                <!-- <template if:true={showEoiField}> -->
+                <template if:true={showUnit}>
+                    <div class="slds-size_1-of-3 slds-p-around_x-small">
+                        <lightning-combobox name="Unit" label="Unit" placeholder="Select Unit"
+                            class="unitSelection typeChange" options={customerUnitOptions} onchange={handleUnitChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+                <template if:true={showEOI}>
+                    <div class="slds-size_1-of-3 slds-p-around_x-small">
+                        <lightning-combobox name="EOI" label="EOI" placeholder="Select EOI"
+                            class="unitSelection typeChange" options={eoiOptions} onchange={handleUnitChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+                <!-- </template> -->
+            </div>
+            <template if:true={showEoiField}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-size_1-of-3 slds-p-around_x-small">
+                        <lightning-combobox name="Receipt" label="Receipt" placeholder="Select Receipt"
+                            options={receiptValueSet} onchange={handleReceiptChange}
+                            class="validate unitSelection typeChange unitChange" required>
+                        </lightning-combobox>
+                    </div>
+                    <template if:true={showReceiptField}>
+
+                        <!-- <lightning-combobox if:false={showReceiptField} name="Receipt" label="Receipt"
+                            placeholder="Select Receipt" options={receiptValueSetDummy}>
+                        </lightning-combobox> -->
+                        <!-- <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-combobox name="Refund Type" label="Refund Type" placeholder="Refund Type"
+                                options={refundTypeOptions} onchange={refundTypeChange} value={refundType}>
+                            </lightning-combobox>
+                        </div> -->
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-input type="number" name="Applicable Amount for Refund" disabled
+                                class="receiptChange unitChange typeChange" value={depositAmount}
+                                label="Applicable Amount for Refund" step=".01"></lightning-input>
+                        </div>
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-input type="number" name="RefundAmount" required
+                                class="validate resetValue unitChange typeChange" value={refundAmount}
+                                label="Amount To Be Refunded" onchange={handleRefundAmount} max={depositAmount}
+                                message-when-range-overflow="your refund amount should be less than or equal to applicable amount for refund"
+                                step=".01"></lightning-input>
+                        </div>
+                        <!-- <div class="slds-size_1-of-3 slds-p-around_x-small">
+                        <template lwc:if={showForfeiture}>
+                            <lightning-input type="number" name="ForfeitureAmount"  required
+                                value={forfeitureAmount} label="Amount To Be Forfeited"
+                                onchange={handleForfeitureAmount} max={depositAmount}
+                                message-when-range-overflow="your forfeit amount should be less than or equal to applicable amount for refund"
+                                step=".001"></lightning-input>
+                        </template>
+                    </div> -->
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <!-- <lightning-combobox name="modeOfPayment" label="Mode of Payment" value="" placeholder="Select a value"
+                            options={modeOfPaymentValues} data-prop-name={bankProps.bankName} onchange={handleBankDetails}></lightning-combobox> -->
+                            <lightning-input type="text" name="modeOfPayment" disabled
+                                class="receiptChange unitChange typeChange" data-prop-name={bankProps.modeOfPayment}
+                                value={modeOfPaymentValue} label="Paid via"></lightning-input>
+                        </div>
+                        <div class="slds-size_2-of-3 slds-p-around_x-small"></div>
+
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-helptext
+                                content="If you select a preferred payment mode, the refund will be processed through the selected mode. Otherwise, the system will automatically use the payment mode used by the customer.">
+                            </lightning-helptext>
+                            <lightning-combobox name="preferredModeOfPayment" label="Preferred Mode Of Payment"
+                                value="" placeholder="Select a preferred mode for refund payment" required
+                                options={refundMOPOptions} data-prop-name={bankProps.refundModeOfPayment}
+                                onchange={handleBankDetails}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-size_2-of-3 slds-p-around_x-small"></div>
+                    </template>
+                    <template if:true={showReceiptField}>
+                        <!-- <lightning-button label="Edit" onclick={handleEditClick} class="edit-button"></lightning-button> -->
+                        <template if:true={showBankDetails}>
+                            <div class="slds-size_2-of-3 slds-p-around_x-small">
+                                <!-- <lightning-input type="text" label="Bank Name" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.bankName} value={selectedReceipt.Bank_Name__c} 
+                                    class="receiptChange unitChange typeChange"></lightning-input> -->
+                                <lightning-combobox data-prop-name={bankProps.bankName} label="Bank Name"
+                                    placeholder="Select Bank Name" options={bankNameOptions}
+                                    onchange={handleBankDetails} value={selectedBankID}
+                                    class="receiptChange unitChange typeChange" required> </lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <!-- <lightning-input type="text" label="Bank Branch" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.bankBranch} value={selectedReceipt.Bank_Branch__c}
+                                     class="receiptChange unitChange typeChange"></lightning-input> -->
+                                <lightning-combobox data-prop-name={bankProps.bankBranch} label="Bank Branch"
+                                    placeholder="Select Bank Branch" options={bankBranchOptions}
+                                    onchange={handleBankDetails} value={selectedBranchID}
+                                    class="receiptChange unitChange typeChange" required> </lightning-combobox>
+                            </div>
+                            <!-- <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    </div> -->
+
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Beneficiary Name" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.bankAccountName}
+                                    class="receiptChange unitChange typeChange"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Bank Account Number" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.bankAccountNo}
+                                    class="receiptChange unitChange typeChange">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="IBAN Number/IFSC Code" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.accIBAN} class="receiptChange unitChange typeChange">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Swift Code" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.swiftCode} class="receiptChange unitChange typeChange">
+                                </lightning-input>
+                            </div>
+
+                            <!-- <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    </div> -->
+                        </template>
+                        <!-- <template if:true={showChequeDetails}>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Cheque Type" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.chequeType}
+                                     class="receiptChange unitChange typeChange"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Cheque Number" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.chequeNumber
+                                    class="receiptChange unitChange typeChange"></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Cheque Date" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.chequeDate} value={selectedReceipt.Cheque_Date__c}
+                                     class="receiptChange unitChange typeChange"></lightning-input>
+                            </div>
+                        </template> -->
+                        <!-- <template if:true={showTrxnDetails}>
+                            <div class="slds-size_1-of-3 slds-p-around_x-small">
+                                <lightning-input type="text" label="Transaction Number" onchange={handleBankDetails}
+                                    data-prop-name={bankProps.transactionNumber}
+                                    value={selectedReceipt.Transaction_Number__c} 
+                                    class="receiptChange unitChange typeChange"></lightning-input>
+                            </div>
+                        </template> -->
+                        <!-- <div class="slds-grid slds-wrap "> -->
+                        <div class="slds-col slds-size_1-of-3 slds-float_right"
+                            style="margin-top: 34px;margin-left: 22px;">
+                            <!-- <div > -->
+                            <h4>
+                                <lightning-input type="checkbox" label="Is Customer POA?" value={isCustomerPOA}
+                                    onchange={isCustomerPOAHandler}></lightning-input>
+                            </h4>
+                            <!-- </div> -->
+                        </div>
+                        <!-- </div> -->
+                    </template>
+                </div>
+                <!-- <template if:true={showReceiptField}>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-3 slds-p-around_x-small">
+                            <lightning-helptext
+                                content="If you select a preferred payment mode, the refund will be processed through the selected mode. Otherwise, the system will automatically use the payment mode used by the customer.">
+                            </lightning-helptext>
+                            <lightning-combobox name="preferredModeOfPayment" label="Preferred Mode Of Payment" value=""
+                                placeholder="Select a preferred mode for refund payment" options={refundMOPOptions}
+                                data-prop-name={bankProps.refundModeOfPayment} onchange={handleBankDetails}>
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </template> -->
+                <template if:true={showReceiptField}>
+                    <div class="slds-p-around_medium">
+                        <div class="slds-grid slds-gutters">
+                            <lightning-card title="Refund Documents">
+                                <div class="slds-col slds-size_5-of-7 slds-p-top_large slds-p-left_medium">
+                                    <div class="slds-p-around_x-small">
+                                        <!--<div class="slds-col slds-size_2-of-12 slds-p-around_xx-small">-->
+                                        <lightning-button variant="success" icon-name="utility:download"
+                                            label="Download CRF Form" onclick={handleCRFFormClick}
+                                            class="slds-m-left_x-small my-brand"></lightning-button>
+                                    </div>
+                                </div>
+                                <c-crm_-upload-docs parent="Refund" document-list={documentList} class="EoiRefund"
+                                    onaddtomap={handleAddToMap} onupdatetomap={handleUpdateToMap}
+                                    ondelete={addToDeleteList}>
+                                </c-crm_-upload-docs>
+
+                            </lightning-card>
+                        </div>
+                    </div>
+                    <div class="slds-p-around_medium slds-align_absolute-center">
+                        <lightning-button label="Cancel" class="slds-var-m-left_x-small" onclick={handleCancel}>
+                        </lightning-button>
+                        <template lwc:if={makeSubmitEnable}>
+                            <lightning-button variant="Brand" label="Submit" class="slds-var-m-left_x-small"
+                                onclick={submitEOI}></lightning-button>
+                        </template>
+                        <template lwc:else>
+                            <lightning-button variant="Brand" label="Submit" disabled
+                                class="slds-var-m-left_x-small receiptChange unitChange typeChange" onclick={submitEOI}>
+                            </lightning-button>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template if:false={showReceiptField}>
+                <template if:true={showNoReceipt}>
+                    <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                        <div class="slds-col slds-size_12-of-12">
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium"
+                                role="alert">
+                                <h2>
+                                    <b> No Receipt Records Found</b>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            <template if:true={urfSignedByBuyer}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b> No Refund Allowed for Selected Unit</b>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:true={showNoEoiFound}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b> No EOI/Unit Records Found</b>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

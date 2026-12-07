@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>English_Queue_WC_Task</fullName>
+    <filterScope>Queue</filterScope>
+    <label>English Queue - Welcome Call</label>
+    <queue>English_Queue_WC</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

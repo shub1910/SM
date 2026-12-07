@@ -1,0 +1,1110 @@
+<apex:page renderAs="Pdf" title="Customer Statement" standardController="Customer_Unit__c" extensions="SOAController" applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false" >
+    <html>
+        <head>
+            <style>
+                @page {
+                size: A4 Potrait;
+                margin-top: 120px;
+                margin-bottom: 40px;
+                margin-left: 20px;
+                margin-right: 20px;
+                
+                @top-left {
+                content: element(header);
+                }
+                
+                @bottom-center {   
+                content: element(footer);
+                height: 40px;
+                }   
+                }
+                
+                .contentmargin {
+                margin-bottom: 80px; /* Ensure space above footer */
+                }
+                div.header {
+                position: running(header);
+                margin-right: 10px;
+                width: 100%;
+                }
+               /* div.footer {
+                 position: fixed;
+                width: 100%;
+                text-align: left;
+                margin-bottom: 10px;
+                page-break-before: always; 
+                padding-top: 10px;
+        text-align: left;
+        width: 100%;
+        display: block;
+       
+                } */
+                /* .content {
+                page-break-inside: avoid; 
+                }*/
+                /* .page-break {
+                page-break-before: always; 
+                } */
+              /*  .new-page {
+                page-break-after: always;
+                } */
+                /* body {
+                margin-top: 20px; 
+                margin-bottom: 0px; 
+                } */
+                tr {
+                page-break-inside: avoid;
+                height: auto; 
+                }
+                tr:last-child {
+            page-break-after: always; /* Ensures last row doesn’t merge with footer */
+        }
+                .pagenumber:before {
+                content: counter(page);
+                }
+                /* .footerLeft {                  
+                position: running(footerLeft);
+                }
+                .footerCenter {                  
+                position: running(footerCenter);
+                }
+                .footerRight {                  
+                position: running(footerRight);
+                text-align: right;
+                }
+                .footer-table {
+                border: 0.5px solid black;
+                border-spacing: 0px;
+                } */
+                .arabic-font-family {
+                font-family: Arial Unicode MS, sans-serif;
+                }
+                table.custom-table {
+                width: 100%;
+                border-collapse: collapse;
+                }
+                table.custom-table, table.custom-table th, table.custom-table td {
+                border: 1px solid #000; 
+                padding: 4px;
+                text-align: center;
+                }
+                table.custom-table th {
+                font-weight: bold;
+                font-size :12px;   
+                }
+            
+                .content-body {
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 90px;
+         /* page-break-inside: auto; */
+      
+      }
+                .section-break {
+                margin-top: 10px;
+                margin-bottom :10px;
+                clear: both; /* Ensure no floating issues */
+                }
+                @media print {
+                table { 
+                page-break-inside: auto; 
+                }
+                tr { 
+                page-break-inside: auto; 
+                page-break-after: auto; 
+                
+                }
+              
+                thead { display: table-header-group;
+                    page-break-inside: auto; 
+                    page-break-after: auto; 
+                
+                }
+                .disclaimer {
+                    font-size: 10px; /* Smaller font for the disclaimer */
+                    font-weight: normal;
+                    text-align: center;
+                    width: 80%; /* Adjust width */
+                    line-height: 1.5; /* Adjust line height for better readability */
+                }
+            
+                .footer {
+                position: fixed;
+                bottom: 0;
+                page-break-before: always; Ensure footer does not overlap
+                padding-bottom: 60px;
+        text-align: left;
+        width: 100%;
+        /* display: block; */
+                } 
+                }
+            </style>
+        </head>
+        <div class="header">
+            <table style="width: 100%; border: none;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="width: 50%; vertical-align: top;">
+                        <table cellpadding="0" cellspacing="0">
+                            <tr><td style="font-size:25px; color: #024579; padding-bottom: 2px;"><b>{!BussinessName_Part1}</b></td></tr>
+                            <tr><td style="font-size:15px;"><b>{!BussinessName_Part2}</b></td></tr>
+                        </table>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" align="right">
+                        <table style="margin-left: auto; margin-right: 0;" cellpadding="0" cellspacing="0">
+                            <tr><td style="font-size: 11px; text-align:left; padding-bottom: 2px;">4th Floor , Building 7-Bay Square Business Bay,</td></tr>
+                            <tr><td style="font-size: 11px; text-align:left; padding-bottom: 2px;">Dubai - United Arab Emirates</td></tr>
+                            <tr><td style="font-size: 11px; text-align:left; padding-bottom: 2px;">Email: {!SignatureEmail} </td></tr>
+                            <tr><td style="font-size: 11px; text-align:left;">Website: http://www.samanadevelopers.com</td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class= "content-body">
+            <table style="width: 50%; border: 1px solid rgb(0, 0, 0); text-align: left; border-collapse: collapse; font-size: 12px; font-family: Arial, sans-serif;">
+                <tr>
+                    <td style="text-align: left; color: rgb(255, 0, 0); font-weight: bold; border: 1px solid rgb(0, 0, 0); padding: 4px; text-decoration: underline; text-decoration-color: red;">
+                        <span>
+                            Important:<br/>
+                            Please ensure your unique booking number {!customerUnit.Sales_Booking__r.SB_Number__c} is included in the 
+                            payment remarks/comments section for all transfers. Payments with the 
+                            SB number will be processed faster, while those without it may be delayed.
+                        </span>
+                    </td>
+                </tr>
+            </table>
+        <body class="contentmargin">
+            <h1 style="text-align:center">Customer Statement</h1>
+            <table style="width:100%">
+                <td style="width:50%">
+                    <table>
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Customer Name:</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!buyerName}</td>  </tr><!--</td><td>{!buyer.Title__c}&nbsp;{!buyerName}</td> </tr>-->
+                        <tr> <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Joint Purchaser: </td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!jointBuyerNamesString}</td></tr> 
+                      <!--  <tr> <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Mobile:</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!buyer.Country_Code__c}&nbsp;{!buyer.Mobile__c}</td></tr> 
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Email :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!buyer.Email__c}</td></tr>-->
+                        <!--tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">SPA Number :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!customerUnit.Sales_Booking__r.Existing_Oracle_Sales_Booking_No__c}</td></tr-->
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Unit Type :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!customerUnit.Unit_Type__c}</td></tr>
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Statement Date :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"><apex:outputText value="{0,date, dd-MMM-yyyy }"><apex:param value="{!NOW()}" /></apex:outputText></td></tr> 
+                    </table>
+                </td>
+                <td style="width:50%">
+                    <table>
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Project :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!customerUnit.Project__r.Name}</td> </tr>
+                        <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Property :</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!customerUnit.Name}</td></tr> 
+                        <tr> <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">SPA :</td ><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!existingOracleBookingNumber}</td></tr> 
+                        <tr> <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Sale Date:</td><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"><apex:outputText value="{0,date, dd-MMM-yyyy }"><apex:param value="{!saleDate}" /></apex:outputText></td></tr> 
+                    </table>
+                </td>
+            </table>
+            <div  style="border: 0.5px solid black; width: 100%;"></div> 
+            <table style="width:100%">
+                <tr><td style="width:50%; text-align : center ;font-size:12px ;font-family: Arial, sans-serif"><b>Details</b></td><td ></td> <td style="width:50% ; text-align : center;font-size:12px ;font-family: Arial, sans-serif"><b>Collection Details</b></td></tr>
+            </table> 
+            <div  style="border: 0.5px solid black; width: 100%;font-size:12px ;font-family: Arial, sans-serif"></div> 
+            <div>
+                <table style="width:100%">
+                    <td style="width:40%">
+                        <table>
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Property Price :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!customerUnit.Selling_Price_Number__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>   
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">VAT :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!vatPercent}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> <b>Property Price Incl. VAT : </b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!customerUnit.Selling_Price_Inclusive_VAT__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Oqood Fee Charged :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <!--<apex:param value="{!customerUnit.Registration_Fees_Number__c}" />-->
+                                        <!--<apex:param value="{!actualInvoiceOqoodFee}" />-->
+                                        <apex:param value="{!actualInvoiceDueOqoodFee}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Admin Fee Charged :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">                                        
+                                        <apex:param value="{!actualInvoiceAdminFee}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Other Charges : </td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <!--<apex:param value="{!customerUnit.Other_Charges_Number__c}" />-->
+                                        <apex:param value="{!actualInvoiceDueOtherCharges}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Premium Finish Charges :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!PremiumFinishTotalAmount}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            
+                            
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"><b>Total Collectable Amount :</b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">                                        
+                                       <apex:param value="{! toalCollectableAmount}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Total Installments Due :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                      <apex:param value="{!TotalInstallmentsDue}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Excess payment against future installments :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <!--apex:param value="{!futureInstallmentDueAmount}" /-->
+                                        <apex:param value="{!futureInstallmentsAmount}" />
+                                        
+                                    </apex:outputText>
+                                    
+                                </td>
+                            </tr> 
+                           
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Penalty :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                         <apex:param value="{!penaltyDue}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Premium Finish Charges Due:</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!PremiumFinishDueAmount}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"><b>Total Due Amount :</b> </td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,##0.00}">
+                                         <apex:param value="{!toalDueAmount}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                        </table>
+                    </td>
+                    <td style="width:40%">
+                        <table >
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Amount Received(Realized Collections) :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!RealizedCollections}" />
+                                    </apex:outputText>
+                                </td>
+                                <!-- <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">{!customerUnit.Paid_Amount__c}</td>-->
+                            </tr>  
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Discount Allowed : </td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                     <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!DiscountAllowed}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>  
+                             <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">Adjusted Amount : </td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                     <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!totalAdjustedAmount}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Refunds:</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!totalRefundAmount}" />
+                                    </apex:outputText>
+                                    
+                                </td>
+                            </tr> 
+                            
+                          
+                            
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px; color:rgb(126, 28, 28)"><b> Balance Due Collection(Property) : </b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px; color:rgb(126, 28, 28)">
+                                    <b>
+                                        <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                         
+                                                               <apex:param value="{!balDueCollection}" />
+                                        </apex:outputText>
+                                    </b>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px; color:rgb(126, 28, 28)"><b> Balance Due Collection(Other) : </b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px; color:rgb(126, 28, 28)">
+                                    <b>
+                                        <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        
+                                                               <apex:param value="{!(balDueCollectionOther+penaltyBal)}" />
+                                        </apex:outputText>
+                                    </b>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Un-realized Collections :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!unrealizeCollection}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <!--
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Excess payment :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!futureInstallmentsAmount}" />
+                                    </apex:outputText>
+                                    
+                                </td>
+                            </tr> 
+                          <!--  <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Non-Matured Collections :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">-</td>
+                            </tr>
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Cheques Held :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number,0}">
+                                        <apex:param value="{!pdcChecueHeldCount}" />
+                                    </apex:outputText>
+                                    
+                                </td>
+                            </tr> -->
+                           <!-- <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Un Cleared Cheques :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number,0}">
+                                        <apex:param value="{!unClearedChequeCount}" />
+                                    </apex:outputText>
+                                    
+                                    </td>
+                            </tr> -->
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Bounced Cheques with Amount :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    
+                                    <apex:outputText value="{0, number,0}">
+                                        <apex:param value="{!pdcChecueBouncedCount}" />
+                                    </apex:outputText>
+                                    (
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!pdcChecueBouncedAmount}" />
+                                    </apex:outputText>
+                                    )
+                                    
+                                </td>
+                            </tr> 
+                            
+                               <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> <b>Total Collections :</b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!TotalCollections}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px; color: rgb(21, 21, 119)" ><b> Pending Collections :</b></td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                      
+                                                          <apex:param value="{!PendingCollections}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr> 
+                            
+                           <!-- <tr><td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;"> Total Unsecured Collections :</td>
+                                <td style="font-size:12px ;font-family: Arial, sans-serif;padding :5px;">-</td>
+                            </tr> -->
+                           
+                            <tr><td></td></tr>
+                            <tr><td></td></tr>
+                            <tr><td></td></tr>
+                        </table>
+                    </td>
+                </table>
+            </div>
+            <br/>
+            <div style="font-size:14px; font-family: Arial, sans-serif; margin-bottom: 10px; margin-top: 250px;">
+                <b>Due Amount Details</b>
+            </div>
+            <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size:12px; text-align: left;-fs-table-paginate: paginate">
+                <thead>
+                    <tr style="background-color: #f2f2f2; text-align: center;">
+                        <th style="padding: 4px; border: 1px solid #ddd;">Description</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Due Amount (AED)</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Paid Amount (AED)</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Balance Due Collections (AED)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Installments</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!TotalInstallmentsDue}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align:center;;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                               <apex:param value="{!TotalInstallmentsPaid}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                               <apex:param value="{!TotalInstallmentsBal}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Future Installments/Charges</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!futureInstallmentDueAmount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!futureInstallmentPaidAmount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!futureInstallmentBalanceDue}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Oqood Fee</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoiceDueOqoodFee}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoicePaidOqoodFee}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">                                
+                                <apex:param value="{!(actualInvoiceBalOqoodFee)}" />
+                            </apex:outputText>
+                            
+                            
+                        </td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Admin Fee</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoiceDueAdminFee}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoicePaidAdminFee}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">                            
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">                                
+                                <apex:param value="{!(actualInvoiceBalAdminFee)}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Other charges</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoiceDueOtherCharges}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!actualInvoicePaidOtherCharges}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">
+                            
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                
+                                <apex:param value="{!(actualInvoiceBalOtherCharges)}" />
+                            </apex:outputText>
+                            
+                        </td>
+                    </tr>
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">Penalty</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                               <apex:param value="{!penaltyDue}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!penaltyPaid}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!penaltyBal}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;;">Premium Finish Charges</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!PremiumFinishDueAmountOverallPT}" />
+                            </apex:outputText>
+                            
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!PremiumFinishPaidAmountOverallPT}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!PremiumFinishBalanceDueOverallPT}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">Total</td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,##0.00}">
+                       
+                                   <apex:param value="{!(TotalInstallmentsDue
+                                                   +futureInstallmentDueAmount                                                   
+                                                   +actualInvoiceDueOqoodFee
+                                                   + actualInvoiceDueAdminFee 
+                                                   + actualInvoiceDueOtherCharges
+                                                      +penaltyDue
+                                                      +PremiumFinishDueAmountOverallPT)}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,##0.00}">
+                               
+                                    <apex:param value="{!(TotalInstallmentsPaid
+                                                   +futureInstallmentPaidAmount
+                                                   +penaltyPaid
+                                                   + actualInvoicePaidOqoodFee 
+                                                   + actualInvoicePaidAdminFee
+                                                   +(actualInvoiceDueOtherCharges - actualInvoiceBalOtherCharges)
+                                                       +PremiumFinishPaidAmountOverallPT)}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,##0.00}">
+                                      <apex:param value="{!((TotalInstallmentsBal
+                                                   +futureInstallmentBalanceDue
+                                                   +penaltyBal
+                                                   + actualInvoiceBalOqoodFee 
+                                                   + actualInvoiceBalAdminFee 
+                                                   + actualInvoiceBalOtherCharges
+                                                         +PremiumFinishBalanceDueOverallPT))}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br/><br/>
+            <div style="font-size:12px ;font-family: Arial, sans-serif">
+                <b> PAYMENT SCHEDULE</b>
+            </div>
+            <br/>
+          
+            <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; text-align: left;-fs-table-paginate: paginate">
+                <thead >
+                    <tr style="background-color: #f2f2f2; text-align: center;">
+                        <th style="padding: 4px; border: 1px solid #ddd;">Sr.#</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Due Date</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Remarks</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Installment Amount</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">VAT Amount</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Installment Amount Incl. VAT</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Penalty</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Installment Status</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Received Amount</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">Overdue Amount</th>
+                        <th style="padding: 4px; border: 1px solid #ddd;">DDS</th>
+                        <!--<th style="padding: 4px; border: 1px solid #ddd;">Delay Day</th>-->
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:variable var="serialNo" value="{!1}" />
+                   
+                    <apex:repeat value="{!paymentLineItems}" var="item" >
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                {!serialNo}
+                                
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0,date,dd/MM/yyyy}">                                 
+                                        <apex:param value="{!item.pliPaymentDate}" />
+                                </apex:outputText> 
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputPanel rendered="{!IF(item.pliDueType  = 'Construction Based', true, false)}">
+                                                {!item.pliMileStoneName}
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{!IF((item.pliDueType  != 'Construction Based'), true, false)}">
+                                     -
+                                </apex:outputPanel>
+
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliDueAmountNumber}" />
+                                </apex:outputText>
+                            </td>
+                             <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliVatAmount}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliDueAmountIncVat}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliPenalty}" />
+                                </apex:outputText>
+                                
+                                </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                {!item.pliInvoiceStatus}
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliPaidAmountNumber}" />
+                                </apex:outputText>
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                    <apex:param value="{!item.pliOverDueAmount}" />                                    
+                                </apex:outputText>
+                                
+                                
+                            </td>
+                            <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{!IF(item.ddsCreated, 'Yes', 'No')}" />
+                            </td>
+                            <!--<td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                <apex:outputText value="{0, number, 0}">
+                                    <apex:param value="{!item.pliDueDays}" />
+                                </apex:outputText>
+                            </td>-->
+                        </tr>
+                        <apex:variable var="serialNo" value="{!serialNo+1}" />
+                    </apex:repeat>
+                   
+                    <tr style="background-color: #f9f9f9;">
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>
+
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!totalofInstallments}" />
+                            </apex:outputText>
+                        </td>
+                        
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!totalVat}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!totalofInstallmentsIncVat}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <!--<apex:param value="{!totalPenalty}" />-->
+                                <apex:param value="{!invPenaltyAmount}" />
+                            </apex:outputText>
+                            
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!(totalPaidAmount + invPenaltyAppliedAmount)}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!totalOverDueAmount}" />
+                            </apex:outputText>
+                        </td>
+                        <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>
+                        <!--<td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                            -
+                        </td>-->
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <br/>
+            <div style="font-size:12px ;font-family: Arial, sans-serif">
+                <b>RECEIPTS (Realized)</b>
+            </div>
+            <br/>
+            <div>
+                <table style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; text-align: left;-fs-table-paginate: paginate">
+                    <thead >
+                        <tr style="background-color: #f2f2f2; text-align: center;">
+                            <th style="padding: 4px; border: 1px solid #ddd;">Date</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Receipt No.</th>
+                           <!-- <th style="padding: 4px; border: 1px solid #ddd;">Cheque No.</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Maturity Date</th>-->
+                            <th style="padding: 4px; border: 1px solid #ddd;">Amount</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:repeat value="{!releaseReceipts}" var="receipt">
+                            <tr style="background-color: #f9f9f9;">
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!receipt.receiptDate}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">{!receipt.receiptNumber}</td>
+                               <!-- <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">{!receipt.cheque}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!receipt.chequedate}" />
+                                    </apex:outputText>
+                                </td>-->
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!receipt.receiptAmountNumber}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">{!receipt.receiptstatus}</td>
+                            </tr>
+                        </apex:repeat>
+                    </tbody>
+                </table>
+            </div>
+            <br/>
+            <div>
+                <table style="width:100%">
+                    <tr >
+                        <td style="width:60%;font-size:12px ;font-family: Arial, sans-serif"><b> Sub Total</b></td>
+                        <td style="width:40% ;font-size:12px ;font-family: Arial, sans-serif">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!totalReleaseReceiptsAmount}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </table>
+                
+            </div>
+            <div  style="border: 0.5px solid black; width: 100%;"></div> <br/><br/>
+            <div style="font-size:12px ;font-family: Arial, sans-serif">
+                <br/>
+                <br/>
+                <b> RECEIPTS Unrealized/PDCs Date</b>
+            </div>
+            <br/>
+            <div>
+                <table  style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; text-align: left;-fs-table-paginate: paginate">
+                    <thead style="background-color: #f2f2f2; text-align: center;">
+                        <tr>
+                            <!--<th style="padding: 4px; border: 1px solid #ddd;">Date</th>-->
+                            <th style="padding: 4px; border: 1px solid #ddd;">Receipt No.</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Cheque No.</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Cheque Date</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Amount</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                       <!-- <apex:repeat value="{!unappliedReceipts}" var="unapplied">
+                            <tr style="background-color: #f9f9f9; text-align: center;">
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!unapplied.receiptDate}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.receiptNumber}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.cheque}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!unapplied.chequedate}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!unapplied.unAppliedAmount}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.receiptstatus}</td>
+                            </tr>
+                        </apex:repeat>-->
+                        <apex:repeat value="{!pdcReceiptsList}" var="unapplied">
+                            <tr style="background-color: #f9f9f9; text-align: center;">
+                                <!--<td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!unapplied.receiptDate}" />
+                                    </apex:outputText>
+                                </td>-->
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.receiptNumber}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.cheque}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!unapplied.chequedate}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!unapplied.unAppliedAmount}" />
+                                    </apex:outputText>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">{!unapplied.receiptstatus}</td>
+                            </tr>
+                        </apex:repeat>
+                    </tbody>
+                </table>
+            </div>
+            <br/>
+            <div>
+                <table style="width:100%">
+                    <tr >
+                        <td style="width:69% ;font-size:12px ;font-family: Arial, sans-serif"><b> Sub Total</b></td>
+                        <td style="width:31% ;font-size:12px ;font-family: Arial, sans-serif">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                              <!--  <apex:param value="{!totalUnappliedAmount}" />-->
+                              <apex:param value="{!unrealizeCollection}" />
+                            </apex:outputText>  
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div  style="border: 0.5px solid black; width: 100%;"></div> <br/>
+            <div>
+                <table style="width:100%">
+                    <tr >
+                        <td style="width:69%;font-size:12px ;font-family: Arial, sans-serif"><b> Grand Total-Receipts </b></td>
+                        <td style="width:31%;font-size:12px ;font-family: Arial, sans-serif">
+                            <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!grandtotalReceiptsAmount}" />
+                            </apex:outputText>  
+                            
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div  style="border: 0.5px solid black; width: 100%;"></div> 
+
+            <br/>
+            <br/>
+            <div style="font-size:12px ;font-family: Arial, sans-serif">
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <b> Fund Transfers (FT) /Adjustments</b>
+            </div>
+            <br/>
+            <div>
+               
+                <table  style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; text-align: left;-fs-table-paginate: paginate">
+                    <thead style="background-color: #f2f2f2; text-align: center;">
+                        <tr>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Adjustment Type</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Date</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Description</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Amount</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:repeat value="{!debitMemoFT}" var="dmFT">
+                            <tr style="background-color: #f9f9f9; text-align: center;">
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    Debit Memo
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!dmFT.debitMemoDate}" />
+                                    </apex:outputText>
+                                    </td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                FT  to other Unit (Debit SB- #){!dmFT.debitMemoSB}
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!dmFT.debitAmountNumber}" />
+                            </apex:outputText>  
+                                    
+                                    </td>
+                               
+                            </tr>
+                        </apex:repeat>
+                        <apex:repeat value="{!creditMemoFT}" var="cmFT">
+                            <tr style="background-color: #f9f9f9; text-align: center;">
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    Credit Memo
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!cmFT.creditMemoDate}" />
+                                    </apex:outputText>
+                                    
+                                    </td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Broker deal credit note', true, false)}">
+                                        Commission Adj Credit Note
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Fund Transfer', true, false)}">
+                                        FT from other Unit (Debit SB- #){!cmFT.creditMemoSB}
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Transfer from Other Unit CN', true, false)}">
+                                        FT from other Unit (Debit SB- #){!cmFT.creditMemoSB}
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Investor/JV Unit Credit Memo', true, false)}">
+                                        Investor/JV Unit Credit Memo
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Discount', true, false)}">
+                                        Discount on Early Settlement 
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'FGR Units Credit Note', true, false)}">
+                                        FGR Credit Memo 
+                                    </apex:outputPanel>
+                                     <apex:outputPanel rendered="{!IF(cmFT.creditMemoType = 'Furniture Pack Invoice', true, false)}">
+                                        Furniture Pack Credit Memo 
+                                    </apex:outputPanel>
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!cmFT.creditAmountNumber}" />
+                            </apex:outputText>  
+                                    </td>
+                               
+                            </tr>
+                        </apex:repeat>
+                    </tbody>
+                </table>
+                
+            </div>
+
+           <br/>
+            <br/>
+            <div style="font-size:12px ;font-family: Arial, sans-serif">
+                <br/>
+                <br/>
+                <b> Other Charges Detail</b>
+            </div>
+            <br/>
+            <div>
+               
+                <table  style="width:100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; text-align: left;-fs-table-paginate: paginate">
+                    <thead style="background-color: #f2f2f2; text-align: center;">
+                        <tr>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Ref#</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Due Date</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Description</th>
+                            <th style="padding: 4px; border: 1px solid #ddd;">Amount(AED)</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:repeat value="{!invoiceOtherChargesList}" var="invoiceOther">
+                            <tr style="background-color: #f9f9f9; text-align: center;">
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                                   {!invoiceOther.invoiceName}
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                                        <apex:param value="{!invoiceOther.invoiceDueDate}" />
+                                    </apex:outputText>
+                                    </td>
+                                <td style="padding: 4px; border: 1px solid #ddd; text-align: center;">
+                               {!invoiceOther.transactiontype}
+                                </td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">
+                                    <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                <apex:param value="{!invoiceOther.invoiceAmountNumber}" />
+                            </apex:outputText>  
+                                    
+                                    </td>
+                               
+                            </tr>
+                        </apex:repeat>
+                        
+                    </tbody>
+                </table>
+                
+            </div>
+            <div style="padding-top: 15px;"> 
+                <br/>
+                <br/>
+                <table style="width: 50%; border: 1px solid rgb(0, 0, 0); text-align: left; border-collapse: collapse; font-size: 12px; font-family: Arial, sans-serif;">
+                    <tr>
+                        <td style="text-align: left; color: rgb(255, 0, 0); font-weight: bold; border: 1px solid rgb(0, 0, 0); padding: 4px; text-decoration: underline; text-decoration-color: red;">
+                            <span>
+                                Important:<br/>
+                                Please ensure your unique booking number {!customerUnit.Sales_Booking__r.SB_Number__c} is included in the 
+                                payment remarks/comments section for all transfers. Payments with the 
+                                SB number will be processed faster, while those without it may be delayed.
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+        </div>
+        </body>
+    </div>
+       <!--<div class="section-break"></div>-->
+        
+            <div class="footer">
+               
+                <br/>
+                <br/>
+                <div style="border: 0.5px solid black; width: 100%;"></div> 
+                <div >
+                    <span class="pagenumber"/>&nbsp;|&nbsp;{!BussinessName_Part1}
+                </div>
+           
+                
+                
+            </div>
+       
+    </html>
+</apex:page>

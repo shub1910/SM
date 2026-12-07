@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Type_is_Mandatory_on_Date_Based</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(AND((Milestone_Event__c &lt;&gt; &quot;Due On&quot;), ISPICKVAL(Type__c, &quot;Date Based&quot;), ISBLANK(TEXT(Event_Type__c))),true, false)</errorConditionFormula>
+    <errorMessage>If type is Date Based then Event Type is mandatory.</errorMessage>
+</ValidationRule>

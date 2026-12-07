@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DLD_Invoice_Created__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked automatically when the DLD Invoice is generated for this Termination Notice.</description>
+    <label>DLD Invoice Created</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

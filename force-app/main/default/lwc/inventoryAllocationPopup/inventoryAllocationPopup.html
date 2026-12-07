@@ -1,0 +1,87 @@
+<template>
+    <lightning-card>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+            <div class="slds-modal__header">
+            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Current Inventory Allocation Details </h1>
+            </div>
+            <template if:true={showRecords}>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-p-around_small slds-grid slds-gutters">
+                        <div class="slds-p-vertical_medium slds-p-around_small slds-col slds-size_4-of-4">
+                            <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                                <div class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                                    <div class="slds-float_right"> 
+                                        <lightning-input type="checkbox" label="Generic Allocation" checked={genericAllocation} value={genericAllocationValue} onchange={genericAllocationHandler}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                                        <lightning-input type="checkbox" label="Publish to Broker" checked={publishAllocation} value={publishAllocationValue} onchange={publishAllocationHandler}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                                </div>
+                            </div>
+                            <table
+                                class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table_striped slds-table_fixed-layout">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <template for:each={columnDetails} for:item="col">
+                                            <th key={col} scope="col" class={col.css} title={col.name}>
+                                                {col.name}
+                                            </th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={inventoryAllocationRecords} for:item="inventory">
+                                        <tr class="slds-hint-parent" key={inventory.Id}>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.Name}>
+                                                    <a href={inventory.redirectToRecord} tabindex="-1">
+                                                        {inventory.name}
+                                                    </a>
+                                                </div>
+                                            </td>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.User__c} >
+                                                    {inventory.inventory}
+                                                </div>
+                                            </td>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title={inventory.Floor1__c} >
+                                                    {inventory.sharingType}
+                                                </div>
+                                            </td>
+                                            <td scope="row">
+                                                <div class="slds-truncate" title="View Inventory" >
+                                                    <lightning-icon icon-name="utility:delete" data-id={inventory.Id} alternative-text="View" title="View" size="small" onclick={handleDelete}></lightning-icon>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:true={showNoRecords}>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <div class="slds-p-around_small slds-grid slds-gutters">
+                        <div class="slds-p-vertical_medium slds-p-around_small slds-col slds-size_4-of-4">
+                            <div class="slds-align_absolute-center">
+                                No Inventory Allocation Records Found.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <div class="slds-modal__footer">
+            <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={hidePopup} >Cancel</button>
+            <button class="slds-button slds-button_brand" onclick={SavePopup}>Save</button>
+            </div>
+            </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </lightning-card>
+</template>

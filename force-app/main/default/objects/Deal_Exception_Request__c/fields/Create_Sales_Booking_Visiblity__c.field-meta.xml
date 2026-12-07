@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Sales_Booking_Visiblity__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(
+        ISPICKVAL(Status__c, &quot;Approved&quot;),
+        OR(
+            AND(
+                ISPICKVAL(Next_Approver__c, &quot;VP Authority&quot;),
+                ABS(TODAY() - MIS_HOD_Approval_Date__c) &lt;= 14
+            ),
+            AND(
+                OR(
+                    ISPICKVAL(Next_Approver__c, &quot;Need Higher Approval&quot;),
+                    ISBLANK(TEXT(Next_Approver__c))
+                ),
+                ABS(TODAY() - CEO_Approval_Date__c) &lt;= 14
+            )
+        )
+    ),
+    &quot;Show&quot;,
+    &quot;Hide&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Create Sales Booking Visiblity</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

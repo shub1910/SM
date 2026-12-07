@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trade_Authorized_Fields_Required</fullName>
+    <active>true</active>
+    <description>if company is not blank, then trade license number, authorized person name, Authorized person designation and trade license expiry date is mandatory</description>
+    <errorConditionFormula>IF(ISCHANGED(Company) &amp;&amp; $Profile.Name !=&apos;System Administrator&apos; &amp;&amp; 
+(ISBLANK(Trade_License_Number__c)||ISBLANK(Trade_License_Expiry_Date__c)||ISBLANK(Authorized_Person_Designation__c)||ISBLANK(Authorized_Person_Name__c))
+, true, false)</errorConditionFormula>
+    <errorMessage>Trade License Number, Trade License Expiry Date, Authorized Person Designation &amp; Authorized Person Name fields are mandatory on this Lead Record</errorMessage>
+</ValidationRule>

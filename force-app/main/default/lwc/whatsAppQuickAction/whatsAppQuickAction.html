@@ -1,0 +1,175 @@
+<template>
+    <lightning-card>
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-m-vertical_medium">
+                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                    <p class="slds-m-left_small">Loading...</p>
+                </div>
+            </template>
+
+            <template if:true={showNoPermission}>
+                <lightning-layout>
+                    <lightning-layout-item flexibility="auto" class="slds-align_absolute-center">
+                        <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto">
+                        <p class="slds-text-heading_small">You don't have permission to send WhatsApp messages</p>
+                        <p class="slds-text-body_small slds-m-top_xx-small">Please contact your administrator</p>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+
+            <template if:true={hasPermission}>
+
+                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_medium">
+                    <div class="slds-media slds-media_center slds-m-bottom_small">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:call" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_small">Select Recipient</h3>
+                        </div>
+                    </div>
+                    
+                    <lightning-combobox
+                        name="phoneNumbers"
+                        label="Phone Number"
+                        value={selectedPhoneNumber}
+                        placeholder="Choose a phone number to send message"
+                        options={phoneNumberOptions}
+                        onchange={handlePhoneNumberChange}
+                        required
+                        variant="label-stacked">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_medium">
+                    <div class="slds-media slds-media_center slds-m-bottom_small">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:template" size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_small">Select Template</h3>
+                        </div>
+                    </div>
+                    
+                    <lightning-combobox
+                        name="templates"
+                        label="Message Template"
+                        value={selectedTemplate}
+                        placeholder="Choose a message template"
+                        options={templateOptions}
+                        onchange={handleTemplateChange}
+                        required
+                        variant="label-stacked"
+                        disabled={templateDisabled}>
+                    </lightning-combobox>
+                </div>
+
+                <template if:true={showNoNumbersMessage}>
+                    <div class="slds-m-top_medium slds-p-around_small slds-theme_warning">
+                        <lightning-layout vertical-align="center">
+                            <lightning-layout-item size="2" class="slds-align_absolute-center">
+                                <lightning-icon icon-name="utility:info" size="small" variant="warning"></lightning-icon>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="10">
+                                <p class="slds-text-body_small">No phone numbers available for this record.</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </template>
+
+                <template if:true={showNoTemplatesMessage}>
+                    <div class="slds-m-top_medium slds-p-around_small slds-theme_warning">
+                        <lightning-layout vertical-align="center">
+                            <lightning-layout-item size="2" class="slds-align_absolute-center">
+                                <lightning-icon icon-name="utility:info" size="small" variant="warning"></lightning-icon>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="10">
+                                <p class="slds-text-body_small">No active templates available for your department.</p>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </template>
+
+                <template if:true={isLoadingPreview}>
+                    <div class="slds-align_absolute-center slds-m-vertical_medium">
+                        <lightning-spinner alternative-text="Loading preview..." size="small"></lightning-spinner>
+                        <p class="slds-m-left_small">Generating message preview...</p>
+                    </div>
+                </template>
+
+                <template if:true={showPreview}>
+                    <div class="slds-m-bottom_medium slds-border_top slds-p-top_medium">
+                        <h3 class="slds-text-heading_small slds-m-bottom_medium">Message Preview</h3>
+                        <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_medium">
+                            <lightning-layout>
+                                <lightning-layout-item size="2">
+                                    <span class="slds-text-title">To:</span>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="10">
+                                    <span class="slds-text-body_regular">{selectedNumberLabel}</span>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                            <lightning-layout class="slds-m-top_xx-small">
+                                <lightning-layout-item size="2">
+                                    <span class="slds-text-title">Template:</span>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="10">
+                                    <span class="slds-text-body_regular">{selectedTemplateLabel}</span>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+
+                        <div class="slds-box slds-box_x-small slds-theme_info slds-m-bottom_medium">
+                            <p class="slds-text-body_regular" style="white-space: pre-line; min-height: 120px; font-family: inherit; line-height: 1.6;">
+                                {previewMessage}
+                            </p>
+                        </div>
+
+                        <div class="slds-align_absolute-center">
+                            <lightning-button
+                                variant="brand"
+                                label="Send Message"
+                                icon-name="utility:send"
+                                onclick={handleSendMessage}
+                                disabled={isSending}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isSending}>
+                    <div class="slds-align_absolute-center slds-m-vertical_medium">
+                        <lightning-spinner alternative-text="Sending..." size="small"></lightning-spinner>
+                        <p class="slds-m-left_small">Sending WhatsApp message...</p>
+                    </div>
+                </template>
+
+                <template if:true={isSuccess}>
+                    <lightning-layout>
+                        <lightning-layout-item flexibility="auto" class="slds-align_absolute-center">
+                            <lightning-icon icon-name="action:approval" size="large" variant="success"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="auto">
+                            <p class="slds-text-heading_small">WhatsApp message sent successfully!</p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+                
+                <template if:true={showErrorState}>
+                    <lightning-layout>
+                        <lightning-layout-item flexibility="auto" class="slds-align_absolute-center">
+                            <lightning-icon icon-name="action:close" size="large" variant="error"></lightning-icon>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="auto">
+                            <p class="slds-text-heading_small">Error: {errorMessage}</p>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

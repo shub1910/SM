@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status_Mandatory</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(AND(ISCHANGED(Status), ISPICKVAL(Lead_Sub_Status__c,&quot;&quot;)),AND(ISCHANGED(Lead_Sub_Status__c), ISPICKVAL(Lead_Sub_Status__c,&quot;&quot;) ))</errorConditionFormula>
+    <errorDisplayField>Lead_Sub_Status__c</errorDisplayField>
+    <errorMessage>Lead Sub Status Cannot be Blank</errorMessage>
+</ValidationRule>

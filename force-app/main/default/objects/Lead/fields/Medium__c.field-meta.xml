@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medium__c</fullName>
+    <description>None</description>
+    <label>Medium</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Platform_Source__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Lead Form</fullName>
+                <default>false</default>
+                <label>Lead Form</label>
+            </value>
+            <value>
+                <fullName>Chat/Messenger</fullName>
+                <default>false</default>
+                <label>Chat/Messenger</label>
+            </value>
+            <value>
+                <fullName>Call</fullName>
+                <default>false</default>
+                <label>Call</label>
+            </value>
+            <value>
+                <fullName>Walk-in</fullName>
+                <default>false</default>
+                <label>Walk-in</label>
+            </value>
+            <value>
+                <fullName>ChatBot</fullName>
+                <default>false</default>
+                <label>ChatBot</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Paid Social</fullName>
+                <default>false</default>
+                <label>Paid Social</label>
+            </value>
+            <value>
+                <fullName>Event</fullName>
+                <default>false</default>
+                <label>Event</label>
+            </value>
+            <value>
+                <fullName>cps</fullName>
+                <default>false</default>
+                <label>cps</label>
+            </value>
+            <value>
+                <fullName>Google</fullName>
+                <default>false</default>
+                <label>Google</label>
+            </value>
+            <value>
+                <fullName>Social</fullName>
+                <default>false</default>
+                <label>Social</label>
+            </value>
+            <value>
+                <fullName>Organic</fullName>
+                <default>false</default>
+                <label>Organic</label>
+            </value>
+            <value>
+                <fullName>Affiliate</fullName>
+                <default>false</default>
+                <label>Affiliate</label>
+            </value>
+            <value>
+                <fullName>Direct</fullName>
+                <default>false</default>
+                <label>Direct</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Social - Linkedin</controllingFieldValue>
+            <controllingFieldValue>Social - Meta</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Facebook</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Instagram</controllingFieldValue>
+            <controllingFieldValue>Social Organic - LinkedIn</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Linktree</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Twitter</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Website</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Whatsapp</controllingFieldValue>
+            <controllingFieldValue>Social - Snapchat</controllingFieldValue>
+            <controllingFieldValue>Social - TikTok</controllingFieldValue>
+            <controllingFieldValue>Eloqua</controllingFieldValue>
+            <controllingFieldValue>Social - Twitter</controllingFieldValue>
+            <controllingFieldValue>Email</controllingFieldValue>
+            <controllingFieldValue>Social Website - Facebook</controllingFieldValue>
+            <controllingFieldValue>Social Website - Linkedin</controllingFieldValue>
+            <controllingFieldValue>Social - WhatsApp</controllingFieldValue>
+            <controllingFieldValue>Google - Display</controllingFieldValue>
+            <controllingFieldValue>Social - Youtube</controllingFieldValue>
+            <controllingFieldValue>Google - P. Max</controllingFieldValue>
+            <controllingFieldValue>Google - Search</controllingFieldValue>
+            <controllingFieldValue>Google - Youtube</controllingFieldValue>
+            <controllingFieldValue>Agents</controllingFieldValue>
+            <controllingFieldValue>Bloomsbury Website</controllingFieldValue>
+            <controllingFieldValue>Dar Al Arkan Website</controllingFieldValue>
+            <controllingFieldValue>Dar Global Website</controllingFieldValue>
+            <controllingFieldValue>TMC</controllingFieldValue>
+            <controllingFieldValue>Magazine - Octane</controllingFieldValue>
+            <controllingFieldValue>Walk-In</controllingFieldValue>
+            <controllingFieldValue>OBG database</controllingFieldValue>
+            <controllingFieldValue>Partnership</controllingFieldValue>
+            <controllingFieldValue>Programmatic</controllingFieldValue>
+            <controllingFieldValue>Property Portals - 99acres</controllingFieldValue>
+            <controllingFieldValue>Property Portals - A Place in the Sun</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Housearch/Yandex</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Idealista</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Properstar</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Rightmove</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Zoopla</controllingFieldValue>
+            <controllingFieldValue>Referral</controllingFieldValue>
+            <controllingFieldValue>Social - Facebook</controllingFieldValue>
+            <controllingFieldValue>Social - Instagram</controllingFieldValue>
+            <valueName>Lead Form</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Social - Linkedin</controllingFieldValue>
+            <controllingFieldValue>Social - Meta</controllingFieldValue>
+            <controllingFieldValue>Social - Snapchat</controllingFieldValue>
+            <controllingFieldValue>Social - TikTok</controllingFieldValue>
+            <controllingFieldValue>Social - Twitter</controllingFieldValue>
+            <valueName>Paid Social</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Social Organic - Facebook</controllingFieldValue>
+            <controllingFieldValue>Social Organic - Instagram</controllingFieldValue>
+            <controllingFieldValue>Agents</controllingFieldValue>
+            <controllingFieldValue>CRM/UAE</controllingFieldValue>
+            <controllingFieldValue>Verloop</controllingFieldValue>
+            <controllingFieldValue>OBG database</controllingFieldValue>
+            <valueName>Chat/Messenger</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>EDM</controllingFieldValue>
+            <controllingFieldValue>Eloqua</controllingFieldValue>
+            <controllingFieldValue>Google - Search</controllingFieldValue>
+            <controllingFieldValue>Agents</controllingFieldValue>
+            <controllingFieldValue>OBG database</controllingFieldValue>
+            <controllingFieldValue>Property Portals - 99acres</controllingFieldValue>
+            <controllingFieldValue>Property Portals - A Place in the Sun</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Bayut</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Domiporta</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Dubizzle</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Housearch/Yandex</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Idealista</controllingFieldValue>
+            <controllingFieldValue>Property Portals - James Edition</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Magicbricks</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Properstar</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Property Finder</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Rightmove</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Wasalt</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Zameen</controllingFieldValue>
+            <controllingFieldValue>Property Portals - Zoopla</controllingFieldValue>
+            <valueName>Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Event</controllingFieldValue>
+            <valueName>Event</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Exhibition (Oman-AIDA)</controllingFieldValue>
+            <controllingFieldValue>Bangalore Event</controllingFieldValue>
+            <controllingFieldValue>Bentley</controllingFieldValue>
+            <controllingFieldValue>Vendome Mall</controllingFieldValue>
+            <valueName>Walk-in</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inbound Calls</controllingFieldValue>
+            <controllingFieldValue>CRM/UAE</controllingFieldValue>
+            <controllingFieldValue>Dar Global Website</controllingFieldValue>
+            <controllingFieldValue>Prospect DB</controllingFieldValue>
+            <valueName>Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Affiliates</controllingFieldValue>
+            <valueName>cps</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dar Global Website</controllingFieldValue>
+            <valueName>ChatBot</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

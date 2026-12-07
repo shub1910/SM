@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>View_Summary__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(
+    &quot;/one/one.app?strRecordId=&quot; &amp; CASESAFEID(Id) &amp; &quot;#eyJjb21wb25lbnREZWYiOiJjOmNybURFUlN1bW1hcnlQYWdlIiwiYXR0cmlidXRlcyI6e30sInN0YXRlIjp7fX0=&quot;,
+    &quot;View Summary&quot;,
+    &quot;_blank&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>View Summary</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

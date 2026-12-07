@@ -1,0 +1,172 @@
+<template>
+    <lightning-spinner if:true={loading} alternative-text="loading..." size="medium"></lightning-spinner>
+    <div class="slds-col slds-size_12-of-12">
+        <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th>
+                        <template if:false={isDraftVisibility}>
+                            <lightning-input class="masterCheckbox" type="checkbox" variant="label-hidden"
+                                label=" "></lightning-input>
+                        </template>
+
+                    </th>
+                    <template for:each={tableHeaders} for:item="header">
+                        <th key={header}>
+                            {header}
+                        </th>
+                    </template>
+                    <th>Primary</th>
+                    <!-- <th>Action</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={listOfBuyers} for:item="buyer">
+                    <tr key={buyer.buyerId}>
+                        <td>
+                            <template lwc:if={buyer.isPrimary}>
+                                <lightning-input type="checkbox" label="" variant="label-hidden" name="input3"
+                                    disabled></lightning-input>
+                            </template>
+                            <template lwc:else>
+                                <template if:false={isDraftVisibility}>
+                                    <!-- <lightning-input class="childCheckbox" type="checkbox" variant="label-hidden" onclick={updateBuyersToDelete}
+                                            label=" "  name={buyer.buyerId} value={buyer.buyerId}></lightning-input> -->
+                                    <lightning-input type="checkbox" data-prop-buyer={buyer.buyerId} label="Third Party"
+                                        variant="label-hidden" name=""
+                                        onchange={handleDeleteBuyerChange}></lightning-input>
+
+                                </template>
+                            </template>
+
+                        </td>
+                        <!--  <td>
+                                    <span data-id={unit.customerUnit.Sales_Booking__r.Id} onclick={redirectToUnitHandler}
+                                        style="color:#093a6b;cursor: pointer;">{unit.customerUnit.Sales_Booking__r.Name}</span>
+                                </td> -->
+                        <!-- <td>
+                                    <span data-id={buyer..Id} 
+                                        style="color:#093a6b;cursor: pointer;">{unit.customerUnit.Name}</span>
+                                </td> -->
+                        <td>
+                            {buyer.Name}
+                        </td>
+                        <td>
+                            {buyer.EmailId}
+                        </td>
+                        <td>
+                            <template lwc:if={buyer.isPrimary}>
+                                <lightning-input data-id={buyer.buyerId} type="number" variant="label-hidden"
+                                    value={buyer.OwnershipPercent} label="Amount"
+                                    onchange={ownershipPercentChanged}></lightning-input>
+                            </template>
+                            <template lwc:else>
+                                <template lwc:if={buyer.isDisabled}>
+                                    <lightning-input disabled data-id={buyer.buyerId} type="number"
+                                        variant="label-hidden" value={buyer.OwnershipPercent} label="Amount"
+                                        onchange={ownershipPercentChanged}></lightning-input>
+
+                                </template>
+                                <template lwc:else>
+                                    <lightning-input data-id={buyer.buyerId} type="number" variant="label-hidden"
+                                        value={buyer.OwnershipPercent} label="Amount"
+                                        onchange={ownershipPercentChanged}></lightning-input>
+                                </template>
+                            </template>
+                            <!-- <lightning-formatted-number
+                                        value={buyer.OwnershipPercent} minimum-fraction-digits="2"></lightning-formatted-number> -->
+                        </td>
+                        <td>
+                            <template lwc:if={buyer.isPrimary}>
+                                <lightning-input type="checkbox" label="Primary" name="input3" checked
+                                    disabled></lightning-input>
+                            </template>
+                            <template lwc:else>
+                                <lightning-input type="checkbox" label="Non Primary" name="input3"
+                                    disabled></lightning-input>
+                            </template>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+        <span class="slds-text-heading_small slds-var-p-top_small slds-p-bottom_small">Total Ownership
+            Percentage:</span> &nbsp; <span
+            class="slds-text-heading_small slds-var-p-top_small slds-p-bottom_small"><lightning-formatted-number
+                value={totalOwnershipPercentage} format-style="percent"></lightning-formatted-number></span>
+
+    </div>
+    <div>
+    <!--<div class="slds-col slds-size_2-of-8" style="margin-top: 2.5%;margin-left: 2%;">
+        <h4><lightning-input type="checkbox" label="is Oqood Available?" checked={isOqoodCopy} onchange={isOqoodCopyHandler} ></lightning-input></h4>
+    
+    </div>
+    
+    <div class="slds-col slds-size_3-of-8 slds-p-horizontal_small slds-p-top_x-large">
+        <lightning-input type="checkbox" data-prop-name="customerPOA" label="is Customer POA?" name="is Customer POA?" onchange={handleCustomerPOAChange}></lightning-input>
+    </div>-->
+
+    <div class="slds-grid slds-wrap slds-gutters">
+        <div class="slds-col slds-size_2-of-8" style="margin-top: 2.5%; margin-left: 2%;">
+            <h4>
+                <lightning-input 
+                    type="checkbox" 
+                    label="is Oqood Available?" 
+                    checked={isOqoodCopy} 
+                    onchange={isOqoodCopyHandler}
+                    disabled
+                   >
+                </lightning-input>
+            </h4>
+        </div>
+    
+        <!-- Second Column -->
+        <div class="slds-col slds-size_3-of-8 slds-p-horizontal_small slds-p-top_x-large">
+            <lightning-input 
+                type="checkbox" 
+                data-prop-name="customerPOA" 
+                label="is Customer POA?" 
+                name="is Customer POA?" 
+                onchange={handleCustomerPOAChanged}>
+            </lightning-input>
+        </div>
+    </div>
+    <div class="slds-col" style="width: 20px;"></div>
+    <div class="slds-grid slds-wrap slds-gutters">
+    <div class="slds-col slds-size_2-of-8" style="margin-left: 25%;">
+            <lightning-button variant="success" label="Download CRF"
+            icon-name="utility:download" style="margin-left: 25%;"
+            onclick={handleCRFFormClick}
+            >
+            </lightning-button>
+        </div>
+    </div>
+    </div>
+    <div class="slds-grid slds-wrap slds-p-top_medium">
+        <!-- <template if:false={isCustomerPoa}> -->
+        <lightning-card title="Upload Documents">
+            <c-crm_-upload-docs parent={parentForDoc} document-list={docList}
+                onupdatetomap={handleUpdateToMap} onaddtomap={handleAddToMap} onloading={customSpinnerHandler}>
+            </c-crm_-upload-docs>
+        </lightning-card>
+        <!-- </template> -->
+        <!-- <template if:true={isCustomerPoa}>
+        <lightning-card title="Upload Documents">
+            <c-crm_-upload-docs parent="Case" document-list={documentList}
+                onupdatetomap={handleUpdateToMap} onaddtomap={handleAddToMap} onloading={customSpinnerHandler}>
+            </c-crm_-upload-docs>
+        </lightning-card>
+    </template> -->
+    </div>
+
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-align_absolute-center slds-p-top_medium">
+            <lightning-button label="Cancel" title="Cancel" onclick={handleCancelClick}
+                class="slds-m-left_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Submit" title="Submit" onclick={handleSubmitClick} disabled={isBuyerChecked}
+                class="slds-m-left_x-small"></lightning-button>
+            <!-- <lightning-button label="Save as Draft" title="Save as Draft" onclick={handleDraftClick} class="slds-m-left_x-small"></lightning-button> -->
+        </div>
+    </div>
+</template>

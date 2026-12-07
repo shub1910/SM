@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NFI_Opened_By__c</fullName>
+    <label>NFI Opened By</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Verify the KYC Details</fullName>
+                <default>false</default>
+                <label>Verify the KYC Details</label>
+            </value>
+            <value>
+                <fullName>Token Payment Verification by finance team</fullName>
+                <default>false</default>
+                <label>Token Payment Verification by finance team</label>
+            </value>
+            <value>
+                <fullName>Downpayment Confirmation</fullName>
+                <default>false</default>
+                <label>Downpayment Confirmation</label>
+            </value>
+            <value>
+                <fullName>Generate SPA</fullName>
+                <default>false</default>
+                <label>Generate SPA</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Under Verification By Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Generated - Under Verification By Sales Admin</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Under Verification By Audit</fullName>
+                <default>false</default>
+                <label>SPA Generated - Under Verification By Audit</label>
+            </value>
+            <value>
+                <fullName>Send SPA For Buyers Signature</fullName>
+                <default>false</default>
+                <label>Send SPA For Buyers Signature</label>
+            </value>
+            <value>
+                <fullName>SPA Under Execution - Awaited Queue</fullName>
+                <default>false</default>
+                <label>SPA Under Execution - Awaited Queue</label>
+            </value>
+            <value>
+                <fullName>Create Receipts for POP</fullName>
+                <default>false</default>
+                <label>Create Receipts for POP</label>
+            </value>
+            <value>
+                <fullName>Compliance Verification By Audit</fullName>
+                <default>false</default>
+                <label>Compliance Verification By Audit</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

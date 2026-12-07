@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SB_SPA_Execution_Queue_DC_Sales_Booking</fullName>
+    <filterScope>Queue</filterScope>
+    <label>SB SPA Execution Queue - DC</label>
+    <queue>SB_SPA_Execution_Queue_DC</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

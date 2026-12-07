@@ -1,0 +1,15 @@
+.setdiv
+{
+    padding-left: 0%;
+}
+.setwidth
+{
+    width:100%;
+}
+.spinner
+{
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+}

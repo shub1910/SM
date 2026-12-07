@@ -1,0 +1,57 @@
+<template>
+    <div style="background: white;" class="slds-var-p-around_medium">
+        <lightning-spinner if:true={showSpinner} size="medium" variant="brand"></lightning-spinner>
+        <div class="slds-var-m-bottom_medium">
+            <b>
+                <h2>Pending Payment Plans</h2>
+            </b>
+        </div>
+        <div class="filter-section slds-var-p-around_medium slds-grid slds-size_10-of-12">
+            <lightning-record-picker label="Filter on Building" placeholder="Search..." object-api-name="Building__c"
+                onchange={handlebuildingChange} class="slds-col slds-size_3-of-6"></lightning-record-picker>
+            <div class="slds-col slds-size_3-of-6 ">
+            </div>
+            <div class="slds-col slds-size_3-of-6 topPadding slds-m-left_x-large">
+                <lightning-button variant="brand" label="Submit For Approval" disabled={isSubmitForApprovalDisabled}
+                    onclick={handleSubmission}></lightning-button>
+            </div>
+        </div>
+
+        <div class="slds-scrollable tableFixHead">
+            <table class="slds-m-top_medium slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead class="slds-var-p-around_medium">
+                    <tr class="slds-line-height_reset">
+                        <th><lightning-input type="checkbox" name="input1"
+                                onchange={checkAllCheckBox}></lightning-input></th>
+                        <th class="slds-truncate slds-col" title="Status"><b></b>Building Name</b></th>
+                        <th class="slds-truncate slds-col" title="Type"><b></b>Type</b></th>
+                        <th class="slds-truncate slds-col" title="Payment Plan Name"><b>Payment Plan Name</b></th>
+                        <th class="slds-truncate slds-col" title="Approval Status"><b>Approval Status</b></th>
+                        <th class="slds-truncate slds-col" title="Created By"><b>Created By</b></th>
+                        <th class="slds-truncate slds-col" title="Created Date"><b>Created Date</b></th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={filteredList} for:item="data" for:index="index">
+                        <tr key={data.id}>
+                            <td name={data.id} class="slds-truncate slds-col" title="checkbox">
+                                <lightning-input type="checkbox" name={index} checked={isChecked}
+                                    onchange={handleRowSelection}></lightning-input>
+                            </td>
+                            <td class="slds-col" title={data.Building__r.Name}>{data.Building__r.Name}</td>
+                            <td class="slds-col" title={data.type}>{data.type}</td>
+                            <td class="slds-col" title={data.Name}><a data-id={data.Id}
+                                    onclick={navigateToRecord}>{data.Name}</a></td>
+                            <td class="slds-col" title={data.Approval_Step_Status__c}>{data.Approval_Step_Status__c}
+                            </td>
+                            <td class="slds-col" title={data.CreatedBy.Name}>{data.CreatedBy.Name}</td>
+                            <td class="slds-col" title={data.CreatedDate}><lightning-formatted-date-time
+                                    value={data.CreatedDate}></lightning-formatted-date-time></td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

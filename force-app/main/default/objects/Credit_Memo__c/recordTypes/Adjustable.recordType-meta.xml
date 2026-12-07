@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Adjustable</fullName>
+    <active>true</active>
+    <label>Adjustable</label>
+    <picklistValues>
+        <picklist>Credit_Memo_Type__c</picklist>
+        <values>
+            <fullName>Admin fee Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FGR Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Furniture Pack Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hand Over Invoic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investor deal credit note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYC Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NOC for Pre-title deed Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NOC for Title Deed Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NOC for resale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oqood Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Charges Invoice %28If any%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial%2FFull Credit Note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment plan Invoices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Charges</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Currency__c</picklist>
+        <values>
+            <fullName>AED</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OMR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Data_Migration_Status__c</picklist>
+        <values>
+            <fullName>Mismatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>OraclePaymentStatus__c</picklist>
+        <values>
+            <fullName>PAID</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>OracleStatus__c</picklist>
+        <values>
+            <fullName>Applied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartiallyPaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

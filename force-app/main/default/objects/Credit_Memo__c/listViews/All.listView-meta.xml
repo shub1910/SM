@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Credit_Memo_Type__c</columns>
+    <columns>Credit_Amount_Number__c</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>Invoice__c</columns>
+    <columns>Debit_Memo__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Applied_Amount_Number__c</columns>
+    <columns>OIC_Paas_Id__c</columns>
+    <columns>Status__c</columns>
+    <columns>Memo_Description__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Is_Migrated__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>All</label>
+</ListView>

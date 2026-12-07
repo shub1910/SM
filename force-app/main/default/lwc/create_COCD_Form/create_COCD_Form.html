@@ -1,0 +1,389 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <div class="slds-p-horizontal_small">
+        <!-- <template if:true={recordsNotFound}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b> No Buyer Found</b>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template> -->
+        <div class="slds-p-horizontal_small">
+
+            <!-- <template if:false={recordsNotFound}> -->
+            <div class="slds-grid slds-wrap">
+                <!-- <div class="slds-col slds-size_2-of-7">
+                            <div class="slds-p-around_x-small">
+                                <lightning-combobox name="Buyer" label="Buyer"
+                                    placeholder="Select Buyer" options={buyerValueSet} onchange={handleBuyerChange} >
+                                </lightning-combobox>
+                            </div>
+                        </div> -->
+                <!-- <template if:true={showForm}> -->
+                <div class="slds-col slds-size_5-of-7 slds-p-top_large slds-p-left_medium">
+                    <div class="slds-p-around_x-small">
+                        <!--<div class="slds-col slds-size_2-of-12 slds-p-around_xx-small">-->
+                        <lightning-button variant="success" icon-name="utility:download" label="Download CRF Form"
+                            onclick={handleCRFFormClick} class="slds-m-left_x-small my-brand"></lightning-button>
+                    </div>
+                </div>
+                <!-- </template> -->
+            </div>
+            <!-- </template> -->
+            <!-- <template if:true={showForm}> -->
+            <!-- <template if:true={selectedBuyer} > -->
+            <div class="slds-p-horizontal_small">
+                <lightning-tabset variant="brand" active-tab-value={activeTab}>
+                    <lightning-tab label="PRIMARY CONTACT" onactive={tabHandler} value="primary-contact">
+                        <div class="slds-p-horizontal_small">
+                            <div class="slds-grid slds-wrap">
+                                <!-- <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small">
+                                                <lightning-input type="text" label="Country Code" class="buyerData" disabled value={buyerDetails.Country_Code__c}></lightning-input>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small"> 
+                                                <lightning-combobox
+                                                    label="Country Code"
+                                                    name="Country_Code__c"
+                                                    options={countryCodeList}
+                                                    class="Primary" required onchange={handleChange}
+                                                    placeholder="Select an option">
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small">
+                                                <lightning-input type="text" label="Mobile Number" value={buyerDetails.Mobile__c} class="buyerData" disabled></lightning-input>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small"> 
+                                                <lightning-input type="text" name="Mobile__c" label="Mobile Number" class="Primary" maxlength="30" required onchange={handleChange}></lightning-input>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small">
+                                                <lightning-input type="text" label="Email" value={buyerDetails.Email__c} class="buyerData" disabled></lightning-input>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small"> 
+                                                <lightning-input type="text" name="Email__c"  label="Email" class="Primary" maxlength="30" required onchange={handleChange}></lightning-input>
+                                            </div>
+                                        </div> -->
+                                <template if:false={isBusinessAccount}>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" label="First Name"
+                                                value={buyerDetails.FirstName} class="buyerData"
+                                                disabled></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" name="First_Name__c" label="First Name"
+                                                class="Primary" maxlength="50" value={buyerDetails.FirstName} disabled
+                                                onchange={handleChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small">
+                                                <lightning-input type="text" label="Middle Name" value={buyerDetails.Middle_Name__c} class="buyerData" disabled></lightning-input>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <div class="slds-p-around_x-small"> 
+                                                <lightning-input type="text" name="Middle_Name__c"  label="Middle Name" class="Primary" maxlength="30" required onchange={handleChange}></lightning-input>
+                                            </div>
+                                        </div> -->
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" label="Last Name" value={buyerDetails.LastName}
+                                                class="buyerData" disabled></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" name="Last_Name__c" label="Last Name"
+                                                class="Primary" maxlength="50" value={buyerDetails.LastName} disabled
+                                                onchange={handleChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={isBusinessAccount}>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" label="Full Name" value={buyerDetails.Name}
+                                                class="buyerData" disabled></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <div class="slds-p-around_x-small">
+                                            <lightning-input type="text" name="Full_Name__c" label="Full Name"
+                                                class="Primary" maxlength="50" value={buyerDetails.Name} disabled
+                                                onchange={handleChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                </template>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Email"
+                                            value={buyerDetails.Email_Address_Masked__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Email__c" label="Email" class="Primary"
+                                            maxlength="50" onchange={handleChange}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Country Code"
+                                            value={buyerDetails.Mobile_Country_Code__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-combobox label="Country Code" name="Country_Code__c"
+                                            options={countryCodeList} class="Primary" onchange={handleChange}
+                                            placeholder="Select an option">
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Mobile"
+                                            value={buyerDetails.Mobile_Number_Masked__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Mobile__c" label="Mobile" class="Primary"
+                                            onkeypress={handleKeyPress} maxlength="25"
+                                            onchange={handleChange}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Address Line 1"
+                                            value={buyerDetails.Address_Line_1__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Address_Line_1__c" label="Address Line 1"
+                                            class="Primary" maxlength="250" onchange={handleChange}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Address Line 2"
+                                            value={buyerDetails.Address_Line_2__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Address_Line_2__c" label="Address Line 2"
+                                            class="Primary" maxlength="250" onchange={handleChange}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Country"
+                                            value={buyerDetails.Country_of_Residence__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-combobox label="Country" name="Country_of_Residence__c"
+                                            options={countryList} class="Primary" onchange={handleChange}
+                                            placeholder="Select an option">
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="City" value={buyerDetails.City__c}
+                                            class="buyerData" disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-combobox label="City" name="City__c" options={cityOptions}
+                                            class="Primary" onchange={handleChange} placeholder="Select an option">
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Postal Code"
+                                            value={buyerDetails.Postal_Code__c} class="buyerData"
+                                            disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Postal_Code__c" label="Postal Code"
+                                            class="Primary" onkeydown={handleAlphanumericKey} maxlength="20"
+                                            onchange={handleChange}></lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-tab>
+                    <lightning-tab label="ADDITIONAL CONTACT" onactive={tabHandler} value="additional-details">
+                        <div class="slds-p-horizontal_small">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Alternate Country Code" disabled
+                                            value={buyerDetails.Alternate_Mobile_Country_Code__c}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-combobox label="Alternate Country Code"
+                                            name="Alternate_Country_Code__c" options={countryCodeList}
+                                            class="Additional" onchange={handleAdditionalChange}
+                                            placeholder="Select an option">
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Alternate Mobile Number" disabled
+                                            value={buyerDetails.Alternate_Mobile_Number_Masked__c}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input name="Alternate_Mobile_Number__c" type="text"
+                                            label="Alternate Mobile Number" class="Additional" maxlength="25"
+                                            onkeypress={handleKeyPress}
+                                            onchange={handleAdditionalChange}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Secondary Email" disabled
+                                            value={buyerDetails.Secondary_Email_Masked__c}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Secondary_Email__c" label="Secondary Email"
+                                            class="Additional" maxlength="50"
+                                            onchange={handleAdditionalChange}></lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-tab>
+                    <lightning-tab label="PASSPORT DETAILS" onactive={tabHandler} value="passport-details">
+                        <div class="slds-p-horizontal_small">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Passport Number" disabled
+                                            value={buyerDetails.Passport_Number__c}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input name="Passport_Number__c" type="text" label="Passport Number"
+                                            class="Passport" onchange={handlePassChange} maxlength="80"
+                                            required></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" label="Passport Issue Place" disabled
+                                            value={buyerDetails.Passport_Issue_Place__c}></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="text" name="Passport_Issue_Place__c"
+                                            label="Passport Issue Place" class="Passport" onchange={handlePassChange}
+                                            maxlength="100" required></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="date" label="Passport Issue Date"
+                                            value={buyerDetails.Passport_Issue_Date__c} disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="date" name="Passport_Issue_Date__c"
+                                            label="Passport Issue Date" onchange={handlePassChange} required
+                                            class="issueDate Passport"></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="date" label="Passport Expiry Date"
+                                            value={buyerDetails.Passport_Expiry_Date__c} disabled></lightning-input>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <div class="slds-p-around_x-small">
+                                        <lightning-input type="date" name="Passport_Expiry_Date__c"
+                                            label="Passport Expiry Date" onchange={handlePassChange} required
+                                            class="expDate Passport"></lightning-input>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-tab>
+                    <!-- onvaluechange={handlePassReqChange}  -->
+                </lightning-tabset>
+            </div>
+            <div class="slds-grid slds-wrap ">
+                <div class="slds-col slds-size_-of-2-of-12 slds-align_absolute-center slds-p-left_xxx-large">
+                    <div class="slds-float_right slds-p-left_xxx-large slds-text-body_regular">
+                        <h4><lightning-input type="checkbox" label="Is Customer POA?" value={isCustomerPOA}
+                                onchange={isCustomerPOAHandler}></lightning-input></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-p-around_x-small">
+                <div class="slds-grid slds-gutters">
+                    <lightning-card title="COCD Documents">
+                        <c-crm_-upload-docs parent="COCD" document-list={doclistCOCD} class="CustomerPOA"
+                            iscocd={isCOCD} ispoa={isCustomerPOA} onupdatetomap={handleUpdateToMap}
+                            onaddtomap={handleAddToMap} onloading={spinnerHandler}>
+                        </c-crm_-upload-docs>
+                    </lightning-card>
+                </div>
+            </div>
+            <div class="slds-p-around_x-small">
+                <div class="slds-grid slds-grid_align-center">
+                    <div class="slds-col">
+                        <lightning-button variant="brand" label="Cancel" name="cancel"
+                            onclick={handleCancel}></lightning-button>&nbsp;&nbsp;
+                        <lightning-button variant="brand" label="Submit Request"
+                            onclick={handleSubmit}></lightning-button>
+                    </div>
+                </div>
+            </div>
+            <!-- </template> -->
+            <!-- </template> -->
+            <!-- Card Body  -->
+        </div>
+    </div>
+</template>

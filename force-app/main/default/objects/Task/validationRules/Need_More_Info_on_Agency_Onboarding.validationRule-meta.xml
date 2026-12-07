@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Need_More_Info_on_Agency_Onboarding</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(
+    AND(
+        OR(
+            CONTAINS(Subject, &quot;Agent Profile Review&quot;),
+            CONTAINS(Subject, &quot;HOD Approval&quot;)
+        ),
+        BEGINS(WhatId, &quot;a1B&quot;),
+        ISPICKVAL(Status, &quot;Need More Information&quot;),
+OR(
+           ISBLANK(Description),
+           ISBLANK(Documents_Required__c)
+        )
+        
+        
+    ),
+    true,
+    false
+)</errorConditionFormula>
+    <errorMessage>Comments or Document Required fields cannot be blank when Status is Need More Information</errorMessage>
+</ValidationRule>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Status__c</fullName>
+    <label>Document Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Handover Notice 2 signed</fullName>
+                <default>false</default>
+                <label>Handover Notice 2 signed</label>
+            </value>
+            <value>
+                <fullName>Snag Completion Notice signed</fullName>
+                <default>false</default>
+                <label>Snag Completion Notice signed</label>
+            </value>
+            <value>
+                <fullName>Default HO Notice signed</fullName>
+                <default>false</default>
+                <label>Default HO Notice signed</label>
+            </value>
+            <value>
+                <fullName>Handover Notice 2 signed Failed</fullName>
+                <default>false</default>
+                <label>Handover Notice 2 signed Failed</label>
+            </value>
+            <value>
+                <fullName>Snag Completion Notice signed Failed</fullName>
+                <default>false</default>
+                <label>Snag Completion Notice signed Failed</label>
+            </value>
+            <value>
+                <fullName>Default HO Notice signed Failed</fullName>
+                <default>false</default>
+                <label>Default HO Notice signed Failed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

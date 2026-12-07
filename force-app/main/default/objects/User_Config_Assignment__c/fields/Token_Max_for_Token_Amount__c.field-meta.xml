@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Token_Max_for_Token_Amount__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Maximum token for the Token Amount</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Maximum token for the Token Amount</inlineHelpText>
+    <label>Token Max for Token Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

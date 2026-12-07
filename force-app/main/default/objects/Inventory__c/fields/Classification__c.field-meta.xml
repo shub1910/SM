@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Classification__c</fullName>
+    <label>Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Bulk Booking</fullName>
+                <default>false</default>
+                <label>Bulk Booking</label>
+            </value>
+            <value>
+                <fullName>Floor Booking Only</fullName>
+                <default>false</default>
+                <label>Floor Booking Only</label>
+            </value>
+            <value>
+                <fullName>Floor Booking with Half Wing</fullName>
+                <default>false</default>
+                <label>Floor Booking with Half Wing</label>
+            </value>
+            <value>
+                <fullName>Half Wing -1</fullName>
+                <default>false</default>
+                <label>Half Wing -1</label>
+            </value>
+            <value>
+                <fullName>Half Wing -2</fullName>
+                <default>false</default>
+                <label>Half Wing -2</label>
+            </value>
+            <value>
+                <fullName>Half Wings Only</fullName>
+                <default>false</default>
+                <label>Half Wings Only</label>
+            </value>
+            <value>
+                <fullName>Standard</fullName>
+                <default>false</default>
+                <label>Standard</label>
+            </value>
+            <value>
+                <fullName>Bulk Booking Only</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bulk Booking Only</label>
+            </value>
+            <value>
+                <fullName>Floor Booking with Half Wing-1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Floor Booking with Half Wing-1</label>
+            </value>
+            <value>
+                <fullName>No Bulk Booking</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>No Bulk Booking</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

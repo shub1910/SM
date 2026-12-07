@@ -1,0 +1,30 @@
+.header-text {
+    margin-left: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f8f8f8;
+}
+.leadsTable{
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0176d3;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.header {
+    display: flex;
+    align-items: center;
+    background-color: #0176d3;
+    padding: 10px;
+    margin: 10px;
+}
+.pad {
+    padding: 8px;
+    margin: 8px;
+}
+/*:host {
+    --slds-c-modal-header-color-background: #0176d3;
+    --slds-c-modal-header-text-color: #f8f8f8;
+}*/

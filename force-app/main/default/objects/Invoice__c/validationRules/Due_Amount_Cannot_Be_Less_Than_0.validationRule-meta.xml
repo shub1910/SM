@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Due_Amount_Cannot_Be_Less_Than_0</fullName>
+    <active>false</active>
+    <errorConditionFormula>Due_Amount__c &lt;= 0</errorConditionFormula>
+    <errorMessage>Due Amount On Invoice Should Be Greater Than 0</errorMessage>
+</ValidationRule>

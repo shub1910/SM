@@ -1,0 +1,173 @@
+<apex:page renderAs="PDF" title="Generate Invoice" standardController="Case"  applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false" extensions="GenerateNOCController">
+    <head>
+    <style>
+@page {
+    size: A4 portrait;
+    margin: 10mm;
+    }
+.arabic-header {
+    text-align: right;
+    font-size: 15px;
+    }
+
+.table-header {
+    text-align: left;
+    width:50%;
+    text-decoration: underline;
+}
+.table-header-arabic {
+    text-align: right;
+    width:50%;
+    text-decoration: underline;
+}
+.arabic-font-family {
+    font-family: Arial Unicode MS, sans-serif;
+}
+.table-data-style {
+    font-size: 12px;
+    text-align:center;
+}
+.footer {
+        position: fixed;
+        width: 100%;
+        }
+</style>
+    </head>
+    <body>
+        <table style="width:110%;">
+            <tr>
+            <td style="text-align:left;" width="50">
+            <apex:image url="{!URLFOR($Resource.CompanyLogoSamana)}" height="60px" width="260px"/>
+            </td>
+            <td style="text-align:right;" width="50"> 
+                <table>
+                    <tr>
+                        <td style="text-align:right;font-size: 12px;" ><b style="color:rgb(241, 183, 75);">T</b></td>
+                        <td style="text-align:right;font-size: 12px;" >+971 4 247 8999</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:right;font-size: 12px;" ><b style="color:rgb(241, 183, 75);">A</b></td>
+                        <td style="text-align:right;font-size: 12px;" >&nbsp;&nbsp;PO Box 2523,</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:right;font-size: 12px;" ></td>
+                        <td style="text-align:right;font-size: 12px;" >&nbsp;&nbsp;Dubai, United Arab Emirates</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        </table>
+        <p style="text-align:right" ><apex:outputText value="{0,date,dd-MMMM-yyyy}">
+            <apex:param value="{!Today}"/></apex:outputText></p>
+        <p class="arabic-header arabic-font-family"><b>يبد – كالمالاو يضارالا ةرئاد / ةداسلا</b></p>
+        <p class="arabic-header arabic-font-family"><b>نحيطكم علماً نحن شركة سمانا للتطوير العقاري ذ.م.م بأنه لا مانع لدينا من إتمام العملية.<u>(ةطراخلا ىلع عيب)</u> ةعبتملا مكتاءارجا بسح</b></p>
+        <table style="width:100%">
+            <tr>
+                <td style="font-size: 14px;" class="table-header"><b>Unit Details</b></td>
+                <td style="font-size: 14px;" class="table-header-arabic arabic-font-family"><b>ةقشلا ليصافت</b></td>
+            </tr>
+        </table>
+        <br/>
+        <table style="width:100%">
+            <tr>
+                <td style="font-size: 13px;" class="table-header"><b>Off Plan</b></td>
+                <td style="font-size: 13px;" class="table-header-arabic arabic-font-family"><b>ءاشنالا ديق</b></td>
+            </tr>
+        </table>
+        <table border="0.5px solid black" cellpadding="3" style="width:100%;border-collapse: collapse">
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Unit No.</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!caseRecord.Existing_Customer_Unit__r.Inventory__r.Name}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>ةقشلا مقر</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b><i>Developer/Vendor</i></b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"><b>Samana Developers</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style arabic-font-family">م.م.ذ ةيراقعلا ناكرالا راد ةكرش</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>عئابلا / روطملا</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Total Area Sqft</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!caseRecord.Existing_Customer_Unit__r.Sellable_Area_Sqft__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>عبرم مدق ةيلامجالا ةحاسم</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Building</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!caseRecord.Existing_Customer_Unit__r.Building_Name__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>ىنبملا</b></td>
+            </tr>
+        </table>
+        <br/>
+        <table style="width:100%">
+            <tr>
+                <td style="font-size: 13px;" class="table-header"><b>Owner Details</b></td>
+                <td style="font-size: 13px;" class="table-header-arabic arabic-font-family"><b>كلاملا تانايب</b></td>
+            </tr>
+        </table>
+        <table border="0.5px solid black" cellpadding="3" style="width:100%;border-collapse: collapse">
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Name</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!existingBuyerName}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style arabic-font-family">{!existingBuyerArabicName}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>لوالا يرتشملا</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Nationality</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!existingBuyer.Nationality__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>ةيسنجلا</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Passport Number</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!existingBuyer.Passport_Number__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>زاوجلا مقر</b></td>
+            </tr>
+        </table>
+        <br/>
+        <table style="width:100%">
+            <tr>
+                <td style="font-size: 13px;" class="table-header"><b>Purchaser Details</b></td>
+                <td style="font-size: 13px;" class="table-header-arabic arabic-font-family"><b>يرتشملا تانايب</b></td>
+            </tr>
+        </table>
+        <table border="0.5px solid black" cellpadding="3" style="width:100%;border-collapse: collapse">
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Name</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!newBuyerName}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style arabic-font-family">{!newBuyerArabicName}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>لوالا يرتشملا</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Nationality</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!newBuyer.Nationality__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>ةيسنجلا</b></td>
+            </tr>
+            <tr>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style"><b>Passport Number</b></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style">{!newBuyer.Passport_Number__c}</td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:30%" class="table-data-style"></td>
+                <td style="border:0.5px solid rgb(11, 11, 11);width:20%" class="table-data-style arabic-font-family"><b>زاوجلا مقر</b></td>
+            </tr>
+        </table>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <p style="text-align:center" class="arabic-font-family">ريدقتلاو مارتحالا قئاف انم ولبقتو</p>
+        <br/>
+        <br/>
+        <p style="text-align:left" class="arabic-font-family">عيقوتلاب ضوفملا</p>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <div class="footer">
+            <!-- <div style="text-align:right"><apex:image url="{!URLFOR($Resource.DAR_UK_Domain_Extension)}" /></div> -->
+            </div>
+        </body>
+</apex:page>

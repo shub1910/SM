@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Amount__c</fullName>
+    <label>Paid Amount Exclude Other Charges</label>
+    <summarizedField>Invoice__c.Amount_Paid__c</summarizedField>
+    <summaryFilterItems>
+        <field>Invoice__c.Reversal_Invoice__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Invoice_Category__c</field>
+        <operation>notEqual</operation>
+        <value>Proforma</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Invoice_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Canceled</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Invoice_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Not Validated</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Invoice__c.Customer_Unit__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>View_Summary_Mobile</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>View Summary Mobile</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>&quot;/one/one.app?strRecordId=&quot; &amp; {!Deal_Exception_Request__c.Id} &amp; &quot;#eyJjb21wb25lbnREZWYiOiJjOmNybURFUlN1bW1hcnlQYWdlIiwiYXR0cmlidXRlcyI6e30sInN0YXRlIjp7fX0=&quot;</url>
+</WebLink>

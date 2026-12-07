@@ -1,0 +1,867 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Task_Name__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Task Name</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Audit Verification For Generated SPA</fullName>
+                <default>true</default>
+                <label>Audit Verification For Generated SPA</label>
+            </value>
+            <value>
+                <fullName>Audit Verification for Signed SPA</fullName>
+                <default>false</default>
+                <label>Audit Verification for Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Deal Verification for sales admin team</fullName>
+                <default>false</default>
+                <label>Deal Verification for sales admin team</label>
+            </value>
+            <value>
+                <fullName>Dispatch SPA to the Customers</fullName>
+                <default>false</default>
+                <label>Dispatch SPA to the Customers</label>
+            </value>
+            <value>
+                <fullName>Document Control</fullName>
+                <default>false</default>
+                <label>Document Control</label>
+            </value>
+            <value>
+                <fullName>Downpayment Collection</fullName>
+                <default>false</default>
+                <label>Downpayment Collection</label>
+            </value>
+            <value>
+                <fullName>Downpayment Confirmation</fullName>
+                <default>false</default>
+                <label>Downpayment Confirmation</label>
+            </value>
+            <value>
+                <fullName>Execute SPA</fullName>
+                <default>false</default>
+                <label>Execute SPA</label>
+            </value>
+            <value>
+                <fullName>Generate SPA</fullName>
+                <default>false</default>
+                <label>Generate SPA</label>
+            </value>
+            <value>
+                <fullName>Need For More Information</fullName>
+                <default>false</default>
+                <label>Need For More Information</label>
+            </value>
+            <value>
+                <fullName>Ooqd Registration</fullName>
+                <default>false</default>
+                <label>Ooqd Registration</label>
+            </value>
+            <value>
+                <fullName>Sales Admin Verification for Signed SPA</fullName>
+                <default>false</default>
+                <label>Sales Admin Verification for Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Send SPA For Buyers Signature</fullName>
+                <default>false</default>
+                <label>Send SPA For Buyers Signature</label>
+            </value>
+            <value>
+                <fullName>Token Payment Verification by finance team</fullName>
+                <default>false</default>
+                <label>Token Payment Verification by finance team</label>
+            </value>
+            <value>
+                <fullName>Verify the KYC Details</fullName>
+                <default>false</default>
+                <label>Verify the KYC Details</label>
+            </value>
+            <value>
+                <fullName>CEO Approval</fullName>
+                <default>false</default>
+                <label>CEO Approval</label>
+            </value>
+            <value>
+                <fullName>Check for Refund Eligibility</fullName>
+                <default>false</default>
+                <label>Check for Refund Eligibility</label>
+            </value>
+            <value>
+                <fullName>Generate Terminate Notice on Old Customer Unit &amp; Cancel Old Sales Booking</fullName>
+                <default>false</default>
+                <label>Generate Terminate Notice on Old Customer Unit &amp; Cancel Old Sales Booking</label>
+            </value>
+            <value>
+                <fullName>Verify the new booking and generate the SPA</fullName>
+                <default>false</default>
+                <label>Verify the new booking and generate the SPA</label>
+            </value>
+            <value>
+                <fullName>Approval for upgrade/downgrade</fullName>
+                <default>false</default>
+                <label>Approval for upgrade/downgrade</label>
+            </value>
+            <value>
+                <fullName>Share Inventory Details and Price List to Clients</fullName>
+                <default>false</default>
+                <label>Share Inventory Details and Price List to Clients</label>
+            </value>
+            <value>
+                <fullName>Send SPA for Signature &amp; Signed</fullName>
+                <default>false</default>
+                <label>Send SPA for Signature &amp; Signed</label>
+            </value>
+            <value>
+                <fullName>Customer POA Validation</fullName>
+                <default>false</default>
+                <label>Customer POA Validation</label>
+            </value>
+            <value>
+                <fullName>Validate Buyer POA</fullName>
+                <default>false</default>
+                <label>Validate Buyer POA</label>
+            </value>
+            <value>
+                <fullName>Validate Seller POA</fullName>
+                <default>false</default>
+                <label>Validate Seller POA</label>
+            </value>
+            <value>
+                <fullName>Verify KYC Details for Buyer</fullName>
+                <default>false</default>
+                <label>Verify KYC Details for Buyer</label>
+            </value>
+            <value>
+                <fullName>Generate NOC</fullName>
+                <default>false</default>
+                <label>Generate NOC</label>
+            </value>
+            <value>
+                <fullName>Review NOC for Finance Approval</fullName>
+                <default>false</default>
+                <label>Review NOC for Finance Approval</label>
+            </value>
+            <value>
+                <fullName>Verify/Create Accelerated Payment Plan</fullName>
+                <default>false</default>
+                <label>Verify/Create Accelerated Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Account Clearance for the Old Buyer</fullName>
+                <default>false</default>
+                <label>Account Clearance for the Old Buyer</label>
+            </value>
+            <value>
+                <fullName>Collect Documents and PDCs</fullName>
+                <default>false</default>
+                <label>Collect Documents and PDCs</label>
+            </value>
+            <value>
+                <fullName>Collect the Old SPA and Issue NOC</fullName>
+                <default>false</default>
+                <label>Collect the Old SPA and Issue NOC</label>
+            </value>
+            <value>
+                <fullName>Initiate Oqood Transfer in DLD</fullName>
+                <default>false</default>
+                <label>Initiate Oqood Transfer in DLD</label>
+            </value>
+            <value>
+                <fullName>Confirm Oqood Transfer Completion</fullName>
+                <default>false</default>
+                <label>Confirm Oqood Transfer Completion</label>
+            </value>
+            <value>
+                <fullName>Verify 100% Payment and Issue NOC for Title Deed</fullName>
+                <default>false</default>
+                <label>Verify 100% Payment and Issue NOC for Title Deed</label>
+            </value>
+            <value>
+                <fullName>Generate Title Deed Transfer Invoice</fullName>
+                <default>false</default>
+                <label>Generate Title Deed Transfer Invoice</label>
+            </value>
+            <value>
+                <fullName>Submit Title Deed Transfer Request to DLD</fullName>
+                <default>false</default>
+                <label>Submit Title Deed Transfer Request to DLD</label>
+            </value>
+            <value>
+                <fullName>Confirm Title Deed Transfer Completion</fullName>
+                <default>false</default>
+                <label>Confirm Title Deed Transfer Completion</label>
+            </value>
+            <value>
+                <fullName>Issue NOC to Customer</fullName>
+                <default>false</default>
+                <label>Issue NOC to Customer</label>
+            </value>
+            <value>
+                <fullName>Pending for POA Validation</fullName>
+                <default>false</default>
+                <label>Pending for POA Validation</label>
+            </value>
+            <value>
+                <fullName>Complaint Analysis</fullName>
+                <default>false</default>
+                <label>Complaint Analysis</label>
+            </value>
+            <value>
+                <fullName>Communicate to complainant regarding the resolution</fullName>
+                <default>false</default>
+                <label>Communicate to complainant regarding the resolution</label>
+            </value>
+            <value>
+                <fullName>Awaiting resolution</fullName>
+                <default>false</default>
+                <label>Awaiting resolution</label>
+            </value>
+            <value>
+                <fullName>Hod Approval</fullName>
+                <default>false</default>
+                <label>Hod Approval</label>
+            </value>
+            <value>
+                <fullName>CRM to add the Charge and Upload POP</fullName>
+                <default>false</default>
+                <label>CRM to add the Charge and Upload POP</label>
+            </value>
+            <value>
+                <fullName>Finance task to Create the Receipt</fullName>
+                <default>false</default>
+                <label>Finance task to Create the Receipt</label>
+            </value>
+            <value>
+                <fullName>Execution of SPA</fullName>
+                <default>false</default>
+                <label>Execution of SPA</label>
+            </value>
+            <value>
+                <fullName>Pending for Manager Approval</fullName>
+                <default>false</default>
+                <label>Pending for Manager Approval</label>
+            </value>
+            <value>
+                <fullName>Generate SPA on Joint Buyer Addition</fullName>
+                <default>false</default>
+                <label>Generate SPA on Joint Buyer Addition</label>
+            </value>
+            <value>
+                <fullName>SPA Execution on Joint Buyer Addition</fullName>
+                <default>false</default>
+                <label>SPA Execution on Joint Buyer Addition</label>
+            </value>
+            <value>
+                <fullName>Pending for Oqood Registration on Joint Buyer Addition</fullName>
+                <default>false</default>
+                <label>Pending for Oqood Registration on Joint Buyer Addition</label>
+            </value>
+            <value>
+                <fullName>Title Deed Confirmation Pending on Joint Buyer Addition</fullName>
+                <default>false</default>
+                <label>Title Deed Confirmation Pending on Joint Buyer Addition</label>
+            </value>
+            <value>
+                <fullName>Generate SPA on Joint Buyer Deletion</fullName>
+                <default>false</default>
+                <label>Generate SPA on Joint Buyer Deletion</label>
+            </value>
+            <value>
+                <fullName>SPA Execution on Joint Buyer Deletion</fullName>
+                <default>false</default>
+                <label>SPA Execution on Joint Buyer Deletion</label>
+            </value>
+            <value>
+                <fullName>Pending for Oqood Registration on Joint Buyer Deletion</fullName>
+                <default>false</default>
+                <label>Pending for Oqood Registration on Joint Buyer Deletion</label>
+            </value>
+            <value>
+                <fullName>Title Deed Confirmation Pending on Joint Buyer Deletion</fullName>
+                <default>false</default>
+                <label>Title Deed Confirmation Pending on Joint Buyer Deletion</label>
+            </value>
+            <value>
+                <fullName>Pending for Finance Approval</fullName>
+                <default>false</default>
+                <label>Pending for Finance Approval</label>
+            </value>
+            <value>
+                <fullName>Pending with Sales Admin</fullName>
+                <default>false</default>
+                <label>Pending with Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Pending for CRM Manager Approval</fullName>
+                <default>false</default>
+                <label>Pending for CRM Manager Approval</label>
+            </value>
+            <value>
+                <fullName>Pending for KYC Verification on Joint Buyer Addition</fullName>
+                <default>false</default>
+                <label>Pending for KYC Verification on Joint Buyer Addition</label>
+            </value>
+            <value>
+                <fullName>Upload POP</fullName>
+                <default>false</default>
+                <label>Upload POP</label>
+            </value>
+            <value>
+                <fullName>Resolve Complaint</fullName>
+                <default>false</default>
+                <label>Resolve Complaint</label>
+            </value>
+            <value>
+                <fullName>Pending Finance Allocation</fullName>
+                <default>false</default>
+                <label>Pending Finance Allocation</label>
+            </value>
+            <value>
+                <fullName>Pending with HOD Sales Approval</fullName>
+                <default>false</default>
+                <label>Pending with HOD Sales Approval</label>
+            </value>
+            <value>
+                <fullName>Pending With CRM Queue</fullName>
+                <default>false</default>
+                <label>Pending With CRM Queue</label>
+            </value>
+            <value>
+                <fullName>Pending for CRM Queue Approval</fullName>
+                <default>false</default>
+                <label>Pending for CRM Queue Approval</label>
+            </value>
+            <value>
+                <fullName>Validate Documents</fullName>
+                <default>false</default>
+                <label>Validate Documents</label>
+            </value>
+            <value>
+                <fullName>Pending For Management Confirmation</fullName>
+                <default>false</default>
+                <label>Pending For Management Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending For Refund</fullName>
+                <default>false</default>
+                <label>Pending For Refund</label>
+            </value>
+            <value>
+                <fullName>Inform Customer About Refund Rejection</fullName>
+                <default>false</default>
+                <label>Inform Customer About Refund Rejection</label>
+            </value>
+            <value>
+                <fullName>Sales Admin Review</fullName>
+                <default>false</default>
+                <label>Sales Admin Review</label>
+            </value>
+            <value>
+                <fullName>Agency Admin Review</fullName>
+                <default>false</default>
+                <label>Agency Admin Review</label>
+            </value>
+            <value>
+                <fullName>Decision - HOD Operations</fullName>
+                <default>false</default>
+                <label>Decision - HOD Operations</label>
+            </value>
+            <value>
+                <fullName>Decision - Head of Agency</fullName>
+                <default>false</default>
+                <label>Decision - Head of Agency</label>
+            </value>
+            <value>
+                <fullName>Account Team Verification</fullName>
+                <default>false</default>
+                <label>Account Team Verification</label>
+            </value>
+            <value>
+                <fullName>Chief Accountant</fullName>
+                <default>false</default>
+                <label>Chief Accountant</label>
+            </value>
+            <value>
+                <fullName>Decision - Finance Manager</fullName>
+                <default>false</default>
+                <label>Decision - Finance Manager</label>
+            </value>
+            <value>
+                <fullName>Decision – Audit Team</fullName>
+                <default>false</default>
+                <label>Decision – Audit Team</label>
+            </value>
+            <value>
+                <fullName>Decision – Group Director</fullName>
+                <default>false</default>
+                <label>Decision – Group Director</label>
+            </value>
+            <value>
+                <fullName>Decision – HOD Finance</fullName>
+                <default>false</default>
+                <label>Decision – HOD Finance</label>
+            </value>
+            <value>
+                <fullName>Paid to the Broker</fullName>
+                <default>false</default>
+                <label>Paid to the Broker</label>
+            </value>
+            <value>
+                <fullName>Internal Commission for the Sales Team</fullName>
+                <default>false</default>
+                <label>Internal Commission for the Sales Team</label>
+            </value>
+            <value>
+                <fullName>Generate Letter of Undertaking</fullName>
+                <default>false</default>
+                <label>Generate Letter of Undertaking</label>
+            </value>
+            <value>
+                <fullName>Raise SR to Refund Amount</fullName>
+                <default>false</default>
+                <label>Raise SR to Refund Amount</label>
+            </value>
+            <value>
+                <fullName>Cancel Pending Invoices &amp; Return/Discard PDCs for Old Buyer</fullName>
+                <default>false</default>
+                <label>Cancel Pending Invoices &amp; Return/Discard PDCs for Old Buyer</label>
+            </value>
+            <value>
+                <fullName>Send SPA for Signature</fullName>
+                <default>false</default>
+                <label>Send SPA for Signature</label>
+            </value>
+            <value>
+                <fullName>Validate Customer POA</fullName>
+                <default>false</default>
+                <label>Validate Customer POA</label>
+            </value>
+            <value>
+                <fullName>Validate the details for Change of Contact Details</fullName>
+                <default>false</default>
+                <label>Validate the details for Change of Contact Details</label>
+            </value>
+            <value>
+                <fullName>Check NOC Eligibility &amp; Payment Verifications</fullName>
+                <default>false</default>
+                <label>Check NOC Eligibility &amp; Payment Verifications</label>
+            </value>
+            <value>
+                <fullName>Penalty waiver Review request</fullName>
+                <default>false</default>
+                <label>Penalty waiver Review request</label>
+            </value>
+            <value>
+                <fullName>Credit Posting for Penalty waiver request</fullName>
+                <default>false</default>
+                <label>Credit Posting for Penalty waiver request</label>
+            </value>
+            <value>
+                <fullName>Contact the customer</fullName>
+                <default>false</default>
+                <label>Contact the customer</label>
+            </value>
+            <value>
+                <fullName>Pending with Legal Team for litigation</fullName>
+                <default>false</default>
+                <label>Pending with Legal Team for litigation</label>
+            </value>
+            <value>
+                <fullName>Waiting for Litigation settlement</fullName>
+                <default>false</default>
+                <label>Waiting for Litigation settlement</label>
+            </value>
+            <value>
+                <fullName>Call to the customer</fullName>
+                <default>false</default>
+                <label>Call to the customer</label>
+            </value>
+            <value>
+                <fullName>Inform Customer to respond to the call</fullName>
+                <default>false</default>
+                <label>Inform Customer to respond to the call</label>
+            </value>
+            <value>
+                <fullName>Issue Resolved - Call To Customer</fullName>
+                <default>false</default>
+                <label>Issue Resolved - Call To Customer</label>
+            </value>
+            <value>
+                <fullName>Mobile Updated - Call To Customer</fullName>
+                <default>false</default>
+                <label>Mobile Updated - Call To Customer</label>
+            </value>
+            <value>
+                <fullName>Obtain all Required information from Customer</fullName>
+                <default>false</default>
+                <label>Obtain all Required information from Customer</label>
+            </value>
+            <value>
+                <fullName>Obtain all Required Unit information</fullName>
+                <default>false</default>
+                <label>Obtain all Required Unit information</label>
+            </value>
+            <value>
+                <fullName>Obtain Customer New Number</fullName>
+                <default>false</default>
+                <label>Obtain Customer New Number</label>
+            </value>
+            <value>
+                <fullName>Penalize the Salesperson</fullName>
+                <default>false</default>
+                <label>Penalize the Salesperson</label>
+            </value>
+            <value>
+                <fullName>Reassign The Welcome Call</fullName>
+                <default>false</default>
+                <label>Reassign The Welcome Call</label>
+            </value>
+            <value>
+                <fullName>Validate if URF, SPA or any other documents signed</fullName>
+                <default>false</default>
+                <label>Validate if URF, SPA or any other documents signed</label>
+            </value>
+            <value>
+                <fullName>Inform Customer on Rejection</fullName>
+                <default>false</default>
+                <label>Inform Customer on Rejection</label>
+            </value>
+            <value>
+                <fullName>Reversal of Invoices and Receipts</fullName>
+                <default>false</default>
+                <label>Reversal of Invoices and Receipts</label>
+            </value>
+            <value>
+                <fullName>Collection Manager Review</fullName>
+                <default>false</default>
+                <label>Collection Manager Review</label>
+            </value>
+            <value>
+                <fullName>Collection Review</fullName>
+                <default>false</default>
+                <label>Collection Review</label>
+            </value>
+            <value>
+                <fullName>Create Receipts for POP</fullName>
+                <default>false</default>
+                <label>Create Receipts for POP</label>
+            </value>
+            <value>
+                <fullName>Agency if not registered</fullName>
+                <default>false</default>
+                <label>Agency if not registered</label>
+            </value>
+            <value>
+                <fullName>Oqood Clearance</fullName>
+                <default>false</default>
+                <label>Oqood Clearance</label>
+            </value>
+            <value>
+                <fullName>Dispatch Oqood to the Customers</fullName>
+                <default>false</default>
+                <label>Dispatch Oqood to the Customers</label>
+            </value>
+            <value>
+                <fullName>Schedule Handover Appointment</fullName>
+                <default>false</default>
+                <label>Schedule Handover Appointment</label>
+            </value>
+            <value>
+                <fullName>Schedule Snagging  Appointment</fullName>
+                <default>false</default>
+                <label>Schedule Snagging  Appointment</label>
+            </value>
+            <value>
+                <fullName>Schedule  Key Release  Appointment</fullName>
+                <default>false</default>
+                <label>Schedule  Key Release  Appointment</label>
+            </value>
+            <value>
+                <fullName>Collect pending amounts</fullName>
+                <default>false</default>
+                <label>Collect pending amounts</label>
+            </value>
+            <value>
+                <fullName>SPA Verification By Document Control</fullName>
+                <default>false</default>
+                <label>SPA Verification By Document Control</label>
+            </value>
+            <value>
+                <fullName>SPA Under Execution - Verification By Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Under Execution - Verification By Sales Admin</label>
+            </value>
+            <value>
+                <fullName>SPA Under Execution - Awaited Queue</fullName>
+                <default>false</default>
+                <label>SPA Under Execution - Awaited Queue</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Under Verification By Audit</fullName>
+                <default>false</default>
+                <label>SPA Generated - Under Verification By Audit</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Under Verification By Sales Admin</fullName>
+                <default>false</default>
+                <label>SPA Generated - Under Verification By Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Generate Future Invoices for 75% &amp; Confirm PCC</fullName>
+                <default>false</default>
+                <label>Generate Future Invoices for 75% &amp; Confirm PCC</label>
+            </value>
+            <value>
+                <fullName>Send SOA &amp; Invoices to Customer</fullName>
+                <default>false</default>
+                <label>Send SOA &amp; Invoices to Customer</label>
+            </value>
+            <value>
+                <fullName>Call Customers &amp; Book Appointment</fullName>
+                <default>false</default>
+                <label>Call Customers &amp; Book Appointment</label>
+            </value>
+            <value>
+                <fullName>Invite for Snagging</fullName>
+                <default>false</default>
+                <label>Invite for Snagging</label>
+            </value>
+            <value>
+                <fullName>Confirm DEWA &amp; Collect Docs</fullName>
+                <default>false</default>
+                <label>Confirm DEWA &amp; Collect Docs</label>
+            </value>
+            <value>
+                <fullName>Issue Handover, Keys, Manual, Access Cards</fullName>
+                <default>false</default>
+                <label>Issue Handover, Keys, Manual, Access Cards</label>
+            </value>
+            <value>
+                <fullName>Get POA Signed &amp; Monitor DLD Status to &apos;Completed&apos;</fullName>
+                <default>false</default>
+                <label>Get POA Signed &amp; Monitor DLD Status to &apos;Completed&apos;</label>
+            </value>
+            <value>
+                <fullName>Update Payables &amp; Submit for Approval</fullName>
+                <default>false</default>
+                <label>Update Payables &amp; Submit for Approval</label>
+            </value>
+            <value>
+                <fullName>Generate All Required Invoices</fullName>
+                <default>false</default>
+                <label>Generate All Required Invoices</label>
+            </value>
+            <value>
+                <fullName>Close all invoices</fullName>
+                <default>false</default>
+                <label>Close all invoices</label>
+            </value>
+            <value>
+                <fullName>Generation of relevant invoices</fullName>
+                <default>false</default>
+                <label>Generation of relevant invoices</label>
+            </value>
+            <value>
+                <fullName>Confirm payments for NOC Issuance</fullName>
+                <default>false</default>
+                <label>Confirm payments for NOC Issuance</label>
+            </value>
+            <value>
+                <fullName>Generate and Send Resale NOC</fullName>
+                <default>false</default>
+                <label>Generate and Send Resale NOC</label>
+            </value>
+            <value>
+                <fullName>Upload Transfer Certificate</fullName>
+                <default>false</default>
+                <label>Upload Transfer Certificate</label>
+            </value>
+            <value>
+                <fullName>Generate Future Invoices for 75% &amp; Confirm BCC</fullName>
+                <default>false</default>
+                <label>Generate Future Invoices for 75% &amp; Confirm BCC</label>
+            </value>
+            <value>
+                <fullName>Close Invoice(s) &amp; Confirm for Handover</fullName>
+                <default>false</default>
+                <label>Close Invoice(s) &amp; Confirm for Handover</label>
+            </value>
+            <value>
+                <fullName>Collect Pending Amounts for Handover</fullName>
+                <default>false</default>
+                <label>Collect Pending Amounts for Handover</label>
+            </value>
+            <value>
+                <fullName>Request Analysis</fullName>
+                <default>false</default>
+                <label>Request Analysis</label>
+            </value>
+            <value>
+                <fullName>CCO Approval</fullName>
+                <default>false</default>
+                <label>CCO Approval</label>
+            </value>
+            <value>
+                <fullName>Finance Crypto Validation</fullName>
+                <default>false</default>
+                <label>Finance Crypto Validation</label>
+            </value>
+            <value>
+                <fullName>Pending for PDC Finance Approval</fullName>
+                <default>false</default>
+                <label>Pending for PDC Finance Approval</label>
+            </value>
+            <value>
+                <fullName>Verify Multi Allocation</fullName>
+                <default>false</default>
+                <label>Verify Multi Allocation</label>
+            </value>
+            <value>
+                <fullName>Accounts Team - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Accounts Team - Decision</label>
+            </value>
+            <value>
+                <fullName>Agency Admin - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Agency Admin - Decision</label>
+            </value>
+            <value>
+                <fullName>Asset Collection</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Asset Collection</label>
+            </value>
+            <value>
+                <fullName>Asset Team Need More Information</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Asset Team Need More Information</label>
+            </value>
+            <value>
+                <fullName>Audit Team - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Audit Team - Decision</label>
+            </value>
+            <value>
+                <fullName>Awaiting Downpayment Extension</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Awaiting Downpayment Extension</label>
+            </value>
+            <value>
+                <fullName>CCO - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CCO - Decision</label>
+            </value>
+            <value>
+                <fullName>CFO - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CFO - Decision</label>
+            </value>
+            <value>
+                <fullName>Collect Replacement Cheque/Required Amount and Returns/Discards the Bounced Cheque</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Collect Replacement Cheque/Required Amount and Returns/Discards the Bounced Cheque</label>
+            </value>
+            <value>
+                <fullName>Contact the customer for bounced cheque</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Contact the customer for bounced cheque</label>
+            </value>
+            <value>
+                <fullName>Create Accelerated Payment Plan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Create Accelerated Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Credit Posting for Penalty waiver</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Credit Posting for Penalty waiver</label>
+            </value>
+            <value>
+                <fullName>Finance Manager - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Finance Manager - Decision</label>
+            </value>
+            <value>
+                <fullName>Finance Team Need More Information</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Finance Team Need More Information</label>
+            </value>
+            <value>
+                <fullName>Finance Verification</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Finance Verification</label>
+            </value>
+            <value>
+                <fullName>HOD Agency- Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>HOD Agency- Decision</label>
+            </value>
+            <value>
+                <fullName>HOD Operations - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>HOD Operations - Decision</label>
+            </value>
+            <value>
+                <fullName>Payment Confirmation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Payment Confirmation</label>
+            </value>
+            <value>
+                <fullName>Sales Admin - Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sales Admin - Decision</label>
+            </value>
+            <value>
+                <fullName>Sends Legal Notices to the Customer</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sends Legal Notices to the Customer</label>
+            </value>
+            <value>
+                <fullName>Upload Signed SPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Upload Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Verify 100% Payment and Generate NOC for Title Deed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Verify 100% Payment and Generate NOC for Title Deed</label>
+            </value>
+            <value>
+                <fullName>Void Old Invoices &amp; Create New Invoices</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Void Old Invoices &amp; Create New Invoices</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

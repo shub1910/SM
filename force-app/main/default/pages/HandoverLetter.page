@@ -1,0 +1,515 @@
+<apex:page controller="ReleaseFormAmendmentController"
+           showHeader="false"
+           renderAs="pdf"
+           sidebar="false"
+           standardStylesheets="false"
+           applyBodyTag="false"
+           title="Handover Letter"
+           applyHtmlTag="false">
+           <html>
+<head>
+    <style>
+        @page {
+            size: A4;
+            margin: 150px 40px 70px 40px;
+
+            @top-center {
+                content: element(pdfHeader);
+            }
+
+            @bottom-center {
+                content: element(pdfFooter);
+            }
+        }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.45;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        div.header {
+            position: running(pdfHeader);
+            width: 100%;
+            height: 110px;
+        }
+
+        div.footer {
+            position: running(pdfFooter);
+            width: 100%;
+            height: 30px;
+            text-align: center;
+            font-style: italic;
+            font-size: 9pt;
+            color: #555;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .header-table td {
+            border: none;
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .header-left {
+            width: 30%;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .header-right {
+            width: 70%;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .logo {
+            width: 180px;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            display: block;
+            margin-left: -250px;
+        }
+
+        .address-block {
+            display: inline-block;
+            text-align: left;
+            font-size: 10px;
+            line-height: 16px;
+            color: #000;
+            white-space:nowrap;
+            float :left;
+            display: block;
+            margin-left: 90px;
+        }
+
+        .page-number:before {
+            content: "Page " counter(page) " of " counter(pages);
+        }
+
+        .doc-title {
+            text-align: center;
+            font-size: 13pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 20px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+        }
+        .info-table td {
+            border: 0.5px solid #000;
+            padding: 6px 8px;
+            vertical-align: top;
+            font-size: 10pt;
+        }
+        .info-table .label-col {
+            width: 22%;
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+            .numbered-list {
+                margin: 0 0 14px 0;
+                padding-left: 0;
+            }
+            
+            .num-row {
+                display: table;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .num-label {
+                display: table-cell;
+                width: 2.5em;
+                vertical-align: top;
+                font-weight: normal;
+            }
+            
+            .num-content {
+                display: table-cell;
+                vertical-align: top;
+                text-align: justify;
+            }
+            
+            .sub-numbered-list {
+                margin-top: 10px;
+            }
+            
+            .sub-row {
+                display: table;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .sub-label {
+                display: table-cell;
+                width: 2.5em;
+                vertical-align: top;
+                font-weight: normal;
+            }
+            
+            .sub-content {
+                display: table-cell;
+                vertical-align: top;
+                text-align: justify;
+            }
+        p { margin: 0 0 10px 0; text-align: justify; }
+        .clause-italic { font-style: italic; margin: 0 0 8px 18px; text-align: justify; }
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            border: 0.5px solid #000;
+        }
+        
+        .signature-table th {
+            border: 0.5px solid #000;
+            background-color: #d9d9d9;
+            text-align: left;
+            font-weight: bold;
+            font-size: 10pt;
+            padding: 10px 14px;
+            width: 50%;
+        }
+        
+        .signature-table td {
+            border: 0.5px solid #000;
+            padding: 14px;
+            vertical-align: top;
+            font-size: 10pt;
+            width: 50%;
+            height: 150px;
+        }
+        .annexure-title {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            text-decoration: underline;
+        }
+        .annexure-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+        .annexure-table th, .annexure-table td {
+            border: 0.5px solid #000;
+            padding: 8px;
+            font-size: 10pt;
+            vertical-align: middle;
+        }
+        .annexure-table th { background-color: #f2f2f2; text-align: left; }
+        .annexure-table .checkbox-col { text-align: center; width: 18%; }
+        .signature-line { margin-top: 30px; font-size: 10pt; }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <table class="header-table">
+        <tr>
+            <td class="header-right" style="text-align: right;">
+                <img alt="samana_logo"
+                     src="{!URLFOR($Resource.Samana_Logo_Handover)}"
+                     class="logo" />
+            </td>
+            <td class="header-left">
+                <div class="address-block">
+                    4th Floor , Building 7-Bay Square Business Bay,<br/>
+                    Dubai - United  Arab  Emirates<br/>
+                    Email: clientrelations@samanadevelopers.com<br/>
+                    Website: http://www.samanadevelopers.com<br/>
+                    Phone: 800726262
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <span class="page-number"></span>
+</div>
+
+<div class="doc-title">RELEASE FORM AND AMENDMENT TO SALE AND PURCHASE AGREEMENT (FORM)</div>
+
+<!-- Header info table -->
+<table class="info-table">
+    <tr>
+        <td class="label-col">Effective Date</td>
+        <td>{!todayDate}</td>
+    </tr>
+    <tr>
+        <td class="label-col">Seller</td>
+        <td>
+            Name: {!sellerName}<br/>
+            Trade Licence No.: 794387<br/>
+            Registered Address: 4th Floor, Building 7-Bay Square, Business Bay, Emirate of Dubai, United Arab Emirates<br/>
+            Email: {!sellerEmail}<br/>
+            Contact No.: 800726262
+        </td>
+    </tr>
+    <tr>
+        <td class="label-col">Purchaser</td>
+        <td>
+            Name: {!firstName} {!middleName} {!lastName}<br/>
+            Emirates ID / Passport No.: {!passportNumber}<br/>
+            Nationality: {!nationality}<br/>
+            Address: {!addressLine1}<br/>
+            Email: {!purchaserEmail}<br/>
+            Contact No.: <!--{!purchaserContact}-->
+        </td>
+    </tr>
+    <tr>
+        <td class="label-col">Property</td>
+        <td>
+            Unit No.: {!customerUnitName}<br/>
+            Project: {!projectName}<br/>
+            Plot / Community: {!masterCommunity}
+        </td>
+    </tr>
+    <tr>
+        <td class="label-col">SPA</td>
+        <td>
+            Date: {!spaExecutionDate}<br/>
+            Reference No.: {!spaNo}
+        </td>
+    </tr>
+</table>
+
+<p>The Purchaser confirms and acknowledges as follows:</p>
+
+<div class="numbered-list">
+
+    <div class="num-row">
+        <div class="num-label">1.</div>
+        <div class="num-content">The Purchaser has received the Unit together with all items listed in Annexure I to this document, and no further items remain pending to be collected by the Purchaser.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">2.</div>
+        <div class="num-content">The Purchaser has conducted a full and independent inspection of the Unit prior to Handover. The Purchaser acknowledges that the Unit, in its current condition, is in accordance with the agreed specifications and complies with the property site plan available on the Dubai REST application, and is acceptable and satisfactory in all respects, including (without limitation) its area, layout, appearance, fixtures, fittings and amenities.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">3.</div>
+        <div class="num-content">By accepting the Unit, the Purchaser confirms that it meets the Purchaser's expectations under the SPA and that such acceptance constitutes full and final acceptance of the Unit as constructed and delivered. The Purchaser further confirms that no snagging items, objections, comments or claims remain outstanding, and (subject always to Clause 15 below) irrevocably waives and releases any present or future rights or claims in connection with the condition, specification or completion of the Unit, whether arising under the SPA or otherwise.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">4.</div>
+        <div class="num-content">The Purchaser accepts the timing of delivery of the Unit without reservation and to the Purchaser's full satisfaction, and (subject always to Clause 15 below) irrevocably waives any rights or claims relating to the timing of such delivery including but not limited to any rental loss or delay compensation etc.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">5.</div>
+        <div class="num-content">All questions and concerns raised by the Purchaser regarding the Unit have been satisfactorily addressed by the Seller's representative. The Purchaser acknowledges that no representations, warranties, undertakings, understandings or obligations exist or shall survive Handover of the Unit, other than (i) those expressly set out in the SPA and surviving Handover, (ii) those imposed on the Seller by laws applicable within the United Arab Emirates, or (iii) those agreed to by the Seller in writing.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">6.</div>
+        <div class="num-content">From the time of key release, all liability and risk of loss or damage to the Unit, including damage caused by misuse, shall transfer entirely to the Purchaser. The Purchaser accepts full responsibility for the management of the Unit, routine maintenance and repairs, compliance with applicable laws, building codes and community rules, and maintaining adequate insurance coverage.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">7.</div>
+        <div class="num-content">Following Handover, the Seller has no obligation to remedy, compensate for, or address any matter relating to wear and tear, usage, design features, specifications, materials or finishes disclosed in the SPA or marketing collateral.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">8.</div>
+        <div class="num-content">The Purchaser shall be fully responsible for the cost of repairing any damage to the Unit, the Common Areas or the Building caused by the Purchaser's fit-out contractors, movers or invitees.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">9.</div>
+        <div class="num-content">All utility provisions within the Unit and the Project have been made available to the Purchaser. It is the Purchaser's sole responsibility to ensure that all utilities, including air conditioning, are activated within the Unit and are continually maintained. The Purchaser acknowledges that any damage to the Unit, any adjoining unit or the Common Areas which results from the lack of utilities or air conditioning — including without limitation humidity, mould, condensation, wood deformation, or damage to joinery, flooring, false ceilings, wall paint or appliances — shall be the sole responsibility of the Purchaser, and all costs associated with such damage shall be borne by the Purchaser.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">10.</div>
+        <div class="num-content">The Purchaser confirms that all obligations placed on the Purchaser under the Handover Notice and the undertaking for post-dated cheques (if applicable) have been fulfilled. The Purchaser acknowledges that these obligations include, without limitation, the completion of all Handover formalities, payment of all instalments due upon Handover under the Payment Plan as per the SPA, DEWA connection, payment of Service Charges and Community Charges, and any other requirement under the SPA or other documents associated with the Unit.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">11.</div>
+        <div class="num-content">Subject to Clause 15 below, the Purchaser hereby irrevocably and unconditionally releases, waives and forever discharges the Seller, its affiliates and their respective directors, officers, employees, agents, contractors and consultants from any and all liabilities, claims, demands, defects, losses, damages, costs, obligations, actions or causes of action of any nature whatsoever arising out of or in connection with the Unit, the Project, the Common Areas, the SPA, the Handover documentation or any other representation, document or understanding, whether known or unknown, foreseen or unforeseen, accrued or contingent. This release constitutes a full and final settlement of all such rights of the Purchaser against the Seller.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">12.</div>
+        <div class="num-content">Subject to Clause 15 below, the Purchaser shall indemnify, defend and hold harmless the Seller, its affiliates and their respective directors, officers, employees, agents, contractors and consultants from and against any losses, penalties, claims, legal expenses or regulatory actions arising from or in connection with the Purchaser's use, occupation, fit-out or management of the Unit, save to the extent that such losses arise from the Seller's gross negligence, wilful misconduct or fraud, or from any matter which under applicable law cannot be excluded or limited.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">13.</div>
+        <div class="num-content">
+            The Purchaser acknowledges and agrees that, with effect from the Effective Date, Clauses 4 and 17 of the SPA shall be amended as set out in Clauses 13(I) and 13(II) below. These amendments shall form an integral part of the SPA and shall prevail over the terms of the SPA and any Addendum thereto to the extent of any inconsistency. Unless otherwise expressly provided, all capitalised terms used in this Clause 13 shall have the same meaning as ascribed to them in the SPA. Except as expressly amended by this Clause 13, all other terms and conditions of the SPA and any Addendum thereto shall remain unchanged and in full force and effect.
+
+            <div class="sub-numbered-list">
+                <div class="sub-row">
+                    <div class="sub-label">I.</div>
+                    <div class="sub-content">
+                        A new Clause 4A (Post-Handover Payments) shall be inserted under Clause 4 (Payments) of the SPA, reading as follows:
+
+                        <p class="clause-italic">"4A. Post-Handover Payments</p>
+                        <p class="clause-italic">(a) All instalments towards the Purchase Price that fall due on or after the Effective Date of the Release Form and Amendment to Sale and Purchase Agreement shall remain payable strictly in accordance with the Payment Plan set out in Schedule A (as amended) of the SPA. Any delay or default in payment shall constitute a breach of the Purchaser's payment obligations under the SPA.</p>
+                        <p class="clause-italic">(b) In the event of a default by the Purchaser in respect of any instalment, the entire outstanding balance of the Purchase Price, together with any applicable penalties, interest and charges provided for under the SPA, shall become immediately due and payable. The Purchaser shall settle all such outstanding amounts in full within fifteen (15) days of written demand by the Seller.</p>
+                        <p class="clause-italic">(c) Without prejudice to any other rights or remedies available to the Seller under the SPA, any undertaking entered with the Purchaser, or applicable law, the Seller shall, upon such default and following the fifteen (15) day period referred to in sub-clause (b) above, be entitled to:</p>
+                        <p class="clause-italic">(i) claim all outstanding amounts, including the entire remaining balance of the Purchase Price together with all applicable penalties, interest and charges as provided under the SPA;</p>
+                        <p class="clause-italic">(ii) suspend any discretionary services provided by the Seller, and withhold the release of any undelivered items listed in the Handover Process Checklist;</p>
+                        <p class="clause-italic">(iii) notify the Dubai Land Department (DLD) and the Real Estate Regulatory Agency (RERA) and apply, in accordance with applicable law, for the registration of blocks or restrictions on the Oqood or Title Deed in respect of the Unit; and</p>
+                        <p class="clause-italic">(iv) take any further action permitted under the SPA and applicable law, including the remedies available to the Seller under Law No. 13 of 2008 of the Emirate of Dubai (as amended)."</p>
+                    </div>
+                </div>
+
+                <div class="sub-row">
+                    <div class="sub-label">II.</div>
+                    <div class="sub-content">
+                        Clause 17 (Governing Law and Jurisdiction) of the SPA shall be deleted in its entirety and replaced with the following new Clause 17:
+
+                        <p class="clause-italic">"17. GOVERNING LAW AND JURISDICTION</p>
+                        <p class="clause-italic">17.1 This Sale and Purchase Agreement shall be governed by, and construed in accordance with, the laws of the Emirate of Dubai and the applicable federal laws of the United Arab Emirates.</p>
+                        <p class="clause-italic">17.2 The courts of the Emirate of Dubai (excluding the DIFC Courts) shall have exclusive jurisdiction to hear and determine any dispute arising out of or in connection with this Sale and Purchase Agreement.</p>
+                        <p class="clause-italic">17.3 This Clause 17 replaces and supersedes any provision on governing law or jurisdiction contained in any prior amendment, addendum, agreement, undertaking or understanding between the Parties relating to this Sale and Purchase Agreement."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">14.</div>
+        <div class="num-content">The Purchaser confirms that the terms of this Release Form and Amendment have been read, understood and agreed to. No amendment or waiver of any part of this document shall be valid unless made in writing and signed by both the Purchaser and the Seller.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">15.</div>
+        <div class="num-content">Nothing in this Release Form and Amendment shall exclude, limit or waive any right, remedy or liability which cannot be excluded, limited or waived under applicable laws of the United Arab Emirates or the Emirate of Dubai.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">16.</div>
+        <div class="num-content">This Release Form and Amendment may be executed in any number of counterparts, each of which shall be deemed an original and all of which together shall constitute one and the same instrument. Signatures delivered by electronic means (including PDF or recognised e-signature platforms) shall be treated as originals for all purposes.</div>
+    </div>
+
+    <div class="num-row">
+        <div class="num-label">17.</div>
+        <div class="num-content">This Release Form and Amendment is executed in the English language. If an Arabic translation is prepared for the purposes of filing with any governmental authority or court, the Arabic version shall prevail to the extent required by applicable law.</div>
+    </div>
+
+</div>
+
+<div style="font-weight:bold;font-size:11pt;margin-top:25px;margin-bottom:10px;">SIGNATURES</div>
+
+<table class="signature-table">
+    <tr>
+        <th>For and on behalf of the Seller</th>
+        <th>For and on behalf of the Purchaser</th>
+    </tr>
+    <tr>
+        <td>
+            Name: ______________________________<br/><br/>
+            Title: ______________________________<br/><br/>
+            Date: {!todayDate}<br/><br/>
+            Signature: <span style="color: white; font-size: 1px;"><b>samana_sign</b></span> ______________________________
+        </td>
+        <td>
+            Name: {!firstName} {!middleName} {!lastName}<br/><br/>
+            Passport / EID: {!passportNumber}<br/><br/>
+            Date: {!todayDate}<br/><br/>
+            Signature: <span style="color: white; font-size: 1px;"><b>customer_sign</b></span> ______________________________
+        </td>
+    </tr>
+</table>
+
+<!-- ANNEXURE I -->
+<div style="page-break-before: always;"></div>
+<div class="annexure-title">ANNEXURE I — HANDOVER ITEMS</div>
+
+<p>The Purchaser confirms receipt of the following items from the Seller on the Effective Date:</p>
+
+        <table class="annexure-table">
+            <tr>
+                <th>Handover Item</th>
+                <th class="checkbox-col">Received</th>
+            </tr>
+        <tr>
+            <td>Main Door Keys (quantity: {!mainDoorKeys} )</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>main_door_keys_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Access Cards / Fobs (quantity: {!accessCards} )</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>access_cards_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Owner's Manuals and User Guides</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>owners_manual_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Handover Pack</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>handover_pack_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Kitchen Appliance Warranty Documents</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>kitchen_warranty_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>DEWA Activation Confirmation</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>dewa_activation_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Community / Service Charge Statement</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>service_charge_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+        <tr>
+            <td>Snagging Sign-off (if applicable)</td>
+            <td class="checkbox-col">
+                <span style="color:white;font-size:1px;"><b>snagging_signoff_checkbox</b></span>
+                &#9744;
+            </td>
+        </tr>
+</table>
+
+<div class="signature-line">
+    <br/>
+    I confirm receipt of all items listed above: <span style="color: white; font-size: 1px;"><b>customer_checkbox</b></span> &nbsp;&nbsp;&#9744;
+    <br/><br/>
+    Purchaser Signature: <span style="color: white; font-size: 1px;"><b>customer_sign</b></span> _________________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: {!todayDate}
+</div>
+
+</body>
+</html>
+</apex:page>

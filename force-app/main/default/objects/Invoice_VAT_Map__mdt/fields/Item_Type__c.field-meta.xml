@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Item Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Admin fee Invoice</fullName>
+                <default>true</default>
+                <label>Admin fee Invoice</label>
+            </value>
+            <value>
+                <fullName>Oqood Invoice</fullName>
+                <default>false</default>
+                <label>Oqood Invoice</label>
+            </value>
+            <value>
+                <fullName>Credit Card Service Charge</fullName>
+                <default>false</default>
+                <label>Credit Card Service Charge</label>
+            </value>
+            <value>
+                <fullName>Credit Card Charges</fullName>
+                <default>false</default>
+                <label>Credit Card Charges</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

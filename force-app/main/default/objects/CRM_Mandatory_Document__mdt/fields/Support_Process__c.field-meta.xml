@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Process__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Support Process</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Resale</fullName>
+                <default>true</default>
+                <label>Resale</label>
+            </value>
+            <value>
+                <fullName>Add Buyer</fullName>
+                <default>false</default>
+                <label>Add Buyer</label>
+            </value>
+            <value>
+                <fullName>Remove Buyer</fullName>
+                <default>false</default>
+                <label>Remove Buyer</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>AOPT</fullName>
+                <default>false</default>
+                <label>AOPT</label>
+            </value>
+            <value>
+                <fullName>COCD</fullName>
+                <default>false</default>
+                <label>COCD</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Addition of Joint Buyer</fullName>
+                <default>false</default>
+                <label>Addition of Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>POP</fullName>
+                <default>false</default>
+                <label>POP</label>
+            </value>
+            <value>
+                <fullName>Copy of SPA</fullName>
+                <default>false</default>
+                <label>Copy of SPA</label>
+            </value>
+            <value>
+                <fullName>Executed SPA</fullName>
+                <default>false</default>
+                <label>Executed SPA</label>
+            </value>
+            <value>
+                <fullName>Lost SPA</fullName>
+                <default>false</default>
+                <label>Lost SPA</label>
+            </value>
+            <value>
+                <fullName>Delay in Unit Handover</fullName>
+                <default>false</default>
+                <label>Delay in Unit Handover</label>
+            </value>
+            <value>
+                <fullName>Unit Layout</fullName>
+                <default>false</default>
+                <label>Unit Layout</label>
+            </value>
+            <value>
+                <fullName>Golden Visa</fullName>
+                <default>false</default>
+                <label>Golden Visa</label>
+            </value>
+            <value>
+                <fullName>Oqood Copy</fullName>
+                <default>false</default>
+                <label>Oqood Copy</label>
+            </value>
+            <value>
+                <fullName>EOI Refund</fullName>
+                <default>false</default>
+                <label>EOI Refund</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Project News and Updates</fullName>
+                <default>false</default>
+                <label>Project News and Updates</label>
+            </value>
+            <value>
+                <fullName>Repurchase of new unit</fullName>
+                <default>false</default>
+                <label>Repurchase of new unit</label>
+            </value>
+            <value>
+                <fullName>Litigation</fullName>
+                <default>false</default>
+                <label>Litigation</label>
+            </value>
+            <value>
+                <fullName>Termination</fullName>
+                <default>false</default>
+                <label>Termination</label>
+            </value>
+            <value>
+                <fullName>Deletion of Joint Buyer</fullName>
+                <default>false</default>
+                <label>Deletion of Joint Buyer</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <label>Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>PDC Update</fullName>
+                <default>false</default>
+                <label>PDC Update</label>
+            </value>
+            <value>
+                <fullName>Request</fullName>
+                <default>false</default>
+                <label>Request</label>
+            </value>
+            <value>
+                <fullName>Receipt Multi Allocation</fullName>
+                <default>false</default>
+                <label>Receipt Multi Allocation</label>
+            </value>
+            <value>
+                <fullName>FGR Fund Transfer</fullName>
+                <default>false</default>
+                <label>FGR Fund Transfer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

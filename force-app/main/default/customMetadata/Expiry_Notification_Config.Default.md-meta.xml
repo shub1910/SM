@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Agreement_Template_DeveloperName__c</field>
+        <value xsi:type="xsd:string">Agreement_Expiry_30_14_7</value>
+    </values>
+    <values>
+        <field>Document_Template_DeveloperName__c</field>
+        <value xsi:type="xsd:string">Document_Expiry_30_14_7</value>
+    </values>
+    <values>
+        <field>Expiry_Days__c</field>
+        <value xsi:type="xsd:string">30,14,7</value>
+    </values>
+    <values>
+        <field>Org_Wide_Email_Address__c</field>
+        <value xsi:type="xsd:string">samana_noreply@samanadevelopers.com</value>
+    </values>
+</CustomMetadata>

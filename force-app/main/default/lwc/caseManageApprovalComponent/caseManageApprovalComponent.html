@@ -1,0 +1,145 @@
+<template>
+    <lightning-quick-action-panel header="Amend payment plan">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"  size="large"></lightning-spinner>
+        </template>
+        
+        <!-- iterating list of payment line items here -->
+        <template if:false={isLoading}>
+            <template if:true={recordFound}>
+                <div class="sldsCardpaddingSB slds-grid slds-wrap" style="border: 1px solid #dedede;">
+                    <div class="headerSB slds-size_12-of-12">
+                        <lightning-icon icon-name="custom:custom18" size="medium"
+                        class="custom-icon"></lightning-icon>
+                        <h1 class="header-textSB">{approvalRecordDetails.caseDetail.CaseNumber}</h1>
+                    </div>
+                    <div class="slds-size_12-of-12 slds-p-around_medium">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12">
+                                <div class="labelHeader">Case Number</div>
+                                <div>{approvalRecordDetails.caseDetail.CaseNumber}</div>
+                            </div>
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12">
+                                <div class="labelHeader">Case Owner</div>
+                                <div>{approvalRecordDetails.caseDetail.Owner.Name}</div>
+                            </div>
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12">
+                                <div class="labelHeader">Status</div>
+                                <div>{approvalRecordDetails.caseDetail.Status}</div>
+                            </div>
+                            <!-- <div class="slds-col slds-large-size_2-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12">
+                                <div class="labelHeader">Origin</div>
+                                <div>{approvalRecordDetails.caseDetail.Origin}</div>
+                            </div> -->
+                        </div>
+                    </div>
+                    <div class="slds-size_12-of-12">
+                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                            <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+                                <div style="border: 1px solid #ececec;">
+                                    <div class="headerApproval">
+                                        <lightning-icon icon-name="standard:approval" size="medium"
+                                        class="custom-icon"></lightning-icon>
+                                        <h1 class="header-textSB">Original Payment Plan</h1>
+                                    </div>
+                                    
+                                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                            <div class="slds-size_12-of-12 slds-p-around_small">
+                                                <c-aggregated-line-items-modification-component scheduled-aggregated-line-items={approvalRecordDetails.originalAggregatedLineItems} is-editable={isEditable} ></c-aggregated-line-items-modification-component>
+                                            </div>
+                                        </div>
+                                  
+                                </div>
+                            </div>
+                            <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium" >
+                                <div style="border: 1px solid #ececec;">
+                                    <div class="headerApproval">
+                                        <lightning-icon icon-name="standard:buyer_account" size="medium"
+                                        class="custom-icon"></lightning-icon>
+                                        <h1 class="header-textSB">Revised Payment Plan</h1>
+                                    </div>
+                                    <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                        <div class="slds-size_12-of-12 slds-p-around_small">
+                                            <c-aggregated-line-items-modification-component scheduled-aggregated-line-items={approvalRecordDetails.revisedAggregatedLineItems} is-editable={isEditable} ></c-aggregated-line-items-modification-component>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:false={recordFound}>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b> inside case No Records Found</b>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+        
+        <!-- display final inventory table ends here -->
+        <div slot="footer">
+            <lightning-button
+                variant="neutral"
+                label="Cancel"
+                onclick={closeHandler}
+            ></lightning-button>
+            <template if:true={recordFound}>
+                <lightning-button
+                variant="success"
+                label="Approve"
+                name="Approve"
+                class="slds-m-left_x-small my-brand"
+                onclick={proceedScheduledPlanApproveOrReject}
+            ></lightning-button>
+            <lightning-button
+                variant="destructive"
+                label="Reject"
+                name="Reject"
+                class="slds-m-left_x-small"
+                onclick={proceedScheduledPlanApproveOrReject}
+            ></lightning-button>
+            </template>
+            
+            
+        </div>
+    </lightning-quick-action-panel>
+    <template if:true={remarksModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_small">
+            
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-03" class="slds-modal__title slds-hyphenate">Remarks</h1>
+                </div>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <template if:true={isApproveRemarks}>
+                        <lightning-textarea label="Remarks" class="approve" placeholder="type here..." name="Approve" value={approveValue} onchange={approvedRejectedRemarksHandler}></lightning-textarea>
+                    </template>
+                    <template if:true={isRejectRemarks}>
+                        <lightning-textarea label="Remarks" class="reject" placeholder="type here..." name="Reject" value={rejectValue} onchange={approvedRejectedRemarksHandler}></lightning-textarea>
+                    </template>
+                    
+                </div>
+                <div class="slds-modal__footer">
+                    <template if:true={isApproveRemarks}>
+                        <lightning-button class="slds-m-right_medium" label="Approve" style="border:none;" icon-name="utility:like" variant="success" icon-position="right" name="Approve"  onclick={finalApproveOrRejectHandler}></lightning-button>
+                    </template>
+                    <template if:true={isRejectRemarks}>
+                        <lightning-button class="slds-m-right_medium" label="Reject"  style="border:none;"  icon-name="utility:dislike" variant="destructive" icon-position="right" name="Reject" onclick={finalApproveOrRejectHandler}></lightning-button>
+                    </template>
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={closeModal}>Close</button>
+                    
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

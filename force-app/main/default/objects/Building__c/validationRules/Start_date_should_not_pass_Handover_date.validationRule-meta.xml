@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_date_should_not_pass_Handover_date</fullName>
+    <active>true</active>
+    <errorConditionFormula>Start_Date__c &gt; Handover_Date__c</errorConditionFormula>
+    <errorDisplayField>Start_Date__c</errorDisplayField>
+    <errorMessage>Start Date Should not pass Handover Date</errorMessage>
+</ValidationRule>

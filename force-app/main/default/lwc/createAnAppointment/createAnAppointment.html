@@ -1,0 +1,360 @@
+<template>
+    <div class="">
+        <lightning-card class="cardsldscss">
+            <div class="slds-p-around_small">
+                <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_2-of-12">
+                    </div>
+                    <div class="slds-col slds-size_8-of-12">
+                        <div class="slds-p-right_xx-large slds-p-left_xx-large">
+                            <div style="border: 1px solid #ececec;">
+                                <div class="header">
+                                    <lightning-icon icon-name="custom:custom76"
+                                        size="medium"></lightning-icon>
+                                    <h1 class="header-text">Appointment Booking</h1>
+                                </div>
+                                <div class="slds-p-around_large">
+                                    <template lwc:if={hasBooking}>
+                                        This case already have Booked Appointment.
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-record-edit-form object-api-name="Calling_List__c" onerror={handlerror}
+                                            record-type-id={recordTypeId} onsuccess={handleSuccess}>
+                                            <lightning-messages> </lightning-messages>
+                                            <div>
+                                                <div class="slds-grid slds-form__row">
+                                                    <lightning-input-field class="slds-col slds-size_1-of-2"
+                                                        field-name="Customer_Unit__c" value={unitId}
+                                                        variant="label-stacked" disabled>
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field field-name="Purpose__c" value="Handover"
+                                                        class="slds-col slds-size_1-of-2" variant="label-stacked"
+                                                        disabled="">
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field field-name="Sub_Purpose__c" value={subProcess}
+                                                        class="slds-col slds-size_1-of-2" variant="label-stacked"
+                                                        onchange={subProcessChangeHandler}>
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field required="true"
+                                                        field-name="Date_for_Appointment__c" value={dateoappointment}
+                                                        class="slds-col slds-size_1-of-2 appointmentdate"
+                                                        onchange={handleDate} variant="label-stacked">
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field field-name="Remarks__c"
+                                                        class="slds-col slds-size_1-of-2" variant="label-stacked">
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field field-name="Exception__c"
+                                                        class="slds-col slds-size_1-of-2" onchange={handleException}
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+
+                                                    <template if:true={excepationchecked}>
+                                                        <lightning-input-field field-name="Time_Slot__c"
+                                                            class="slds-col slds-size_1-of-2 " onchange={changeslots}
+                                                            variant="label-stacked">
+                                                        </lightning-input-field>
+                                                    </template>
+
+                                                    <lightning-input-field style="height: 1px;" field-name="Appointment__c"
+                                                        value={appointmentId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked" disabled>
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field style="height: 1px;" field-name="OwnerId"
+                                                        value={ownerId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+                                                    <lightning-input-field style="height: 1px;" field-name="Appointment_Status__c"
+                                                        value="Requested" class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+                                                    <lightning-input-field style="height: 1px;" field-name="Time_Slot__c"
+                                                        value={slot} class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+                                                    <lightning-input-field style="height: 1px;"
+                                                        field-name="Customer_Unit__c" value={unitId}
+                                                        class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+
+                                                    <lightning-input-field style="height: 1px;" field-name="Account__c"
+                                                        value={accountId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                                        variant="label-stacked">
+                                                    </lightning-input-field>
+                                                    <lightning-input-field field-name="Case__c" value={recordId} class="slds-hide">
+                                                    </lightning-input-field>
+
+
+                                                </div>
+
+
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-size_12-of-12">
+                                                        <template if:true={slotList}>
+                                                            <template if:true={nonMTHN1}>
+                                                                <div class="slds-col slds-size_1-of-1">
+                                                                    <h3 style="font-size: large; "
+                                                                        class="slds-align_absolute-center slds-p-around_large">
+                                                                        Sync
+                                                                        slots for {appointmentDate} </h3>
+                                                                </div>
+                                                            </template>
+                                                            <template if:true={isAvailableSlotsBooked}>
+                                                                <div style="color:red;font-weight:bold;text-align:center">All slots for "{appointmentDate}" have already been booked.</div>
+                                                            </template>
+                                                            <template if:false={isAvailableSlotsBooked}>
+                                                                <table
+                                                                    class="slds-no-row-hover slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered customers"
+                                                                    cellspacing="0" cellpadding="0">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <template for:each={columns} for:item="column">
+                                                                                <th key={column}>{column}</th>
+                                                                            </template>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <template for:each={slotList} for:item="slot">
+                                                                            <tr key={slot.appointmentId}
+                                                                                class={slot.classToApply}>
+                                                                                <td>
+                                                                                    <lightning-input type="radio"
+                                                                                        data-ownerid={slot.ownerId}
+                                                                                        data-name={slot.slots}
+                                                                                        disabled={slot.isHavingServiceAgreement}
+                                                                                        data-id={slot.appointmentId}
+                                                                                        name="selectAppointment"
+                                                                                        onchange={handleCheckboxChange}></lightning-input>
+                                                                                </td>
+
+                                                                                <td>{slot.processName}</td>
+
+                                                                                <td>{slot.slots}</td>
+
+                                                                                <td>{slot.remaining}</td>
+
+                                                                                <td>
+                                                                                    <template if:true={slot.userName}>
+                                                                                        <a href={slot.userlink} target="_blank">{slot.userName}</a>
+                                                                                    </template>
+                                                                                </td>
+
+                                                                            </tr>
+                                                                        </template>
+                                                                    </tbody>
+                                                                </table>
+                                                            </template>
+                                                            <template if:true={isCallingListAvailable}>
+                                                                <div style="border: 1px solid #ececec; " class="slds-m-top_medium">
+                                                                    <div class="header">
+                                                                        <lightning-icon icon-name="standard:timeslot"
+                                                                            size="medium"></lightning-icon>
+                                                                        <h1 class="header-text">Booked Appointments</h1>
+                                                                    </div>
+                                                                    <div  class="slds-p-around_medium">
+                                                                        <table
+                                                                            class="slds-no-row-hover slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered customers"
+                                                                            cellspacing="0" cellpadding="0">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <template for:each={bookedAppointmentsColumns} for:item="column">
+                                                                                        <th key={column}>{column}</th>
+                                                                                    </template>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <template for:each={listOfCallingList} for:item="slot">
+                                                                                    <tr key={slot.Id}>
+                                                                                        <td>
+                                                                                            {slot.Purpose__c}
+                                                                                        </td>
+
+                                                                                        <td>{slot.Sub_Purpose__c}</td>
+
+                                                                                        <td>{slot.Time_Slot__c}</td>
+
+                                                                                    </tr>
+                                                                                </template>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                        </template>
+                                                    </div>
+                                                    <div
+                                                        class="button-layout slds-size_4-of-12 slds-var-m-top_medium slds-var-m-left_medium">
+                                                        <div class="buttons">
+                                                            <lightning-button variant="brand" label="Book an Appointment"
+                                                                data-type="submit" onclick={handleSubmit} disabled={isAvailableSlotsBooked}>
+                                                            </lightning-button>
+                                                            <lightning-button
+                                                                class="slds-var-m-left_medium slds-var-m-top_medium cancel-button"
+                                                                variant="" label="Cancel" data-type="cancel"
+                                                                onclick={handlecancle}>
+                                                            </lightning-button>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </lightning-record-edit-form>
+                                    </template>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_2-of-12">
+                    </div>
+                </div>
+                <!-- <div class="slds-p-right_xx-large slds-p-left_xx-large">
+                    <div class="slds-col slds-size_1-of-1">
+                        <h1 style="font-size: x-large; " class="slds-align_absolute-center slds-p-around_large">
+                            Appointment Booking</h1>
+                    </div>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_2-of-12">
+                        </div>
+                        <div class="slds-col slds-size_8-of-12">
+                            <lightning-record-edit-form object-api-name="Calling_List__c" onerror={handlerror} record-type-id={recordTypeId}
+                                onsuccess={handleSuccess} >
+                                <lightning-messages> </lightning-messages>
+                                <div style="background: beige;">
+                                    <div class="slds-p-around_large slds-grid slds-form__row">
+                                        <lightning-input-field class="slds-col slds-size_1-of-2"
+                                            field-name="Customer_Unit__c" value={recordId} variant="label-stacked"
+                                            disabled>
+                                        </lightning-input-field>
+
+                                        <lightning-input-field field-name="Purpose__c" value="Handover"
+                                            class="slds-col slds-size_1-of-2" variant="label-stacked" disabled="">
+                                        </lightning-input-field>
+
+                                        <lightning-input-field field-name="Sub_Purpose__c" value={subProcess}
+                                            class="slds-col slds-size_1-of-2" variant="label-stacked" onchange={subProcessChangeHandler}>
+                                        </lightning-input-field>
+
+                                        <lightning-input-field required="true" field-name="Date_for_Appointment__c"
+                                            value={dateoappointment} class="slds-col slds-size_1-of-2 appointmentdate"
+                                            onchange={handleDate} variant="label-stacked">
+                                        </lightning-input-field>
+
+                                        <lightning-input-field field-name="Remarks__c" class="slds-col slds-size_1-of-2"
+                                            variant="label-stacked">
+                                        </lightning-input-field>
+
+                                        <lightning-input-field field-name="Exception__c"
+                                            class="slds-col slds-size_1-of-2" onchange={handleException}
+                                            variant="label-stacked">
+                                        </lightning-input-field>
+                                        
+                                        <template if:true={excepationchecked}>
+                                            <lightning-input-field field-name="Time_Slot__c"
+                                                class="slds-col slds-size_1-of-2 " onchange={changeslots}
+                                                variant="label-stacked">
+                                            </lightning-input-field>
+                                        </template>
+
+                                        <lightning-input-field style="height: 1px;" field-name="Appointment__c"
+                                            value={appointmentId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                            variant="label-stacked" disabled>
+                                        </lightning-input-field>
+                                        
+                                        <lightning-input-field style="height: 1px;" field-name="OwnerId" value={ownerId}
+                                            class="slds-col slds-size_1-of-6 slds-hidden" variant="label-stacked">
+                                        </lightning-input-field>
+                                        <lightning-input-field style="height: 1px;" field-name="Time_Slot__c" value={slot}
+                                            class="slds-col slds-size_1-of-6 slds-hidden" variant="label-stacked">
+                                        </lightning-input-field>
+                                         <lightning-input-field style="height: 1px;" field-name="Customer_Unit__c"
+                                            value={recordId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                            variant="label-stacked">
+                                        </lightning-input-field>
+                                        
+                                        <lightning-input-field style="height: 1px;" field-name="Account__c"
+                                            value={accountId} class="slds-col slds-size_1-of-6 slds-hidden"
+                                            variant="label-stacked">
+                                        </lightning-input-field>
+                                        
+                                        
+                                    </div>
+
+                                    
+                                    <div class="slds-grid slds-wrap slds-p-around_large">
+                                        <div class="slds-p-around_small slds-size_12-of-12">
+                                            <template if:true={slotList}>
+                                                <template if:true={nonMTHN1}>
+                                                    <div class="slds-col slds-size_1-of-1">
+                                                        <h3 style="font-size: large; "
+                                                            class="slds-align_absolute-center slds-p-around_large">Sync
+                                                            slots for {appointmentDate} </h3>
+                                                    </div>
+                                                </template>
+
+                                                <table
+                                                    class="slds-no-row-hover slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered"
+                                                    cellspacing="0" cellpadding="0">
+                                                    <thead>
+                                                        <tr>
+                                                            <template for:each={columns} for:item="column">
+                                                                <th key={column}>{column}</th>
+                                                            </template>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <template for:each={slotList} for:item="slot">
+                                                            <tr key={slot.appointmentId} class={slot.classToApply}>
+                                                                <td>
+                                                                    <lightning-input type="radio"
+                                                                        data-ownerid={slot.ownerId}
+                                                                        data-name={slot.slots}
+                                                                        disabled={slot.isHavingServiceAgreement}
+                                                                        data-id={slot.appointmentId}
+                                                                        name="selectAppointment"
+                                                                        onchange={handleCheckboxChange}></lightning-input>
+                                                                </td>
+                                                                
+                                                                <td>{slot.viewingExecutiveName}</td>
+                                                                <td>{slot.processName}</td>
+                                                                
+                                                                <td>{slot.slots}</td>
+                                                                
+                                                            </tr>
+                                                        </template>
+                                                    </tbody>
+                                                </table>
+                                            </template>
+                                        </div>
+                                        <div
+                                            class="button-layout slds-size_4-of-12 slds-var-m-top_medium slds-var-m-left_medium">
+                                            <div class="buttons">
+                                                <lightning-button variant="brand" label="Book an Appointment"
+                                                    data-type="submit" onclick={handleSubmit}>
+                                                </lightning-button>
+                                                <lightning-button
+                                                    class="slds-var-m-left_medium slds-var-m-top_medium cancel-button"
+                                                    variant="" label="Undo" data-type="cancel" onclick={handlecancle}>
+                                                </lightning-button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </lightning-record-edit-form>
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </lightning-card>
+    </div>
+</template>

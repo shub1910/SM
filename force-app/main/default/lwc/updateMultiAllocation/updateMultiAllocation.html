@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Multiple Allocation" icon-name="custom:custom17">
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:true={displayFields}>
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="3" padding="around-small">
+                        <lightning-input name="Charges born by customer" read-only
+                            label="Charges born by customer" value={chargesBornByCustomer}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3" padding="around-small" if:true={chargesBornByCustomerBool}>
+                        <lightning-input type="number" formatter="currency" name="Receipt Total Amount" read-only label="Receipt Total Amount"
+                            value={totalAmt}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3" padding="around-small" if:true={chargesBornByCustomerBool}>
+                        <lightning-input type="number" formatter="currency" name="Credit Card Amount" read-only label="Credit Card Amount"
+                            value={creditCardAmt}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3" padding="around-small">
+                        <lightning-input type="number" formatter="currency" name="Amount To Transfer" read-only label="Amount To Transfer"
+                            value={unAppliedAmt}>
+                        </lightning-input>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>Primary</th>
+                        <th>Sales Booking</th>
+                        <th>Customer Unit</th>
+                        <!-- <th>Unapplied Amount</th> -->
+                        <th>Amount to Transfer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={salesBookings} for:item="row">
+                        <tr key={row.id}>
+                            <td>
+                                <lightning-input type="checkbox" disabled name="primaryCheckbox" variant="label-hidden"
+                                    label="primaryCheckbox" checked={row.isPrimary}></lightning-input>
+                            </td>
+                            <td>{row.name}</td>
+                            <td>{row.customerUnit}</td>
+                            <!-- <td>{row.totalOutstanding}</td> -->
+                            <td>
+                                <lightning-input type="number" step="0.01" value={row.amountToTransfer}
+                                    data-index={row.index} onchange={handleAmountChange}>
+                                </lightning-input>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <div class="slds-grid slds-grid_align-end slds-m-top_medium slds-p-right_large">
+                <div class="slds-col">
+                    <span class="slds-text-heading_small"><strong> Total Amount: </strong></span>
+                    <span class="slds-text-heading_small slds-m-left_small">
+                        <lightning-formatted-number 
+                            value={grandTotal} 
+                            format-style="currency" 
+                            currency-code="AED">
+                        </lightning-formatted-number>
+                    </span>
+                </div>
+            </div>
+
+            <div class="slds-m-top_large slds-align_absolute-center">
+                </div>
+
+
+            <div class="slds-m-top_large slds-align_absolute-center">
+                <lightning-button variant="brand" label="Update Allocation" onclick={handleSave}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

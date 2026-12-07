@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Min_sell_Price_should_be_less_than_unit</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND((Min_Selling_Price__c &gt; Unit_Selling_Price__c), NOT(ISNEW())  )</errorConditionFormula>
+    <errorDisplayField>Min_Selling_Price__c</errorDisplayField>
+    <errorMessage>Minimum Selling Price should be less than Unit selling Price</errorMessage>
+</ValidationRule>

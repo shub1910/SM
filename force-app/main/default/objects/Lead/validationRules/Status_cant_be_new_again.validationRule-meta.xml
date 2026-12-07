@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_cant_be_new_again</fullName>
+    <active>false</active>
+    <description>This rule is to ensure that status is not moved back to &apos;New&apos; from any other status unless the owner is changed.</description>
+    <errorConditionFormula>AND( ISCHANGED(Status),  NOT(PRIORVALUE(Status)=&quot;New&quot;), ISPICKVAL(Status,&quot;New&quot;) ,NOT(ISCHANGED(OwnerId))   )</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Lead cannot go back to status New</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPA_Execution_Awaited_Queue_Task</fullName>
+    <filterScope>Queue</filterScope>
+    <label>SB SPA Under Execution Awaited Queue</label>
+    <queue>SB_SPA_Under_Execution_Awaited_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

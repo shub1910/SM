@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission_Type__c</fullName>
+    <label>Commission Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>With Discount</fullName>
+                <default>false</default>
+                <label>With Discount</label>
+            </value>
+            <value>
+                <fullName>Without Discount</fullName>
+                <default>false</default>
+                <label>Without Discount</label>
+            </value>
+            <value>
+                <fullName>Studio</fullName>
+                <default>false</default>
+                <label>Studio</label>
+            </value>
+            <value>
+                <fullName>Non Studio</fullName>
+                <default>false</default>
+                <label>Non Studio</label>
+            </value>
+            <value>
+                <fullName>100% with ROI</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>100% with ROI</label>
+            </value>
+            <value>
+                <fullName>100% without ROI</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>100% without ROI</label>
+            </value>
+            <value>
+                <fullName>Direct Deal with Discount</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Direct Deal with Discount</label>
+            </value>
+            <value>
+                <fullName>Direct Deal without Discount</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Direct Deal without Discount</label>
+            </value>
+            <value>
+                <fullName>Indirect deal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Indirect deal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>Email Auto Reply</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>CRM Email</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Email_Direction__c</field>
+                <operation>equals</operation>
+                <value>Inbound</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_dummy__c</field>
+                <operation>equals</operation>
+                <value>False</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@samana-group.com</senderEmail>
+            <senderName>SAMANA No_Reply</senderName>
+            <template>unfiled$public/Registered_Customer_Reply_1771307689303</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>CRM Email</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_dummy__c</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Email_Direction__c</field>
+                <operation>equals</operation>
+                <value>Inbound</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@samana-group.com</senderEmail>
+            <senderName>SAMANA No_Reply</senderName>
+            <template>unfiled$public/Unregistered_Customer_Reply_1771307258068</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Collections Email</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_dummy__c</field>
+                <operation>equals</operation>
+                <value>True</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Email_Direction__c</field>
+                <operation>equals</operation>
+                <value>Inbound</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@samana-group.com</senderEmail>
+            <senderName>SAMANA No_Reply</senderName>
+            <template>unfiled$public/Unregistered_Customer_Reply_1771307258068</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Collections Email</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Is_dummy__c</field>
+                <operation>notEqual</operation>
+                <value>True</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Email_Direction__c</field>
+                <operation>equals</operation>
+                <value>Inbound</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@samana-group.com</senderEmail>
+            <senderName>SAMANA No_Reply</senderName>
+            <template>unfiled$public/Registered_Customer_Reply_1771307689303</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+	<types>
+		<members>AP_Credit_Memo__c</members>
+		<members>AP_Invoice__c</members>
+		<members>Credit_Memo__c</members>
+		<members>Invoice__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>campaignCallCenter</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<version>68.0</version>
+</Package>

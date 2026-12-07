@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Documents_Required__c</fullName>
+    <label>Documents Required</label>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>IBAN Letter</fullName>
+                <default>false</default>
+                <label>IBAN Letter</label>
+            </value>
+            <value>
+                <fullName>Cancelled Cheque Copy</fullName>
+                <default>false</default>
+                <label>Cancelled Cheque Copy</label>
+            </value>
+            <value>
+                <fullName>SOA</fullName>
+                <default>false</default>
+                <label>SOA</label>
+            </value>
+            <value>
+                <fullName>NOC</fullName>
+                <default>false</default>
+                <label>NOC</label>
+            </value>
+            <value>
+                <fullName>Trade License</fullName>
+                <default>false</default>
+                <label>Trade License</label>
+            </value>
+            <value>
+                <fullName>MOA / POA</fullName>
+                <default>false</default>
+                <label>MOA / POA</label>
+            </value>
+            <value>
+                <fullName>TRN</fullName>
+                <default>false</default>
+                <label>TRN</label>
+            </value>
+            <value>
+                <fullName>VAT Declaration</fullName>
+                <default>false</default>
+                <label>VAT Declaration</label>
+            </value>
+            <value>
+                <fullName>Passport Copy (Authorized Signatory)</fullName>
+                <default>false</default>
+                <label>Passport Copy (Authorized Signatory)</label>
+            </value>
+            <value>
+                <fullName>Visa (Authorized Signatory)</fullName>
+                <default>false</default>
+                <label>Visa (Authorized Signatory)</label>
+            </value>
+            <value>
+                <fullName>EID (Authorized Signatory)</fullName>
+                <default>false</default>
+                <label>EID (Authorized Signatory)</label>
+            </value>
+            <value>
+                <fullName>Certificate of Incorporation / Company Registration Certificate</fullName>
+                <default>false</default>
+                <label>Certificate of Incorporation / Company Registration Certificate</label>
+            </value>
+            <value>
+                <fullName>RERA / ORN Certificate</fullName>
+                <default>false</default>
+                <label>RERA / ORN Certificate</label>
+            </value>
+            <value>
+                <fullName>Broker Card</fullName>
+                <default>false</default>
+                <label>Broker Card</label>
+            </value>
+            <value>
+                <fullName>National ID (Authorized Signatory)</fullName>
+                <default>false</default>
+                <label>National ID (Authorized Signatory)</label>
+            </value>
+            <value>
+                <fullName>Bank Transfer Copy</fullName>
+                <default>false</default>
+                <label>Bank Transfer Copy</label>
+            </value>
+            <value>
+                <fullName>POS Receipt</fullName>
+                <default>false</default>
+                <label>POS Receipt</label>
+            </value>
+            <value>
+                <fullName>Cheque Copy</fullName>
+                <default>false</default>
+                <label>Cheque Copy</label>
+            </value>
+            <value>
+                <fullName>EOI Form</fullName>
+                <default>false</default>
+                <label>EOI Form</label>
+            </value>
+            <value>
+                <fullName>Cash Payment Proof</fullName>
+                <default>false</default>
+                <label>Cash Payment Proof</label>
+            </value>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>National ID</fullName>
+                <default>false</default>
+                <label>National ID</label>
+            </value>
+            <value>
+                <fullName>Bank Account</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bank Account</label>
+            </value>
+            <value>
+                <fullName>Bank Confirmation Letter with Signature</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bank Confirmation Letter with Signature</label>
+            </value>
+            <value>
+                <fullName>Bank Letter</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bank Letter</label>
+            </value>
+            <value>
+                <fullName>Broker RERA Card</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Broker RERA Card</label>
+            </value>
+            <value>
+                <fullName>Company Bank Letter</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Company Bank Letter</label>
+            </value>
+            <value>
+                <fullName>EID</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>EID</label>
+            </value>
+            <value>
+                <fullName>Emirates ID</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Emirates ID</label>
+            </value>
+            <value>
+                <fullName>Emirates ID Copy of Authorized Signatory</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Emirates ID Copy of Authorized Signatory</label>
+            </value>
+            <value>
+                <fullName>Emirates/National Id Copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Emirates/National Id Copy</label>
+            </value>
+            <value>
+                <fullName>Interested Party 1 Passport copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Interested Party 1 Passport copy</label>
+            </value>
+            <value>
+                <fullName>Interested Party 2 Emirates Id copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Interested Party 2 Emirates Id copy</label>
+            </value>
+            <value>
+                <fullName>Interested Party 2 Passport copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Interested Party 2 Passport copy</label>
+            </value>
+            <value>
+                <fullName>Other Documents</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Other Documents</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>POA or MOA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POA or MOA</label>
+            </value>
+            <value>
+                <fullName>Passport Copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Passport Copy</label>
+            </value>
+            <value>
+                <fullName>Proof of Payment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Proof of Payment</label>
+            </value>
+            <value>
+                <fullName>RERA Certificate</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>RERA Certificate</label>
+            </value>
+            <value>
+                <fullName>Signatory Passport Copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Signatory Passport Copy</label>
+            </value>
+            <value>
+                <fullName>VAT Certificate</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VAT Certificate</label>
+            </value>
+            <value>
+                <fullName>VAT Disclosure</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VAT Disclosure</label>
+            </value>
+            <value>
+                <fullName>Valid RERA Certificate</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Valid RERA Certificate</label>
+            </value>
+            <value>
+                <fullName>Valid Trade License</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Valid Trade License</label>
+            </value>
+            <value>
+                <fullName>Visa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Visa</label>
+            </value>
+            <value>
+                <fullName>Visa Copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Visa Copy</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

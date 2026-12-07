@@ -1,0 +1,67 @@
+<template>
+    <div class="spinner">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+            </lightning-spinner>
+        </template>
+    </div>
+    <div class="slds-p-horizontal_small">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_4-of-12 slds-p-horizontal_small" >
+                <lightning-combobox name="Customer Units" label="Customer Unit" value={customerUnit}  required
+                    placeholder="Select Unit" options={customerunitOptions} onchange={handleCustomerUnitChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-p-horizontal_small slds-p-top_large" >
+                <lightning-button variant="success" icon-name="utility:download" label="Download CRF Form"  onclick={handleCRFFormClick} class="slds-m-left_x-small my-brand"></lightning-button>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-p-horizontal_small" >
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_4-of-12 slds-p-horizontal_medium" >
+                <lightning-combobox name="Request Type" label="Request Type" value={requestType} required
+                    placeholder="Select Type" options={requestTypeOptions} onchange={handleRequestTypeChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_4-of-12 slds-p-horizontal_small slds-p-top_large" >
+                <lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA} onchange={handleCustomerPOAChange} ></lightning-input>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_7-of-12 slds-p-horizontal_small" >
+                <lightning-textarea
+                    class="descriptionClass"
+                    label="Description"
+                    placeholder="Add your Description"
+                    value={description}
+                    required="true"
+                    onchange={handleDescription}>
+                </lightning-textarea>
+            </div>
+            <div class="slds-col slds-size_8-of-12 slds-p-horizontal_small" >
+            </div>
+        </div>
+        <br/><br/>
+        
+        <!-- <template lwc:if={isCustomerPOA}> -->
+            <div class="slds-p-around_x-small">
+                <div class="slds-grid slds-gutters">
+                    <lightning-card title="Documents">
+                        <c-crm_-upload-docs parent="case" document-list={documentList} class="CustomerPOA"
+                            onupdatetomap={handleUpdateToMap} onaddtomap={handleAddToMap} onloading={customSpinnerHandler}>
+                        </c-crm_-upload-docs>
+                    </lightning-card>
+                </div>
+            </div>
+        <!-- </template> -->
+        <div class="slds-grid slds-wrap">
+            <div class="slds-align_absolute-center slds-p-top_medium">
+                <lightning-button label="Cancel" title="Cancel" onclick={handleCancelClick} class="slds-m-left_x-small"></lightning-button>
+                <lightning-button variant="brand" label="Submit" title="Submit" onclick={handleSubmitClick} class="slds-m-left_x-small"></lightning-button>
+                <!-- <lightning-button label="Save as Draft" title="Save as Draft" onclick={handleDraftClick} class="slds-m-left_x-small"></lightning-button> -->
+            </div>
+        </div>
+    </div>
+
+</template>

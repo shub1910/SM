@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Passport_Issue_Date_just_in_the_past</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (
+
+      NOT(ISBLANK( Passport_Issue_Date__c)),
+     
+        Passport_Issue_Date__c &gt; TODAY()
+
+ 
+  )</errorConditionFormula>
+    <errorDisplayField>Passport_Issue_Date__c</errorDisplayField>
+    <errorMessage>Passport Issue Date cannot be in the future</errorMessage>
+</ValidationRule>

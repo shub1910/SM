@@ -1,0 +1,36 @@
+.slds-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+}
+.slds-size_1-of-1 {
+    margin: 1rem;
+}
+lightning-input {
+    margin-bottom: 1rem;
+}
+h4 {
+    margin-top: 1.5rem;
+    font-weight: bold;
+}
+.slds-col.slds-float_right {
+    display: flex;
+    align-items: center;
+}
+lightning-combobox:hover {
+    border-color: #0070d2;
+}
+.slds-button {
+    background-color: #0070d2;
+    color: white;
+    border-radius: 0.25rem;
+}
+
+.slds-button:hover {
+    background-color: #005fb2;
+}
+@media (max-width: 768px) {
+    .slds-size_1-of-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

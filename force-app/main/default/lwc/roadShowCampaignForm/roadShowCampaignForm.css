@@ -1,0 +1,14 @@
+/* campaignComponent.css */
+
+.page-wrapper {
+    background-color: white; /* Entire background white */
+    padding: 2rem;           /* Optional padding around content */
+    min-height: 100vh;       /* Full page height */
+}
+
+.heading-container {
+    text-align: center;      /* Center the heading */
+    font-weight: bold;       /* Bold text */
+    font-size: 1.5rem;       /* Bigger font */
+    margin-bottom: 1rem;     /* Space between heading and component */
+}

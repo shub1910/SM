@@ -1,0 +1,427 @@
+<apex:page standardController="Receipt__c"
+           extensions="generateReceiptController"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           sidebar="false"
+           showHeader="false">
+
+    <head>
+        <style>
+            @page {
+                size: A4 portrait;
+                margin-top: 10px;
+                margin-bottom: 40px;
+            }
+            @page {
+                @top-left {
+                    content: element(header);
+                }
+                @bottom-center {
+                    content: element(footer);
+                }
+            }
+
+            div.header {
+                padding: 10px;
+                padding-bottom: 40px;
+                position: running(header);
+                border-bottom: 1px solid black;
+                margin-bottom: 40px;
+            }
+
+            div.content {
+                margin-top: 0px;
+                padding-bottom: 0px;
+                font-size: 14px;
+            }
+
+            div.footer {
+                display: block;
+                padding: 0.1px;
+                position: running(footer);
+                border-top: 1px solid black;
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .bold { font-weight: bold; }
+
+            /* General Font Sizes */
+            body, table, th, td {
+                font-size: 10px;
+                font-family: Arial, sans-serif;
+            }
+
+            table { width: 100%; border-collapse: collapse; }
+
+            table th {
+                font-size: 14px;
+                padding: 5px;
+                text-align: center;
+            }
+
+            table td {
+                font-size: 10px;
+                text-align: center;
+                padding: 5px;
+            }
+
+            .disclaimer {
+                font-size: 10px;
+                font-weight: normal;
+                text-align: center;
+                width: 80%;
+                line-height: 1.5;
+            }
+
+            .center { text-align: center; }
+
+            .receipt-disclaimer {
+                max-width: 500px;
+                word-wrap: break-word;
+            }
+
+            /* Force new PDF page for indemnity / second page */
+            .new-page {
+                page-break-before: always;
+                /* ensure block-level formatting */
+                display: block;
+            }
+
+            /* Avoid breaking table rows across pages */
+            tr, td, th { page-break-inside: avoid; }
+
+        </style>
+    </head>
+
+    <body>
+        <!-- Header / First page content -->
+        <table style="width: 100%; table-layout: fixed; border: none; padding: 0; margin: 0;">
+            <tr>
+                <td style="text-align: left; padding: 0; width: 90px; vertical-align: middle;">
+                    <!--<apex:image url="{!URLFOR($Resource.SamanaReceiptLogo)}" height="40px" width="100px"/>-->
+                    <img src="https://samanadevelopers--partial.sandbox.my.salesforce.com/servlet/servlet.ImageServer?id=015dx000006YRjt&oid=00DD7000000o56a&lastMod=1768828632000" alt="Logo" class="logo-placeholder" onerror="this.style.display='none'" />
+                </td>
+                <td style="text-align: right; padding: 0; font-size: 10px; width: 120%; font-family: Trebuchet MS, sans-serif;">
+                    <span class="tableHeader omn-qtr-dg1-tax-inv" style="white-space: nowrap; color: #024579;">
+                        <b>{!operatingUnitName}</b>
+                    </span>
+                </td>
+            </tr>
+        </table>
+
+        <div style="border-bottom: 1px solid black; width:100%; margin-top: 8px; font-family: Trebuchet MS, sans-serif;"></div>
+        <br/>
+
+        <apex:outputPanel rendered="{!NOT(showAllocationTable)}" layout="none">
+            <table style="width: 50%; border: 1px solid #000; text-align: left; border-collapse: collapse; font-size: 8px; font-family: Trebuchet MS, sans-serif;">
+                <tr>
+                    <td style="text-align: left; color: rgb(255,0,0); font-weight: bold; border: 1px solid #000; padding: 8px; text-decoration: underline; text-decoration-color: red;">
+                        <span>
+                            Important:<br/>
+                            Please ensure your unique booking number {!receipt.Sales_Booking__r.SB_Number__c} is included in the payment remarks/comments section for all transfers. Payments with the SB number will be processed faster, while those without it may be delayed.
+                        </span>
+                    </td>
+                </tr>
+            </table>
+        </apex:outputPanel>
+        <!-- Commented by Akshay -->
+        <!-- <div rendered="{!IF(receipt.QR_Code_Image_URL__c != null , true, false)}" style="width:20%; page-break-inside:avoid; page-break-after:auto;">
+            <apex:image value="{!qrCodeUrl}" style="position: absolute; right:0;" height="70px" width="70px"/>
+        </div> -->
+
+        <br/><br/><br/>
+
+        <apex:outputText rendered="{!isEOI == 'false'}">
+            <span><strong>Phone:</strong> {!buMobile}</span><br/>
+            <span><u><strong>Email:</strong> {!buEmail}</u></span>
+        </apex:outputText>
+        <apex:outputText rendered="{!isEOI == 'true'}">
+            <span><strong>Phone:</strong> {!buMobile}</span><br/>
+            <span><u><strong>Email:</strong> {!buEmail}</u></span>
+        </apex:outputText>
+
+        <table style="width: 100%; border: none; text-align: center;">
+            <tr>
+                <td>
+                    <apex:outputPanel rendered="{!isBounced == 'true'}">
+                        <b><u><apex:outputText value="PDC BOUNCED RECEIPT" styleClass="large-text" style="font-size: 12.5px; font-family: Trebuchet MS, sans-serif;" /></u></b>
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!AND(isBounced == 'false', NOT(showAllocationTable))}">
+                        <b><u><apex:outputText value="Receipt Voucher" styleClass="large-text" style="font-size: 12.5px; font-family: Trebuchet MS, sans-serif;" /></u></b>
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!AND(isBounced == 'false', showAllocationTable)}">
+                        <b><u><apex:outputText value="RECEIPT VOUCHER-WITH MULTI ALLOCATION" styleClass="large-text" style="font-size: 12.5px; font-family: Trebuchet MS, sans-serif;" /></u></b>
+                    </apex:outputPanel>
+                </td>
+            </tr>
+        </table>
+
+        <apex:outputText rendered="{!isEOI == 'false'}">
+            <table style="width: 100%; text-align: left; font-size: 8px; font-family: Trebuchet MS, sans-serif;">
+                <tr>
+                    <apex:outputPanel rendered="{!NOT(showAllocationTable)}" layout="none">
+                        <td style="font-weight: bold; text-align: left; width: 60%;">Client Name: <apex:outputText value="{!clientName}" /></td>
+                    </apex:outputPanel>
+                    <td rowspan="3" style="font-weight: bold; text-align: left; vertical-align: top; width: 40%;padding-left: 20px;">
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(JointBuyerNames))}">
+                            <table cellpadding="0" cellspacing="0" style="border:none; padding:0; margin:0; width:100%;">
+                                <tr>
+                                    <td style="vertical-align:top; padding:0; margin:0; text-align:left; font-weight:bold; white-space:nowrap; width:1%;">Joint Buyers:&nbsp;</td>
+                                    <td style="vertical-align:top; padding:0; margin:0; text-align:left; font-weight:bold;">
+                                        <apex:outputText value="{!JointBuyerNames}" escape="false" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                    </td>
+                </tr>
+                <!-- <tr><td style="font-weight: bold; text-align: left;">Mobile: <apex:outputText value="{!mobile}" /></td></tr>
+                <tr><td style="font-weight: bold; text-align: left;">Email: <apex:outputText value="{!email}" /></td></tr> -->
+            </table>
+        </apex:outputText>
+
+        <apex:outputText rendered="{!isEOI == 'true'}">
+            <table style="width: 100%; text-align: left; font-size: 8px; font-family: Trebuchet MS, sans-serif;">
+                <tr>
+                    <apex:outputPanel rendered="{!NOT(showAllocationTable)}" layout="none">
+                        <td style="font-weight: bold; text-align: left; width: 60%;">Client Name:{!clientName}</td>
+                    </apex:outputPanel>
+                    <td rowspan="3" style="font-weight: bold; text-align: left; vertical-align: top; width: 40%;padding-left: 20px;">
+                        <apex:outputPanel rendered="{!NOT(ISBLANK(JointBuyerNames))}">
+                            <table cellpadding="0" cellspacing="0" style="border:none; padding:0; margin:0; width:100%;">
+                                <tr>
+                                    <td style="vertical-align:top; padding:0; margin:0; text-align:left; font-weight:bold; white-space:nowrap; width:1%;">Joint Buyers:&nbsp;</td>
+                                    <td style="vertical-align:top; padding:0; margin:0; text-align:left; font-weight:bold;">
+                                        <apex:outputText value="{!JointBuyerNames}" escape="false" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </apex:outputPanel>
+                    </td>
+                </tr>
+                <!-- <tr><td style="font-weight: bold; text-align: left;">Mobile: {!mobile}</td></tr>
+                <tr><td style="font-weight: bold; text-align: left;">Email: {!email}</td></tr> -->
+            </table>
+        </apex:outputText>
+
+        <!-- main details table -->
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Trebuchet MS, sans-serif; font-size: 8px; border: 1px solid #000;">
+            <thead>
+                <tr style="text-align: center;">
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 8px;">Voucher Number</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 8px;">Date</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 8px;">Officer/User</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 8px;">Payment Terms</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 8px;">Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <apex:outputText rendered="{!isBounced == 'true'}">
+                        <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">{!pdcName}</td>
+                    </apex:outputText>
+                    <apex:outputText rendered="{!isBounced == 'false'}">
+                        <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">{!receipt.Name}</td>
+                    </apex:outputText>
+
+                    <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">
+                        <apex:outputText value="{0,date,dd/MM/yyyy}">
+                            <apex:param value="{!IF(NOT(ISNULL(receipt.Bank_Transfer_Date__c)), receipt.Bank_Transfer_Date__c, receipt.Receipt_Date__c)}" />
+                        </apex:outputText>
+                    </td>
+
+                    <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">{!receipt.CreatedBy.Name}</td>
+                    <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">--</td>
+                    <td style="font-size: 8px; text-align: center; padding: 8px; border: 1px solid #000;">{!remarks}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br/><br/>
+
+        <table style="width: 100%; border-collapse: collapse; font-family: Trebuchet MS, sans-serif; font-size: 8px;">
+            <tr style="display: flex; justify-content: space-between;">
+                <td style="font-weight: bold; text-align: left; font-size: 8px;">Payment Method: <u>{!receipt.Mode_of_Payment__c}</u></td>
+                <td style="font-weight: bold; text-align: right; font-size: 8px;">Amount: <u>{!receipt.Receipt_Amount_Project_Currency__c}</u> AED</td>
+            </tr>
+
+            <tr style="display: flex; justify-content: space-between;">
+                <apex:outputText rendered="{!isBounced == 'true'}">
+                    <td style="font-weight: bold; text-align: left; font-size: 8px;">Remarks: Cheques has been bounced due to <u>{!receipt.Remarks__c}</u>, Replacement payment is awaited within 7 working days to avoid legal proceedings or penalty charges.</td>
+                </apex:outputText>
+
+                <apex:outputText rendered="{!isBounced == 'false'}">
+                    <td style="font-weight: bold; text-align: left; font-size: 8px;">Received With thanks the sum of: <u>{!totalAmountInText}</u></td>
+                </apex:outputText>
+            </tr>
+
+            <apex:outputText rendered="{!AND(isEOI == 'false', NOT(showAllocationTable))}">
+                <tr style="display: flex; justify-content: space-between;">
+                    <td style="font-weight: bold; text-align: left; font-size: 8px;">Project Name: <u>{!receipt.Project_Name__c}</u></td>
+                    <td style="font-weight: bold; text-align: right; font-size: 8px;">Unit Code: <u>{!receipt.Customer_Unit__r.Name}</u></td>
+                </tr>
+            </apex:outputText>
+
+            <apex:outputPanel rendered="{!AND(isEOI == 'true', NOT(showAllocationTable))}">
+                <tr style="display: flex; justify-content: space-between;">
+                    <td style="font-weight: bold; text-align: left; font-size: 8px;">Project Name: <u>{!projectName}</u></td>
+                </tr>
+            </apex:outputPanel>
+        </table>
+
+        <br/>
+
+        <apex:outputPanel rendered="{!showAllocationTable}">
+            <div style="font-weight: bold; text-align: left; font-size: 8px; font-family: Trebuchet MS, sans-serif;">Allocation</div>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-family: Trebuchet MS, sans-serif; font-size: 8px; border: 1px solid #000;">
+                <thead>
+                    <tr style="text-align: center;">
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Name</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">SB Number</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Customer Unit</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Account</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!allocationRows}" var="allocation">
+                        <tr>
+                            <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!allocation.cmName}</td>
+                            <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!allocation.sbNumber}</td>
+                            <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!allocation.customerUnit}</td>
+                            <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!allocation.account}</td>
+                            <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">
+                                <apex:outputText value="{0,number,###,###,##0.00}">
+                                    <apex:param value="{!allocation.amount}" />
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </tbody>
+            </table><br/>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!receipt.Mode_of_Payment__c == 'Cheque'}">
+            <span>Other details</span>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-family: Trebuchet MS, sans-serif; font-size: 8px; border: 1px solid #000;">
+                <thead>
+                    <tr style="text-align: center;">
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Ref</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Cheque No</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">A/c Holder Name</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Bank</th>
+                        <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Maturity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!receipt.Payment_Reference__c}</td>
+                        <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">{!receipt.Cheque__c}</td>
+                        <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">--</td>
+                        <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">--</td>
+                        <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">
+                            <apex:outputText value="{0,date, dd/MM/yyyy}">
+                                <apex:param value="{!receipt.Cheque_Date__c}" />
+                            </apex:outputText>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </apex:outputPanel>
+
+        <br/>
+
+        <table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif;">
+            <tr style="display: flex; justify-content: space-between;">
+                <td style="font-weight: bold; text-align: left;"><u>Sign And Stamp</u></td>
+                <td style="font-weight: bold; text-align: right;"><u>Client Signature</u></td>
+            </tr>
+        </table>
+
+        <br/><br/>
+
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="font-weight: bold; text-align: center; width: 50%; font-family: Trebuchet MS, sans-serif; font-size: 8px;"><b><i>System generated receipt, does not require signature and/or stamp</i></b></td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold; text-align: center; width: 50%; font-family: Trebuchet MS, sans-serif; font-size: 8px;"><b>For Office Use Only</b></td>
+            </tr>
+        </table>
+
+        <table style="width: 50%; margin: 20px auto; border-collapse: collapse; font-family: Trebuchet MS, sans-serif; font-size: 8px; border: 1px solid #000;">
+            <thead>
+                <tr style="text-align: center;">
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Receipt#:</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">SalesInvoice#:</th>
+                    <th style="font-size: 8px; border: 1px solid #000; padding: 5px;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">-</td>
+                    <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">-</td>
+                    <td style="font-size: 8px; text-align: center; padding: 5px; border: 1px solid #000;">-</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="disclaimer" style="text-align: left; font-family: Arial, sans-serif; font-size: 8px;">
+            <strong>Receipt Disclaimer:</strong><br/>
+            <span>Receipt hard copy details must be cross-verified with the digital copy sent to your registered mobile and email. Also, cross verify with the QR web code scan. Any discrepancies must be notified within 15 days from the date of receipt. In any dispute, the electronic copy of the receipt and the confirmation via email sent to the registered email of the client will be considered valid and authentic.</span>
+        </p>
+
+        <ol style="text-align: left; font-family: Arial, sans-serif; font-size: 8px;">
+            <li>Credit will be provided subject to realization of cheques/funds in our account.</li>
+            <li>Any excess credits will be adjusted against future invoices.</li>
+            <li>Amount received will not be refunded.</li>
+            <li class="receipt-disclaimer">Where any payment made by the Client is subsequently flagged or identified as fraudulent, unauthorized, or otherwise invalid by, but not limited to, the payment gateway, bank, or any financial institution, Samana Developers reserves the right to revoke the Receipt Voucher, adjust the Client's statement of account accordingly, and recover the corresponding amount from the Client, without any obligation to notify the Client in advance and without prejudice to any other rights or remedies available to Samana Developers.</li>
+        </ol>
+
+        <!-- END first page content -->
+
+        <!-- Second page: Indemnity form forced onto new page -->
+        <div class="new-page">
+            <apex:outputPanel rendered="{!receipt.Mode_of_Payment__c == 'Cash'}">
+                <div style="font-family: Arial, sans-serif; font-size: 10px;">
+                    <h2 style="text-align: center;">INDEMNITY FORM</h2>
+                    <p><strong>Date:</strong>
+                        <apex:outputText value="{0,date, dd/MM/yyyy}">
+                            <u><apex:param value="{!receipt.Receipt_Date__c}" /></u>
+                        </apex:outputText>
+                    </p>
+                    <p><strong>Seller:</strong> <u>{!sellerName}</u></p>
+                    <p>{!addressLine1}</p>
+                    <p><strong>Dear Sirs,</strong></p>
+                    <p><strong>Sub: Undertaking and Indemnity Letter for Cash Payment</strong></p>
+                    <p><strong>Ref: Purchase of Unit No:</strong> <u>{!receipt.Customer_Unit__r.Name}</u>, in the Project (the “Property”) on execution of the EOI/Booking Form (the “BF”)/ Sale and Purchase Agreement (the “SPA”) dated
+                        <apex:outputText value="{0,date, dd/MM/yyyy}"><u><apex:param value="{!spaDate}" /></u></apex:outputText>.
+                    </p>
+
+                    <p>I/We, the Purchaser(s) of the aforesaid Property hereby confirm that I/we have executed the above EOI/BF for reserving/purchasing the Property.</p>
+
+                    <p>As a part of the Booking form/SPA clauses we understand that we are to provide you with payment(s) against reservation and each instalment payments agreed under the payment plan of the BF/SPA, irrespective of me/us being a resident or non-resident of United Arab Emirates.</p>
+
+                    <p>While I/we would like to inform you that instead of abiding by the above terms and conditions agreed in the BF/SPA we would like to make a payment of <u>{!receipt.Receipt_Amount_Project_Currency__c}</u> AED against the [first/second/entire etc.] installment payments as agreed with the Seller in the SPA/BF payment plan and further agree and instruct the Seller to deposit such amount as installments or lumpsum amount in the bank accounts of the Project against the purchase of above Property whenever due.</p>
+
+                    <p>I/ We further declare and undertake that the above amount paid by us in cash and any other amounts payable in future pursuant to the executed BF/SPA are derived from legitimate sources and are not related to proceeds of crime or money laundering either directly or indirectly or through any illegal means of any nature. Hence in case of any future clarification or justification requested on the same by any relevant and related authority (“Relevant Authorities”) I/We hereby also undertake to solely justify/clarify the same with sufficient proofs and documentation from my/our end.</p>
+
+                    <p>I/We shall indemnify the Seller and all its officers and personnel against any and all claims, liabilities, proceedings, lawsuits, compensation or any loss or damage caused to the Seller and any third party whatsoever arising out of the such a request placed and cash payment made by I/us; such an indemnification also includes but is not limited to loss, damage or injury caused to the Seller’s reputation, goodwill, or complaints or fines imposed by any party (including Relevant Authorities).</p>
+
+                    <p>We request you to accept this request for consideration. Appreciating your usual cooperation</p>
+
+                    <p><strong>Yours Sincerely,</strong></p>
+                    <p>Sign: ________________________</p>
+                    <p>Purchaser Name: {!clientName}</p>
+                    <p>Nationality: {!nationality}</p>
+                    <p>Passport: {!passportNumber}</p><br/>
+                    <p>Witness Name: ________________________ </p>
+                    <p>Sign: ________________________</p>
+                </div>
+            </apex:outputPanel>
+        </div>
+
+    </body>
+</apex:page>

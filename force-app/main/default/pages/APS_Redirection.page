@@ -1,0 +1,47 @@
+<apex:page controller="AWSPayment_Ctl" action="{!logResponseManually}">
+    <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif; color: #333;">
+        <!-- Success Icon -->
+        <div style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;">&#10004;</div>
+
+        <!-- Title -->
+        <h1 style="font-size: 32px; margin: 0; color: #4CAF50;">Thank You!</h1>
+
+        <!-- Message -->
+        <p style="font-size: 18px; margin: 10px 0;">You will be redirected to the Portal shortly!</p>
+    </div>
+
+      <div id="responseContainer" style="white-space: pre-wrap; font-family: monospace;"></div>
+
+    <script>
+        // Debugging log to check the response value
+        console.log('Raw response from Apex: {!JSENCODE(response)}');
+
+        // Fetch the response from Apex
+        const responseString = '{!JSENCODE(response)}'; // Ensure it's correctly encoded for JavaScript
+
+        // Function to display key-value pairs
+        function displayResponse() {
+            // Log to verify that response is correctly passed to JS
+            console.log('Parsed response string: ', responseString);
+
+            // If the response is not empty or null, process it
+            if (responseString && responseString !== 'null' && responseString !== 'undefined') {
+                // Display the raw response for debugging purposes
+                //  document.getElementById("responseContainer").textContent = responseString;
+
+                // Simulate redirection after 3 seconds
+                setTimeout(function() {
+                    console.log('Redirecting to the portal...');
+                    window.location.href = '{!$Label.samanadeveloperwebsitelink}';
+                }, 3000); // Redirect after 3 seconds
+            } else {
+                console.log('Response is empty or invalid.');
+            }
+        }
+
+        // Call the displayResponse function on page load
+        window.onload = function() {
+            displayResponse();
+        };
+    </script>
+</apex:page>

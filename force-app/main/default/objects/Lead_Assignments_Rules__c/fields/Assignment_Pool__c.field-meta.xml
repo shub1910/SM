@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assignment_Pool__c</fullName>
+    <label>Assignment Pool</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Default_Queue</fullName>
+                <default>false</default>
+                <label>Default Queue</label>
+            </value>
+            <value>
+                <fullName>Duplicate_Queue</fullName>
+                <default>false</default>
+                <label>Duplicate Queue</label>
+            </value>
+            <value>
+                <fullName>Unreachable_Queue</fullName>
+                <default>false</default>
+                <label>Unreachable Queue</label>
+            </value>
+            <value>
+                <fullName>English_Queue</fullName>
+                <default>false</default>
+                <label>English Queue</label>
+            </value>
+            <value>
+                <fullName>Arabic_Queue</fullName>
+                <default>false</default>
+                <label>Arabic Queue</label>
+            </value>
+            <value>
+                <fullName>Telesales_Queue</fullName>
+                <default>false</default>
+                <label>Telesales Queue</label>
+            </value>
+            <value>
+                <fullName>TeleSales_Other_Queue</fullName>
+                <default>false</default>
+                <label>TeleSales Other Queue</label>
+            </value>
+            <value>
+                <fullName>TeleSales_English_Queue</fullName>
+                <default>false</default>
+                <label>TeleSales English Queue</label>
+            </value>
+            <value>
+                <fullName>TeleSales_Arabic_Queue</fullName>
+                <default>false</default>
+                <label>TeleSales Arabic Queue</label>
+            </value>
+            <value>
+                <fullName>Urdu_Hindi_Queue</fullName>
+                <default>false</default>
+                <label>Urdu/Hindi Queue</label>
+            </value>
+            <value>
+                <fullName>French_Queue</fullName>
+                <default>false</default>
+                <label>French Queue</label>
+            </value>
+            <value>
+                <fullName>Chinese_Queue</fullName>
+                <default>false</default>
+                <label>Chinese Queue</label>
+            </value>
+            <value>
+                <fullName>Italian_Queue</fullName>
+                <default>false</default>
+                <label>Italian Queue</label>
+            </value>
+            <value>
+                <fullName>Russian_Queue</fullName>
+                <default>false</default>
+                <label>Russian Queue</label>
+            </value>
+            <value>
+                <fullName>Direct_Sales_Queue</fullName>
+                <default>false</default>
+                <label>Direct_Sales_Queue</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

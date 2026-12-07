@@ -1,0 +1,305 @@
+.fullscreen-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    z-index: 100;
+  }
+  
+  .scrollable-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+  }
+  
+  :host {
+    --lwc-zIndexSticky: 100;
+  }
+  
+  .myHeader {
+    padding: 0;
+    background-color: #f9f9f9;
+    margin: 0 !important;
+    --slds-c-card-body-spacing-block-start: 0 !important;
+    --slds-c-card-header-spacing-block-start: 0 !important;
+  }
+  
+  .divTableBody {
+    height: 100%;
+    overflow-y: scroll;
+  }
+  
+  .azure {
+    background-color: azure;
+  }
+  
+  .beige {
+    background-color: beige;
+  }
+  
+  .yellow {
+    background-color: lightgoldenrodyellow;
+  }
+  
+  .darkyellow {
+    background-color: burlywood;
+  }
+  
+  .darkgoldenrod {
+    background-color: darkgoldenrod;
+  }
+  .tableHeading{
+    background-color: #0176d3;
+  }
+  
+  .pine {
+    background-color: darkcyan;
+  }
+  
+  .blue {
+    background-color: lightskyblue;
+  }
+  
+  .darkblue {
+    background-color: darkblue;
+  }
+  
+  .cardcolor {
+    --sds-c-card-color-background: lightgoldenrodyellow;
+  }
+  
+  .imagecolor {
+    --sds-c-icon-color-background: pink;
+  }
+  
+  .margin {
+    margin-left: 250px;
+    /* Horizontal Space  #a1d6e4*/
+  }
+  
+  .btns {
+    margin-left: 275px;
+    /* Horizontal Space  #a1d6e4*/
+  }
+  
+  .btns1 {
+    margin-left: 100px;
+    /* Horizontal Space  #a1d6e4*/
+  }
+  
+  .btns2 {
+    margin-left: 10px;
+  }
+  
+  .btns3 {
+    margin-right: 10px;
+  }
+  
+  .btns4 {
+    margin-bottom: 2px 2px;
+  }
+  
+  .beige-color {
+    color: beige;
+  }
+  
+  .width {
+    max-width: 200px;
+  }
+  
+  .button-color {
+    --slds-c-button-sizing-border: 2px;
+    --slds-c-button-color-border: #0176d3;
+    --slds-c-button-text-color: black;
+    --sds-c-button-brand-color-background: White;
+    --sds-c-button-brand-color-border: #0176d3;
+    --sds-c-button-brand-text-color: black;
+    font-weight: bold;
+    display: inline-block;
+    margin: 10px !important;
+  }
+  
+  .fontbold {
+    font-weight: bold;
+  }
+  
+  .textcolor {
+    color: black;
+  }
+  
+  .greyColor {
+    background-color: none;
+  }
+  
+  .tableFixHead {
+    overflow: auto;
+    position: relative;
+    /* height: 250px; */
+  }
+  
+  .tableFixHead table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .tableFixHead thead th {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+  
+    /* background: white; */
+  }
+  
+  .tableFixHead table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+  }
+  
+  .showGrey {
+    background: lightgrey;
+  }
+  
+  .showwhite {
+    background: white;
+  }
+  
+  .countwidth {
+    width: 50px;
+  }
+  
+  .paddings {
+    padding-top: 23px;
+  }
+  
+  
+  .slds-modal__container1 {
+    width: 70% !important;
+    height: 50% !important;
+  }
+  
+  .fixFirstTwoCol {
+    position: sticky;
+    z-index: 5;
+  }
+  
+  .spins::after {
+    position: absolute;
+    content: 'Woking On It Please Wait......';
+    width: 100%;
+    text-align: center;
+    top: calc(50% + 3em);
+    font-weight: bold;
+  }
+  
+  @media (min-width: 48em) {
+    .slds-modal__container {
+      margin: 0 auto;
+      width: 90%;
+      max-width: none;
+      min-width: auto;
+    }
+  }
+  
+  .sort-icon {
+    --sds-c-icon-color-foreground-default: white;
+  }
+  
+  
+  .navbar {
+    overflow: hidden;
+    /* background-color: darkgoldenrod; */
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: black;
+  }
+  
+  
+  .dropdown {
+    float: left;
+    overflow: hidden;
+  }
+  
+  .dropdown .dropbtn {
+    cursor: pointer;
+    font-size: 16px;
+    border: 2px solid #0176d3;
+    border-radius: 5px;
+    outline: none;
+    background-color: white;
+    padding: 12px 14px;
+    font-family: inherit;
+    margin: 0;
+  }
+  
+  /* .navbar a:hover, .dropdown:hover .dropbtn, .dropbtn:focus {
+    background-color: green;
+  } */
+  
+  .dropdown-content {
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 9;
+  }
+  
+  .dropdown-content button {
+    float: none;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    width: 100%;
+    border: none;
+    border: 1px solid black;
+  }
+  
+  
+  button:disabled:hover {
+    cursor: not-allowed !important;
+    background-color: var(--slds-g-color-neutral-base-80, var(--lwc-brandDisabled, rgb(201, 199, 197))) !important;
+    color: var(--slds-g-color-neutral-base-100, var(--lwc-colorTextButtonBrandDisabled, rgb(255, 255, 255))) !important;
+  }
+  
+  button:disabled {
+    background-color: var(--slds-g-color-neutral-base-80, var(--lwc-brandDisabled, rgb(201, 199, 197))) !important;
+    color: var(--slds-g-color-neutral-base-100, var(--lwc-colorTextButtonBrandDisabled, rgb(255, 255, 255))) !important;
+  }
+  
+  button:not(:disabled):hover {
+    cursor: pointer;
+    background-color: #005CB9 !important;
+    color: white !important;
+    border: 2px solid #005CB9 !important;
+  }
+  
+  .dropdown .dropdown-content {
+    display: none;
+  }
+  
+  .dropdown:focus-within .dropdown-content {
+    display: block;
+  }
+  .show {
+    display: block;
+  }
+  
+  
+  :host .custom-brand-button {
+      cursor: pointer;
+    font-size: 16px;
+    border: 2px solid #0176d3;
+    border-radius: 5px;
+    outline: none;
+    background-color: white;
+    padding: 12px 14px;
+    font-family: inherit;
+    margin: 0;
+  }

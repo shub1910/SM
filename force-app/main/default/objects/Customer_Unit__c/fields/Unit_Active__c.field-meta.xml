@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Active__c</fullName>
+    <description>IF( TEXT(Status__c)=&apos;Assignment Pending with CRM&apos;||TEXT(Status__c)=&apos;Cancelled&apos;|| TEXT(Status__c)=&apos;Agreement Transferred&apos; || TEXT(Status__c)=&apos;Transferred&apos;||TEXT(Status__c)=&apos;Assignment Initiated&apos;||TEXT(Status__c)=&apos;Rejected During Assignment&apos;||TEXT(Status__c)=&apos;Timed Out&apos;||TEXT(Status__c)=&apos;Rejected During Booking&apos;||TEXT(Status__c)=&apos;Terminated&apos;||TEXT(Status__c)=&apos;KYC Rejected&apos;||TEXT(Status__c)=&apos;Auto Rejected&apos;||TEXT(Status__c)=&apos;URF Time Out&apos;||TEXT(Status__c)=&apos;Resale Completed&apos;||TEXT(Status__c)=&apos;DLD Termination Completed&apos;, &apos;No&apos;,&apos;Yes&apos;)</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  CASE(
+    TEXT(Status__c),
+    &apos;Assignment Pending with CRM&apos;, 1,
+    &apos;Cancelled&apos;, 1,
+    &apos;Agreement Transferred&apos;, 1,
+    &apos;Transferred&apos;, 1,
+    &apos;Assignment Initiated&apos;, 1,
+    &apos;Rejected During Assignment&apos;, 1,
+    &apos;Timed Out&apos;, 1,
+    &apos;Rejected During Booking&apos;, 1,
+    &apos;Terminated&apos;, 1,
+    &apos;KYC Rejected&apos;, 1,
+    &apos;Auto Rejected&apos;, 1,
+    &apos;URF Time Out&apos;, 1,
+    &apos;Rejected&apos;,1,
+    &apos;Resale Completed&apos;,1,
+    &apos;Under Customer Booking&apos;,1,
+    &apos;Token Payment Rejected&apos;,1,
+    &apos;Termination Completed&apos;,1,
+    &apos;DLD Termination Completed&apos;,1,
+    0
+  ) = 1,
+  &apos;No&apos;,
+  &apos;Yes&apos;
+)</formula>
+    <label>Unit Active</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,98 @@
+<template>
+    <div class="slds-p-horizontal_small">
+        <div class="slds-grid slds-wrap">
+            <!-- <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Country Code" class="buyerData" disabled value={buyerDetails.Country_Code__c}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-combobox
+                        label="Country Code"
+                        name="Country_Code__c"
+                        options={countryCodeList}
+                        class="inputs" onchange={handleChange}
+                        placeholder="Select an option">
+                    </lightning-combobox>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Mobile Number" value={buyerDetails.Mobile__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Mobile__c" label="Mobile Number" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Email" value={buyerDetails.Email__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Email__c"  label="Email" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div> -->
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Address Line 1" value={buyerDetails.Address_Line_1__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Address_Line_1__c"  label="Address Line 1" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Address Line 2" value={buyerDetails.Address_Line_2__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Address_Line_2__c"  label="Address Line 2" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Country" value={buyerDetails.Country_of_Residence__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-combobox
+                        label="Country"
+                        name="Country_of_Residence__c"
+                        options={countryList}
+                        class="inputs" onchange={handleChange}
+                        placeholder="Select an option">
+                    </lightning-combobox>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="City" value={buyerDetails.City__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="City__c"  label="City" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Postal Code" value={buyerDetails.Postal_Code__c} class="buyerData" disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Postal_Code__c"  label="Postal Code" class="inputs" onchange={handleChange}></lightning-input>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Task_comments_required_when_rejected</fullName>
+    <active>true</active>
+    <description>created this for the early settlement discount tasks</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Rejected&quot;),
+    ISBLANK(Description)
+)</errorConditionFormula>
+    <errorDisplayField>Description</errorDisplayField>
+    <errorMessage>Comments are required when rejecting a task.</errorMessage>
+</ValidationRule>

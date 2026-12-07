@@ -1,0 +1,40 @@
+<template>
+    <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+        <thead>
+            <tr class="slds-line-height_reset">
+        
+                <template for:each={tableHeaders} for:item="header">
+                    <th key={header}>
+                        {header}
+                    </th>
+                </template>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={otherchargeData} for:item="data">
+                <tr key={data.Name}>
+                   
+                    <td>
+                        {data.Name}
+                    </td>
+                    <td>
+                        {data.chargesName}
+                    </td>
+                    <!--<td>
+                        {data.UnitName}
+                    </td>-->
+                    <td>
+                        {data.calculationType}
+                    </td>
+                   
+                    <td>
+                        {data.rate}
+                    </td>
+                    <td>
+                        {data.price}
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

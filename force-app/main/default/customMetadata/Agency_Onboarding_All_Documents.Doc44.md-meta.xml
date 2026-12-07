@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <description>Doc44</description>
+    <label>Doc44</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Agency_SubType__c</field>
+        <value xsi:type="xsd:string">Real Estate Company - Other Emirate</value>
+    </values>
+    <values>
+        <field>Allow_Download__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Allowed_Formats__c</field>
+        <value xsi:type="xsd:string">.pdf,.docx</value>
+    </values>
+    <values>
+        <field>Allowed_file_Size_in_MB__c</field>
+        <value xsi:type="xsd:double">5.0</value>
+    </values>
+    <values>
+        <field>Document_Type__c</field>
+        <value xsi:type="xsd:string">VAT Declaration</value>
+    </values>
+    <values>
+        <field>IsRequired__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Order__c</field>
+        <value xsi:type="xsd:double">4.0</value>
+    </values>
+    <values>
+        <field>Record_Type__c</field>
+        <value xsi:type="xsd:string">Agent Details Update</value>
+    </values>
+    <values>
+        <field>Trade_Licence_Category__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,27 @@
+<template>
+    <lightning-modal-header label="Termination Remarks"></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:true={showLoading}>
+            <lightning-spinner alternative-text="Loading" size="small" class="spinnerClass"></lightning-spinner>
+        </template>
+
+        <lightning-textarea 
+            name="terminationRemarks"
+            label="Termination Remarks"
+            value={remarks}
+            onchange={handleRemarksChange}
+            required
+            class="remarksArea">
+        </lightning-textarea>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button 
+            variant="brand"
+            label="Submit"
+            title="Save Remarks"
+            onclick={handleSave}
+            class="slds-m-left_x-small"
+            disabled={isSaveDisabled}>
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

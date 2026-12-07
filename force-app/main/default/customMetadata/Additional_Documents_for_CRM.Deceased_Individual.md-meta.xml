@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Deceased_Individual</label>
+    <protected>false</protected>
+    <values>
+        <field>Document_List__c</field>
+        <value xsi:type="xsd:string">Signed SPA,Others,Unit Plan,Floor Plan,Plot Plan,EOI,Proof of Payment,Sales Offer,Broker Agreement,Broker NOC,Trade License,RERA Certificate,Passport,Emirates ID,Bank Account,Cheque Copy,POS Receipt,GCC ID,VAT Certificate,VAT Disclosure,Visa,National ID,Cash Payment Proof,Signed URRF,Broker Invoice,Generated URRF,Generated SPA,POA Passport,Residence Civil Card,Certificate of Incorporation,Brokerage Certificate,Broker ID Card,Generated SOA,Invoice,Receipt,Driving License,Power Of Atorney,CRF,SOA,Passport copy for the board member,Authorized Signatory passport copy,Witness passport copy,COCD,Buyer POA,AOPT,Buyer POA Certificate,Seller POA Certificate,Generated NOC,Customer POA,Handover Notice,Early Handover Notice,Cancellation Notice,Generated LOA,Bank details valid proof,Payment Call,Advance,Defaulter Letter,Termination Letter,Buyer POA Passport,Seller POA Passport,LOA Witness Passport</value>
+    </values>
+    <values>
+        <field>Request_Sub_Type__c</field>
+        <value xsi:type="xsd:string">Individual</value>
+    </values>
+    <values>
+        <field>Support_Process__c</field>
+        <value xsi:type="xsd:string">Deceased</value>
+    </values>
+</CustomMetadata>

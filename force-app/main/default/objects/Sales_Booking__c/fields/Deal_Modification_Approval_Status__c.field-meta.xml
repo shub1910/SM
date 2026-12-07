@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Modification_Approval_Status__c</fullName>
+    <label>Deal Modification Approval Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Project HOD Approval</fullName>
+                <default>false</default>
+                <label>Pending Project HOD Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Project HOD</fullName>
+                <default>false</default>
+                <label>Rejected by Project HOD</label>
+            </value>
+            <value>
+                <fullName>Pending Sales Admin HOD Approval</fullName>
+                <default>false</default>
+                <label>Pending Sales Admin HOD Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>Rejected by Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>Pending Sales VP Approval</fullName>
+                <default>false</default>
+                <label>Pending Sales VP Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales VP</fullName>
+                <default>false</default>
+                <label>Rejected by Sales VP</label>
+            </value>
+            <value>
+                <fullName>Pending Audit CAO Approval</fullName>
+                <default>false</default>
+                <label>Pending Audit CAO Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Audit CAO</fullName>
+                <default>false</default>
+                <label>Rejected by Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Pending Group Director Approval</fullName>
+                <default>false</default>
+                <label>Pending Group Director Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Group Director</fullName>
+                <default>false</default>
+                <label>Rejected by Group Director</label>
+            </value>
+            <value>
+                <fullName>Pending Finance Director Approval</fullName>
+                <default>false</default>
+                <label>Pending Finance Director Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by Finance Director</fullName>
+                <default>false</default>
+                <label>Rejected by Finance Director</label>
+            </value>
+            <value>
+                <fullName>Pending CEO Approval</fullName>
+                <default>false</default>
+                <label>Pending CEO Approval</label>
+            </value>
+            <value>
+                <fullName>Rejected by CEO</fullName>
+                <default>false</default>
+                <label>Rejected by CEO</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

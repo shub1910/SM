@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>refundAmount</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+            OR (
+            ISBLANK( {!$Record.Receipt__r.Refund_Amount__c} ),
+            ISNULL( {!$Record.Receipt__r.Refund_Amount__c} )
+            ),
+            {!$Record.Receipt__r.Requested_Refund_Amount__c},
+            {!$Record.Receipt__r.Refund_Amount__c} +
+            {!$Record.Receipt__r.Requested_Refund_Amount__c}
+            )</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>today</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>Create Transaction records on Debit Memo - CRM {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Create Transaction records on Debit Memo - CRM</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Transaction_records</name>
+        <label>Create Transaction records</label>
+        <locationX>908</locationX>
+        <locationY>324</locationY>
+        <connector>
+            <targetReference>Update_Records_2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Amount_Number__c</field>
+            <value>
+                <elementReference>$Record.Debit_Amount_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Debit_Memo__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GL_Date__c</field>
+            <value>
+                <elementReference>today</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Receipt__c</field>
+            <value>
+                <elementReference>$Record.Receipt__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Trnasaction_Date__c</field>
+            <value>
+                <elementReference>today</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type__c</field>
+            <value>
+                <stringValue>Refund</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>update_Receipt</name>
+        <label>update Receipt</label>
+        <locationX>908</locationX>
+        <locationY>540</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Receipt__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Refund_Amount__c</field>
+            <value>
+                <elementReference>refundAmount</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Receipt__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Records_2</name>
+        <label>Update Records 2</label>
+        <locationX>908</locationX>
+        <locationY>432</locationY>
+        <connector>
+            <targetReference>update_Receipt</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Applied_Amount_Number__c</field>
+            <value>
+                <elementReference>$Record.Debit_Memo_Amount_Project_Currency__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>650</locationX>
+        <locationY>48</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>IF(
+            AND(
+            NOT( ISBLANK({!$Record.OIC_Paas_Id__c}) ),
+            NOT( ISNULL({!$Record.OIC_Paas_Id__c}) ),
+            NOT( CONTAINS({!$Record.OIC_Paas_Id__c}, &apos;-&apos;) ),
+            TEXT({!$Record.Debit_Memo_Type__c}) = &apos;Customer Refund&apos;,
+{!$Record.Receipt__c} != null
+            ),
+            true,
+            false
+            )</filterFormula>
+        <object>Debit_Memo__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Create_Transaction_records</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

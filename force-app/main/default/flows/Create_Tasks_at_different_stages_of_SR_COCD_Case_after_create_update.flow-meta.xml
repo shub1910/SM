@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_CRE_Team_Queue_To_Variable</name>
+        <label>Assign CRE Team Queue To Variable</label>
+        <locationX>1194</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>CRMQueue</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loop_through_queues</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_queues</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>assign_Finance_Queue_to_variable</name>
+        <label>assign Finance Queue to variable</label>
+        <locationX>930</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>FinanceQueue</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loop_through_queues</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_queues</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>assign_Legal_Department_Queue_to_variable</name>
+        <label>assign Legal Department Queue to variable</label>
+        <locationX>666</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>LegalDepartmentQueue</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loop_through_queues</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_queues</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>assign_Sales_Admin_Queue_to_variable</name>
+        <label>assign Sales Admin Queue to variable</label>
+        <locationX>1458</locationX>
+        <locationY>971</locationY>
+        <assignmentItems>
+            <assignToReference>SalesAdminQueue</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loop_through_queues</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loop_through_queues</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>InformCustomeronCompletion</name>
+        <label>Inform Customer on Completion</label>
+        <locationX>578</locationX>
+        <locationY>1955</locationY>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Inform Customer on Completion : {!$Record.CaseNumber}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TomorrowDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Assigned_Department__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Other</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.WhatId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>COCD</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Case__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>please inform the customer that their request/task has been successfully completed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Task_Recordtype.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskListToInsert</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskRecordForAssignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>insert_TaskList</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>InformCustomeronRejection</name>
+        <label>Inform Customer on Rejection</label>
+        <locationX>842</locationX>
+        <locationY>1955</locationY>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Inform Customer on Rejection : {!$Record.CaseNumber}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TomorrowDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Assigned_Department__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Other</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.WhatId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>COCD</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Case__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Please inform the customer that their request has been reviewed but cannot be processed at this time. Provide a clear explanation for the rejection</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Task_Recordtype.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskListToInsert</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskRecordForAssignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>insert_TaskList</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Validate_Customer_POA_task</name>
+        <label>Validate Customer POA task</label>
+        <locationX>50</locationX>
+        <locationY>1955</locationY>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Validate Customer POA : {!$Record.CaseNumber}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TomorrowDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Assigned_Department__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Legal</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Other</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.WhatId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LegalDepartmentQueue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>COCD</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Case__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Please review the POA and related documents to ensure they are complete, accurate, and aligned with business requirements. Verify all details, including legal and procedural compliance</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Task_Recordtype.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskListToInsert</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskRecordForAssignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>insert_TaskList</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Validate_the_details_for_Change_of_Contact_Details</name>
+        <label>Validate the details for Change of Contact Details</label>
+        <locationX>314</locationX>
+        <locationY>1955</locationY>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Validate the details for Change of Contact Details : {!$Record.CaseNumber}</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TomorrowDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Assigned_Department__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Type</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Other</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.WhatId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CRMQueue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>COCD</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Case__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.Task_Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Please review the attached details and provide feedback or approval at your earliest convenience.</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskRecordForAssignment.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Task_Recordtype.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskListToInsert</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskRecordForAssignment</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>insert_TaskList</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>check_email</name>
+        <label>check email</label>
+        <locationX>314</locationX>
+        <locationY>1571</locationY>
+        <defaultConnector>
+            <targetReference>check_for_Case_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>has_email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Email_Address__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Email_Address__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>check_for_Case_Status</targetReference>
+            </connector>
+            <label>has email</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_for_Case_Status</name>
+        <label>check for Case Status</label>
+        <locationX>578</locationX>
+        <locationY>1847</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Status_Pending_for_POA_Validation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending for POA validation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Validate_Customer_POA_task</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Status Pending for POA Validation</label>
+        </rules>
+        <rules>
+            <name>Status_Pending_for_Manager_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending for Manager Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Validate_the_details_for_Change_of_Contact_Details</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Status Pending for Manager Approval</label>
+        </rules>
+        <rules>
+            <name>if_Case_Status_is_Inform_Customer_on_Completion</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Inform Customer on Completion</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InformCustomeronCompletion</targetReference>
+            </connector>
+            <label>if Case Status is Inform Customer on Completion</label>
+        </rules>
+        <rules>
+            <name>if_Case_Status_is_Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>InformCustomeronRejection</targetReference>
+            </connector>
+            <label>if Case Status is Rejected</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_if_Status_updated_0</name>
+        <label>check if Status updated</label>
+        <locationX>974</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Status_changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Recordtype</targetReference>
+            </connector>
+            <label>Status changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_queue_names</name>
+        <label>check queue names</label>
+        <locationX>1194</locationX>
+        <locationY>863</locationY>
+        <defaultConnector>
+            <targetReference>loop_through_queues</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>if_Legal_Department_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_through_queues.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CRM Legal Department Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>assign_Legal_Department_Queue_to_variable</targetReference>
+            </connector>
+            <label>if Legal Department</label>
+        </rules>
+        <rules>
+            <name>If_Finance_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_through_queues.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CRM Finance Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>assign_Finance_Queue_to_variable</targetReference>
+            </connector>
+            <label>If Finance Queue</label>
+        </rules>
+        <rules>
+            <name>If_CRM_Team</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_through_queues.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CRM Team</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_CRE_Team_Queue_To_Variable</targetReference>
+            </connector>
+            <label>If CRM Team</label>
+        </rules>
+        <rules>
+            <name>If_Sales_Admin_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loop_through_queues.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CRM Sales Admin Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>assign_Sales_Admin_Queue_to_variable</targetReference>
+            </connector>
+            <label>If Sales Admin Queue</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>update_Subject</name>
+        <label>update Subject</label>
+        <locationX>578</locationX>
+        <locationY>1247</locationY>
+        <defaultConnector>
+            <targetReference>check_for_Case_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>isNew1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_case_status</targetReference>
+            </connector>
+            <label>isNew</label>
+        </rules>
+    </decisions>
+    <description>Added org wide email address in this version</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>accountManagerId</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(ISNULL({!$Record.Owner:User.ManagerId}), ISBLANK({!$Record.Owner:User.ManagerId})), {!$Record.OwnerId}, {!$Record.Owner:User.ManagerId})</expression>
+    </formulas>
+    <formulas>
+        <name>isNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>recordCreated</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>TomorrowDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate}+1</expression>
+    </formulas>
+    <interviewLabel>Create Tasks at different stages of SR - COCD(Case after create/update) {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>Create Tasks at different stages of SR - COCD(Case after create/update)</label>
+    <loops>
+        <name>loop_through_queues</name>
+        <label>loop through queues</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <collectionReference>get_Queues</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>check_queue_names</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>update_Subject</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>insert_TaskList</name>
+        <label>insert TaskList</label>
+        <locationX>578</locationX>
+        <locationY>2147</locationY>
+        <inputReference>TaskListToInsert</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>get_Orgwide_Email_Address</name>
+        <label>get Orgwide Email Address</label>
+        <locationX>974</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_if_Status_updated_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Address</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>samana_noreply@samanadevelopers.com</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>get_Queues</name>
+        <label>get Queues</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loop_through_queues</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2 OR 4 OR 5) AND 3</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CRM Legal Department Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CRM Finance Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CRM Team</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>CRM Sales Admin Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getAccount</name>
+        <label>getAccount</label>
+        <locationX>314</locationX>
+        <locationY>1463</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Task_Recordtype</name>
+        <label>Task Recordtype</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_Queues</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>COCD</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>update_case_status</name>
+        <label>update case status</label>
+        <locationX>314</locationX>
+        <locationY>1355</locationY>
+        <connector>
+            <targetReference>getAccount</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>getAccount</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>SR-Change Of Contact Details: {!$Record.CaseNumber}</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>848</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Orgwide_Email_Address</targetReference>
+        </connector>
+        <filterFormula>IF({!$Record.RecordType.DeveloperName} == &apos;COCD&apos;, true, false)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>emailToCustomerBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: rgb(68, 68, 68);
+            background-color: rgb(255, 255, 255);
+            line-height: 1.5; /* Adjust line height for spacing */
+            margin: 0;
+            padding: 20px;
+        }
+        .highlight {
+            color: rgb(68, 68, 68);
+            background-color: rgb(255, 255, 255);
+        }
+        .header {
+            margin-bottom: 20px;
+        }
+        .footer {
+            margin-top: 20px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;header&quot;&gt;
+        &lt;p&gt;Dear {!getAccount.Name},&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p&gt;Thank you for contacting Samana Developers. We have received your service request (&lt;span class=&quot;highlight&quot;&gt;{!$Record.CaseNumber}&lt;/span&gt;) regarding &quot;{!$Record.Subject}&quot;. Our team is reviewing the details and will begin working on a resolution promptly.&lt;/p&gt;
+    &lt;p&gt;A dedicated support agent will be assigned to your case, and we will keep you informed with updates as soon as they become available.&lt;/p&gt;
+
+    &lt;p&gt;We appreciate your patience and are committed to resolving your service request as soon as possible.&lt;/p&gt;
+    &lt;p&gt;&lt;br&gt;&lt;/p&gt;
+    &lt;div class=&quot;header&quot;&gt;
+        &lt;p&gt;عزيزي &lt;span class=&quot;highlight&quot;&gt;{!getAccount.Name}&lt;/span&gt;،&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p&gt;شكراً لتواصلك مع سامانا للتطوير العقاري. لقد تلقينا طلب الخدمة الخاص بك (&lt;span class=&quot;highlight&quot;&gt;{!$Record.CaseNumber}&lt;/span&gt;) بخصوص &quot;{!$Record.Subject}&quot;. فريقنا يراجع التفاصيل وسيبدأ العمل على معالجة طلبك فوراً.&lt;/p&gt;
+    &lt;p&gt;سيتم تعيين وكيل دعم مخصص لطلبك، وسنبقيك على اطلاع على التحديثات فور توفرها.&lt;/p&gt;
+    &lt;p&gt;نقدّر صبرك ونحن ملتزمون بمعالجة طلب الخدمة الخاص بك في أسرع وقت ممكن.&lt;/p&gt;
+
+    &lt;p&gt;أطيب التحيات،&lt;/p&gt;
+    &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليج التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+
+    &lt;div class=&quot;footer&quot;&gt;
+        &lt;p&gt;&lt;strong&gt;Thanks &amp;amp; Regards&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--samanadev.sandbox.my.salesforce.com/servlet/servlet.ImageServer?id=015D5000000HxRr&amp;amp;oid=00DD50000001buw&amp;amp;lastMod=1727361384000&quot; alt=&quot;Company Logo&quot;&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;Head Office: &lt;/strong&gt;4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>caseIdList</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>CRMQueue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>FinanceQueue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>LegalDepartmentQueue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>SalesAdminQueue</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Group</objectType>
+    </variables>
+    <variables>
+        <name>TaskListToInsert</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+    <variables>
+        <name>TaskRecordForAssignment</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+</Flow>

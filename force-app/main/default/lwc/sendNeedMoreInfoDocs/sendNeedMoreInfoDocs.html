@@ -1,0 +1,23 @@
+<template>
+    <div>
+        <header class="slds-modal__header">
+            <h2 class="slds-text-heading_medium">Need More Info</h2>
+        </header>
+
+        <div class="slds-modal__content slds-p-around_medium">
+            <lightning-dual-listbox name="documents" label="Select Documents" source-label="Available Documents"
+                selected-label="Selected Documents" options={documentOptions} onchange={handleChange}>
+            </lightning-dual-listbox>
+
+            <lightning-textarea label="Comments" placeholder="Enter comments here..." value={comments}
+                onchange={handleCommentChange}>
+            </lightning-textarea>
+        </div>
+
+        <footer class="slds-modal__footer">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave} class="slds-m-left_small">
+            </lightning-button>
+        </footer>
+    </div>
+</template>

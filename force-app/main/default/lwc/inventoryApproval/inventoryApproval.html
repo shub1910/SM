@@ -1,0 +1,148 @@
+<template>
+    <lightning-card>
+        <lightning-spinner if:true={isLoading} alternative-text="Loading"></lightning-spinner>
+        <div class="slds-p-around_medium slds-clearfix" style="background-color:#f9fafb">
+            <!-- project filter -->
+            <div class="slds-float_left slds-list_horizontal">
+                <c-custom-lookup-l-w-c-component icon-name="standard:stage" s-object-api-name="Project__c" data-id="projectLookup"
+                    label="Search by Project" onlookupupdate={lookupProjectRecord} recordfilter={finalCondition}
+                    placeholder="type project name here..." onkeypress={handleKeyPress}>
+                </c-custom-lookup-l-w-c-component>
+            </div>
+            <!-- building filter -->
+            <template if:false={isSalesBooking}>
+            <div class="slds-float_left slds-list_horizontal slds-p-left_large">
+                <c-custom-lookup-l-w-c-component icon-name="standard:stage" s-object-api-name="Building__c" data-id="buildingLookup"
+                    label="Search by Building" onlookupupdate={lookupBuildingRecord} prevent-events={checkProjectId} recordfilter={buildingCondition}
+                    placeholder="type building name here..." onkeypress={handleKeyPress} >
+                </c-custom-lookup-l-w-c-component>
+            </div>
+            <!-- floor filter -->
+            <div class="slds-float_left slds-list_horizontal slds-p-left_large">
+                <c-custom-lookup-l-w-c-component icon-name="standard:stage" s-object-api-name="Floor__c" data-id="floorLookup"
+                    label="Search by Floor" onlookupupdate={lookupFloorRecord}  prevent-events={chcekBuildingId}  recordfilter={floorCondition}
+                    placeholder="type floor name here..." onkeypress={handleKeyPress}>
+                </c-custom-lookup-l-w-c-component>
+            </div>
+            </template>
+            <!-- status filter -->
+            <div class="slds-float_left" style="margin-left: 1%;">
+                <lightning-combobox name="selectStatus" label="Search by Status"  value={statusVal}
+                    options={statusOptions} onchange={handleStatusChange}>
+                </lightning-combobox>
+            </div>
+            <!-- Record Type Filter -->
+            <template if:true={checkElgDiscount}>
+                <div class="slds-float_left slds-list_horizontal slds-p-left_large">
+                    <lightning-combobox name="fieldList" label='Types' onchange={handleRcdTypeChange} options={lstRecordTypes} value={rcdType}
+                        placeholder="Select Type.."></lightning-combobox>
+                </div>
+            </template>
+            <!-- search button -->
+            <div class="slds-float_left slds-list_horizontal slds-p-left_large" style="padding-top: 1.3rem;">
+                <lightning-button label="Search" variant="brand" onclick={applyFilters}></lightning-button>
+            </div>
+            <!-- clear all button -->
+            <div class="slds-float_left slds-list_horizontal slds-p-left_large" style="padding-top: 1.3rem;">
+                <lightning-button label="Clear All" variant="neutral" onclick={clearFilters}></lightning-button>
+            </div>
+            <!-- Approve/reject buttons -->
+            <template if:true={isPending}>
+                <div class="slds-float_right" style="margin-top:1%">
+                    <lightning-button 
+                        variant="brand" 
+                        label="Approve" 
+                        onclick={handleApproval} 
+                        name="Approve Button"
+                        class="slds-m-right_small" 
+                        disabled={hideButtons}>
+                    </lightning-button>
+                    
+                    <lightning-button 
+                        variant="destructive" 
+                        label="Reject" 
+                        onclick={handleApproval} 
+                        name="Reject Button"
+                        disabled={hideButtons}>
+                    </lightning-button>
+                </div>
+            </template>            
+        </div>
+        <div class="slds-p-around_medium">
+
+            <template if:false={isPaymentPlan}>
+                <template if:true={paginatedData}>
+
+                    <lightning-datatable key-field="Id" data={paginatedData} columns={columns}
+                        onrowselection={handleRowSelection}>
+                    </lightning-datatable>
+                    <div style="margin-top:1%">
+                        <c-pagination total-items={totalItems} page-size={pageSize} current-page={currentPage}
+                            onpagechange={handlePageChange}>
+                        </c-pagination>
+                    </div>
+                </template>
+                <template if:false={paginatedData}>
+                    <p>No Records Exists For The Provided Filters</p>
+                </template>
+            </template>
+
+            <template if:true={isPaymentPlan}>
+                <!-- <div class="slds-m-top_medium slds-m-bottom_x-large">
+                    <div class="slds-p-around_medium lgc-bg"> -->
+                <template if:true={paginatedData}>
+                    <lightning-tree-grid columns={gridColumns} data={gridData} key-field="Id"
+                        onrowselection={handleRowSelection2}></lightning-tree-grid>
+
+                    <div style="margin-top:1%">
+                        <c-pagination total-items={totalItems} page-size={pageSize} current-page={currentPage}
+                            onpagechange={handlePageChange}>
+                        </c-pagination>
+                    </div>
+                </template>
+                <template if:false={paginatedData}>
+                    <p>No Records Exists For The Provided Filters</p>
+                </template>
+                <!-- </div>
+                </div> -->
+            </template>
+        </div>
+
+        <template if:true={isShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={hideModalBox}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Approval/Rejection
+                            Comments</h2>
+                    </header>
+
+                    <!-- modal body start -->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-textarea value={inputComments} label="Comments" required={isCommentRequired}
+                            onchange={onCommentsChange}></lightning-textarea>
+                    </div>
+
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer">
+                        <lightning-button class="slds-p-around_medium" variant="neutral" onclick={hideModalBox}
+                            label="Cancel"></lightning-button>
+                        <lightning-button label="Submit" onclick={onSubmitComments} variant="brand"
+                            class="slds-p-around_medium"></lightning-button>
+                    </footer>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <!-- modal end -->
+
+    </lightning-card>
+</template>

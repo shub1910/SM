@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reg_with_RERA_should_not_Yes_at_insert</fullName>
+    <active>true</active>
+    <description>Registration with RERA picklist should not be &apos;Yes&apos; at the time of insert, because Escrow Bank details will not be present</description>
+    <errorConditionFormula>IF( ISNEW() &amp;&amp; ISPICKVAL(Registered_with_RERA__c, &apos;Yes&apos;), true, false)</errorConditionFormula>
+    <errorMessage>Cannot register with RERA while creating the project</errorMessage>
+</ValidationRule>

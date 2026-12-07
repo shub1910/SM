@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item_Type__c</fullName>
+    <label>Item Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Installment</fullName>
+                <default>false</default>
+                <label>Installment</label>
+            </value>
+            <value>
+                <fullName>Title Deed</fullName>
+                <default>false</default>
+                <label>Title Deed</label>
+            </value>
+            <value>
+                <fullName>Upload Unit Fees</fullName>
+                <default>false</default>
+                <label>Upload Unit Fees</label>
+            </value>
+            <value>
+                <fullName>Registration Fees</fullName>
+                <default>false</default>
+                <label>Registration Fees</label>
+            </value>
+            <value>
+                <fullName>Apartment Service Charges (OH SO CLOSE - ECDD)</fullName>
+                <default>false</default>
+                <label>Apartment Service Charges (OH SO CLOSE - ECDD)</label>
+            </value>
+            <value>
+                <fullName>Final Upload on Completion</fullName>
+                <default>false</default>
+                <label>Final Upload on Completion</label>
+            </value>
+            <value>
+                <fullName>Knowledge Fees</fullName>
+                <default>false</default>
+                <label>Knowledge Fees</label>
+            </value>
+            <value>
+                <fullName>DSR Title Deed Issuance</fullName>
+                <default>false</default>
+                <label>DSR Title Deed Issuance</label>
+            </value>
+            <value>
+                <fullName>Unit Service Charge Fees</fullName>
+                <default>false</default>
+                <label>Unit Service Charge Fees</label>
+            </value>
+            <value>
+                <fullName>NOC for Title Deed</fullName>
+                <default>false</default>
+                <label>NOC for Title Deed</label>
+            </value>
+            <value>
+                <fullName>NOC for Pre-Title Deed</fullName>
+                <default>false</default>
+                <label>NOC for Pre-Title Deed</label>
+            </value>
+            <value>
+                <fullName>NOC for Pre-Sale BCC Received</fullName>
+                <default>false</default>
+                <label>NOC for Pre-Sale BCC Received</label>
+            </value>
+            <value>
+                <fullName>NOC for Pre-Sale BCC Not Received</fullName>
+                <default>false</default>
+                <label>NOC for Pre-Sale BCC Not Received</label>
+            </value>
+            <value>
+                <fullName>NOC for resale</fullName>
+                <default>false</default>
+                <label>NOC For Resale</label>
+            </value>
+            <value>
+                <fullName>Admin fee Invoice</fullName>
+                <default>false</default>
+                <label>Admin fee Invoice</label>
+            </value>
+            <value>
+                <fullName>Furniture Pack Invoice</fullName>
+                <default>false</default>
+                <label>Furniture Pack Invoice</label>
+            </value>
+            <value>
+                <fullName>Late Handover Fee</fullName>
+                <default>false</default>
+                <label>Late Handover Fee</label>
+            </value>
+            <value>
+                <fullName>Oqood Invoice</fullName>
+                <default>false</default>
+                <label>Oqood Invoice</label>
+            </value>
+            <value>
+                <fullName>Payment plan Invoices</fullName>
+                <default>false</default>
+                <label>Payment plan Invoices</label>
+            </value>
+            <value>
+                <fullName>Admin fee Invoice Payable</fullName>
+                <default>false</default>
+                <label>Admin fee Invoice Payable</label>
+            </value>
+            <value>
+                <fullName>Admin fee Invoice Revenue</fullName>
+                <default>false</default>
+                <label>Admin fee Invoice Revenue</label>
+            </value>
+            <value>
+                <fullName>DLD Invoice Revenue</fullName>
+                <default>false</default>
+                <label>DLD Invoice Revenue</label>
+            </value>
+            <value>
+                <fullName>DLD Invoice Payable</fullName>
+                <default>false</default>
+                <label>DLD Invoice Payable</label>
+            </value>
+            <value>
+                <fullName>Hand Over Invoice</fullName>
+                <default>false</default>
+                <label>Hand Over Invoice</label>
+            </value>
+            <value>
+                <fullName>Service Charges</fullName>
+                <default>false</default>
+                <label>Service Charges</label>
+            </value>
+            <value>
+                <fullName>Car Park Invoice</fullName>
+                <default>false</default>
+                <label>Car Park Invoice</label>
+            </value>
+            <value>
+                <fullName>Car Park Invoice Revenue</fullName>
+                <default>false</default>
+                <label>Car Park Invoice Revenue</label>
+            </value>
+            <value>
+                <fullName>Car Park Invoice Payable</fullName>
+                <default>false</default>
+                <label>Car Park Invoice Payable</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_should_not_be_able_to_Edit_record</fullName>
+    <active>false</active>
+    <errorConditionFormula>! ISNEW()</errorConditionFormula>
+    <errorMessage>You cannot update EOI. Task is Pending With Sales Admin or Finance</errorMessage>
+</ValidationRule>

@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Proceed for Payment" icon-name="utility:money">
+        <div class="slds-p-around_medium">
+            <center><p class="description-text">Proceed to make your payment.</p></center>
+            <div class="slds-m-bottom_medium">
+                <lightning-input 
+                    label="Due Amount" 
+                    type="number" 
+                    value={dueAmount} 
+                    onchange={handleAmountChange}>
+                </lightning-input>
+            </div>
+            <div class="button-container">
+                <lightning-button 
+                    label="Proceed" 
+                    variant="brand" 
+                    onclick={handleProceedClick}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

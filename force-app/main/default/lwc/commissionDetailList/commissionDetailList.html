@@ -1,0 +1,151 @@
+<template>
+    <div class="slds-box slds-theme_default slds-p-around_medium">
+        <!-- Filter Row -->
+        <div class="slds-grid slds-wrap slds-grid_align-spread slds-m-bottom_medium">
+            <div class="slds-grid slds-col slds-size_3-of-4 slds-gutters">
+        
+                <!-- Customer Unit Search -->
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+                        <lightning-input
+                            label="Customer Unit"
+                            value={unitSearch}
+                            onchange={handleUnitSearch}
+                            onblur={handleBlur}
+                            type="search"
+                            class="custom-input-box">
+                        </lightning-input>
+                
+                        <template if:true={unitOptions.length}>
+                            <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5" style="width: 100%; margin-top: 0.25rem;">
+                                <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                    <template for:each={unitOptions} for:item="item">
+                                        <li key={item.value} class="slds-listbox__item" role="presentation" onmousedown={handleUnitSelect} data-name={item}>
+                                            <div class="slds-listbox__option slds-listbox__option_plain" data-value={item} role="option">
+                                                {item}
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- SalesBooking Search -->
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+                        <lightning-input
+                            label="Sales Booking"
+                            value={sbSearch}
+                            onchange={handleSBSearch}
+                            onblur={handleBlur}
+                            type="search">
+                        </lightning-input>
+
+                        <template if:true={sbOptions.length}>
+                            <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5" style="width: 100%; margin-top: 0.25rem;">
+                                <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                    <template for:each={sbOptions} for:item="item">
+                                        <li key={item.value} class="slds-listbox__item" role="presentation" onmousedown={handleSBSelect} data-label={item.label}  data-name={item.value}>
+                                            <div class="slds-listbox__option slds-listbox__option_plain" data-label={item.label} data-value={item.value} role="option">
+                                                {item.label}
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Reservation Search -->
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="Reservation Date" type="date"  value={reservationDate} onchange={handleFilterChange} data-id="reservationDate"></lightning-input>
+                </div>
+
+                <!-- Name -->
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="CD Name" value={cdName} onchange={handleFilterChange} data-id="cdName"></lightning-input>
+                </div>
+                
+                
+                <div class="slds-col slds-size_1-of-4" style="margin-top:1.3rem">
+                    <lightning-button label="Apply Filters" onclick={applyFilters} class="slds-m-top_medium "></lightning-button>
+                    <lightning-button label="Clear Filters" onclick={clearFilters} class="slds-m-top_medium slds-p-left_medium"></lightning-button>
+                </div>
+                
+                
+            </div>
+            <div class="slds-grid slds-col slds-size_3-of-4 slds-gutters">
+                
+                <!-- Broker Sales -->
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input label="Broker Name" value={brokerName} onchange={handleFilterChange} data-id="brokerName"></lightning-input>
+                </div>
+                
+                <!-- Agency Search -->
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" style="width: 100%;">
+                        <lightning-input
+                            label="Agency"
+                            value={agencySearch}
+                            onchange={handleAgencySearch}
+                            onblur={handleBlur}
+                            type="search"
+                            class="custom-input-box">
+                        </lightning-input>
+                
+                        <template if:true={agencyOptions.length}>
+                            <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5" style="width: 100%; margin-top: 0.25rem;">
+                                <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                    <template for:each={agencyOptions} for:item="item">
+                                        <li key={item.value} class="slds-listbox__item" role="presentation" onmousedown={handleAgencySelect} data-label={item.label} data-name={item}>
+                                            <div class="slds-listbox__option slds-listbox__option_plain" data-label={item.label} data-value={item} role="option">
+                                                {item.label}
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                
+                <!-- Status Picklist -->
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        label="Status"
+                        value={status}
+                        options={statusOptions}
+                        onchange={handleFilterChange}
+                        data-id="status">
+                    </lightning-combobox>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Spinner shown conditionally -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Data Table -->
+        <template if:true={records.length} >
+            <div style="overflow-x: auto; max-width: 100%;">
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+            </div>
+        </template>
+        <template if:true={noData}>
+            <div class="slds-text-color_weak slds-p-around_medium">No records found.</div>
+        </template>
+    </div>
+</template>

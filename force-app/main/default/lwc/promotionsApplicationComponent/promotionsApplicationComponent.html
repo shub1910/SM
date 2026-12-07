@@ -1,0 +1,137 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open slds-modal_large">
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+        <div class="slds-modal__container">
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-02" class="slds-modal__title slds-hyphenate">Promotion Applications</h1>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                <!-- Inventory Table -->
+                <div class="sldsCardpaddingSB">
+                    <template if:true={showInvTable}>
+                        <table class="customers slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <template for:each={InventoryHeaders} for:item="header">
+                                        <th key={header}>{header}</th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={selectedInventoryData} for:item="inv">
+                                    <tr key={inv.selectedInventory.Id}>
+                                        <td>{inv.selectedInventory.Unit_Name__c}</td>
+                                        <td>{inv.selectedInventory.Project__r.Name}</td>
+                                        <td>
+                                            <lightning-formatted-number value={inv.selectedInventory.Unit_Price_Number__c} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={inv.otherCharges} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={inv.regisFees} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={inv.sellingPrice} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={inv.netAmount} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                </div>
+                
+                <!-- Promotions Table -->
+                <div class="sldsCardpaddingSB">
+                    <table class="customers promotiontable slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <template for:each={promotionHeaders} for:item="header">
+                                    <th key={header}>{header}</th>
+                                </template>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={promotionsList} for:item="promotion">
+                                <tr key={promotion.promotionId}>
+                                    <td>{promotion.promotion}</td>
+                                    <td>{promotion.promotionType}</td>
+                                    <td>
+                                        <template if:true={promotion.promotionDiscountPercentage}>
+                                            {promotion.promotionDiscountPercentage}%
+                                        </template>
+                                        <template if:true={promotion.promotionDiscountAmount}>
+                                            <lightning-formatted-number value={promotion.promotionDiscountAmount} 
+                                                minimum-fraction-digits="2">
+                                            </lightning-formatted-number>
+                                        </template>
+                                    </td>
+                                    <td>{promotion.promotionAppliedFor}</td>
+                                    <td>
+                                        <template if:true={promotion.isAppliedPromotion}>
+                                            <lightning-button 
+                                                variant="destructive" 
+                                                label="Un-apply" 
+                                                data-id={promotion.promotionId}
+                                                data-name={promotion.promotion}
+                                                onclick={promotionUnApplyHandler}
+                                                class="slds-m-left_x-small">
+                                            </lightning-button>
+                                        </template>
+                                        <template if:false={promotion.isAppliedPromotion}>
+                                            <lightning-button 
+                                                variant="brand" 
+                                                label="Apply" 
+                                                data-id={promotion.promotionId}
+                                                data-name={promotion.promotion}
+                                                onclick={promotionApplyHandler}
+                                                class="slds-m-left_x-small">
+                                            </lightning-button>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <template if:true={noRecordsFound}>
+                    <div class="slds-grid slds-wrap slds-p-around_small">
+                        <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                            <h2>
+                                <b>No Records Found</b>
+                            </h2>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" 
+                    aria-label="Cancel and close"
+                    onclick={closeModal}>
+                    Close
+                </button>
+                <button class="slds-button slds-button_brand" 
+                    onclick={promotionProceedHandler}>
+                    Proceed
+                </button>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

@@ -1,0 +1,529 @@
+<template>
+	<div class="slds-p-around_medium">
+		<div class="spinner">
+			<template if:true={isLoading}>
+				<lightning-spinner alternative-text="Loading" variant="brand" size="large">
+				</lightning-spinner>
+			</template>
+		</div>
+		<lightning-card variant="narrow" icon-name="standard:relationship" title="Create Receipt">
+			<br />
+			<br />
+			<div class="slds-grid slds-wrap slds-p-right_x-large">
+				<div class="slds-col slds-size_1-of-3 slds-p-left_x-large">
+				</div>
+				<div class="slds-col slds-size_2-of-3 slds-p-left_x-large">
+					<template lwc:if={showError}>
+						<lightning-card variant="Narrow">
+							<div
+								class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+								<lightning-icon icon-name="utility:error" size="xx-small" variant="error">
+								</lightning-icon> please fill all mandatory fields.
+								<!--<div class="slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold" >Error :The total percent of the payment schedule should be equal to 100%</div>-->
+							</div>
+
+						</lightning-card>
+
+					</template>
+
+				</div>
+			</div>
+			<template lwc:if={showGLClosedError}>
+				<lightning-card variant="Narrow">
+					<div
+						class="slds-p-around_small slds-text-body_regular slds-text-align_center slds-text-color_error slds-text-title_bold">
+						<lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon>
+						Receipts cannot be processed because the GL date does not fall within an open financial period.
+					</div>
+				</lightning-card>
+			</template>
+			<template lwc:if={showHighRiskCustomerWarning}>
+				<div class="warning-banner">
+					{High_Risk_Customer_Warning}
+				</div>
+			</template>
+			<div class="slds-p-around_medium">
+				<lightning-record-edit-form object-api-name="Receipt__c" record-id={recordId} onsubmit={handleSubmit}
+					onload={handleOnLoad}>
+					<div class="slds-grid slds-wrap slds-p-right_x-large">
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Receipt_Category__c" required={NOTUnidentified}
+								class="receiptCategory pdc" disabled={disableReceiptCategoryAndCustomerUnitInput}
+								onchange={handleReceiptCategoryChange}>
+							</lightning-input-field>
+							<!--<abbr title="required" class="slds-required" if:true={NOTUnidentified}>*</abbr>
+						<lightning-formatted-text class="slds-p-left_xx-small" value="Receipt Category"></lightning-formatted-text>
+						<lightning-combobox name="ReceiptCategory" label="Receipt Category" options={receiptCategoryList}
+							onchange={handleReceiptCategoryChange} value={receiptCategoryValue} variant="label-hidden"
+							class="slds-float_right slds-p-right_xx-small slds-size_4-of-6" required={NOTUnidentified} disabled={disableReceiptCategoryAndCustomerUnitInput}>
+						</lightning-combobox>-->
+						</div>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Receipt_Mode__c" class="mode pdc" required="true"
+								disabled={disableOracleSync} value="Manual">
+							</lightning-input-field>
+						</div>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Receipt_Date__c" class="receiptDate pdc" required="true"
+								onchange={handleReceiptDateChange}>
+							</lightning-input-field>
+						</div>
+
+						<!--
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						
+							<abbr title="required" class="slds-required" if:true={NOTUnidentified}>*</abbr>
+							<lightning-formatted-text class="slds-p-left_xx-small"
+								value="Customer Unit">
+							</lightning-formatted-text>
+							
+							<lightning-combobox name="CustomerUnit" label="Customer Unit" options={customerUnitList}
+								onchange={handleCustomerUnitChange} value={cuVal} variant="label-hidden"
+								class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6"
+								required={NOTUnidentified} disabled={disableReceiptCategoryAndCustomerUnitInput}>
+							</lightning-combobox>
+						</div>
+					-->
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Customer_Unit__c" value={cuVal} class="customerUnitRec pdc"
+
+								disabled={disableReceiptCategoryAndCustomerUnitInput}
+
+								onchange={handleCustomerUnitChange} required={NOTUnidentified}>
+							</lightning-input-field>
+						</div>
+
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="GL_Date__c" class="GLDate pdc" required="true"
+								onchange={handleGLDateChange}>
+							</lightning-input-field>
+						</div>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Sales_Booking__c" class="salesBookingRec" value={bookingId}
+
+								disabled={disableSalesBookingInput} onchange={handleSalesBookingChange}>
+							</lightning-input-field>
+						</div>
+						<template if:true={showUnidentified}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Unidentified__c" onchange={handleUnidentifiedChange}>
+								</lightning-input-field>
+							</div>
+						</template>
+
+						<template if:true={unIdentifiedValue}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								&nbsp;
+							</div>
+							<div class="slds-col slds-size_2-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Operating_Unit__c" class="OperatingUnit"
+									required={unIdentifiedValue} value={opValue} onchange={handleOpValueChange}>
+								</lightning-input-field>
+							</div>
+
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="EOI__c" class="EOIRec"
+									onchange={handleEOIValueChange}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Lead__c" class="LeadRec"
+									onchange={handleLeadValueChange}>
+								</lightning-input-field>
+							</div>
+						</template>
+						<!--
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Paid_By__c" onchange={handlePaidByChange}
+								required="true">
+							</lightning-input-field>
+						</div>
+					-->
+
+						<template if:false={unIdentifiedValue}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								&nbsp;
+							</div>
+						</template>
+
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-formatted-text class="slds-p-left_xx-small" value="Buyer Name">
+							</lightning-formatted-text>
+							<lightning-input type="text" label="Buyer Name" value={buyerName} disabled="true"
+								class="validate slds-float_right slds-p-right_xx-small slds-p-bottom_x-small slds-size_4-of-6"
+								variant="label-hidden">
+							</lightning-input>
+						</div>
+						<!-- <div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Depositor_Name__c" value={depositorName}
+								required={NOTUnidentified}>
+							</lightning-input-field>
+						</div> -->
+						<!--
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Payment_Reference__c">
+							</lightning-input-field>
+						</div>
+-->
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Mode_of_Payment__c" required="true" value={modeOfPayment}
+								onchange={handlePaymentMethodChange} class="pdc">
+							</lightning-input-field>
+						</div>
+						<div if:true={showChequeFields} class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Cheque_Type__c" required={showChequeFields}
+								onchange={handleChequeTypeChange} class="pdc">
+							</lightning-input-field>
+						</div>
+						<div if:true={showBulkOptions} class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<abbr title="required" class="slds-required">*</abbr>
+							<lightning-formatted-text class="slds-p-left_xx-small" value="Create Bulk PDC Receipts ?">
+							</lightning-formatted-text>
+							<lightning-combobox name="Create Bulk PDC Receipts ?" label="Create Bulk PDC Receipts ?"
+								options={bulkOptions} onchange={handleBulkCreationChange} value={bulkReceiptCreation}
+								variant="label-hidden"
+								class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6 pdc">
+							</lightning-combobox>
+						</div>
+						<div if:true={showAuthField} class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<abbr title="required" class="slds-required">*</abbr>
+							<lightning-formatted-text class="slds-p-left_xx-small" value="Authorization Code">
+							</lightning-formatted-text>
+							<lightning-input type="text" label="Authorization Code" required="true"
+								class="validate slds-float_right slds-p-right_xx-small slds-p-bottom_x-small slds-size_4-of-6 recAuth"
+								value={authCode} pattern="^[^,]*$" variant="label-hidden" maxlength="6"
+								onchange={handleAuthCodeChange}>
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<abbr title="required" class="slds-required">*</abbr>
+							<lightning-formatted-text class="slds-p-left_xx-small" value="Receipt Method">
+							</lightning-formatted-text>
+							<lightning-combobox name="ReceiptMethod" label="Receipt Method" options={receiptMethodList}
+								onchange={handleReceiptMethodChange} value={receiptMethodValue} variant="label-hidden"
+								disabled={hideRM}
+								class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6 recmethod methodValue pdc">
+							</lightning-combobox>
+						</div>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Payment_ReferenceId__c" required={isPaymentRefRequired}>
+							</lightning-input-field>
+						</div>
+						<template if:true={showCreditCardFields}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-formatted-text class="slds-p-left_xx-small" value="Customer Bank Name">
+								</lightning-formatted-text>
+								<lightning-combobox name="Customer_Bank_Name__c" label=""
+									options={customerBankNameOptions} onchange={handleBankChange}
+									value={selectedBankName} variant="label-hidden"
+									class="slds-float_right slds-p-right_xx-small slds-size_4-of-6">
+								</lightning-combobox>
+							</div>
+							<template if:true={NOTUnidentified}>
+								<template if:true={isWithinCCAutoPolicyDate}>
+									<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+									<lightning-input-field 
+									field-name="Charges_Born_By_Customer__c" 
+									class="chargesField" 
+										required="true">
+									</lightning-input-field>
+									</div>
+								</template>
+							</template>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Credit_Card__c" required="true">
+								</lightning-input-field>
+							</div>
+
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Card_Type__c" required="true">
+								</lightning-input-field>
+							</div>
+							<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Charges_Waived_Off__c" required="true">
+								</lightning-input-field>
+							</div>-->
+							<template if:true={NOTUnidentified}>
+								<template if:true={isWithinCCAutoPolicyDate}>
+									<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+										<lightning-input-field field-name="Service_Charge_Percent__c" value={serviceChargePercent} disabled>
+										</lightning-input-field>
+									</div>
+								</template> 
+							</template> 
+						</template>
+						<!--E portal fields-->
+						<template if:true={showEPortalDetails}>
+							<template if:true={NOTUnidentified}>
+								<template if:true={isWithinCCAutoPolicyDate}>
+									<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+									<lightning-input-field 
+									field-name="Charges_Born_By_Customer__c" 
+									class="chargesField" 
+										required="true">
+									</lightning-input-field>
+									</div>
+									<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+										<lightning-input-field field-name="Service_Charge_Percent__c" value={serviceChargePercent} disabled>
+										</lightning-input-field>
+									</div>
+								</template>
+							</template>
+						</template>
+
+						<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<abbr title="required" class="slds-required" >*</abbr>
+                        <lightning-formatted-text class="slds-p-left_xx-small" value="Receipt Method"></lightning-formatted-text>
+						<lightning-combobox name="ReceiptMethod" label="Receipt Method" options={receiptMethodList}
+							onchange={handleReceiptMethodChange} value={receiptMethodValue} variant="label-hidden"
+							class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6" required="true">
+						</lightning-combobox> 
+
+						<abbr title="required" class="slds-required" >*</abbr>
+                        <lightning-formatted-text class="slds-p-left_xx-small" value="Bank Master"></lightning-formatted-text>
+						<lightning-combobox name="Bank Master" label="Bank Master" options={bankMasterList}
+							onchange={handleBankMasterChange} value={bankMasterId} variant="label-hidden"
+							class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6 bank" required="true">
+						</lightning-combobox>
+                    </div>-->
+						<template if:true={showBankTransferFields}>
+							<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name="Bank_Master__c" required={showBankTransferFields}>
+						</lightning-input-field>
+					</div>-->
+						</template>
+						<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name="Receipt_Amount_Number__c" required="true">
+						</lightning-input-field>
+					</div>-->
+						<div if:true={showAmountAndDate} class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<abbr title="required" class="slds-required">*</abbr>
+							<lightning-formatted-text class="slds-p-left_xx-small" value="Receipt Amount">
+							</lightning-formatted-text>
+							<lightning-input type="number" label="Receipt Amount" step={stepDecimal} value={recAmount}
+								onchange={handleAmountChange} required="true"
+								class="validate slds-float_right slds-p-right_xx-small slds-p-bottom_x-small slds-size_4-of-6 recamt pdc"
+								variant="label-hidden" oninput={restrictToNumbers}>
+							</lightning-input>
+						</div>
+						<template if:true={showWireTransferFields}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field 
+								field-name="Wallet__c" 
+								value={wallet} 
+								onchange={handleWalletChange}
+								required={showWireTransferFields}>
+							</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input type="number" label="USDT Rate" value={usdtRate} data-field="usdtRate" step="any"  min="0"
+									onchange={handleWireInputChange} required>
+								</lightning-input>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input label="USDT Currency" value={usdtCurrency} data-field="usdtCurrency"
+									onchange={handleWireInputChange} required>
+								</lightning-input>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input type="number" label="USDT Amount" value={usdtAmount} step="any"  min="0"
+									data-field="usdtAmount" onchange={handleWireInputChange} required>
+								</lightning-input>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input label="Bank Trxn#" value={bankTrxn} data-field="bankTrxn"
+									onchange={handleWireInputChange}>
+								</lightning-input>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input type="date" label="Bank Transfer Date" value={bankTransferDate}
+									data-field="bankTransferDate" onchange={handleWireInputChange} required>
+								</lightning-input>
+							</div>
+						</template>
+						<!--<template if:true={showWireTransferFields}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Wallet__c" required={showWireTransferFields}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="USDT_Rate__c" required={showWireTransferFields}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="USDT_Currency__c" required={showWireTransferFields}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="USDT_Amount__c" required={showWireTransferFields}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Bank_Trxn__c" required={showWireTransferFields}>
+								</lightning-input-field>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Bank_Transfer_Date__c"
+									required={showWireTransferFields} onchange={handlebankTranDateChange}>
+								</lightning-input-field>
+							</div>
+						</template>-->
+						<template if:true={showBankTransferFields}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Bank_Trxn__c">
+								</lightning-input-field>
+							</div>
+						</template>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Currency__c" class="currencyField"
+								onchange={handleCurrChange} value={recCurrency}>
+							</lightning-input-field>
+						</div>
+
+						<template if:true={showBankTransferFields}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Bank_Transfer_Date__c"
+									required={showBankTransferFields} onchange={handlebankTranDateChange}>
+								</lightning-input-field>
+							</div>
+						</template>
+						<template if:true={showChequeFields}>
+
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<abbr title="required" class="slds-required">*</abbr>
+								<lightning-formatted-text class="slds-p-left_xx-small" value="Customer Bank Name">
+								</lightning-formatted-text>
+								<lightning-combobox name="Customer_Bank_Name__c" label=""
+									options={customerBankNameOptions} onchange={handleBankChange}
+									value={selectedBankName} variant="label-hidden"
+									class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6 recmethod pdc">
+								</lightning-combobox>
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Cheque__c" required={showChequeFields}
+									onchange={handleChequeNUmber} class="pdc">
+								</lightning-input-field>
+							</div>
+
+							<div if:true={showAmountAndDate} class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Cheque_Date__c" required={showChequeFields}
+									onchange={handleChequeDateChange} class="pdc">
+								</lightning-input-field>
+							</div>
+						</template>
+
+
+						<template if:true={ShowExchangeRateType}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Exchange_Rate_Type__c"
+									required={ShowExchangeRateType} onchange={handleExchangeRateTypeChange}>
+								</lightning-input-field>
+							</div>
+						</template>
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+							<lightning-input-field field-name="Description__c">
+							</lightning-input-field>
+						</div>	
+						<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input-field field-name="Remarks__c"></lightning-input-field>
+							</div>
+						<template if:true={showExchangeRate}>
+							<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+								<lightning-input-field field-name="Exchange_Rate__c" required={showExchangeRate}>
+								</lightning-input-field>
+							</div>
+						</template>
+
+						<!--div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-formatted-text class="slds-p-left_xx-small" value="Receipt Method" required="true"></lightning-formatted-text>
+						<lightning-input type="text" label="Receipt Method"  value={receiptMethodName}   disabled="true" 
+						class="validate slds-float_right slds-p-right_xx-small slds-p-bottom_x-small slds-size_4-of-6" variant="label-hidden">
+						</lightning-input>
+					</div-->
+
+
+					</div>
+					<br />
+					<!-- <div class="slds-m-top_small slds-align_absolute-center">
+						<lightning-button type="cancel" label="Cancel" variant="brand-outline" onclick={cancelmethod}>
+						</lightning-button>&nbsp;
+						<lightning-button type="submit" label="Save" variant="brand">
+						</lightning-button>
+					</div> -->
+				</lightning-record-edit-form>
+				<div style="margin-bottom:3rem;">
+					<lightning-button icon-name="action:new" alternative-text="Add Row" size="small" title="Add Item"
+						onclick={addPdcReceipt} label="Add Item" slot="actions" style="cursor: pointer;"
+						if:true={displayAddItem}>
+					</lightning-button>
+					<!-- <div class="slds-m-top_medium" style="float:right;"> -->
+					<lightning-button variant="brand" label="Add All" title="Add All Installments"
+						onclick={addAllInstallments} style="float:right;" if:false={disableAddAll}>
+					</lightning-button>
+					<!-- </div> -->
+				</div>
+				<template if:true={pdcReceiptList} for:each={pdcReceiptList} for:item="pdcReceipt" for:index="indx">
+					<div class="slds-grid slds-gutters slds-p-left_medium" key={pdcReceipt}>
+						<div class="slds-col slds-size_2-of-12">
+							<lightning-combobox field-name="installmentNo" data-id={indx} label="Installment"
+								options={installmentOptions} onchange={handleFieldChange}
+								value={pdcReceipt.installmentId} required class="multiPDC">
+							</lightning-combobox>
+						</div>
+						<div class="slds-col slds-size_2-of-12">
+							<lightning-input name="Mode_of_Payment__c" label="Mode of Payment" required value="Cheque"
+								onchange={handlePdcFieldChange} data-id={indx} disabled={isDisabled} class="multiPDC">
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-12">
+							<lightning-input name="Due_Date__c" label="Due Date" type="date" required
+								onchange={handlePdcFieldChange} data-id={indx} disabled={pdcReceipt.disableDueDate}
+								value={pdcReceipt.dueDate} class="multiPDC">
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-12">
+							<lightning-input name="Cheque__c" type="text" label="Cheque #" data-id={indx}
+								onchange={handlePdcFieldChange} value={pdcReceipt.Cheque__c} required="true"
+								class="multiPDC">
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_2-of-12">
+							<lightning-combobox name="Customer_Bank_Name__c" label="Customer Bank Name" data-id={indx}
+								options={customerBankNameOptions} onchange={handlePdcFieldChange}
+								value={pdcReceipt.Customer_Bank_Name__c} required class="multiPDC">
+							</lightning-combobox>
+						</div>
+						<div class="slds-col slds-size_2-of-12">
+							<lightning-input name="Cheque_Date__c" type="date" label="Cheque Date" data-id={indx}
+								onchange={handlePdcFieldChange} value={pdcReceipt.Cheque_Date__c} required="true"
+								class="validate slds-float_right slds-p-right_xx-small slds-size_4-of-6 recmethod multiPDC">
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-12">
+							<lightning-input name="Receipt_Amount__c" type="text" label="Amount" data-id={indx}
+								onchange={handlePdcFieldChange} value={pdcReceipt.Receipt_Amount__c} class="multiPDC">
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-12">
+							<div class="slds-p-top_large">
+								<lightning-icon icon-name="action:delete" data-id={pdcReceipt.installmentId}
+									alternative-text="Delete Row" size="x-small" title="Remove Item"
+									onclick={deletePdcRow} style="cursor: pointer;" class="slds-float_left">
+								</lightning-icon>
+							</div>
+						</div>
+					</div>
+				</template>
+			</div>
+			<footer class="slds-modal__footer">
+				<div class="slds-m-top_small slds-align_absolute-center">
+					<lightning-button type="cancel" label="Cancel" variant="brand-outline" onclick={cancelmethod}>
+					</lightning-button>&nbsp;
+					<lightning-button type="submit" label="Save" variant="brand" onclick={handleSubmit}
+						disabled={disableSaveButton}>
+					</lightning-button>
+				</div>
+			</footer>
+		</lightning-card>
+	</div>
+</template>

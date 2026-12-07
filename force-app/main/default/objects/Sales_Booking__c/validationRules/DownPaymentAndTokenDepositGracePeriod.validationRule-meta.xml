@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DownPaymentAndTokenDepositGracePeriod</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(
+Down_Payment_Deposit_Grace_Period__c &gt; 10,
+Token_Deposit_Grace_Period__c &gt; 100
+)</errorConditionFormula>
+    <errorMessage>Grace Period for Token Deposit cannot exceed 100 hour and Grace Period for Down Payment Deposit cannot exceed 10 days.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+.compact-item {
+   border-bottom: 1px solid #ecebea;
+}
+
+.compact-item:last-child {
+   border-bottom: none;
+}
+
+.compact-item:hover .slds-listbox__option {
+   background-color: #f3f3f3;
+}

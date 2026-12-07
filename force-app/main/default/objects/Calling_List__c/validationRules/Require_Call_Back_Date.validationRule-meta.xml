@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Call_Back_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Call_Outcome__c, &quot;Call Back&quot;),
+    ISBLANK(Call_Back_Date__c),
+    CONTAINS($Profile.Name, &quot;Collection&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Call_Back_Date__c</errorDisplayField>
+    <errorMessage>Call Back Date must be filled when Call Outcome is &apos;Call Back&apos;.</errorMessage>
+</ValidationRule>

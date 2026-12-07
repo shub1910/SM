@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Date_Of_Birth_must_be_in_the_past</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+     NOT(ISBLANK( Date_Of_Birth__c)),
+
+      Date_Of_Birth__c &gt; TODAY() 
+
+
+ )</errorConditionFormula>
+    <errorDisplayField>Date_Of_Birth__c</errorDisplayField>
+    <errorMessage>Date Of Birth cannot be in the future</errorMessage>
+</ValidationRule>

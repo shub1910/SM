@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Robo_Campaign_Counter__c</fullName>
+    <label>Robo Campaign Counter</label>
+    <summaryFilterItems>
+        <field>Campaign_History__c.Call_Type__c</field>
+        <operation>contains</operation>
+        <value>Robo</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Campaign_History__c.Calling_List__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applied_Amt_Validation_For_Cancellation</fullName>
+    <active>true</active>
+    <errorConditionFormula>cancelled__c = true &amp;&amp; Applied_Amount_Number__c &gt; 0</errorConditionFormula>
+    <errorMessage>Applied amount cannot be greater than 0 for cancelled credit memo</errorMessage>
+</ValidationRule>

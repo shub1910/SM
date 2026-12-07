@@ -1,0 +1,150 @@
+<template>
+	<lightning-card title="New Credit Memo" icon-name="custom:custom63">
+		<div class="exampleHolder" if:true={showSpinner}>
+			<lightning-spinner alternative-text="Loading" size="xx-small"></lightning-spinner>
+		</div>
+		<template if:true={showClosedError}>
+			<div class="slds-p-around_small slds-text-body_regular slds-text-align_left slds-text-color_error slds-text-title_bold">
+			<lightning-icon icon-name="utility:error" size="xx-small" variant="error"> </lightning-icon> Credit Memos cannot be processed because the GL date does not fall within an open financial period.
+			</div>
+		</template>
+		<div class="slds-p-around_medium">
+			<lightning-record-edit-form  object-api-name="Credit_Memo__c">
+				<!--<div class="slds-p-right_x-large slds-p-left_x-large">
+					<lightning-input-field field-name="Customer_Unit__c" 
+						label="Customer Unit"
+						required="true" 
+						onchange={handleCustomerUnit} 
+						variant="label-stacked">
+					</lightning-input-field>
+				</div> 
+				 <div class="slds-p-right_x-large slds-p-left_x-large">
+                    <lightning-combobox 
+                        name="customerUnit" 
+                        label="Customer Unit"
+                        placeholder="Select Customer Units" 
+                        options={customerUnitOptions}
+                        value={selectedCustomerUnit} 
+                        required="true" 
+                        onchange={handleCustomerUnit}>
+                    </lightning-combobox>
+
+                </div> 
+				
+				 <div class="slds-p-right_x-large slds-p-left_x-large">
+					<lightning-input-field field-name="Synch_Credit_Memo_to_Oracle__c" value="true" variant="label-stacked">
+					</lightning-input-field>
+				</div> -->
+			</lightning-record-edit-form>
+			
+			<div class="slds-p-right_x-large slds-p-left_x-large">
+				<lightning-record-picker required="true"
+					label="Customer Unit "
+					object-api-name="Customer_Unit__c"
+					display-info={displayInfoForInventory}
+					matching-info={matchingInfo}
+					onchange={handleCustomerUnit}
+					value={selectedCustomerUnit} 
+					class = "validate"
+				>
+				</lightning-record-picker>
+			</div>
+			<div class="slds-grid slds-wrap slds-p-right_x-large">
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-combobox name="transactionType" label="Transaction Type"
+						placeholder="Select a Transaction Type" options={transactionTypeOptions}
+						value={selectedTransactionType} required="true" onchange={handleTransactionTypeChange} disabled={transactionTypeDisabled} class = "validate">
+					</lightning-combobox>
+				</div>
+				<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditMemoName" label="Credit Memo Name" value={creditMemoName}
+						onchange={handleInputChange}>
+					</lightning-input>
+				</div>-->
+				<!-- <div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+                    <lightning-input 
+                        name="salesBooking" 
+                        label="Sales Booking" 
+                        value={salesBookingName} 
+                        variant="label-stacked"
+                        readonly>
+                    </lightning-input>
+                </div> -->
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="salesBooking" label="Sales Booking" value={salesBookingName} required="true" onchange={handleCustomerUnit} disabled>
+					</lightning-input>
+				</div>
+				
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="vat" label="VAT" value={vat} type="number" required="true" onchange={handleInputChange} disabled={isVatDisabled}>
+					</lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="vatCode" label="VAT Code" value={vatCode} required="true" onchange={handleInputChange} disabled>
+					</lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditAmount" label="Credit Amount" value={creditAmount} type="number" step={stepDecimal}
+						required="true" onchange={handleInputChange} class = "validate">
+					</lightning-input>
+				</div>
+				<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditMemoAmount" label="Credit Memo Amount (Project Currency)"
+						value={creditMemoAmount} type="number" >
+					</lightning-input>
+				</div>-->
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<!-- <lightning-combobox name="currency" label="Currency" placeholder="Select a Currency"
+						options={currencyOptions} value={selectedCurrency} required="true" onchange={handleInputChange}>
+					</lightning-combobox> -->
+					<lightning-input name="currency" label="Currency" value={selectedCurrency} 
+						required="true" onchange={handleInputChange} disabled class = "validate">
+					</lightning-input>
+				</div>
+
+				<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+                    <lightning-combobox name="customerUnit" label="Customer Unit"
+                        placeholder="Select a Customer Unit" options={customerUnitOptions}
+                        value={selectedCustomerUnit} onchange={handleInputChange}>
+                    </lightning-combobox>
+                </div>-->
+				
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditMemoDate" label="Credit Memo Date" value={creditMemoDate} type="date"
+						required="true" onchange={handleInputChange} class = "validate" disabled>
+					</lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="memoDescription" label="Memo Description" value={memoDescription}
+						required="true" onchange={handleInputChange} class = "validate">
+					</lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="glDate" label="GL Date" value={glDate} type="date"
+						required="true" onchange={handleInputChange} class = "validate" disabled>
+					</lightning-input>
+				</div>
+				<!-- <div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditMemoNumber" label="Credit Memo Number" value={creditMemoNumber}
+						onchange={handleInputChange}>
+					</lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input name="creditMemoId" label="Credit Memo ID" value={creditMemoId} >
+					</lightning-input>
+				</div> -->
+				<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+					<lightning-input-field field-name="Synch_Credit_Memo_to_Oracle__c" value="true" variant="label-stacked">
+					</lightning-input-field>
+				</div>
+			</div>
+		</div>
+		<div class="slds-m-top_small slds-align_absolute-center">
+			<lightning-button type="cancel" label="Cancel" variant="brand-outline" onclick={handleCancel}>
+			</lightning-button>&nbsp;
+
+			<lightning-button type="submit" label="Save" variant="brand" onclick={handleSave} disabled={disableSaveButton}>
+			</lightning-button>
+		</div>
+	</lightning-card>
+</template>

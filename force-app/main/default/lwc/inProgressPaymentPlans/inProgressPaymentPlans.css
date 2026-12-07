@@ -1,0 +1,47 @@
+.taskTable{
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 8px;
+    text-align: left;
+    background-color: #0176d3;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.sort-icon {
+    --sds-c-icon-color-foreground-default : #fff;
+}
+
+.success-icon {
+    --sds-c-icon-color-foreground-default:#41e241;
+}
+
+.warning-icon {
+    --sds-c-icon-color-foreground-default:yellow;
+}
+.tableFixHead {
+    overflow: auto;
+    height: 371px;
+    column-width: auto;
+}
+.tableFixHead table {
+    border-collapse: collapse;
+    width: 100%;
+}
+.tableFixHead thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #0176d3;
+    color: white;
+ }
+/*.tableFixHead thead th nameCol {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #0176d3;
+    color: white;
+    width: 30px;
+ }*/
+ td.slds-truncate.slds-col {
+    column-width: 30px;
+}

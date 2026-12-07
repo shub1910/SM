@@ -1,0 +1,26 @@
+<template>
+	<div style="height:25px;">
+		<lightning-card>
+			<center>
+				<b style="font-size:20px;">Agency Onboarding</b>
+			</center>
+			<lightning-layout style="margin-top:4%;margin-left:22%;">
+				<lightning-layout-item size="12" padding="around-small" small-device-size="3" medium-device-size="6"
+					large-device-size="3">
+					<div class="slds-box custom slds-align_absolute-center" onclick={handleOnClick} data-name="newReq">New Onboarding Requests
+					</div>
+				</lightning-layout-item>
+				<lightning-layout-item size="12" padding="around-small" small-device-size="3" medium-device-size="6"
+					large-device-size="3">
+					<div class="slds-box custom slds-align_absolute-center" onclick={handleOnClick} data-name="bankUpdate">Bank Details Update
+					</div>
+				</lightning-layout-item>
+				<lightning-layout-item size="12" padding="around-small" small-device-size="3" medium-device-size="6"
+					large-device-size="3">
+					<div class="slds-box custom slds-align_absolute-center" onclick={handleOnClick} data-name="agentUpdate">Agent Details Update
+					</div>
+				</lightning-layout-item>
+			</lightning-layout>
+		</lightning-card>
+	</div>
+</template>

@@ -1,0 +1,54 @@
+<template>
+	<!-- <lightning-card>
+		<h6 slot="title">
+			<lightning-icon icon-name="standard:timesheet" alternative-text="Event" size="small">
+			</lightning-icon>
+			&nbsp; &nbsp;Convert Receipt to Identified
+		</h6> -->
+		<div class="slds-align_absolute-center slds-p-around_medium">
+			<p class="receiptAmount">Receipt Amount : </p>
+			<p>{receiptAmount}</p>
+		</div>
+		<div>
+			<template for:each={itemList} for:item="item" for:index="index">
+				<div class="slds-grid slds-gutters slds-p-around_small slds-align_absolute-center" key={item.id}>
+					<div class="slds-col slds-size_2-of-9 slds-p-left_x-small slds-p-right_x-small">
+						<lightning-record-picker required="true" label="Select Customer Unit: " data-index={item.id}
+							value={item.customerId} object-api-name="Customer_Unit__c" filter={filter}
+							display-info={displayInfoForCustomerUnit} onchange={handleCustomerUnitChange}>
+						</lightning-record-picker>
+					</div>
+					<div class="slds-col slds-size_2-of-9 slds-p-left_x-small slds-p-right_x-small">
+						<lightning-input type="text" variant="standard" label="Customer Name" value={item.customerName}
+							disabled></lightning-input>
+							<lightning-formatted-text type="text" if:false={item.displayName} value={item.errorMessage} style="color:red">
+							</lightning-formatted-text>
+					</div>
+                    <div class="slds-col slds-size_2-of-9 slds-p-left_x-small slds-p-right_x-small">
+						<lightning-input type="date" variant="standard" label="GL Date" data-index={item.id} value={item.glDate}
+							disabled={item.disabled} onchange={glDateHandler} required></lightning-input>
+					</div>
+					<div class="slds-col slds-size_2-of-9 slds-p-left_x-small slds-p-right_x-small">
+						<lightning-input type="decimal" variant="standard" data-index={item.id} label="Amount"
+							disabled={item.disabled} value={item.receiptAmount} onchange={recepitAmountHandler}
+						 step="0.001" required></lightning-input>
+					</div>
+					<div class="slds-col slds-size_2-of-9 slds-p-left_x-small slds-p-right_x-small"  style="margin-top:15px">
+						<div>
+						<lightning-icon icon-name="action:new" data-index={item.id} id={index}
+							alternative-text="Add Row" size="xx-small" onclick={addRow} style="margin:5px">
+						</lightning-icon>
+
+						<lightning-icon icon-name="action:delete" data-index={item.id} id={index}
+							alternative-text="Delete Row" size="xx-small" onclick={removeRow}>
+						</lightning-icon>
+						</div>
+					</div>
+				</div>
+			</template>
+			<div class="slds-p-around_small slds-align_absolute-center">
+				<lightning-button variant="brand" label="Submit" onclick={handleMultipleUnits}></lightning-button>
+			</div>
+		</div>
+	<!-- </lightning-card> -->
+</template>

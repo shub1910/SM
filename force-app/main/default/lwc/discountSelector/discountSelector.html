@@ -1,0 +1,137 @@
+<template>
+    <div class="slds-modal slds-fade-in-open slds-modal_large" role="dialog" aria-labelledby="modal-heading-id" aria-modal="true">
+        <div class="slds-modal__container modal-container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-id" class="slds-text-heading_medium">Apply Discount</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <!-- Record Type Selection -->
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <label class="slds-form-element__label" for="recordTypeSelect">Select Discount Type</label>
+                    <div class="slds-form-element__control">
+                        <div class="slds-select_container">
+                            <select id="recordTypeSelect" class="slds-select" onchange={handleRecordTypeChange}>
+                                <option value="">Select a type...</option>
+                                <template for:each={recordTypes} for:item="rt">
+                                    <option key={rt.value} value={rt.value}>{rt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-m-around_medium">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <!-- No Records Message -->
+                <template if:true={noRecordsFound}>
+                    <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                        <span class="slds-assistive-text">warning</span>
+                        <h3>No Records Found</h3>
+                    </div>
+                </template>
+
+                <!-- Discount Data Table -->
+                <template if:true={showDataTable}>
+                    <div class="slds-m-top_medium">
+                        <lightning-datatable
+                            key-field="Id"
+                            data={paginatedDiscounts}
+                            columns={columns}
+                            onrowselection={handleSelection}
+                            max-row-selection="1"
+                            hide-checkbox-column={hideCheckboxColumn}
+                            selected-rows={selectedDiscounts}>
+                        </lightning-datatable>
+                        
+                        <!-- Pagination -->
+                        <template if:true={showPagination}>
+                            <c-pagination
+                                total-records={totalRecords}
+                                page-size={pageSize}
+                                current-page={currentPage}
+                                onpagechange={handlePagination}>
+                            </c-pagination>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Inventory Table -->
+                <template if:true={showInvTable}>
+                    <div class="slds-m-top_large">
+                        <table class="customers slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <template for:each={InventoryHeaders} for:item="header">
+                                        <th key={header} scope="col">{header}</th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={selectedInventoryData} for:item="inv">
+                                    <tr key={inv.selectedInventory.Id}>
+                                        <td>{inv.selectedInventory.Unit_Name__c}</td>
+                                        <td>{inv.selectedInventory.Project__r.Name}</td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.selectedInventory.Unit_Price_Number__c} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.otherCharges} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.regFeesWithVatRate} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.discountAmount} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.sellingPrice} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number 
+                                                value={inv.netAmount} 
+                                                format-style="currency"
+                                                currency-code="AED">
+                                            </lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={handleApplyDiscount}>Apply Discount</button>
+            </footer>
+        </div>
+    </div>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

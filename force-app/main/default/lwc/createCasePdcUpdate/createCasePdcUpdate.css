@@ -1,0 +1,38 @@
+.lookup {
+    position: relative;
+}
+.lookup ul {
+    position: absolute;
+    background: white;
+    border: 1px solid #d8dde6;
+    width: 100%;
+    z-index: 5;
+    max-height: 150px;
+    overflow-y: auto;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.lookup li {
+    cursor: pointer;
+}
+.lookup li:hover {
+    background: #f3f2f2;
+}
+
+.pdc-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.pdc-table th,
+.pdc-table td {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.pdc-table lightning-input,
+.pdc-table lightning-combobox {
+    width: 100%;
+    min-width: 0;
+}

@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Disposition_Status__c</fullName>
+    <label>Lead Disposition Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Lead_Sub_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales offer sent</fullName>
+                <default>false</default>
+                <label>Sales offer sent</label>
+            </value>
+            <value>
+                <fullName>Further meeting scheduled</fullName>
+                <default>false</default>
+                <label>Further meeting scheduled</label>
+            </value>
+            <value>
+                <fullName>Interested, but more follow up needed</fullName>
+                <default>false</default>
+                <label>Interested, but more follow up needed</label>
+            </value>
+            <value>
+                <fullName>Options given and considering</fullName>
+                <default>false</default>
+                <label>Options given and considering</label>
+            </value>
+            <value>
+                <fullName>Follow Up needed</fullName>
+                <default>false</default>
+                <label>Follow Up needed</label>
+            </value>
+            <value>
+                <fullName>Meeting rescheduled</fullName>
+                <default>false</default>
+                <label>Meeting rescheduled</label>
+            </value>
+            <value>
+                <fullName>Call back scheduled</fullName>
+                <default>false</default>
+                <label>Call back scheduled</label>
+            </value>
+            <value>
+                <fullName>Emailed</fullName>
+                <default>false</default>
+                <label>Emailed</label>
+            </value>
+            <value>
+                <fullName>Follow-up</fullName>
+                <default>false</default>
+                <label>Follow-up</label>
+            </value>
+            <value>
+                <fullName>WhatsApp delivered</fullName>
+                <default>false</default>
+                <label>WhatsApp delivered</label>
+            </value>
+            <value>
+                <fullName>SMS delivered</fullName>
+                <default>false</default>
+                <label>SMS delivered</label>
+            </value>
+            <value>
+                <fullName>1 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>1 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>2 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>2 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>3 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>3 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>4 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>5 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>5 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>6 BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6 BHK Apt</label>
+            </value>
+            <value>
+                <fullName>6+ BHK Apt</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6+ BHK Apt</label>
+            </value>
+            <value>
+                <fullName>Al Ain</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Ain</label>
+            </value>
+            <value>
+                <fullName>Al Barsha</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Barsha</label>
+            </value>
+            <value>
+                <fullName>Al Barsha South</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Barsha South</label>
+            </value>
+            <value>
+                <fullName>Al Furjan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Furjan</label>
+            </value>
+            <value>
+                <fullName>Al Jadaf</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Jadaf</label>
+            </value>
+            <value>
+                <fullName>Al Khawaneej</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Khawaneej</label>
+            </value>
+            <value>
+                <fullName>Al Manara</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Manara</label>
+            </value>
+            <value>
+                <fullName>Al Mina</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Mina</label>
+            </value>
+            <value>
+                <fullName>Al Mizhar</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Mizhar</label>
+            </value>
+            <value>
+                <fullName>Al Quoz</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Quoz</label>
+            </value>
+            <value>
+                <fullName>Al Quoz Industrial</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Quoz Industrial</label>
+            </value>
+            <value>
+                <fullName>Al Qusais</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Qusais</label>
+            </value>
+            <value>
+                <fullName>Al Qusais Industrial</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Qusais Industrial</label>
+            </value>
+            <value>
+                <fullName>Al Rashidiya</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Rashidiya</label>
+            </value>
+            <value>
+                <fullName>Al Rowaiyah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Rowaiyah</label>
+            </value>
+            <value>
+                <fullName>Al Safa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Safa</label>
+            </value>
+            <value>
+                <fullName>Al Sufouh</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Sufouh</label>
+            </value>
+            <value>
+                <fullName>Al Tawar</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Tawar</label>
+            </value>
+            <value>
+                <fullName>Al Twar</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Twar</label>
+            </value>
+            <value>
+                <fullName>Al Warqaa</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Warqaa</label>
+            </value>
+            <value>
+                <fullName>Al Warsan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Warsan</label>
+            </value>
+            <value>
+                <fullName>Al Wasl</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Al Wasl</label>
+            </value>
+            <value>
+                <fullName>Arabian Ranches</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Arabian Ranches</label>
+            </value>
+            <value>
+                <fullName>Arabic</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Arabic</label>
+            </value>
+            <value>
+                <fullName>Azizi Developments</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Azizi Developments</label>
+            </value>
+            <value>
+                <fullName>Barsha Heights</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Barsha Heights</label>
+            </value>
+            <value>
+                <fullName>Between 1 Mn to 1.5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 1 Mn to 1.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 1.5 Mn to 2 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 1.5 Mn to 2 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 2 Mn to 2.5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 2 Mn to 2.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 2.5 Mn to 3 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 2.5 Mn to 3 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 3 Mn to 3.5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 3 Mn to 3.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 3.5 Mn to 4 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 3.5 Mn to 4 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 4 Mn to 4.5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 4 Mn to 4.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 4.5 Mn to 5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 4.5 Mn to 5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 500k to 1 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Between 500k to 1 Mn</label>
+            </value>
+            <value>
+                <fullName>Binghatti</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binghatti</label>
+            </value>
+            <value>
+                <fullName>Bluewaters Island</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bluewaters Island</label>
+            </value>
+            <value>
+                <fullName>Bur Dubai</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Bur Dubai</label>
+            </value>
+            <value>
+                <fullName>Business Bay</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Business Bay</label>
+            </value>
+            <value>
+                <fullName>Business Bay 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Business Bay 1</label>
+            </value>
+            <value>
+                <fullName>Chinese</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Chinese</label>
+            </value>
+            <value>
+                <fullName>Culture Village</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Culture Village</label>
+            </value>
+            <value>
+                <fullName>DEYAAR</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DEYAAR</label>
+            </value>
+            <value>
+                <fullName>DIFC</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DIFC</label>
+            </value>
+            <value>
+                <fullName>Danube Properties</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Danube Properties</label>
+            </value>
+            <value>
+                <fullName>Dar Al Arkan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dar Al Arkan</label>
+            </value>
+            <value>
+                <fullName>Deira</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Deira</label>
+            </value>
+            <value>
+                <fullName>Discovery Gardens</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Discovery Gardens</label>
+            </value>
+            <value>
+                <fullName>Downtown Dubai</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Downtown Dubai</label>
+            </value>
+            <value>
+                <fullName>Dubai Festival City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Festival City</label>
+            </value>
+            <value>
+                <fullName>Dubai Harbour</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Harbour</label>
+            </value>
+            <value>
+                <fullName>Dubai Healthcare City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Healthcare City</label>
+            </value>
+            <value>
+                <fullName>Dubai Industrial City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Industrial City</label>
+            </value>
+            <value>
+                <fullName>Dubai International Academic City DIAC</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai International Academic City DIAC</label>
+            </value>
+            <value>
+                <fullName>Dubai Investment Park</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Investment Park</label>
+            </value>
+            <value>
+                <fullName>Dubai Land</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Land</label>
+            </value>
+            <value>
+                <fullName>Dubai Marina</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Marina</label>
+            </value>
+            <value>
+                <fullName>Dubai Production City IMPZ</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Production City IMPZ</label>
+            </value>
+            <value>
+                <fullName>Dubai Properties (DP)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Properties (DP)</label>
+            </value>
+            <value>
+                <fullName>Dubai Science Park Dubiotech</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Science Park Dubiotech</label>
+            </value>
+            <value>
+                <fullName>Dubai Silicon Oasis</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Silicon Oasis</label>
+            </value>
+            <value>
+                <fullName>Dubai South</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai South</label>
+            </value>
+            <value>
+                <fullName>Dubai South Dubai World Central</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai South Dubai World Central</label>
+            </value>
+            <value>
+                <fullName>Dubai Sports City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Sports City</label>
+            </value>
+            <value>
+                <fullName>Dubai Studio City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Studio City</label>
+            </value>
+            <value>
+                <fullName>Dubai Technology Park</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Technology Park</label>
+            </value>
+            <value>
+                <fullName>Dubai Waterfront</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Dubai Waterfront</label>
+            </value>
+            <value>
+                <fullName>EMAAR</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>EMAAR</label>
+            </value>
+            <value>
+                <fullName>Economic Uncertanity</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Economic Uncertanity</label>
+            </value>
+            <value>
+                <fullName>Emirates Hills</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Emirates Hills</label>
+            </value>
+            <value>
+                <fullName>Farsi</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Farsi</label>
+            </value>
+            <value>
+                <fullName>French</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>French</label>
+            </value>
+            <value>
+                <fullName>Fujairah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Fujairah</label>
+            </value>
+            <value>
+                <fullName>Green Community DIP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Green Community DIP</label>
+            </value>
+            <value>
+                <fullName>Hebrew</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Hebrew</label>
+            </value>
+            <value>
+                <fullName>Hindi</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Hindi</label>
+            </value>
+            <value>
+                <fullName>International City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>International City</label>
+            </value>
+            <value>
+                <fullName>Iraq</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Iraq</label>
+            </value>
+            <value>
+                <fullName>Italian</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Italian</label>
+            </value>
+            <value>
+                <fullName>Ithra Dubai</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Ithra Dubai</label>
+            </value>
+            <value>
+                <fullName>Jebel Ali</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jebel Ali</label>
+            </value>
+            <value>
+                <fullName>Jebel Ali Industrial</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jebel Ali Industrial</label>
+            </value>
+            <value>
+                <fullName>Jumeirah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Bay Island</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Bay Island</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Golf Estates</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Golf Estates</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Heights</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Heights</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Islands</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Islands</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Lake Towers</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Lake Towers</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Park</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Park</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Village Circle JVC</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Village Circle JVC</label>
+            </value>
+            <value>
+                <fullName>Jumeirah Village Triangle JVT</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Jumeirah Village Triangle JVT</label>
+            </value>
+            <value>
+                <fullName>Language Barrier Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Language Barrier Others</label>
+            </value>
+            <value>
+                <fullName>Less than 500k AED</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Less than 500k AED</label>
+            </value>
+            <value>
+                <fullName>Location Constraint Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Location Constraint Others</label>
+            </value>
+            <value>
+                <fullName>MAG Group</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>MAG Group</label>
+            </value>
+            <value>
+                <fullName>Majid Al Futtaim</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Majid Al Futtaim</label>
+            </value>
+            <value>
+                <fullName>Meraas</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Meraas</label>
+            </value>
+            <value>
+                <fullName>Meydan</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Meydan</label>
+            </value>
+            <value>
+                <fullName>Meydan City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Meydan City</label>
+            </value>
+            <value>
+                <fullName>Mirdif</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Mirdif</label>
+            </value>
+            <value>
+                <fullName>Mohammed Bin Rashid City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Mohammed Bin Rashid City</label>
+            </value>
+            <value>
+                <fullName>Mohammed Bin Rashid City MBR City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Mohammed Bin Rashid City MBR City</label>
+            </value>
+            <value>
+                <fullName>More than 5 Mn</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>More than 5 Mn</label>
+            </value>
+            <value>
+                <fullName>Motor City</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Motor City</label>
+            </value>
+            <value>
+                <fullName>Muhaisanah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Muhaisanah</label>
+            </value>
+            <value>
+                <fullName>Nad Al Hamar</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Nad Al Hamar</label>
+            </value>
+            <value>
+                <fullName>Nad Al Sheba</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Nad Al Sheba</label>
+            </value>
+            <value>
+                <fullName>Nakheel</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Nakheel</label>
+            </value>
+            <value>
+                <fullName>No Job Security</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>No Job Security</label>
+            </value>
+            <value>
+                <fullName>Not aware of projects</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not aware of projects</label>
+            </value>
+            <value>
+                <fullName>Nshama</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Nshama</label>
+            </value>
+            <value>
+                <fullName>Omniyat</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Omniyat</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Others Abu Dhabi</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others Abu Dhabi</label>
+            </value>
+            <value>
+                <fullName>Palm Jebel Ali</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Palm Jebel Ali</label>
+            </value>
+            <value>
+                <fullName>Palm Jumeirah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Palm Jumeirah</label>
+            </value>
+            <value>
+                <fullName>Personal Events</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Personal Events</label>
+            </value>
+            <value>
+                <fullName>Ras Al Khaimah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Ras Al Khaimah</label>
+            </value>
+            <value>
+                <fullName>Ras Al Khor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Ras Al Khor</label>
+            </value>
+            <value>
+                <fullName>Reem Island Abu Dhabi</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Reem Island Abu Dhabi</label>
+            </value>
+            <value>
+                <fullName>Relocation to different country</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Relocation to different country</label>
+            </value>
+            <value>
+                <fullName>Russian</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Russian</label>
+            </value>
+            <value>
+                <fullName>Select Group</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Select Group</label>
+            </value>
+            <value>
+                <fullName>Sharjah</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sharjah</label>
+            </value>
+            <value>
+                <fullName>Sobha Realty</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sobha Realty</label>
+            </value>
+            <value>
+                <fullName>Spanish</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Spanish</label>
+            </value>
+            <value>
+                <fullName>Studio</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Studio</label>
+            </value>
+            <value>
+                <fullName>Tecom Business Park Al Sufouh</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Tecom Business Park Al Sufouh</label>
+            </value>
+            <value>
+                <fullName>The First Group</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The First Group</label>
+            </value>
+            <value>
+                <fullName>The Greens and The Views</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Greens and The Views</label>
+            </value>
+            <value>
+                <fullName>The Hills</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Hills</label>
+            </value>
+            <value>
+                <fullName>The Lagoons Dubai Creek Harbour</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Lagoons Dubai Creek Harbour</label>
+            </value>
+            <value>
+                <fullName>The Lakes</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Lakes</label>
+            </value>
+            <value>
+                <fullName>The Springs and The Meadows</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Springs and The Meadows</label>
+            </value>
+            <value>
+                <fullName>Town House - 3 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Town House - 3 BHK</label>
+            </value>
+            <value>
+                <fullName>Town House - 4 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Town House - 4 BHK</label>
+            </value>
+            <value>
+                <fullName>Town House - 4+ BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Town House - 4+ BHK</label>
+            </value>
+            <value>
+                <fullName>Trade Center SZR</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Trade Center SZR</label>
+            </value>
+            <value>
+                <fullName>UK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>UK</label>
+            </value>
+            <value>
+                <fullName>Umm Al Quain</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Umm Al Quain</label>
+            </value>
+            <value>
+                <fullName>Umm Al Sheif</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Umm Al Sheif</label>
+            </value>
+            <value>
+                <fullName>Umm Ramool</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Umm Ramool</label>
+            </value>
+            <value>
+                <fullName>Umm Suqeim</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Umm Suqeim</label>
+            </value>
+            <value>
+                <fullName>VIlla -4 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VIlla -4 BHK</label>
+            </value>
+            <value>
+                <fullName>VIlla -5 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VIlla -5 BHK</label>
+            </value>
+            <value>
+                <fullName>VIlla -6 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VIlla -6 BHK</label>
+            </value>
+            <value>
+                <fullName>VIlla -6+ BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VIlla -6+ BHK</label>
+            </value>
+            <value>
+                <fullName>Villa - 3 BHK</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Villa - 3 BHK</label>
+            </value>
+            <value>
+                <fullName>World Islands</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>World Islands</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Sales offer sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Follow Up needed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Meeting rescheduled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Call back scheduled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Emailed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>Follow-up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>WhatsApp delivered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Schedule</controllingFieldValue>
+            <valueName>SMS delivered</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

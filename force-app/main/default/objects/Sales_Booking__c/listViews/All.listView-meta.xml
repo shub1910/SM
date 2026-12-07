@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>SalesBooking__c</columns>
+    <columns>Deal_Submission_Date__c</columns>
+    <columns>DP_OK__c</columns>
+    <columns>KYC_Done__c</columns>
+    <columns>Deal_Status__c</columns>
+    <columns>Account__c</columns>
+    <columns>Lead__c</columns>
+    <columns>List_of_Units__c</columns>
+    <columns>Sales_Executive_1__c</columns>
+    <columns>Project__c</columns>
+    <columns>DER_No__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Booking_Batch__c</columns>
+    <columns>Deal_Exception_Request__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>contains</operation>
+    </filters>
+    <label>All Booking</label>
+    <sharedTo>
+        <role>Broker_Admin</role>
+        <role>CRM_Executive</role>
+        <role>CRM_HOD</role>
+        <role>CRM_Legal_Team</role>
+        <role>CRM_Manager</role>
+        <role>Collection_Executive</role>
+        <role>Collection_Manager</role>
+        <role>Collections_Admin</role>
+        <role>Finance_Manager</role>
+        <role>Finance_Team</role>
+        <role>HOD_Finance</role>
+        <role>SalesAdmin</role>
+        <role>Sales_Admin_Manager</role>
+        <role>Sales_Coordinator</role>
+    </sharedTo>
+</ListView>

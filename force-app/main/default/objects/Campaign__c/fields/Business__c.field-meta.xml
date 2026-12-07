@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business__c</fullName>
+    <label>Business</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SD</fullName>
+                <default>false</default>
+                <label>SD</label>
+            </value>
+            <value>
+                <fullName>AAA</fullName>
+                <default>false</default>
+                <label>AAA</label>
+            </value>
+            <value>
+                <fullName>ARY-AAA</fullName>
+                <default>false</default>
+                <label>ARY-AAA</label>
+            </value>
+            <value>
+                <fullName>STARBC</fullName>
+                <default>false</default>
+                <label>STARBC</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

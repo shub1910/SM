@@ -1,0 +1,7 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="isLwcVisible" type="Boolean" default="true"/> 
+    <aura:handler event="aura:locationChange" action="{!handleLocationChange}"/>
+	<aura:if isTrue="{!v.isLwcVisible}">         
+   		<c:inventoryBookingPageBulk />         
+	</aura:if> 
+</aura:component>

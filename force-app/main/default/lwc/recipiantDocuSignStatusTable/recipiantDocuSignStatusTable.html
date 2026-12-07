@@ -1,0 +1,28 @@
+<template>
+    <lightning-card>
+        <div class="slds-m-around_medium">
+            <div class="slds-m-around_medium slds-align_absolute-center" style="font-size: 1.5rem;">
+                <b>DOCUSIGN RECIPIENT STATUS</b>
+            </div>
+            <div class="slds-m-around_medium">
+                <b>URRF :</b>
+            </div>
+            <lightning-datatable
+                key-field="Id"
+                data={urrfData.data}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+
+            <div class="slds-m-around_medium">
+                <b>SPA :</b>
+            </div>
+            <lightning-datatable
+                key-field="Id"
+                data={spaData.data}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sync_Unidentified_Receipt_to_Oracle__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Sync Unidentified Receipt to Oracle</description>
+    <label>Sync Unidentified Receipt to Oracle</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

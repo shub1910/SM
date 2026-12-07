@@ -1,0 +1,19 @@
+.container{
+    background: white;
+    padding: 1em;
+    border-radius: 5px;
+}
+.table-wrap {
+    height: 40em;
+}
+.spinner {
+    text-align: center;
+    display: block;
+    top: 10rem;
+}
+.colWidthLong {
+    column-width: 30px;
+}
+.colWidthShort {
+    column-width: 6px;
+}

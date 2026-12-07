@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BalanceToPay__c</fullName>
+    <description>ROUND(Due_Amount_Number__c,2) + ROUND(VAT_Amount__c, 2) - ROUND(Discount_Number__c, 2) - ROUND(Paid_Amount__c, 2) - ROUND(Adjust_Amount__c, 2)</description>
+    <externalId>false</externalId>
+    <formula>/*IF(
+    ABS(
+        ROUND(
+            (ROUND(Due_Amount_Number__c, 3) + ROUND(VAT_Amount__c, 3) - 
+            ROUND(BLANKVALUE(Discount_Number__c, 0), 3) - 
+            ROUND(BLANKVALUE(Paid_Amount__c, 0), 3) - 
+            ROUND(BLANKVALUE(Adjust_Amount__c, 0), 3)), 3
+        )
+    ) &lt; 0.01, 
+    0, 
+    ROUND(
+        (ROUND(Due_Amount_Number__c, 3) + ROUND(VAT_Amount__c, 3) - 
+        ROUND(BLANKVALUE(Discount_Number__c, 0), 3) - 
+        ROUND(BLANKVALUE(Paid_Amount__c, 0), 3) - 
+        ROUND(BLANKVALUE(Adjust_Amount__c, 0), 3)), 3
+    )
+
+//ROUND((Immediate_Registration_fees__c+ Due_Amount_Number__c+VAT_Amount__c)-(Paid_Amount__c+Adjust_Amount__c),3)
+)*/
+
+ ROUND(BLANKVALUE(Total_Due_Amount_inclusive_vat__c, 0), 2) -( ROUND(BLANKVALUE(Paid_Amount__c, 0), 2) + ROUND(BLANKVALUE(Adjust_Amount__c, 0), 2))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>BalanceToPay</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

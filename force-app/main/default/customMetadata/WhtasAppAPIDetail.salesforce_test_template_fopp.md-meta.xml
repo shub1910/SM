@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Future Opportunity</label>
+    <protected>false</protected>
+    <values>
+        <field>SMS_Body__c</field>
+        <value xsi:type="xsd:string">Hi [Customer Name], thanks for considering SAMANA Developers! We look forward to assisting you in the future.
+مرحباً [اسم العميل]، شكراً لك على اهتمامك بشركة سامانا للتطوير العقاري! نتطلع إلى مساعدتك في المستقبل.</value>
+    </values>
+    <values>
+        <field>channel__c</field>
+        <value xsi:type="xsd:string">WABA</value>
+    </values>
+    <values>
+        <field>from__c</field>
+        <value xsi:type="xsd:string">971565040512</value>
+    </values>
+    <values>
+        <field>templateId__c</field>
+        <value xsi:type="xsd:string">salesforce_test_template_fopp</value>
+    </values>
+    <values>
+        <field>webHookDNId__c</field>
+        <value xsi:type="xsd:string">1001</value>
+    </values>
+</CustomMetadata>

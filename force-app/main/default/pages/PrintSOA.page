@@ -1,0 +1,34 @@
+<apex:page standardController="Customer_Unit__c" extensions="PrintSOAController" action="{!generatePDF}" >
+    <apex:outputPanel rendered="{!isFaulty}">
+        <script>
+            // Show alert and redirect to the record page
+            alert('This SOA is under validation , please contact Finance Team !!');
+            window.location.href = '/{!recordId}';
+        </script>
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!!isFaulty}">
+        <iframe id="soaFrame"
+                src="{!URLFOR('/apex/GenerateSOASamana?id=' + recordId)}"
+                width="100%"
+                frameborder="0"
+                scrolling="auto"
+                style="display:block;">
+        </iframe>
+    </apex:outputPanel>
+
+    <script>
+        function resizeIframe() {
+            var iframe = document.getElementById('soaFrame');
+            if (!iframe) return;
+
+            var viewportHeight = window.innerHeight;
+            var iframeTop = iframe.getBoundingClientRect().top;
+            var newHeight = viewportHeight - iframeTop;
+
+            iframe.style.height = newHeight + 'px';
+        }
+        window.addEventListener('load', resizeIframe);
+        window.addEventListener('resize', resizeIframe);
+    </script>
+</apex:page>

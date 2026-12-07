@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Token_Remaining_for_Token_Amount__c</fullName>
+    <description>Token remaining for Token Amount</description>
+    <externalId>false</externalId>
+    <formula>Token_Max_for_Token_Amount__c - Token_Utilized_for_Token_Amount__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Token remaining for Token Amount</inlineHelpText>
+    <label>Token Remaining for Token Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

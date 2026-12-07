@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>validation_on_Callback_date</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISCHANGED(Call_Back_Date__c) &amp;&amp;
+Call_Back_Date__c &lt; NOW()</errorConditionFormula>
+    <errorDisplayField>Call_Back_Date__c</errorDisplayField>
+    <errorMessage>Call Back Date/Time cannot be in the past</errorMessage>
+</ValidationRule>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TransactionType_Name__c</fullName>
+    <label>TransactionType Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Payment plan Invoices</fullName>
+                <default>false</default>
+                <label>Payment plan Invoices</label>
+            </value>
+            <value>
+                <fullName>Admin fee Invoice</fullName>
+                <default>false</default>
+                <label>Admin fee Invoice</label>
+            </value>
+            <value>
+                <fullName>Oqood Invoice</fullName>
+                <default>false</default>
+                <label>Oqood Invoice</label>
+            </value>
+            <value>
+                <fullName>NOC for resale</fullName>
+                <default>false</default>
+                <label>NOC for resale</label>
+            </value>
+            <value>
+                <fullName>NOC for Title Deed Invoice</fullName>
+                <default>false</default>
+                <label>NOC for Title Deed Invoice</label>
+            </value>
+            <value>
+                <fullName>Service Charges</fullName>
+                <default>false</default>
+                <label>Service Charges</label>
+            </value>
+            <value>
+                <fullName>Hand Over Invoice</fullName>
+                <default>false</default>
+                <label>Hand Over Invoice</label>
+            </value>
+            <value>
+                <fullName>Furniture Pack Invoice</fullName>
+                <default>false</default>
+                <label>Furniture Pack Invoice</label>
+            </value>
+            <value>
+                <fullName>Other Charges Invoice (If any)</fullName>
+                <default>false</default>
+                <label>Other Charges Invoice (If any)</label>
+            </value>
+            <value>
+                <fullName>NOC for Pre-title deed Invoice</fullName>
+                <default>false</default>
+                <label>NOC for Pre-title deed Invoice</label>
+            </value>
+            <value>
+                <fullName>KYC Invoice</fullName>
+                <default>false</default>
+                <label>KYC Invoice</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

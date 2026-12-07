@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inventory_Status_To_Be_Updated__c</fullName>
+    <description>For capturing the status which the user choose and after approval we need to use this field to update the Inventory Status</description>
+    <externalId>false</externalId>
+    <label>Inventory Status To Be Updated</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_B_Notices_Created_Before_Today</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Developer_Notice_Sent_to_Customer__c</columns>
+    <columns>DLD_Notice_Sent_to_Customer__c</columns>
+    <columns>Customer_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>lessThan</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>Record_Type_Name__c</field>
+        <operation>equals</operation>
+        <value>Category B</value>
+    </filters>
+    <label>Cat B Notices - Created Before Today</label>
+</ListView>

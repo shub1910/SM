@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolve_Complaint_Task_closure</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+CONTAINS(Subject, &apos;Resolve Complaint&apos;),
+ISPICKVAL(Status, &apos;Completed&apos;),
+OR(
+ISBLANK(TEXT(Resolution_Type__c)),
+ISBLANK(Resolution_Comments__c)
+)
+)</errorConditionFormula>
+    <errorMessage>Please enter Resolution Type and Resolution Comments before closing this task.</errorMessage>
+</ValidationRule>

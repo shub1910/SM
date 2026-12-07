@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Doha-Qatar</fullName>
+        <default>false</default>
+        <label>Doha-Qatar</label>
+    </customValue>
+    <customValue>
+        <fullName>Marbella-Spain</fullName>
+        <default>false</default>
+        <label>Marbella-Spain</label>
+    </customValue>
+    <customValue>
+        <fullName>Dubai-UAE</fullName>
+        <default>false</default>
+        <label>Dubai-UAE</label>
+    </customValue>
+    <customValue>
+        <fullName>London-UK</fullName>
+        <default>false</default>
+        <label>London-UK</label>
+    </customValue>
+    <customValue>
+        <fullName>Muscat-Oman</fullName>
+        <default>false</default>
+        <label>Muscat-Oman</label>
+    </customValue>
+    <customValue>
+        <fullName>Orlando-US</fullName>
+        <default>false</default>
+        <label>Orlando-US</label>
+    </customValue>
+    <customValue>
+        <fullName>Sarajevo-Bosnia</fullName>
+        <default>false</default>
+        <label>Sarajevo-Bosnia</label>
+    </customValue>
+    <masterLabel>Project Interested Country</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

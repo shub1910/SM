@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Document Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AOPT</fullName>
+                <default>true</default>
+                <label>AOPT</label>
+            </value>
+            <value>
+                <fullName>SOA</fullName>
+                <default>false</default>
+                <label>SOA</label>
+            </value>
+            <value>
+                <fullName>CRF</fullName>
+                <default>false</default>
+                <label>CRF</label>
+            </value>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>National ID</fullName>
+                <default>false</default>
+                <label>National ID</label>
+            </value>
+            <value>
+                <fullName>Visa</fullName>
+                <default>false</default>
+                <label>Visa</label>
+            </value>
+            <value>
+                <fullName>Buyer POA</fullName>
+                <default>false</default>
+                <label>Buyer POA</label>
+            </value>
+            <value>
+                <fullName>Certificate of Incumbency</fullName>
+                <default>false</default>
+                <label>Certificate of Incumbency</label>
+            </value>
+            <value>
+                <fullName>Passport copy for the board member</fullName>
+                <default>false</default>
+                <label>Passport copy for the board member</label>
+            </value>
+            <value>
+                <fullName>Seller POA</fullName>
+                <default>false</default>
+                <label>Seller POA</label>
+            </value>
+            <value>
+                <fullName>Authorized Signatory passport copy</fullName>
+                <default>false</default>
+                <label>Authorized Signatory passport copy</label>
+            </value>
+            <value>
+                <fullName>Witness passport copy</fullName>
+                <default>false</default>
+                <label>Witness passport copy</label>
+            </value>
+            <value>
+                <fullName>Seller SPA</fullName>
+                <default>false</default>
+                <label>Seller SPA</label>
+            </value>
+            <value>
+                <fullName>Buyer SPA</fullName>
+                <default>false</default>
+                <label>Buyer SPA</label>
+            </value>
+            <value>
+                <fullName>COCD</fullName>
+                <default>false</default>
+                <label>COCD</label>
+            </value>
+            <value>
+                <fullName>Customer POA</fullName>
+                <default>false</default>
+                <label>Customer POA</label>
+            </value>
+            <value>
+                <fullName>Proof Of Payment</fullName>
+                <default>false</default>
+                <label>Proof Of Payment</label>
+            </value>
+            <value>
+                <fullName>Bank details valid proof</fullName>
+                <default>false</default>
+                <label>Bank details valid proof</label>
+            </value>
+            <value>
+                <fullName>Customer Request form for refund</fullName>
+                <default>false</default>
+                <label>Customer Request form for refund</label>
+            </value>
+            <value>
+                <fullName>Death Certificate</fullName>
+                <default>false</default>
+                <label>Death Certificate</label>
+            </value>
+            <value>
+                <fullName>Copy of SPA</fullName>
+                <default>false</default>
+                <label>Copy of SPA</label>
+            </value>
+            <value>
+                <fullName>Witness Passport</fullName>
+                <default>false</default>
+                <label>Witness Passport</label>
+            </value>
+            <value>
+                <fullName>Cheque Copy</fullName>
+                <default>false</default>
+                <label>Cheque Copy</label>
+            </value>
+            <value>
+                <fullName>Bank Transfer Slip</fullName>
+                <default>false</default>
+                <label>Bank Transfer Slip</label>
+            </value>
+            <value>
+                <fullName>POP Document</fullName>
+                <default>false</default>
+                <label>POP Document</label>
+            </value>
+            <value>
+                <fullName>Third party form</fullName>
+                <default>false</default>
+                <label>Third party form</label>
+            </value>
+            <value>
+                <fullName>Trade License Copy</fullName>
+                <default>false</default>
+                <label>Trade License Copy</label>
+            </value>
+            <value>
+                <fullName>Email Copy</fullName>
+                <default>false</default>
+                <label>Email Copy</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Lead From</fullName>
+                <default>false</default>
+                <label>Lead From</label>
+            </value>
+            <value>
+                <fullName>Credit card copy(Front side)</fullName>
+                <default>false</default>
+                <label>Credit card copy(Front side)</label>
+            </value>
+            <value>
+                <fullName>ID Proof With Sign</fullName>
+                <default>false</default>
+                <label>ID Proof With Sign</label>
+            </value>
+            <value>
+                <fullName>POS Slip copy</fullName>
+                <default>false</default>
+                <label>POS Slip copy</label>
+            </value>
+            <value>
+                <fullName>Authorized Signatory National ID Copy</fullName>
+                <default>false</default>
+                <label>Authorized Signatory National ID Copy</label>
+            </value>
+            <value>
+                <fullName>Guardian Form</fullName>
+                <default>false</default>
+                <label>Guardian Form</label>
+            </value>
+            <value>
+                <fullName>Oqood Copy</fullName>
+                <default>false</default>
+                <label>Oqood Copy</label>
+            </value>
+            <value>
+                <fullName>Miscellaneous Doc</fullName>
+                <default>false</default>
+                <label>Miscellaneous Doc</label>
+            </value>
+            <value>
+                <fullName>Additional Document</fullName>
+                <default>false</default>
+                <label>Additional Document</label>
+            </value>
+            <value>
+                <fullName>Screenshot</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Screenshot</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

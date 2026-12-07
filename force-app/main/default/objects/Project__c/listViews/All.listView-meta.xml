@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>Project_Code__c</columns>
+    <columns>OracleProjectId__c</columns>
+    <columns>Property_Status__c</columns>
+    <columns>Ownership_Type__c</columns>
+    <columns>Operating_Unit__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>Anticipated_Handover_Date__c</columns>
+    <columns>Seller_Email__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Projects</label>
+</ListView>

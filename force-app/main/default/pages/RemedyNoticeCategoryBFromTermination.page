@@ -1,0 +1,455 @@
+<apex:page renderAs="pdf" standardController="Termination_Notices__c" extensions="RemedyNoticeExtension" showHeader="false" sidebar="false" applyBodyTag="false" applyHtmlTag="false" standardStylesheets="false">
+    <html>
+        <head>
+            <style>
+                @page {
+                size: 230mm 320mm !important;
+                padding-top: 80px;
+                
+                @top-center {
+                content: element(header);
+                }
+                
+                @bottom-center {
+                content: element(footer);
+                }
+                
+                 @bottom-left {
+                content: "Page " counter(page) " of " counter(pages) " {!businessUnit.Legal_Entity_Name__c} ";
+                padding-left:30px;
+                  height: 40px;  
+                font-size: 15px;
+                color: #024579;
+                  }
+                }
+                
+                @page :first {
+                padding-top: 0px; /* first page top margin */
+                }
+                div.header {
+                padding: 10px;
+                position: running(header);
+                height: 80px;   /* same as margin-top space */
+                
+                }
+                 
+                
+                table {
+                width: 100%;
+                border: none !important;
+                border-collapse: collapse;
+                 page-break-inside: avoid !important;
+                }
+                tr, td, th {
+                page-break-inside: avoid !important;
+                
+                
+                }
+                tr {
+                border: none !important;
+                height: 0px;
+                }
+                
+             
+
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 12px;
+                    line-height: 1.5;
+                    margin: 30px;
+                    color: #000;
+                }
+              
+                
+            </style>
+        </head>
+         <div class="header">
+            <table>
+                <td style="width:50%">
+                    <table>
+                        <tr><td style="font-size:22px; color: #024579;padding-left:20px; "><b>{!businessUnit.Legal_Entity_Name__c}</b></td></tr>
+                        
+                    </table>
+                </td>
+                <td style="10%"></td>
+                <td style="width:40%">
+                    <table>
+                        <tr><td style="font-size: 11px;text-align:left ">4th Floor , Building 7-Bay Square Business Bay,</td></tr>
+                        <tr><td style="font-size: 11px;text-align:left">Dubai - United Arab Emirates</td></tr>
+                        <tr><td style="font-size: 11px;text-align:left">Email: {!SignatureEmail} </td></tr>
+                        <tr><td style="font-size: 11px;text-align:left">Website: http://www.samanadevelopers.com</td></tr>
+                    </table>
+                </td>
+            </table>
+        </div>
+         <div class="content">
+        <body>
+            
+         
+            <table style="border-collapse:collapse;border:none" >
+    <tbody>
+        <tr>
+            <td colspan="4" style="border: 1px solid black;;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p  style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:0cm;line-height: normal;font-size:16px;font-family:"Aptos",sans-serif;text-align: left;'><b><span style="font-size:12px;color:black;">Default Notice&nbsp; &nbsp; &nbsp; &nbsp;</span></b></p>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;border-top: none;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Date</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:  center;'><span  style="font-size:10px;"><apex:outputText value="{0,date, dd-MMM-yyyy }"><apex:param value="{!todayDate}" /></apex:outputText></span></p>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" style="border: 1px solid black;border-image: initial;border-top: none;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p  style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:0cm;line-height: normal;font-size:16px;font-family:"Aptos",sans-serif;text-align: left;'><b><span  style="font-size:10px;color:black;">Developer Information</span></b></p>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;border-image: initial;border-top: none;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Developer Name</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:  center;'><b><span style="font-size:10px;">{!businessUnit.Legal_Entity_Name__c}</span></b></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td  style="border: 1px solid black;border-image: initial;border-top: none;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Seller Name</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!businessUnit.Legal_Entity_Name__c}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td  style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Address</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!businessUnit.Address__c}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Phone Number</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!businessUnit.Contact_Number__c}</span></p>
+            </td>
+        
+        </tr>
+        <tr>
+            <td  style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Email Address</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!$Label.Samana_Termination_Email}</span></p>
+            </td>
+           
+        </tr>
+   
+   
+        <tr>
+            <td colspan="4" style="border: 1px solid black;;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p  style='margin-top:0cm;margin-right:0cm;margin-bottom: 0cm;margin-left:0cm;line-height: normal;font-size:16px;font-family:"Aptos",sans-serif;text-align: left;'><b><span style="font-size:10px;color:black;">Purchaser Information&nbsp; &nbsp; &nbsp; &nbsp;</span></b></p>
+            </td>
+        </tr>
+   
+        <tr>
+            <td style="border: 1px solid black;background: white;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;color:black;">Name</span></p>
+            </td>
+            <td style="border: 1px solid black;background: white;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;color:black;">Address</span></p>
+            </td>
+            <td style="border: 1px solid black;background: white;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;color:black;">Phone Number</span></p>
+            </td>
+            <td style="border: 1px solid black;background: white;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;color:black;">Email Address</span></p>
+            </td>
+        </tr>
+           <apex:repeat value="{!buyerList}" var="item" >
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">{!item.Buyer_Name__c}</span></p>
+            </td>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+            <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">{!item.Address_Line_1__c}&nbsp;{!item.Address_Line_2__c}&nbsp;{!item.Country_of_Residence__c}&nbsp;{!item.AllCities__c}</span></p>
+            </td>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">{!item.Mobile_Phone__c}</span></p>
+            </td>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">{!item.Email__c}</span></p>
+            </td>
+        </tr>
+        </apex:repeat>
+        <tr>
+            <td  style="border: 1px solid black;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><b><span style="font-size:10px;color:black;">Project / Unit Information</span></b></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:right;'><b><span style="font-size:10px;">&nbsp;</span></b></p>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Real Estate Project Name</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Name}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Project Location</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Address_1__c}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Project/Unit Type</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Inventory__r.Topology__c}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Property unit number</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Name}</span></p>
+            </td>
+          
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Building Name</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Building__r.Name}</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Unit Size</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p  style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span  style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Inventory__r.Gross_Area__c}&nbsp;sq. ft./ {!Termination_Notices__c.Customer_Unit__r.Inventory__r.Gross_Area_Sq_Mt__c}&nbsp; sq. mt.</span></p>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Unit Specifications</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Inventory__r.Unit_Type__c}</span></p>
+            </td>
+         
+        </tr>
+       
+        <tr >
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Project Completion Percentage</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Completion__c}&nbsp;%</span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td  style="border: 1px solid black;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><b><span style="font-size:10px;color:black;">Customer Payment Details</span></b></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;background: rgb(209, 209, 209);padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:right;'><b><span  style="font-size:10px;font-family:Arial;">&nbsp;</span></b></p>
+            </td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Installments Paid by the buyer</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">
+                     <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!Termination_Notices__c.Customer_Unit__r.Total_Paid_Installment__c}" />
+                          AED
+                                    </apex:outputText>
+                    
+                    </span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Latest Payment receipt date</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;"><apex:outputText value="{0,date, dd-MMM-yyyy }"><apex:param value="{!rec.Receipt_Date__c}" /></apex:outputText></span></p>
+            </td>
+          
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Outstanding Amt</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">
+                    
+                      <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!balPay}" />
+                          AED
+                                    </apex:outputText>
+                    </span></p>
+            </td>
+           
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Payment due date</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;"><apex:outputText value="{0,date, dd-MMM-yyyy }"><apex:param value="{!inv.Invoice_Due_Date__c}" /></apex:outputText></span></p>
+            </td>
+          
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Bank Name</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Bank_Name__c}</span></p>
+            </td>
+          
+        </tr>
+          <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Name of escrow account trustee</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Bank_Account_Name__c}</span></p>
+            </td>
+          
+        </tr>
+       
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Escrow account number</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Bank_Account_Number__c}</span></p>
+            </td>
+          
+        </tr>
+        <tr>
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">IBAN number</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Account_IBAN__c}</span></p>
+            </td>
+            
+        </tr>
+        <tr >
+            <td style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;">Swift code</span></p>
+            </td>
+            <td colspan="3" style="border: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;text-align:center;'><span style="font-size:10px;">{!Termination_Notices__c.Customer_Unit__r.Project__r.Swift_Code__c}</span></p>
+            </td>
+           
+        </tr>
+    
+        <tr>
+            <td colspan="4" style="border-left: 1px solid black;border-right: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0pt;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><b><span style="font-size:10px;">Dear Customer,</span></b></p>
+            </td>
+          
+        </tr>
+        <tr>
+            <td colspan="4" style="border-left: 1px solid black;border-right: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:11px;">With reference to the Sale and Purchase Agreement/Unit Reservation Contract No. <b>{!Termination_Notices__c.Customer_Unit__r.Name}&nbsp;</b>that we have entered into for the real estate unit, please note that you have missed a payment as per the payment schedule outlined in the contract. According to the rules and regulations of the Dubai Land Department, you are obligated to pay the due amount <b>
+                     <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                                        <apex:param value="{!balPay}" />
+                                    </apex:outputText>
+                    
+                    </b><b>AED</b> of the value of the unit.</span></p>
+                <br/>
+            </td>
+           
+        </tr>
+      
+        <tr>
+            <td colspan = "4" style="border-left: 1px solid black;border-right: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:11px;">Accordingly, the full outstanding amount must now be deposited into the project&rsquo;s escrow account within 30 days from the date of this notice. Please notify us of the payment by sending a copy of the bank transfer document via text message, email, or registered email.</span></p>
+           <br/>
+            </td>
+             
+        </tr>
+        
+        <tr>
+            <td colspan = "4" style="border-left: 1px solid black;border-right: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:11px;">If you fail to pay the due amount within the specified time period, we will regrettably be compelled to initiate the termination procedures by unilateral will, issue the necessary documents, and cancel the registration of the unit under your name in the Interim Real Property Register in accordance with Article (11) of Law No. (19) of 2020 Amending Law No. (13) of 2008 Regulating the Interim Real Property Register in the Emirate of Dubai and its amendments.</span></p>
+            <br/>
+            </td>
+            
+        </tr>
+         
+        <tr>
+            <td colspan = "4" style="border-left: 1px solid black;border-right: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><b><span style="font-size:11px;background:yellow;">If you have already paid the overdue Instalment(s), please disregard this notice,</span></b></p>
+            <br/>
+            </td>
+           
+        </tr>
+        <tr>
+            <td colspan = "4" style="border-left: 1px solid black;border-right: 1px solid black;padding:0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:11px;">The payment must be transferred to the above account. And please include the full name and unit number in the bank transfer document.</span></p>
+            
+            </td>
+           
+        </tr>
+      
+         <tr>
+            <td colspan = "4" style="border-left: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;padding:  0cm 5.4pt 0cm 5.4pt;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:11px;">Kind regards,</span></p>
+                           
+             </td>
+        </tr> 
+      
+   
+        <tr>
+            <td style="border-left: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;border-top: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0pt;margin-left:0cm;line-height:115%;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;line-height:115%;">On behalf of Department/Section</span></p>
+            </td>
+            <td colspan = "3" style="border-left: 1px solid black;border-right: 1px solid black;border-top: 1px solid black;border-bottom: 1px solid black;padding: 0cm 5.4pt;vertical-align: top;">
+                <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:normal;font-size:16px;font-family:"Aptos",sans-serif;'><span style="font-size:10px;"><b>{!businessUnit.Legal_Entity_Name__c}</b><br/>Customer Relations</span></p>
+            </td>
+         
+        </tr>
+        <tr>
+           <td colspan = "4">
+               <p style='margin-top:0cm;margin-right:0cm;margin-bottom:0pt;margin-left:0cm;font-size:16px;font-family:"Aptos",sans-serif;'><b><span style="font-size:10px;">This is a system generated notice and does not require a signature.</span></b></p>
+</td> 
+        </tr>
+        
+       
+      
+    </tbody>
+</table>
+        </body>
+        </div>
+    </html>
+</apex:page>

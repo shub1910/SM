@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Debit_Memo_Type__c</fullName>
+    <label>Debit Memo Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Refund</fullName>
+                <default>false</default>
+                <label>Customer Refund</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <label>Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>Handover Fee</fullName>
+                <default>false</default>
+                <label>Handover Fee</label>
+            </value>
+            <value>
+                <fullName>Interest On Late Payments</fullName>
+                <default>false</default>
+                <label>Interest On Late Payments</label>
+            </value>
+            <value>
+                <fullName>Ownership Change Charges</fullName>
+                <default>false</default>
+                <label>Ownership Change Charges</label>
+            </value>
+            <value>
+                <fullName>Penalty On Bounce Cheque</fullName>
+                <default>false</default>
+                <label>Penalty On Bounce Cheque</label>
+            </value>
+            <value>
+                <fullName>Penalty On Cheque Return</fullName>
+                <default>false</default>
+                <label>Penalty On Cheque Return</label>
+            </value>
+            <value>
+                <fullName>Penalty On Late Payment</fullName>
+                <default>false</default>
+                <label>Penalty On Late Payment</label>
+            </value>
+            <value>
+                <fullName>Service Charges on Unit for Owners Association</fullName>
+                <default>false</default>
+                <label>Service Charges on Unit for Owners Association</label>
+            </value>
+            <value>
+                <fullName>FGR Fund Transfer</fullName>
+                <default>false</default>
+                <label>FGR Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>CM Waiver Adjustment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CM Waiver Adjustment</label>
+            </value>
+            <value>
+                <fullName>Manual Receipt Adjustment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Manual Receipt Adjustment</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Refund</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

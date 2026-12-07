@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CU_to_Consider__c</fullName>
+    <formula>IF( 
+ TEXT(Sales_Booking__r.Deal_Status__c)=&apos;URF Time Out&apos; || TEXT(Sales_Booking__r.Deal_Status__c)=&apos;Auto Rejected&apos;||TEXT(Sales_Booking__r.Deal_Status__c)=&apos;Rejected&apos;
+ ||TEXT(Sales_Booking__r.Deal_Status__c)=&apos;Token Payment Rejected&apos;||TEXT(Sales_Booking__r.Deal_Status__c)=&apos;Cancelled&apos;||TEXT(Sales_Booking__r.Deal_Status__c)=&apos;KYC Rejected&apos;, false,true)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CU to Consider</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

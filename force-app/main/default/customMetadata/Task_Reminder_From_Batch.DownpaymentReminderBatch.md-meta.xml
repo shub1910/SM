@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>DownpaymentReminderBatch</label>
+    <protected>false</protected>
+    <values>
+        <field>Email_Template_for_Reminder_1__c</field>
+        <value xsi:type="xsd:string">Downpayment_Collection_Remainder_Email_Template</value>
+    </values>
+    <values>
+        <field>Email_Template_for_Reminder_2__c</field>
+        <value xsi:type="xsd:string">Downpayment_Collection_Remainder_Email_Template2</value>
+    </values>
+    <values>
+        <field>Email_Template_for_Reminder_3__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Reminder_One__c</field>
+        <value xsi:type="xsd:double">7.0</value>
+    </values>
+    <values>
+        <field>Reminder_Three__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Reminder_Two__c</field>
+        <value xsi:type="xsd:double">14.0</value>
+    </values>
+</CustomMetadata>

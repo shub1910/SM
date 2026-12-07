@@ -1,0 +1,96 @@
+<template>
+    <lightning-card>
+        <div class="header" style="color: #ffffff;">
+            <lightning-icon icon-name="utility:upload" size="small" class="custom-icon"></lightning-icon>
+            <h1 class="header-text" style="font-size: 24px; color: #ffffff;">Bank Transaction File Upload</h1>
+
+        </div>
+        <lightning-spinner if:true={loading}></lightning-spinner>
+        <div class="slds-grid slds-wrap " style="margin-left: 44px;">
+            <div class="slds-col slds-size_1-of-2">
+
+                <lightning-input type="file" label="Please upload Comma Separated Values File (.csv) format"
+                    multiple="false" accept=".csv" onchange={handleInputChange}></lightning-input>
+                <template if:true={isFileLoaded}>
+                    <div style="margin-top: 10px;">
+                        File Loaded Successfully!!
+                        <div class="slds-text-body_small slds-m-bottom_small" style="color:green;font-weight:bold; ">
+                            {fileName}</div>
+                    </div>
+                </template>
+
+                <div style="margin-left: -5px; margin-top: 15px;">
+                    <lightning-button variant="neutral" label="Refresh" title="Refresh" onclick={cancel}
+                        class="slds-m-left_x-small "></lightning-button>
+                    <lightning-button variant="brand" label="Upload Bank Transactions" title="Upload Bank Transactions"
+                        onclick={createBankTransactions} class="slds-m-left_x-small createButton"></lightning-button>
+                </div>
+                <template if:true={isFailed}>
+                    <div class="slds-text-body_small slds-m-bottom_small"
+                        style="color:rgb(172, 21, 21);font-weight:bold; ">Please refresh and try again</div>
+                </template>
+            </div>
+        </div>
+
+        <div class="slds-col slds-size_1-of-2 slds-float_right"
+            style="margin-left: 20px; margin-top: -64px; margin-bottom: 24px;">
+            <!-- <template if:true={isInsert}> -->
+                <div class="sampleformat">Download sample format</div>
+                <div class="slds-p-around_small " style="margin-left: -16px;">
+                    <lightning-button variant="brand" label="Download Sample" name="Insert" onclick={downloadSampleFile}
+                        icon-name="utility:download" class="slds-m-bottom_small"></lightning-button>
+                </div>
+        </div>
+        <!-- <div class="slds-col slds-size_1-of-2 slds-float_right"
+            style="margin-left: 20px; margin-top: -64px; margin-bottom: 24px;">
+            
+        </div> -->
+
+        <!-- data to show failed records  -->
+
+        <!--template if:true={failedRecords}-->
+
+            <div style="color:green;font-weight:bold;margin-left:42px;margin-top:8px ">
+                <h1> Number of Success records : {countofSuccessRecords} </h1>
+            </div>
+            <div style="color:red;font-weight:bold;margin-left:42px;margin-top:8px ">
+                <h1> Number of failed records : {countoffailedRecords} </h1>
+            </div>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr>
+                        <th>STATEMENT_LINE_ID</th>
+                        <!--th>Payment Reference</th-->
+                        <!--th>Fields</th-->
+                        <th>Error Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={errorsInUpsert} for:item="errorEntry">
+                        <tr key={errorEntry.unitCode}>
+                            <td>{errorEntry.STATEMENT_LINE_ID}</td>
+                            <!--td>{errorEntry.PaymentReference}</td-->
+                            <!--td>
+                                <template for:each={errorEntry.fields} for:item="field">
+                                    <span key={field}>{field}</span>
+                                </template>
+                            </td-->
+                            <td>{errorEntry.errorMessage}</td>
+                        </tr>
+                </template>
+                    <template for:each={mapRmErrData} for:item="keyValue">
+                        <tr key={keyValue.key}>
+                            <td>{keyValue.key}</td>
+                            <td>{keyValue.value}</td>
+                            
+                        </tr>
+                    </template>
+
+                </tbody>
+            </table>
+        <!--/template-->
+
+
+
+    </lightning-card>
+</template>

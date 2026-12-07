@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_EOIs</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>Buyer_Type__c</columns>
+    <columns>Mode_of_Payment__c</columns>
+    <columns>First_Name__c</columns>
+    <columns>Last_Name__c</columns>
+    <columns>Project__c</columns>
+    <columns>Unit_Preferences__c</columns>
+    <columns>Company_Name__c</columns>
+    <columns>Trade_License_Number__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>Status__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>My EOIs</label>
+</ListView>

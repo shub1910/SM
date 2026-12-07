@@ -1,0 +1,98 @@
+.slds-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.container p {
+   margin-bottom: 8px; 
+    font-size: 13px;
+}
+
+
+
+.maincss p {
+   margin-bottom: 8px; 
+    font-size: 13px;
+}
+
+.maincss p strong {
+    color: #000000;
+    font-weight: 600;
+}
+
+.container p strong {
+    color: #0B5CAB;
+    font-weight: 600;
+}
+
+p {
+    display: flex;
+    margin: 0.25rem 0;
+    align-items: center;
+}
+
+.label {
+    min-width: 200px; /* fixed width for labels, adjust as needed */
+}
+
+.value {
+    flex: 1;
+
+}
+
+.summary-section {
+    background-color: transparent;
+    padding: 16px;
+    border-radius: 4px;
+    margin-top: 8px;
+    border: 1px solid #dddbda; /* SLDS default border color */
+}
+
+.unit-table-wrapper {
+    margin-left: 200px; /* align with label spacing */
+    margin-top: 8px;
+    margin-bottom: 8px
+}
+
+.unit-table {
+    width: auto; /* only as wide as needed */
+    background: #fff;
+    overflow: hidden;
+    border-collapse: separate; /* allows rounded corners */
+    border-spacing: 0;         
+   border-bottom:  1px solid rgb(217, 219, 221);
+    border-radius: 4px;       
+    font-size: 13px;
+    table-layout: auto; /* lets columns adjust dynamically */
+}
+
+.unit-table th, 
+.unit-table td {
+    padding: 3px 6px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;  /* no wrapping */
+}
+
+.unit-table th {
+    font-weight: 600;
+}
+
+
+/* Custom fixed gap between columns */
+.custom-grid-gap {
+    display: flex;             /* keep SLDS grid layout */
+    align-items: flex-start;   /* aligns content to top, like slds-align-top */
+}
+
+/* Optional: make left column fixed width */
+.custom-grid-gap .left-col {
+    flex: 0 0 200px;           /* fixed width for label column */
+}
+
+/* Optional: make right column take remaining space */
+.custom-grid-gap .right-col {
+    flex: 1 1 auto;            /* table takes remaining width */
+}

@@ -1,0 +1,296 @@
+<template>
+    <div class="custom-card">
+        <div class="custom-card-header">
+            <lightning-icon icon-name="custom:custom59" alternative-text="Receipts" size="small"
+                class="header-icon"></lightning-icon>
+            <span class="header-title">{title}</span>
+        </div>
+
+        <div class="custom-card-body">
+            <!-- <template if:true={isFundTransfer}> -->
+                <template if:true={isMultiAllocation}>
+                    <template if:true={receiptList.length}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <!--<th>Amount</th>
+                                    <th>Applied Amount</th>-->
+                                    <th>Unapplied Amount</th>
+                                    <th>Sales Booking Name</th>
+                                    <th>Amount To Transfer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={receiptList} for:item="receipt">
+                                    <tr key={receipt.key}>
+                                        <td>
+                                            <a href={receipt.recordUrl} target="_blank">{receipt.Name}</a>
+                                        </td>
+                                        <!--<td>
+                                            <lightning-formatted-number value={receipt.amount}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Applied_Amount_Number__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>-->
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Unapplied_Amount__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <a href={receipt.SalesBookingUrl} target="_blank">{receipt.SalesBookingName}</a>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.amountToTransfer}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="slds-text-align_right"><strong>Total Amount To Transfer:</strong></td>
+                                    <td>
+                                        <lightning-formatted-number value={totalAmount}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </template>
+                </template>
+
+                <template if:true={isPOP}>
+                    <template if:true={receiptList.length}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <!--<th>Amount</th>
+                                    <th>Applied Amount</th>-->
+                                    <th>Unapplied Amount</th>
+                                    <th>Sales Booking Name</th>
+                                    <th>Amount To Transfer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={receiptList} for:item="receipt">
+                                    <tr key={receipt.key}>
+                                        <td>
+                                            <a href={receipt.recordUrl} target="_blank">{receipt.Name}</a>
+                                        </td>
+                                        <!--<td>
+                                            <lightning-formatted-number value={receipt.amount}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Applied_Amount_Number__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>-->
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Unapplied_Amount__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <a href={receipt.SalesBookingUrl} target="_blank">{receipt.SalesBookingName}</a>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.amountToTransfer}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="slds-text-align_right"><strong>Total Amount To Transfer:</strong></td>
+                                    <td>
+                                        <lightning-formatted-number value={totalAmount}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </template>
+                </template>
+
+                <template if:true={showReceiptTable}>
+                    <template if:true={receiptList.length}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Amount</th>
+                                    <th>Applied Amount</th>
+                                    <th>Unapplied Amount</th>
+                                    <template if:true={isFundTransfer}>
+                                        <th>Amount To Transfer</th>
+                                    </template>
+                                    <template if:true={isRefund}>
+                                        <th>Refund Amount</th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={receiptList} for:item="receipt">
+                                    <tr key={receipt.key}>
+                                        <td>
+                                            <a href={receipt.recordUrl} target="_blank">{receipt.Name}</a>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.amount}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Applied_Amount_Number__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.Unapplied_Amount__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={receipt.amountToTransfer}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="slds-text-align_right"><strong>Total Amount To Transfer:</strong></td>
+                                    <td>
+                                        <lightning-formatted-number value={totalAmount}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </template>
+                </template>
+
+                <template if:true={isFGRFundTransfer}>
+                    <template if:true={receiptList.length}>
+                        <div class="slds-scrollable_x" style="width: 100%;">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>FGR Payment Schedule</th>
+                                    <th>Due Amount</th>
+                                    <th>Amount Paid</th>
+                                    <th>Balance To Pay</th>
+                                    <th>Amount To Transfer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={receiptList} for:item="invoice">
+                                    <tr key={invoice.key}>
+                                        <td>
+                                            <a href={invoice.recordUrl} target="_blank">{invoice.Name}</a>
+                                        </td>
+                                        <td>
+                                            <a href={invoice.fgrpsrecordUrl} target="_blank">{invoice.fgrpsName}</a>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={invoice.Due_Amount__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={invoice.Amount_Paid__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={invoice.Balance_To_Pay__c}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <lightning-formatted-number value={invoice.amountToTransfer}
+                                                format-style="currency"></lightning-formatted-number>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="4" class="slds-text-align_right"><strong>Total Amount To Transfer:</strong></td>
+                                    <td>
+                                        <lightning-formatted-number value={totalAmount}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        </div>
+                    </template>
+                </template>
+            <!-- </template> -->
+            <!-- <template if:true={isRefund}>
+                <template if:true={receiptList.length}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                        <thead>
+                            <tr>
+                                <th>Receipt Name</th>
+                                <th>Receipt Amount</th>
+                                <th>Applied Amount</th>
+                                <th>Unapplied Amount</th>
+                                <th>Refund Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={receiptList} for:item="receipt">
+                                <tr key={receipt.Id}>
+                                    <td>
+                                        <a href={receipt.receiptUrl} target="_blank">{receipt.Name}</a>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-number value={receipt.Receipt_Amount_Number__c}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-number value={receipt.Applied_Amount_Number__c}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-number value={receipt.Unapplied_Amount__c}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-number value={receipt.refundAmount}
+                                            format-style="currency"></lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="4" class="slds-text-align_right"><strong>Total Amount To Transfer:</strong>
+                                </td>
+                                <td>
+                                    <lightning-formatted-number value={totalAmount}
+                                        format-style="currency"></lightning-formatted-number>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </template>
+                </template> -->
+
+            <!-- <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_small">Error: {error}</div>
+            </template> -->
+        </div>
+    </div>
+</template>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Handover_Letter_Status__c</fullName>
+    <label>Handover Letter Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Handover Letter Generation</fullName>
+                <default>false</default>
+                <label>Pending Handover Letter Generation</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Generated</fullName>
+                <default>false</default>
+                <label>Handover Letter Generated</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Sent for Buyer Signature</fullName>
+                <default>false</default>
+                <label>Handover Letter Sent for Buyer Signature</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Signed By Buyer</fullName>
+                <default>false</default>
+                <label>Handover Letter Signed By Buyer</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Verified By Document Control</fullName>
+                <default>false</default>
+                <label>Handover Letter Verified By Document Control</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Signed By Sales Admin</fullName>
+                <default>false</default>
+                <label>Handover Letter Signed By Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Signed</fullName>
+                <default>false</default>
+                <label>Handover Letter Signed</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Verified</fullName>
+                <default>false</default>
+                <label>Handover Letter Verified</label>
+            </value>
+            <value>
+                <fullName>Signed Handover Letter Received by Buyer</fullName>
+                <default>false</default>
+                <label>Signed Handover Letter Received by Buyer</label>
+            </value>
+            <value>
+                <fullName>Pending for Handover Letter Execution</fullName>
+                <default>false</default>
+                <label>Pending for Handover Letter Execution</label>
+            </value>
+            <value>
+                <fullName>Pending Handover Letter Execution</fullName>
+                <default>false</default>
+                <label>Pending Handover Letter Execution</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Executed</fullName>
+                <default>false</default>
+                <label>Handover Letter Executed</label>
+            </value>
+            <value>
+                <fullName>Executed Handover Letter sent to Buyer</fullName>
+                <default>false</default>
+                <label>Executed Handover Letter sent to Buyer</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Sent for Developer Signature</fullName>
+                <default>false</default>
+                <label>Handover Letter Sent for Developer Signature</label>
+            </value>
+            <value>
+                <fullName>Signed Handover Letter Received by Developer</fullName>
+                <default>false</default>
+                <label>Signed Handover Letter Received by Developer</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Executed sent to Buyer</fullName>
+                <default>false</default>
+                <label>Handover Letter Executed sent to Buyer</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Pending for Verification</fullName>
+                <default>false</default>
+                <label>Handover Letter Pending for Verification</label>
+            </value>
+            <value>
+                <fullName>Pending Verification for Signed Handover Letter</fullName>
+                <default>false</default>
+                <label>Pending Verification for Signed Handover Letter</label>
+            </value>
+            <value>
+                <fullName>Signed Handover Letter DiHandover Lettertched</fullName>
+                <default>false</default>
+                <label>Signed Handover Letter DiHandover Lettertched</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Rejected</fullName>
+                <default>false</default>
+                <label>Handover Letter Rejected</label>
+            </value>
+            <value>
+                <fullName>Signed Oqood DiHandover Lettertched</fullName>
+                <default>false</default>
+                <label>Signed Oqood DiHandover Lettertched</label>
+            </value>
+            <value>
+                <fullName>Oqood Clearance</fullName>
+                <default>false</default>
+                <label>Oqood Clearance</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Ready for Final Execution</fullName>
+                <default>false</default>
+                <label>Handover Letter Ready for Final Execution</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Under Execution - Verified by Sales Admin</fullName>
+                <default>false</default>
+                <label>Handover Letter Under Execution - Verified by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Generated - Verified by Sales Admin</fullName>
+                <default>false</default>
+                <label>Handover Letter Generated - Verified by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Handover Letter Generated - Under Verification by Sales Admin</fullName>
+                <default>false</default>
+                <label>Handover Letter Generated - Under Verification by Sales Admin</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

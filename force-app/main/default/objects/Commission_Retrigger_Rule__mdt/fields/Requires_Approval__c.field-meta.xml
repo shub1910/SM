@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requires_Approval__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When true and the applied rate exceeds the scheme rate, the result message flags the variance for the approvers. The approval itself is the existing commission status pipeline - no extra mechanism.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Requires Approval</label>
+    <type>Checkbox</type>
+</CustomField>

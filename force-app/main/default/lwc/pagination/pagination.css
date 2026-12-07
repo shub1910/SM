@@ -1,0 +1,61 @@
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #f9fafb;
+    border-top: 1px solid #d8dde6; /* Subtle border to separate pagination from the table */
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1); /* Slight shadow to create depth */
+    margin-top: 1rem;
+    border-radius: 0 0 10px 10px; /* Rounded corners on the bottom to blend with the table */
+}
+
+.pagination-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px;
+    border: 1px solid #0089ff;
+    border-radius: 5px;
+    background-color: #f1f1f100;
+    margin-top: 6px;
+    font-size: small;
+    font-weight: 600;
+  }
+
+.pagination-buttons {
+    display: flex;
+    gap: 0.5rem; /* Space between buttons */
+}
+
+.pagination-button {
+    background-color: #0089ff;
+    color: white;
+    font-size: smaller;
+    font-weight: 400;
+    border-radius: 5px;
+    padding: 0.1rem 0.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.pagination-button:hover:not([disabled]) {
+    background-color: #005fb2; /* Darker blue on hover */
+}
+
+.pagination-button:disabled {
+    background-color: #e1e1e1;
+    color: #999;
+}
+
+.pagination-button lightning-icon {
+    margin-right: 0.5rem;
+}
+
+.pagination-button[icon-position="right"] lightning-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}

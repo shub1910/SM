@@ -1,0 +1,65 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader" 
+                access="global" controller="RemedyNoticeExtension">
+    
+    <aura:html tag="style">
+        .slds-modal__container{
+        height : auto;
+        width: 70%;
+        max-height: 70rem;
+        max-width: 70rem;
+        
+        }
+    </aura:html> 
+    
+    <!-- Do init function to get defaults in mail component fields -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!-- Page attributes -->
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="pdfURL" type="String" default=""/>
+    
+    <!-- Toast Message attributes -->
+    <aura:attribute name="isSpinner" type="Boolean" default="false" />
+    
+    
+    <aura:attribute name="disableButton" type="Boolean" default="false" />
+    
+    <aura:attribute name="paymentPlanMap" type="Map"/>
+    <aura:attribute name="selectedPaymentPlan" type="String" default="" />
+    <aura:attribute name="showScreen1" type="Boolean" default="true"/>
+    <aura:attribute name="showScreen2" type="Boolean" default="false"/>
+    
+    
+    <!-- Spinner -->
+    <aura:if isTrue="{!v.isSpinner}">
+        <div class="slds-spinner_container">
+            <div role="status" class="slds-spinner slds-spinner_brand slds-spinner_large">
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    
+    
+    
+    <header>
+        <div class="modal__header slds-modal__header slds-p-around--medium modalHead">
+            <h2 class="title slds-text-heading--medium" >Generate Remedy Notice (Category B)</h2>
+            <aura:if isTrue="{!v.pdfURL}">
+                <div style="float:right;margin-top:-2.5%;margin-right:3%;">
+                    <lightning:button iconName="utility:new_window" iconPosition="left" variant="brand-outline" label="Open in new window" title="Open" onclick="{! c.gotoURL }" />
+                </div>
+            </aura:if>
+        </div>
+    </header>
+    <div class="slds productDiv" id="productDiv">        
+        <div style="height: auto;max-height:700px;overflow:auto !important;">
+            <iframe src="{!v.pdfURL}" width="100%" height="500px" frameBorder="0" />
+        </div>
+        <div class="slds-modal__footer modalFooter">
+            <lightning:button variant="neutral" label="Cancel" onclick="{!c.cancel}" />
+            <lightning:button disabled="{!v.disableButton}" variant="brand" label="Save Document" onclick="{!c.generateDocumentJS}" />
+        </div>
+    </div>
+    
+</aura:component>

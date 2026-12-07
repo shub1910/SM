@@ -1,0 +1,276 @@
+<apex:page title="Statement of Account"
+           standardController="Customer_Unit__c"
+           extensions="SOAPreviewController"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           sidebar="false"
+           showHeader="false"
+           standardStylesheets="false">
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <style type="text/css">
+        @page { size: A4 portrait; margin: 15px; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 8px 8px 24px 8px;
+            background-color: #ffffff;
+            color: #333;
+            font-size: 11px;
+        }
+        .soa-container { width: 100%; margin: auto; }
+
+        /* --- Header --- */
+        .soa-header {
+            background-color: #13294b;
+            color: #fff;
+            padding: 16px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+        .booking-ref-box { text-align: right; font-size: 10px; margin-top: -8px; }
+        .booking-ref-box .val { font-weight: bold; font-size: 13px; color: #fff; }
+        .soa-header img { width: 130px; margin: 8px 0; }
+        .soa-header-title { font-size: 20px; font-weight: bold; margin-top: 4px; letter-spacing: 1px; }
+
+        /* --- Two Column Layout (flexbox) --- */
+        .soa-body {
+            width: 100%;
+            margin-top: 12px;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+            -ms-flex-direction: row;
+            flex-direction: row;
+            -webkit-box-align: start;
+            -ms-flex-align: start;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .col-left { -webkit-box-flex: 0; -ms-flex: 0 0 55%; flex: 0 0 55%; max-width: 55%; min-width: 0; }
+        .col-right { -webkit-box-flex: 1; -ms-flex: 1 1 0%; flex: 1 1 0%; min-width: 0; }
+
+        /* --- Section Card --- */
+        .row-card {
+            border: 1px solid #d2d2d2;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background-color: #ffffff;
+            page-break-inside: avoid;
+        }
+        .card-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #13294b;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        /* --- Unit Overview 2-column grid --- */
+        .fields-grid {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            gap: 0 8px;
+        }
+        .field-item {
+            -webkit-box-flex: 0;
+            -ms-flex: 0 0 calc(50% - 4px);
+            flex: 0 0 calc(50% - 4px);
+            max-width: calc(50% - 4px);
+            margin-bottom: 8px;
+            border-bottom: 1px solid #f9f9f9;
+            padding-bottom: 4px;
+            box-sizing: border-box;
+        }
+
+        /* --- Summary rows (Account Overview) --- */
+        .summary-row {
+            width: 100%;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: justify;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #f9f9f9;
+            padding-bottom: 3px;
+        }
+        .summary-cell { display: block; }
+        .summary-val { text-align: right; font-weight: bold; font-size: 11px; padding-left: 6px; white-space: nowrap; }
+        .lbl { font-weight: bold; font-size: 9px; color: #777; text-transform: uppercase; display: block; margin-bottom: 1px; }
+        .val { font-weight: bold; font-size: 11px; color: #333; display: block; }
+        .val-total { font-weight: bold; font-size: 11px; color: #13294b; }
+        .text-red { color: #ec1e1e !important; }
+        hr { border: 0; border-top: 1px solid #d2d2d2; margin: 8px 0; }
+
+        /* --- Balance Overview Table --- */
+        .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .data-table th {
+            text-align: right; font-size: 8px; color: #777;
+            padding: 4px 3px; border-bottom: 1px solid #d2d2d2; word-break: break-word;
+        }
+        .data-table th.first { text-align: left; }
+        .data-table td {
+            padding: 5px 3px; font-size: 9px; text-align: right;
+            border-bottom: 1px solid #f9f9f9; word-break: break-word;
+        }
+        .data-table td.first { text-align: left; font-weight: bold; color: #555; }
+
+        /* --- iPad (601px to 1024px) --- */
+        @media screen and (min-width: 601px) and (max-width: 1024px) {
+            body { padding: 6px 6px 20px 6px; font-size: 10px; }
+            .soa-body { gap: 6px; }
+            .row-card { padding: 10px; }
+            .soa-header-title { font-size: 17px; }
+            .card-title { font-size: 11px; }
+            .data-table th { font-size: 8px; padding: 3px 2px; }
+            .data-table td { font-size: 9px; padding: 4px 2px; }
+            .summary-val { font-size: 10px; }
+            .val { font-size: 10px; }
+            .val-total { font-size: 10px; }
+        }
+
+        /* --- Mobile (up to 600px): stack vertically --- */
+        @media screen and (max-width: 600px) {
+            body { padding: 5px 5px 28px 5px; font-size: 10px; }
+            .soa-header { padding: 12px 10px; border-radius: 8px 8px 0 0; }
+            .soa-header img { width: 100px; }
+            .soa-header-title { font-size: 14px; letter-spacing: 0.5px; }
+            .booking-ref-box { margin-top: -4px; }
+            .soa-body {
+                -webkit-box-orient: vertical;
+                -webkit-box-direction: normal;
+                -ms-flex-direction: column;
+                flex-direction: column;
+                gap: 0;
+            }
+            .col-left, .col-right {
+                -webkit-box-flex: 1;
+                -ms-flex: 1 1 100%;
+                flex: 1 1 100%;
+                max-width: 100%;
+                width: 100%;
+            }
+            .row-card { padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+            .card-title { font-size: 11px; }
+            .field-item { -ms-flex: 0 0 calc(50% - 4px); flex: 0 0 calc(50% - 4px); max-width: calc(50% - 4px); }
+            .data-table { table-layout: fixed; width: 100%; }
+            .data-table th { font-size: 7px; padding: 3px 2px; }
+            .data-table td { font-size: 8px; padding: 4px 2px; }
+            .summary-val { font-size: 10px; }
+            .val { font-size: 10px; }
+            .val-total { font-size: 10px; }
+            .summary-row { margin-bottom: 4px; }
+        }
+    </style>
+</head>
+<body>
+<div class="soa-container">
+    <!-- Header -->
+    <div class="soa-header">
+        <div class="booking-ref-box">
+            <span class="lbl" style="color: #ccc;">Booking Reference</span>
+            <span class="val">{!customerUnit.Sales_Booking__r.SB_Number__c}</span>
+        </div>
+        <img src="{!logoUrl}" alt="Logo" />
+        <div class="soa-header-title">STATEMENT OF ACCOUNT</div>
+    </div>
+
+    <div class="soa-body">
+        <!-- LEFT COLUMN -->
+        <div class="col-left">
+
+            <!-- Unit Overview: 2-column grid -->
+            <div class="row-card">
+                <div class="card-title">UNIT OVERVIEW</div>
+                <div class="fields-grid">
+                    <div class="field-item"><span class="lbl">Customer Name</span><span class="val">{!buyerName}</span></div>
+                    <div class="field-item"><span class="lbl">Property</span><span class="val">{!customerUnit.Name}</span></div>
+                    <div class="field-item"><span class="lbl">Booking Reference</span><span class="val">{!customerUnit.Sales_Booking__r.SB_Number__c}</span></div>
+                    <div class="field-item"><span class="lbl">Sale Date</span><span class="val"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!saleDate}"/></apex:outputText></span></div>
+                    <div class="field-item"><span class="lbl">Unit Type</span><span class="val">{!customerUnit.Unit_Type__c}</span></div>
+                    <div class="field-item"><span class="lbl">Joint Purchaser</span><span class="val">{!IF(ISBLANK(jointBuyerNamesString), 'N/A', jointBuyerNamesString)}</span></div>
+                </div>
+            </div>
+
+            <!-- Account Balance Overview -->
+            <div class="row-card">
+                <div class="card-title">ACCOUNT BALANCE OVERVIEW</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="first">DESCRIPTION</th>
+                            <th>AMOUNT (AED)</th>
+                            <th>PAID (AED)</th>
+                            <th>BALANCE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="first">Due Invoices</td><td>{!TotalInstallmentsDue}</td><td>{!TotalInstallmentsPaid}</td><td>{!TotalInstallmentsBal}</td></tr>
+                        <tr><td class="first">Future Invoices</td><td>{!futureInstallmentDueAmount}</td><td>{!futureInstallmentPaidAmount}</td><td>{!futureInstallmentBalanceDue}</td></tr>
+                        <tr><td class="first">Oqood Fee (4%)</td><td>{!actualInvoiceDueOqoodFee}</td><td>{!actualInvoicePaidOqoodFee}</td><td>{!actualInvoiceBalOqoodFee}</td></tr>
+                        <tr><td class="first">Admin Fee</td><td>{!actualInvoiceDueAdminFee}</td><td>{!actualInvoicePaidAdminFee}</td><td>{!actualInvoiceBalAdminFee}</td></tr>
+                        <tr><td class="first">Other Charges</td><td>{!actualInvoiceDueOtherCharges}</td><td>{!actualInvoicePaidOtherCharges}</td><td>{!actualInvoiceBalOtherCharges}</td></tr>
+                        <tr><td class="first">Penalty</td><td>{!penaltyDue}</td><td>{!penaltyPaid}</td><td>{!penaltyBal}</td></tr>
+                        <tr><td class="first">Premium Finish Charges</td><td>{!PremiumFinishDueAmount}</td><td>{!PremiumFinishPaidAmount}</td><td>{!PremiumFinishBalanceDue}</td></tr>
+                        <tr style="background-color: #f2f2f2;">
+                            <td class="first"><span class="val-total">TOTAL</span></td>
+                            <td><span class="val-total">{!toalDueAmount}</span></td>
+                            <td><span class="val-total">{!RealizedCollections}</span></td>
+                            <td><span class="val-total text-red">{!balDueCollection}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-right">
+            <div class="row-card">
+                <div class="card-title">ACCOUNT OVERVIEW</div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Property Price</span></div><div class="summary-cell summary-val">{!customerUnit.Selling_Price_Number__c}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">VAT Amount</span></div><div class="summary-cell summary-val">{!vatPercent}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Price Inclusive of VAT</span></div><div class="summary-cell summary-val">{!customerUnit.Selling_Price_Inclusive_VAT__c}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Oqood Fee (4%)</span></div><div class="summary-cell summary-val">{!actualInvoiceDueOqoodFee}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Admin Fee</span></div><div class="summary-cell summary-val">{!actualInvoiceDueAdminFee}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Other Charges</span></div><div class="summary-cell summary-val">{!actualInvoiceDueOtherCharges}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Premium Finish Charges</span></div><div class="summary-cell summary-val">{!PremiumFinishTotalAmount}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Penalty</span></div><div class="summary-cell summary-val">{!penaltyDue}</div></div>                
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Amount Realized</span></div><div class="summary-cell summary-val">{!RealizedCollections}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Discount Allowed</span></div><div class="summary-cell summary-val">{!DiscountAllowed}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Adjusted Amount</span></div><div class="summary-cell summary-val">{!totalAdjustedAmount}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Refunds</span></div><div class="summary-cell summary-val">{!totalRefundAmount}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Unrealized Collection (PDC)</span></div><div class="summary-cell summary-val">{!unrealizeCollection}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Total Collection</span></div><div class="summary-cell summary-val">{!TotalCollections}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Pending Collection</span></div><div class="summary-cell summary-val">{!PendingCollections}</div></div>
+                <div class="summary-row"><div class="summary-cell"><span class="lbl">Balance Due (Other)</span></div><div class="summary-cell summary-val">{!balDueCollectionOther + penaltyBal}</div></div>
+                <hr/>
+                <div class="summary-row">
+                    <div class="summary-cell"><span class="val-total" style="font-size: 13px;">TOTAL</span></div>
+                    <div class="summary-cell summary-val"><span class="val-total" style="font-size: 13px;">{!TotalCollections}</span></div>
+                </div>
+                <div class="summary-row" style="border-bottom: none;">
+                    <div class="summary-cell"><span class="lbl text-red" style="font-size: 10px;">Balance Due (Property)</span></div>
+                    <div class="summary-cell summary-val"><span class="val text-red" style="font-size: 13px;">{!balDueCollection}</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+</apex:page>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Anticipated_Completion_Date__c</fullName>
+    <formula>IF( NOT(ISBLANK(Floor__r.Anticipated_Completion_Date__c)), Floor__r.Anticipated_Completion_Date__c,
+IF(NOT(ISBLANK( Building__r.Estimated_Completion_Date__c)),Building__r.Estimated_Completion_Date__c,
+ Project__r.Anticipated_Completion_Date__c
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Anticipated Completion Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

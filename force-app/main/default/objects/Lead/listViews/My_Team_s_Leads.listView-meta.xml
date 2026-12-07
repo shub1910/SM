@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Team_s_Leads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>Email_Address_Masked__c</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>User__c</columns>
+    <columns>RR_Assigned__c</columns>
+    <columns>Owner_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>My_Team_Leads__c</field>
+        <operation>equals</operation>
+        <value>Y</value>
+    </filters>
+    <label>My Team&apos;s Leads</label>
+    <sharedTo>
+        <role>Sales_Manager_23</role>
+        <role>Telesales_Manager</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DLD_KYC_Remarks__c</fullName>
+    <label>DLD KYC Remarks</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sent to client to update in DLD</fullName>
+                <default>false</default>
+                <label>Sent to client to update in DLD</label>
+            </value>
+            <value>
+                <fullName>Requested Valid PP/EID from Client</fullName>
+                <default>false</default>
+                <label>Requested Valid PP/EID from Client</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,494 @@
+<!-- campaignCallCenter.html -->
+<template>
+    <div class="campaign-dashboard">
+
+        <!-- Toast Notification -->
+        <template if:true={showToast}>
+            <div class="toast-notification">
+                <div class="toast-inner">
+                    <div class="toast-icon-wrap">
+                        <lightning-icon icon-name={toastIcon} size="x-small"></lightning-icon>
+                    </div>
+                    <span class="toast-text">{toastMessage}</span>
+                </div>
+                <div class="toast-progress-bar"></div>
+            </div>
+        </template>
+
+        <!-- Processing Overlay -->
+        <template if:true={isProcessing}>
+            <div class="processing-overlay">
+                <div class="processing-card">
+                    <div class="processing-spinner-wrap">
+                        <lightning-spinner alternative-text="Processing..." size="medium" variant="brand"></lightning-spinner>
+                    </div>
+                    <p class="processing-title">Processing Campaign</p>
+                    <p class="processing-message">{processingMessage}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ HEADER ═══ -->
+        <div class="dashboard-header">
+            <div class="header-glow"></div>
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="header-icon-wrap">
+                        <lightning-icon icon-name="standard:campaign" size="medium"></lightning-icon>
+                    </div>
+                    <div class="header-text">
+                        <h1 class="header-title">Call Centre Campaign</h1>
+                        <p class="header-subtitle">Manage &amp; initiate outbound campaigns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ IMPORTANT NOTES ═══ -->
+        <template if:true={hasImportantNotes}>
+            <div class="notes-banner">
+                <div class="notes-icon">
+                    <lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+                </div>
+                <div class="notes-body">
+                    <lightning-formatted-rich-text value={importantNotesMarkup}></lightning-formatted-rich-text>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ CAMPAIGN CONTROL PANEL ═══ -->
+        <div class="control-panel">
+            <div class="control-panel-inner">
+                <div class="control-left">
+                    <div class="campaign-selector-group">
+                        <label class="control-label">
+                            <lightning-icon icon-name="utility:record_lookup" size="xx-small"></lightning-icon>
+                            Campaign Type
+                        </label>
+                        <div class="combobox-wrapper">
+                            <lightning-combobox
+                                name="campaignPicker"
+                                value={selectedCampaign}
+                                placeholder="— Select a Campaign —"
+                                options={campaignOptions}
+                                onchange={handleCampaignChange}
+                                variant="label-hidden">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                </div>
+                <div class="control-right">
+                    <button
+                        class="initiate-btn-custom"
+                        onclick={handleInitiateCall}
+                        disabled={isButtonDisabled}>
+                        <span class="btn-icon">
+                            <lightning-icon icon-name="utility:send" size="x-small"></lightning-icon>
+                        </span>
+                        <span class="btn-label">Initiate Campaign</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <template if:true={showCallingList}>
+
+            <!-- Mode Tabs -->
+            <div class="mode-tabs-wrapper">
+                <div class="mode-tabs">
+                    <button class={modeClass.manual} onclick={selectManualMode}>
+                        <lightning-icon icon-name="utility:filter" size="xx-small"></lightning-icon>
+                        <span>Filter Records</span>
+                    </button>
+                    <button class={modeClass.import} onclick={selectImportMode}>
+                        <lightning-icon icon-name="utility:upload" size="xx-small"></lightning-icon>
+                        <span>Upload CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Panel (Manual Mode) -->
+            <template if:true={isManualMode}>
+                <div class="filters-panel">
+                    <div class="filters-header">
+                        <div class="filters-title">
+                            <lightning-icon icon-name="utility:filter" size="x-small"></lightning-icon>
+                            <span>Filter Records</span>
+                        </div>
+                        <button class="clear-all-btn" onclick={handleClearFilters}>
+                            <lightning-icon icon-name="utility:clear" size="xx-small"></lightning-icon>
+                            Clear All
+                        </button>
+                    </div>
+
+                    <div class="filters-grid-new">
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:location" size="xx-small"></lightning-icon>
+                                Project
+                            </label>
+                            <lightning-input
+                                type="search"
+                                placeholder="Search by project..."
+                                value={filterProject}
+                                onchange={handleProjectFilter}
+                                oninput={handleProjectFilter}
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:user" size="xx-small"></lightning-icon>
+                                Customer Name
+                            </label>
+                            <lightning-input
+                                type="search"
+                                placeholder="Search by customer..."
+                                value={filterCustomerName}
+                                onchange={handleCustomerNameFilter}
+                                oninput={handleCustomerNameFilter}
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:home" size="xx-small"></lightning-icon>
+                                Customer Unit
+                            </label>
+                            <lightning-input
+                                type="search"
+                                placeholder="Search by unit..."
+                                value={filterCustomerUnit}
+                                onchange={handleCustomerUnitFilter}
+                                oninput={handleCustomerUnitFilter}
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:user" size="xx-small"></lightning-icon>
+                                Collection Manager/Owner
+                            </label>
+                            <lightning-input
+                                type="search"
+                                placeholder="Search by manager or owner..."
+                                value={filterCollectionManager}
+                                onchange={handleCollectionManagerFilter}
+                                oninput={handleCollectionManagerFilter}
+                                variant="label-hidden">
+                            </lightning-input>
+                        </div>
+
+                        <!-- Call Outcome Filter - Dynamic Multi Select -->
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:call" size="xx-small"></lightning-icon>
+                                Call Outcome
+                           </label>
+
+                           <div class="multi-picklist" onclick={stopDropdownClose}>
+                                <button
+                                    type="button"
+                                    class={multiPicklistButtonClass}
+                                    onclick={toggleOutcomeDropdown}
+                                    aria-expanded={showOutcomeDropdown}>
+                                    <span class="multi-picklist-value">{selectedOutcomePlaceholder}</span>
+                                    <lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon>
+                                </button>
+
+                                <template if:true={showOutcomeDropdown}>
+                                    <div class="multi-picklist-dropdown">
+                                        <template for:each={callOutcomeOptions} for:item="option">
+                                            <div
+                                                key={option.value}
+                                                class={option.cssClass}
+                                                data-value={option.value}
+                                                onclick={toggleOutcomeOption}>
+                                                <span class="multi-picklist-check">
+                                                    <template if:true={option.isSelected}>
+                                                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                                                    </template>
+                                                </span>
+                                                <span class="multi-picklist-label">{option.label}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:date_time" size="xx-small"></lightning-icon>
+                                Overdue Bucket
+                            </label>
+
+                            <div class="multi-picklist" onclick={stopDropdownClose}>
+                                <button
+                                    type="button"
+                                    class={overdueBucketPicklistButtonClass}
+                                    onclick={toggleOverdueBucketDropdown}
+                                    aria-expanded={showOverdueBucketDropdown}>
+                                    <span class="multi-picklist-value">{selectedOverdueBucketPlaceholder}</span>
+                                    <lightning-icon icon-name="utility:down" size="xx-small"></lightning-icon>
+                                </button>
+
+                                <template if:true={showOverdueBucketDropdown}>
+                                    <div class="multi-picklist-dropdown">
+                                        <template for:each={overdueBucketOptions} for:item="option">
+                                            <div
+                                                key={option.value}
+                                                class={option.cssClass}
+                                                data-value={option.value}
+                                                onclick={toggleOverdueBucketOption}>
+                                                <span class="multi-picklist-check">
+                                                    <template if:true={option.isSelected}>
+                                                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                                                    </template>
+                                                </span>
+                                                <span class="multi-picklist-label">{option.label}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Overdue Amount Filter -->
+                        <div class="filter-card">
+                            <label class="filter-card-label">
+                                <lightning-icon icon-name="utility:currency" size="xx-small"></lightning-icon>
+                                Overdue Amount
+                            </label>
+                            <div class="overdue-row">
+                                <select class="overdue-select" value={overdueOperator} onchange={handleOverdueOperatorChange}>
+                                    <option value="≥">≥ Greater or equal</option>
+                                    <option value=">">&gt; Greater than</option>
+                                    <option value="≤">≤ Less or equal</option>
+                                    <option value="=">= Equal to</option>
+                                </select>
+                                <div class="overdue-amount-wrapper">
+                                    <input type="number" 
+                                           class="overdue-input-field" 
+                                           placeholder="Enter amount" 
+                                           value={overdueAmount}
+                                           oninput={handleOverdueAmountChange}
+                                           onchange={handleOverdueAmountChange} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- CSV Upload Panel (Import Mode) -->
+            <template if:true={isImportMode}>
+                <div class="upload-panel">
+                    <div class="upload-zone">
+                        <div class="upload-icon-wrap">
+                            <lightning-icon icon-name="utility:upload" size="large"></lightning-icon>
+                        </div>
+                        <p class="upload-title">Upload CSV File</p>
+                        <p class="upload-subtitle">Prepare your CSV with the required columns and upload to load records</p>
+                        <div class="csv-columns-info">
+                            <span class="csv-col-badge csv-col-optional">
+                                <lightning-icon icon-name="utility:text" size="xx-small"></lightning-icon>
+                                Calling_List_Name
+                            </span>
+                        </div>
+                        <div class="upload-actions">
+                            <button class="sample-download-btn" onclick={downloadSampleCSV}>
+                                <lightning-icon icon-name="utility:download" size="xx-small"></lightning-icon>
+                                Download Sample CSV
+                            </button>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="csvFileInput" accept=".csv" onchange={handleFileSelect} class="file-input-hidden" />
+                                <label for="csvFileInput" class="upload-btn-label">
+                                    <lightning-icon icon-name="utility:attach" size="xx-small"></lightning-icon>
+                                    Browse &amp; Upload
+                                </label>
+                            </div>
+                        </div>
+                        <p class="upload-note">
+                            <strong>Calling_List_Name</strong> (required).
+                            Records already pushed to a campaign will be shown as disabled.
+                        </p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Records Table -->
+            <template if:true={hasRecordsToShow}>
+                <div class="table-card">
+                    <div class="table-header">
+                        <div class="table-title-group">
+                            <div class="table-title-dot"></div>
+                            <span class="table-title">Calling Records</span>
+                            <span class="table-count-pill">{displayedRecords.length}</span>
+                        </div>
+                        <div class="selection-info">
+                            <template if:true={hasSelectedRecords}>
+                                <span class="selection-pill selected">
+                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                    {selectedCount} Selected
+                                </span>
+                            </template>
+                            <template if:false={hasSelectedRecords}>
+                                <span class="selection-pill none">No Selection</span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="table-scroll-container" onscroll={handleScroll}>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-check">
+                                        <lightning-input
+                                            type="checkbox"
+                                            label="Select All"
+                                            checked={selectAllChecked}
+                                            disabled={isSelectAllDisabled}
+                                            onchange={handleSelectAll}
+                                            variant="label-hidden">
+                                        </lightning-input>
+                                    </th>
+                                    <th>Calling List</th>
+                                    <th>Customer Name</th>
+                                    <th>Customer Unit</th>
+                                    <th>Project</th>
+                                    <th>Call Outcome</th>
+                                    <th class="col-center"># of Preview Calls</th>
+                                    <th class="col-center"># of Robo Calls</th>
+                                    <th>Campaign Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={displayedRecords} for:item="record">
+                                    <tr key={record.Id} class="data-row">
+                                        <td class="col-check">
+                                            <lightning-input
+                                                type="checkbox"
+                                                label="Select"
+                                                value={record.Id}
+                                                checked={record.isSelected}
+                                                disabled={record.isSelectionDisabled}
+                                                onchange={handleRecordSelect}
+                                                variant="label-hidden">
+                                            </lightning-input>
+                                        </td>
+                                        <td>
+                                            <a href="#" 
+                                               class="table-link" 
+                                               data-record-id={record.Id}
+                                               onclick={navigateToRecord}
+                                               title="Click to open in Console">
+                                                {record.Name}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <template if:true={record.AccountId}>
+                                                <a href="#" 
+                                                   class="table-link" 
+                                                   data-account-id={record.AccountId}
+                                                   onclick={navigateToAccount}
+                                                   title="Click to open Account in Console">
+                                                    {record.AccountName}
+                                                </a>
+                                            </template>
+                                            <template if:false={record.AccountId}>
+                                                <span class="text-muted">{record.AccountName}</span>
+                                            </template>
+                                        </td>
+                                        <td class="text-muted">{record.CustomerUnitName}</td>
+                                        <td class="text-muted">{record.ProjectName}</td>
+                                        <td><span class="outcome-chip outcome-chip--{record.outcomeClass}">{record.CallOutcome}</span></td>
+                                        <td class="col-center counter-cell">{record.PreviewCampaignCounter}</td>
+                                        <td class="col-center counter-cell">{record.RoboCampaignCounter}</td>
+                                        <td><span class="status-chip" style={record.CampaignStatusStyle}>
+                                                {record.CampaignStatus}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                                <tr if:true={isLoading}>
+                                    <td colspan="9" class="state-cell">
+                                        <div class="state-inner">
+                                            <lightning-spinner alternative-text="Loading..." size="small" variant="brand"></lightning-spinner>
+                                            <p>Loading records...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr if:true={noRecordsMatch}>
+                                    <td colspan="9" class="state-cell">
+                                        <div class="state-inner">
+                                            <lightning-icon icon-name="utility:search" size="medium"></lightning-icon>
+                                            <p>No records match your filters</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr if:true={showScrollIndicator}>
+                                    <td colspan="9" class="scroll-indicator-cell">
+                                        <span>↓ Scroll to load more records</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </template>
+
+            <template if:false={hasRecordsToShow}>
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <lightning-icon icon-name="utility:event" size="large"></lightning-icon>
+                    </div>
+                    <h3 class="empty-state-title">No Records Found</h3>
+                    <p class="empty-state-sub">
+                        <template if:true={isManualMode}>No eligible calling list records for this campaign.</template>
+                        <template if:true={isImportMode}>Upload a CSV file with Calling List IDs to load records.</template>
+                    </p>
+                </div>
+            </template>
+
+        </template>
+
+        <!-- ═══ WELCOME STATE ═══ -->
+        <template if:true={showWelcomeState}>
+            <div class="welcome-state">
+                <div class="welcome-illustration">
+                    <div class="welcome-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                    <div class="welcome-icon">
+                        <lightning-icon icon-name="utility:campaign" size="large"></lightning-icon>
+                    </div>
+                </div>
+                <h2 class="welcome-title">Welcome to Call Centre Campaign</h2>
+                <p class="welcome-sub">Select a campaign from the dropdown above to view and manage calling records</p>
+                <div class="welcome-steps">
+                    <div class="step">
+                        <span class="step-num">1</span>
+                        <span>Select a Campaign</span>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <span>Choose Records</span>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <span>Initiate Campaign</span>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

@@ -1,0 +1,19 @@
+<apex:page controller="AWSInvoicePayment_Ctl" showHeader="false" action="{!updateInvoicePaymentStatus}" >
+    <apex:slds />
+    <form method="post" action="https://sbcheckout.payfort.com/FortAPI/paymentPage" id="form1" name="form1">
+        <input type="hidden" name="command" value="{!command}" />
+        <input type="hidden" name="access_code" value="{!accessCode}" />
+        <input type="hidden" name="merchant_identifier" value="{!merchantIdentifier}" />
+        <input type="hidden" name="merchant_reference" value="{!merchantReference}" />
+        <input type="hidden" name="amount" value="{!amount}" />
+        <input type="hidden" name="currency" value="{!currency1}" />
+        <input type="hidden" name="language" value="{!language}" />
+        <input type="hidden" name="customer_email" value="{!customerEmail}" />
+        <input type="hidden" id="signature" name="signature" value="{!signature}" />
+        
+        <input style="display: none;" type="submit" id="submit" value="Confirm" />
+    </form>
+    <script>
+                document.getElementById("submit").click();
+    </script>
+</apex:page>

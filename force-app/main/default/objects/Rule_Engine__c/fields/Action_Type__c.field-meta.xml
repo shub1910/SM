@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Type__c</fullName>
+    <description>For checking which type of action needs to be done.</description>
+    <inlineHelpText>Which type of action needs to be done.</inlineHelpText>
+    <label>Action Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CREATE_RECORD</fullName>
+                <default>false</default>
+                <label>CREATE_RECORD</label>
+            </value>
+            <value>
+                <fullName>UPDATE_FIELD</fullName>
+                <default>false</default>
+                <label>UPDATE_FIELD</label>
+            </value>
+            <value>
+                <fullName>VALIDATION</fullName>
+                <default>false</default>
+                <label>VALIDATION</label>
+            </value>
+            <value>
+                <fullName>ERROR</fullName>
+                <default>false</default>
+                <label>ERROR</label>
+            </value>
+            <value>
+                <fullName>RETURN_VALUE</fullName>
+                <default>false</default>
+                <label>RETURN_VALUE</label>
+            </value>
+            <value>
+                <fullName>RETURN_CONSTANT</fullName>
+                <default>false</default>
+                <label>RETURN_CONSTANT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

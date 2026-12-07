@@ -1,0 +1,51 @@
+<template>
+    <div class="slds-p-horizontal_small">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Passport Number" disabled value={buyerDetails.Passport_Number__c}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input name="Passport_Number__c" type="text" label="Passport Number" class="inputs" onchange={handlePassChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="text" label="Passport Issue Place" disabled value={buyerDetails.Passport_Issue_Place__c}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="text" name="Passport_Issue_Place__c"  label="Passport Issue Place" class="inputs" onchange={handlePassChange}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="date" label="Passport Issue Date" value={buyerDetails.Passport_Issue_Date__c} disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="date" name="Passport_Issue_Date__c" label="Passport Issue Date" onchange={handlePassChange} class="issueDate inputs"></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small">
+                    <lightning-input type="date" label="Passport Expiry Date" value={buyerDetails.Passport_Expiry_Date__c} disabled></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="slds-p-around_x-small"> 
+                    <lightning-input type="date" name="Passport_Expiry_Date__c"  label="Passport Expiry Date" onchange={handlePassChange} class="expDate inputs"></lightning-input>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="slds-p-horizontal_small">
+        <template lwc:if={isPassportValueChanged}>
+            PASSPORT VALUES CAHNGED
+        </template>
+    </div> -->
+</template>

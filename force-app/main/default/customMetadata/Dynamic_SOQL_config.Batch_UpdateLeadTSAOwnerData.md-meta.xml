@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Batch_UpdateLeadTSAOwnerData</label>
+    <protected>false</protected>
+    <values>
+        <field>Additional_ParamValues__c</field>
+        <value xsi:type="xsd:string">Hours=&gt;-72</value>
+    </values>
+    <values>
+        <field>Bypass_process__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>FieldsAPI__c</field>
+        <value xsi:type="xsd:string">Id, Name, RecordType.DeveloperName, LeadSource, Status, OwnerId, last_activity_date_time__c, Preferred_Language__c, Inquiry_Status__c, Priority__c, Record_Type__c, Owner_category__c</value>
+    </values>
+    <values>
+        <field>GROUPBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Help_text__c</field>
+        <value xsi:type="xsd:string">Use &apos;Hours&apos; keyword to fetch records n hours before/after of Datetime field</value>
+    </values>
+    <values>
+        <field>LIMITvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>OFFSETvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ORDERBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Query__c</field>
+        <value xsi:type="xsd:string">SELECT Id, Name, RecordType.DeveloperName, LeadSource, Status, OwnerId, last_activity_date_time__c, Preferred_Language__c, Inquiry_Status__c, Reassignment_Counter__c, Priority__c, Record_Type__c, Owner_category__c FROM Lead WHERE Last_activity_date_time__c &lt;= Hours AND (RecordType.DeveloperName = &apos;Telesales_Leads&apos;) AND Status IN (&apos;New&apos;) and Owner.profile.name = &apos;Telesales Agents&apos; and Inquiry_Status__c NOT IN(&apos;Qualified&apos;) and OwnerId NOT IN (&apos;005Vo00000SVmzVIAT&apos;,&apos;005Vo00000VDSz7IAH&apos;,&apos;005Vo00000i1kQrIAI&apos;,&apos;005Vo00000jbaXFIAY&apos;,&apos;005Vo00000tD8UjIAK&apos;,&apos;005Vo00000tUQa5IAG&apos;,&apos;005Vo00000teYJRIA2&apos;,&apos;005Vo00000tkXyzIAE&apos;,&apos;005Vo00000tlVgbIAE&apos;,&apos;005Vo00000toZhFIAU&apos;,&apos;005Vo00000toZpJIAU&apos;,&apos;005Vo00000vzqbxIAA&apos;)</value>
+    </values>
+    <values>
+        <field>SObjectName__c</field>
+        <value xsi:type="xsd:string">Lead</value>
+    </values>
+    <values>
+        <field>Used_For__c</field>
+        <value xsi:type="xsd:string">Batch_UpdateLeadTSAOwner</value>
+    </values>
+    <values>
+        <field>WHEREConditions__c</field>
+        <value xsi:type="xsd:string">Last_activity_date_time__c &lt;= Hours AND (RecordType.DeveloperName = &apos;Telesales_Leads&apos;) AND Inquiry_Status__c NOT IN (&apos;Closed Won&apos;,&apos;Qualified&apos;,&apos;Closed Lost&apos;,&apos;DisQualified&apos;)</value>
+    </values>
+</CustomMetadata>

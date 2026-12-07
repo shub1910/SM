@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Value_Date__c</fullName>
+    <formula>IF(
+    OR(
+        ISPICKVAL(Mode_of_Payment__c, &quot;Bank Transfer&quot;),
+        Unidentified__c 
+    ),
+    GL_Date_Unidentified__c,
+    IF(
+        OR(
+            ISPICKVAL(Mode_of_Payment__c, &quot;Cash&quot;),
+            ISPICKVAL(Mode_of_Payment__c, &quot;Cheque&quot;)
+        ),
+        GL_Date__c,
+        Receipt_Date__c
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Value Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

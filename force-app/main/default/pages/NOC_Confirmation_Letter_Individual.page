@@ -1,0 +1,35 @@
+<apex:page renderAs="pdf" applyBodyTag="false" controller="NOCConfirmationLetterController" >
+    <apex:form >
+        
+    <p style="text-align: right;"><strong>Date:</strong> <apex:outputText value="{0,date,dd-MMM-yyyy}">
+        <apex:param value="{!TODAY()}" />
+    </apex:outputText></p>
+            <p>
+                Dear Samana,
+                <br/><br/>
+                  
+                I, 
+                {!firstName} {!lastName},{!nationality}, 
+                passport number - {!passport},
+                expiring on - {!passportExpiry},
+                am unable to provide my bank account details currently as they are still being processed. 
+                I will submit the necessary documents once available. 
+                I understand that commissions cannot be processed without these details.
+                <br/><br/>
+                
+                Please proceed with my registration and issue the agreement.
+                <br/><br/>
+                
+                Thank you for your understanding.
+                <br/><br/>
+                
+                Best Regards,
+                <br/><br/><br/>
+                
+
+                __________________________________
+                <br/>
+                INDIVIDUAL AGENT NAME  &amp; SIGNATURE
+            </p>
+    </apex:form>
+</apex:page>

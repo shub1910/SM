@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Memo_Compact_layout</fullName>
+    <fields>Name</fields>
+    <fields>Credit_Memo_Date__c</fields>
+    <fields>Customer_Unit__c</fields>
+    <fields>Credit_Amount_Number__c</fields>
+    <fields>Project_Name__c</fields>
+    <fields>Status__c</fields>
+    <label>Credit Memo Compact layout</label>
+</CompactLayout>

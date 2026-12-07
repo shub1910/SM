@@ -1,0 +1,1875 @@
+<template>
+
+	<template if:true={showSpinner}>
+		<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+	</template>
+	<template if:false={showSubmittedScreen}>
+		<div class="logo-wrapper">
+			<img alt="Logo" name="Logo" src={headerLogo} class="peace-logo" />
+		</div>
+
+		<template if:false={haveUrlReqNum}>
+			<div class="next-section form-field" style="margin-top:10%;">
+				<template if:true={showAgentOnboarding}>
+					<div style="float:left;margin-left:6%;">
+						<b style="font-size:36px;font-family: Vidaloka;">Agency Onboarding</b>
+					</div>
+				</template>
+				<template if:true={showUpdateBankDetails}>
+					<div style="float:left;margin-left:6%;">
+						<b style="font-size:36px;font-family: Vidaloka;">Bank Details</b>
+					</div>
+				</template>
+				<template if:true={showUpdateAgentDetails}>
+					<div style="float:left;margin-left:6%;">
+						<b style="font-size:36px;font-family: Vidaloka;">Agency Details</b>
+					</div>
+				</template>
+				<div style="margin-left:40%;margin-right:5%;">
+					<button class="agent btn onboard" style="margin-right:1rem;" onclick={handleOnboardingTab}>
+						Agency Onboarding
+					</button>
+					<button class="btn bankupdate bankd" style="margin-right:1rem;" onclick={handleBankDetailsTab}>
+						Bank Detail Update
+					</button>
+					<button class="btn bankupdate aDetail" onclick={handleAgentDetailsTab}>
+						Agency Details Update
+					</button>
+				</div>
+			</div>
+			<br />
+			<br />
+
+			<template if:true={showAgentOnboarding}>
+
+				<div class="navBar">
+					<template if:false={isAgencyTypeIndividual}>
+						<button class="info">
+							1
+						</button> Company Information &nbsp; > &nbsp;
+						<button class="personal">
+							2
+						</button> Signatory Details &nbsp;>&nbsp;
+						<button class="bank">
+							3
+						</button> Bank Info &nbsp;> &nbsp;
+						<button class="attach">
+							4
+						</button> Documents
+					</template>
+					<template if:true={isAgencyTypeIndividual}>
+						<button class="info">
+							1
+						</button> Agent Details &nbsp; > &nbsp;
+						<button class="bank">
+							2
+						</button> Bank Info &nbsp;>&nbsp;
+						<button class="attach">
+							3
+						</button> Documents
+					</template>
+				</div>
+				<br />
+				<!--  onclick={handleOnboardingTab} -->
+				<div style="margin-left: 100px; margin-top: 35px;" if:true={showScreen1}>
+					<b style="font-size:14px;color: #045b70;">AGENCY TYPE</b>
+
+					<lightning-radio-group name="agencyTypeRadioGroup" label="" options={AgencyTypeOptions}
+						value={AgencyTypeSelectedValue} type="radio" class="radio-combo-inline"
+						onchange={handleAgencyTypeChange}>
+					</lightning-radio-group>
+				</div>
+				<div style="margin-left: 100px; margin-top: 35px;" if:true={showScreen2}>
+
+					<b style="font-size:14px;color: #045b70;">AGENCY TYPE</b>
+					<template if:true={isAgencyTypeIndividual}>
+						<lightning-radio-group name="agencyTypeRadioGroup" label="" options={AgencyTypeOptions}
+							value={AgencyTypeSelectedValue} type="radio" class="radio-combo-inline"
+							onchange={handleAgencyTypeChange}>
+						</lightning-radio-group>
+					</template>
+					<template if:false={isAgencyTypeIndividual}>
+						<lightning-radio-group name="agencyTypeRadioGroup" label="" options={AgencyTypeOptions}
+							value={AgencyTypeSelectedValue} type="radio" class="radio-combo-inline"
+							disabled={isReadonly}>
+						</lightning-radio-group>
+					</template>
+				</div>
+				<div class="slds-grid slds-wrap" style="margin-top:3rem;">
+
+					<template if:true={showScreen1}>
+
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Agency_Sub_Type__c" label="Agency Sub Type" value={agencySubType}
+								options={filteredDepPicklistOpts} disabled={isAgentTypeSelected} class="validate"
+								onchange={handleChange} required="true"></lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<div class="slds-grid slds-gutters">
+								<div class="slds-col slds-size_1-of-2">
+									<lightning-radio-group name="Ownership" label="OwnerShip" options={options}
+										value={selectedValue} onchange={handleRadioChange} required class="validate">
+									</lightning-radio-group>
+								</div>
+								<template if:true={showNoOfPartners}>
+									<div class="slds-col slds-size_1-of-2">
+										<lightning-combobox name="Number_Of_Partners__c" label="No. Of Partners"
+											value={noOfPartners} options={NoOfPartnersOptions} class="validate"
+											onchange={handleChange} required="true">
+										</lightning-combobox>
+									</div>
+								</template>
+							</div>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Agency_Name__c" label="Agency Name"
+								onchange={handleChange} required="true" class="validate" value={agencyName}>
+							</lightning-input>
+						</div>
+
+						<!-- <div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Agency_Account_Manager_Name__c"
+								label="Agency Account Manager Name" onchange={handleChange} class="validate"
+								value={agencyAccountManagerName}>
+							</lightning-input>
+						</div> -->
+
+						<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox label="SAMANA AGENCY ACCOUNT MANAGER (BDM)" placeholder="Select Agency Account Manager" name="Agency_Account_Manager__c"
+									options={agencyAccManagers} onchange={handleChange} value={agencyAccountManagerName}> </lightning-combobox>
+						</div>
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Company_Trade_License_Registration_Type__c"
+								label="Company/Trade License Registration Type" value={tradeCategory}
+								options={tradeCategoryOptionsFiltered} class="validate" onchange={handleChange}
+								required={isCompany}>
+							</lightning-combobox>
+						</div>
+						<template if:true={internationalClient}>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Trade_License_Number__c"
+								onchange={handleChange} label={tradeNumber}
+								value={tradeLicense} pattern="[a-zA-Z0-9]*" maxlength="15"
+								message-when-pattern-mismatch="Only alphanumeric characters are allowed." minlength="4"
+								message-when-too-short="Company Registration Number must have more than 4 digits">
+							</lightning-input>
+						</div>
+						</template>
+						<template if:false={internationalClient}>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Trade_License_Number__c"
+								onchange={handleChange} label={tradeNumber} required="true" class="validate"
+								value={tradeLicense} pattern="[a-zA-Z0-9]*" maxlength="15"
+								message-when-pattern-mismatch="Only alphanumeric characters are allowed." minlength="4"
+								message-when-too-short="Trade license number must have more than 4 digits">
+							</lightning-input>
+						</div>
+						</template>
+						<template if:true={internationalClient}>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="date" variant="standard" name="Trade_License_Expiry__c"
+								onchange={handleChange} label={registrationExpiryDate} value={tradeLicenseExpiry} min={today} date-style="short" onkeypress={preventTextEntry}
+								format="dd/MM/yyyy">
+							</lightning-input>
+						</div>
+						</template>
+						<template if:false={internationalClient}>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="date" variant="standard" name="Trade_License_Expiry__c"
+								onchange={handleChange} label={registrationExpiryDate} required="true"
+								class="validate" value={tradeLicenseExpiry} min={today} date-style="short" onkeypress={preventTextEntry}
+								format="dd/MM/yyyy">
+							</lightning-input>
+						</div>
+						</template>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Email__c" label="Company Email"
+								onchange={handleChange} required="true" class="validate" value={companyEmail}
+								pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+								message-when-pattern-mismatch="Please enter a valid email address.">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Company_Alternate_Email_1__c"
+								label="Company Alternate Email:1" onchange={handleChange} class="validate"
+								value={companyAlternateEmail1}
+								pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+								message-when-pattern-mismatch="Please enter a valid email address.">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Company_Alternate_Email_2__c"
+								label="Company Alternate Email:2" onchange={handleChange} class="validate"
+								value={companyAlternateEmail2}
+								pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+								message-when-pattern-mismatch="Please enter a valid email address.">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-layout>
+								<lightning-layout-item style="width:12.5rem;">
+									<lightning-combobox name="Country_Code__c" label="Country code"
+										value={compcountryCode} options={countryCodeOptions} onchange={handleChange}
+										required="true" class="validate">
+									</lightning-combobox>
+								</lightning-layout-item>
+								<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+									<lightning-input type="phone" variant="standard" name="Phone__c"
+										maxlength={phoneMaxLength} label="Company (Official) Phone No" onchange={handleChange}
+										required="true" class="validate" value={companyPhone}
+										message-when-pattern-mismatch="Invalid phone number">
+									</lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+						</div>
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Preferred_Sales_Person__c"
+								label="Samana Sales Representative (Relationship Manager)" onchange={handleChange} value={salesPerson}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_1__c"
+								label="Address Line1" class="validate" onchange={handleChange} required="true"
+								value={add1}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_2__c"
+								label="Address Line 2" onchange={handleChange} value={add2}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Country1__c" label="Country" value={country}
+								disabled={isCountryUAE} options={countryOptions} class="validate"
+								onchange={handleChange} required="true">
+							</lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Cities__c" label="City" value={city} options={cityOptions}
+								class="validate" onchange={handleChange} required="true"
+								disabled={isAgencyTypeRERA}></lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="PO_Box__c" label="PO Box"
+								onchange={handleChange} value={poBox} pattern="[0-9]*"
+								maxlength="10" message-when-pattern-mismatch="Invalid PO code">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="RERA_Number__c"
+								label="Compnay ORN/RERA Number" onchange={handleChange} required={RERARequired}
+								class="rera" value={companyRera} disabled={RERADisabled} maxlength="15">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Date" variant="standard" name="RERA_Registration_Exp_Date__c" onkeypress={preventTextEntry}
+								label="Company RERA Registration Expiry" onchange={handleChange} required={RERARequired}
+								class="rera" value={companyReraExpiry} min={today} date-style="short" disabled="true">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="TRN__c" label="Have TRN?" value={trn} options={trnOptions}
+								class="validate" onchange={handleChange} required="true" disabled={disableTRN}>
+							</lightning-combobox>
+						</div>
+						<template if:true={haveTrn}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="TRN_No__c"
+									label="TRN NUMBER (VAT)" onchange={handleTRNChange} required="true" class="validate"
+									value={trnNumber} pattern="[0-9]*" message-when-pattern-mismatch="Invalid Number">
+								</lightning-input>
+							</div>
+
+						</template>
+
+					</template>
+					<template if:true={showScreen2}>
+
+
+						<template if:true={isAgencyTypeIndividual}>
+
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Agency_Sub_Type__c" label="Agency Sub Type"
+									value={agencySubType} options={filteredDepPicklistOpts}
+									disabled={isAgentTypeSelected} class="validate" onchange={handleChange}
+									required="true"></lightning-combobox>
+							</div>
+
+							<div class="slds-size_1-of-2 paddingstyle">
+								<div class="slds-grid slds-gutters">
+									<div class="slds-col slds-size_1-of-2">
+										<lightning-radio-group name="Ownership" label="OwnerShip" options={options}
+											value={selectedValue} onchange={handleRadioChange} required
+											class="validate">
+										</lightning-radio-group>
+									</div>
+									<template if:true={showNoOfPartners}>
+										<div class="slds-col slds-size_1-of-2">
+											<lightning-combobox name="Number_Of_Partners__c" label="No. Of Partners"
+												value={noofPartners} options={NoOfPartnersOptions} class="validate"
+												onchange={handleChange} required="true">
+											</lightning-combobox>
+										</div>
+									</template>
+								</div>
+							</div>
+
+							<!--<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Agency_Account_Manager_Name__c"
+									label="Agency Account Manager Name" onchange={handleChange} class="validate"
+									value={agencyAccountManagerName}>
+								</lightning-input>
+							</div> -->
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox label="Agency Account Manager" placeholder="Select Agency Account Manager" name="Agency_Account_Manager__c"
+									options={agencyAccManagers} onchange={handleChange} value={savedAgencyAccountManagerName}> </lightning-combobox>
+						</div>
+						</template>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="First_Name__c" label="First Name"
+								class="validate" onchange={handleChange} required="true" value={fname}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Last_Name__c" label="Last Name"
+								class="validate" onchange={handleChange} required="true" value={lName}>
+							</lightning-input>
+						</div>
+						<template if:true={isAgencyTypeIndividual}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Preferred_Sales_Person__c"
+									label="Samana Sales Representative (Relationship Manager)" onchange={handleChange} value={salesPerson}>
+								</lightning-input>
+							</div>
+
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="Email" variant="standard" name="Email__c" label="Email"
+									onchange={handleChange} required="true" class="validate" value={companyEmail}
+									pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+									message-when-pattern-mismatch="Please enter a valid email address.">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Address_Line_1__c"
+									label="Address Line1" class="validate" onchange={handleChange} required="true"
+									value={add1}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Address_Line_2__c"
+									label="Address Line 2" onchange={handleChange} value={add2}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-layout>
+									<lightning-layout-item style="width:12.5rem;">
+										<lightning-combobox name="Country_Code__c" label="Country code"
+											value={compcountryCode} options={countryCodeOptions} onchange={handleChange}
+											required="true" class="validate">
+										</lightning-combobox>
+									</lightning-layout-item>
+									<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+										<lightning-input type="phone" variant="standard" name="Phone__c"
+											maxlength={phoneMaxLength} label="Phone" onchange={handleChange}
+											required="true" class="validate" value={companyPhone}
+											pattern="[1-9]{1}[0-9]*"
+											message-when-pattern-mismatch="Invalid phone number">
+										</lightning-input>
+									</lightning-layout-item>
+								</lightning-layout>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Country1__c" label="Country" value={country}
+									disabled={isCountryUAE} options={countryOptions} class="validate"
+									onchange={handleChange} required="true">
+								</lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Cities__c" label="City" value={city} options={cityOptions}
+									class="validate" onchange={handleChange} required="true"></lightning-combobox>
+							</div>
+
+						</template>
+
+						<template lwc:if={isCountryUAE}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="ID_Number__c"
+									label="Emirates Id number" class="validate" onchange={handleChange} required="true"
+									value={idNumber} max-length="18" pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}"
+									message-when-pattern-mismatch="Invalid Id Number">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="ID_Expiry_Date__c" onkeypress={preventTextEntry}
+									label="Emirates ID Expiry Date" class="validate" onchange={handleChange}
+									required="true" value={idExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Visa_No__c"
+									label="UAE Visa (File Number)" onchange={handleChange} value={visaNo}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="Visa_Expiry__c" onkeypress={preventTextEntry}
+									label="Visa Expiry Date" onchange={handleChange} 
+									value={visaExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+						</template>
+						<template lwc:else>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Nationality__c" label="Nationality" value={nationality}
+									options={nationalityOptions} class="validate" onchange={handleChange}
+									required="true"></lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="National_Id__c"
+									label="National Id Number" class="validate" onchange={handleChange} required={uaeClient}
+									value={nationalId}>
+								</lightning-input>
+							</div>
+							
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="National_Id_Expiry__c" onkeypress={preventTextEntry}
+									label="National Id Expiry date" class="validate" onchange={handleChange}
+									required={uaeClient} value={nationalIdExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+							<template if:false={internationalClient}>
+								<div class="slds-size_1-of-2 paddingstyle">
+									<lightning-input type="text" variant="standard" name="Visa_No__c" class="validate" required="true"
+										label="Visa Number" onchange={handleChange} value={visaNo}>
+									</lightning-input>
+								</div>
+								<div class="slds-size_1-of-2 paddingstyle">
+									<lightning-input type="date" variant="standard" name="Visa_Expiry__c" onkeypress={preventTextEntry} class="validate"
+										required="true" label="Visa Expiry Date" onchange={handleChange} 
+										value={visaExpiry} min={today} date-style="short">
+									</lightning-input>
+								</div>
+							</template>
+						</template>
+
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Passport__c" label="Passport No."
+								class="validate" onchange={handleChange} required="true" value={passport}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="date" variant="standard" name="Passport_Exp_Date__c" onkeypress={preventTextEntry}
+								label="Passport Expiry Date" class="validate" onchange={handleChange} required="true"
+								value={passportExpiry} min={today} date-style="short">
+							</lightning-input>
+						</div>
+						<template if:false={isAgencyTypeIndividual}>
+
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-layout>
+									<lightning-layout-item style="width:12.5rem;">
+										<lightning-combobox name="Signatory_Country_Code__c" label="Country code"
+											value={signCountryCode} options={countryCodeOptions} onchange={handleChange}
+											required="true" class="validate">
+										</lightning-combobox>
+									</lightning-layout-item>
+									<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+										<lightning-input type="phone" variant="standard" name="Signatory_Mobile__c"
+											class="validate" label="Authorized Signatory Mobile" onchange={handleChange}
+											required="true" value={signMobile} pattern="[1-9]{1}[0-9]*"
+											maxlength={phoneMaxLength}
+											message-when-pattern-mismatch="Invalid phone number">
+										</lightning-input>
+									</lightning-layout-item>
+								</lightning-layout>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="Email" variant="standard" name="Signatory_Email__c"
+									class="validate" label="Authorized Signatory Email" onchange={handleChange}
+									required="true" value={signEmail}
+									pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+									message-when-pattern-mismatch="Please enter a valid email address.">
+								</lightning-input>
+							</div>
+
+						</template>
+
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Role__c" label="Designation" value={role} options={roleOptions}
+								class="validate" onchange={handleChange} required="true"></lightning-combobox>
+						</div>
+						<!-- <template if:true={isCountryUAE}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Signatory_RERA_Registration_No__c"
+									label="Broker RERA No." onchange={handleChange} required={RERARequired} class="rera"
+									value={reraNumber}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Broker_RERA_NAME__c"
+									label="Broker RERA Name" onchange={handleChange} required={RERARequired} class="rera"
+									value={reraName}>
+								</lightning-input>
+							</div>
+
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="Date" variant="standard"
+									name="Signatory_RERA_Registration_Exp_Date__c" label="RERA Registration Expiry Date"
+									onchange={handleChange} required={RERARequired} class=" validate rera"
+									value={reraregistration} min={today}  date-style="short">
+								</lightning-input>
+							</div>
+
+						</template> -->
+
+
+					</template>
+					<template if:true={showScreen3}>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Bank Document Available" label="Bank Document Available" required
+								value={bankAccountAvailability} options={bankAccountAvailabilityOptions}
+								onchange={handleAvailabilityChange}>
+							</lightning-combobox>
+						</div>
+						<template if:true={bankAvaliabilityCheck}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<template if:false={internationalClient}>
+									<lightning-combobox label="Bank Name" placeholder="Select Bank Name" name="Bank_Name__c"
+										options={bankNameOptions} onchange={handleChange} value={bankName} class="bankfield"
+										required> </lightning-combobox>
+								</template>
+								<template if:true={internationalClient}>
+									<lightning-input label="Bank Name" placeholder="Select Bank Name" name="Bank_Name__c"
+										onchange={handleChange} value={bankName} class="bankfield" required> </lightning-input>
+								</template>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Bank_Account_No__c"
+									label="Bank Account Number" onchange={handleChange} value={bankAccNum}
+									max-length="25" class="bankfield" pattern="[0-9]*"
+									message-when-pattern-mismatch="Invalid Number" required={isMandatory}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Beneficiary_Name__c"
+									class="bankfield" label="Beneficiary name/Account Holder Name"
+									onchange={handleChange} value={BenfName} required={isMandatory}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Type" label="Type" class="bankfield"
+									options={ibanOptions} onchange={handleChange} value={ibanLabel} required={isMandatory}>
+								</lightning-combobox>
+							</div>
+							<template if:false={internationalClient}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<!-- <lightning-input type="text" variant="standard" name="IBAN_Number__c" class="bankfield"
+									label={bankIbanInfo.label} onchange={handleChange} value={IbanNum}
+									maxlength={bankIbanInfo.maxlength} required={isMandatory}
+									onkeypress={handleKeyPress}>
+								</lightning-input> -->
+								<lightning-input type="text" variant="standard" name="IBAN_Number__c" class="bankfield"
+									label={ibanLabel} onchange={handleChange} value={IbanNum}
+									required={isMandatory} onkeypress={handleKeyPress}>
+								</lightning-input>
+							</div>
+							</template>
+							<template if:true={internationalClient}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="IBAN_Number__c"
+									label={ibanLabel} onchange={handleChange} value={IbanNum} required={isIBANNumber}
+									onkeypress={handleKeyPress}>
+								</lightning-input>
+							</div>
+							</template>
+							<!-- <template if:false={internationalClient}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Swift_Code__c" label="Swift Code"
+									class="bankfield" onchange={handleChange} value={swiftCode} required={isMandatory}>
+								</lightning-input>
+							</div>
+							</template> -->
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Currency__c" label="Currency" value={currency}
+									class="bankfield" options={currecyOptions} onchange={handleChange}
+									required={isMandatory}>
+								</lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<!-- <lightning-input type="text" variant="standard" name="Bank_Branch_Name__c" class="bankfield"
+								label="Bank Branch Name" onchange={handleChange} value={branchName}
+								required={isMandatory} >
+							</lightning-input> -->
+							<template if:false={internationalClient}>
+								<lightning-combobox name="Bank_Branch_Name__c" class="bankfield"
+									options={bankBranchOptions} label="Bank Branch Name" onchange={handleChange}
+									value={branchName} required={isMandatory}> </lightning-combobox>
+							</template>
+							<template if:true={internationalClient}>
+									<lightning-input name="Bank_Branch_Name__c"
+									label="Bank Branch Name" onchange={handleChange}
+									value={branchName}> </lightning-input>
+							</template>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Bank_Address__c" class="bankfield"
+									label="Bank Address" onchange={handleChange} value={bankAdd} required={isMandatory}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Bank_Country__c" label="Bank Country" value={bankCountryValue}
+									class="bankfield" options={bankCountryOptions} onchange={handleChange}
+									required={isMandatory} disabled={isInternational}>
+								</lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Bank_City__c"
+									label="Bank City" onchange={handleChange} value={bankCity}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="checkbox" name="IBAN Letter" onchange={handleChangeIBANLetter}
+									label={bankLetter}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<template if:false={internationalClient}>
+									<lightning-radio-group name="Select Document" label="Select Document"
+										options={optionsBankDoc} value={selectedBankDocValue}
+										onchange={handleRadioChangeBank} required="true" class="bankfield">
+									</lightning-radio-group>
+								</template>
+								<template if:true={internationalClient}>
+									<lightning-radio-group name="Select Document" label="Select Document"
+										options={optionsBankDoc} value={selectedBankDocValue}
+										onchange={handleRadioChangeBank}>
+									</lightning-radio-group>
+								</template>
+							</div>
+						</template>
+					</template>
+				</div>
+				<template if:true={bankAvaliability}>
+					<p style="padding: 15px;margin-left: 85px;">Please download Bank NOC template and upload signed and
+						stamped copy under documents.</p>
+				</template>
+				<template if:true={showScreen4}>
+					<b class="documents">Required documents to upload :</b>
+					<!-- <lightning-input name="hasBank" label="HasBank" checked={hasBank} type="toggle"
+						onchange={handelChangeHasBank}> </lightning-input> -->
+					<div class="slds-grid slds-wrap mainFileComp">
+						<template for:each={documents} for:item="doc">
+							<div key={doc.Document_Type__c} class="slds-size_1-of-2 slds-box fileBox">
+								<div style="width:50%; font-size:15px; font-weight:500;">
+									<abbr if:true={doc.IsRequired__c}
+										class="slds-required">*</abbr>{doc.Document_Type__c}
+									<p style="font-size:11px; font-weight:400;">Allowed Formats :
+										{doc.Allowed_Formats__c} Upto : {doc.Allowed_file_Size_in_MB__c}MB</p>
+
+									<template if:true={doc.hasBankFile}>
+										<lightning-button variant="neutral" label="Download Bank Document"
+											title="Download Bank Document" onclick={handleFileDownload}
+											icon-name="utility:download" class="slds-p-around_xxx-small"
+											style="margin-top:5%;display:flex;">
+										</lightning-button>
+
+										<p style="color:red;">Print the Form under Company Letter head with
+											signature & stamp.</p>
+									</template>
+									<template if:true={doc.hasVatFile}>
+										<lightning-button variant="neutral" label="Download Vat Document"
+											title="Download Vat Document" onclick={handleVATDownload}
+											icon-name="utility:download" class="slds-p-around_xxx-small"
+											style="margin-top:5%;display:flex;">
+										</lightning-button>
+
+										<p style="color:red;">Print the Form under Company Letter head with
+											signature & stamp.</p>
+
+									</template>
+									<template if:true={doc.hasNOCFile}>
+										<lightning-button variant="neutral" label="Download NOC Document"
+											title="Download NOC Document" onclick={handleNOCUpdateFileDownload}
+											icon-name="utility:download" class="slds-p-around_xxx-small"
+											style="margin-top:5%;display:flex;">
+										</lightning-button>
+
+										<p style="color:red;">Print the Form under Company Letter head with
+											signature & stamp.</p>
+
+									</template>
+								</div>
+								<div class="fileComp">
+									<template if:true={doc.IsRequired__c}>
+										<lightning-input type="file" name={doc.Document_Type__c} class="docValidate"
+											accept={doc.Allowed_Formats__c} onchange={openfileUpload}></lightning-input>
+									</template>
+
+									<template if:false={doc.IsRequired__c}>
+										<lightning-input type="file" name={doc.Document_Type__c}
+											accept={doc.Allowed_Formats__c} onchange={openfileUpload}>
+										</lightning-input>
+									</template>
+
+									<template if:true={doc.hasFile}>
+										<!-- <template for:each={doc.file} for:item="file"> -->
+										<div key={doc.file.name} class="slds-text-body_small slds-col slds-size_2-of-2">
+											{doc.file.name}
+											<!-- <lightning-icon class="icon-color" icon-name="utility:preview" name={doc.file.name}
+															size="x-small" onclick={handlePreviewClick} data-file-id={doc.file.documentId}></lightning-icon> -->
+											<lightning-icon class="icon-color" icon-name="utility:delete"
+												name={doc.file.name} value={doc.file.doctype} size="x-small"
+												onclick={handleRemoveFile} data-file-id={doc.file.documentId}
+												data-doctype={doc.file.doctype}>
+											</lightning-icon>
+										</div>
+										<!-- </template> -->
+									</template>
+								</div>
+							</div>
+
+						</template>
+					</div>
+
+					<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+						<lightning-layout multiple-rows class="documents">
+							<!-- <lightning-layout-item>
+										<lightning-input type="checkbox" variant="label-hidden"
+											name="Terms_Conditions__c" onchange={handleChange}
+											label="I accept the Terms & Conditions" class="terms" required="true">
+										</lightning-input>
+									</lightning-layout-item>
+									<lightning-layout-item>
+										I accept Terms & Conditions
+									</lightning-layout-item> -->
+							<lightning-layout-item style="margin-left:5%;">
+								<lightning-input type="text" variant="label-hidden" name="Captcha" label="Captcha Code"
+									disabled="true" value={captchaCodeGenerated}>
+								</lightning-input>
+							</lightning-layout-item>
+							<lightning-layout-item style="margin-left:1%;margin-top:0.3%;">
+								<lightning-icon icon-name="utility:refresh" size="small" alternative-text="refresh"
+									onclick={handleRefresh} title="refresh">
+								</lightning-icon>
+							</lightning-layout-item>
+							<lightning-layout-item style="margin-left:1%;margin-top:0.3%;">
+								<lightning-icon icon-name="utility:assignment" size="small" alternative-text="refresh">
+								</lightning-icon>
+							</lightning-layout-item>
+							<lightning-layout-item style="margin-left:1%;">
+								<lightning-input type="text" variant="label-hidden" name="Captcha"
+									onchange={handleCaptchaChange} label="Enter Captcha" class="validate"
+									required="true" placeholder="Enter captcha code">
+								</lightning-input>
+							</lightning-layout-item>
+							<template if:true={captchVerified}>
+								<lightning-layout-item style="margin-left:1%;">
+									<lightning-icon icon-name="action:approval" size="x-small"
+										alternative-text="refresh" title="Valid Captcha">
+									</lightning-icon>
+								</lightning-layout-item>
+							</template>
+							<template if:true={invalidCaptcha}>
+								<lightning-layout-item style="margin-left:1%;">
+									<lightning-icon icon-name="action:close" size="x-small"
+										style="background-color:red;" alternative-text="refresh"
+										title="Invalid Captcha">
+									</lightning-icon>
+								</lightning-layout-item>
+							</template>
+						</lightning-layout>
+					</div>
+				</template>
+
+				<div class="btn_footer">
+					<template if:true={showPrevBtn}>
+						<template if:false={hideNextButton}>
+							<button class="finalnext btn" style="margin-right:1rem;" onclick={handlePrevBtn}>
+								Previous
+							</button>
+						</template>
+					</template>
+					<template if:false={showSubmitBtn}>
+						<!-- <template if:true={hideNextButton}>
+							<button class="finalnext btn" disabled onclick={hanldeNextBtn}>
+								Next
+							</button>
+						</template> -->
+						<template if:false={hideNextButton}>
+							<button class="finalnext btn" disabled={showScreen4} onclick={hanldeNextBtn}>
+								Next
+							</button>
+						</template>
+						<div class="slds-is-relative">
+							<template if:true={showSpinner}>
+								<lightning-spinner variant="brand" alternative-text="Loading" size="large">
+								</lightning-spinner>
+							</template>
+						</div>
+					</template>
+					<template if:true={showSubmitBtn}>
+						<button class="finalnextdisable btn submitfinal" style="margin-right:1rem;"
+							onclick={handleSubmit} disabled={enableSubmitBtn}>
+							Submit
+						</button>
+					</template>
+
+				</div>
+			</template>
+		</template>
+	</template>
+
+	<template if:true={showSubmittedScreen}>
+		<center style="margin-top:10rem;">
+			<img alt="Logo" name="Logo" src={thankyouLogo} />
+			<p style="font-size:30px;font-weight:600;width:56%;"> Your request has been submitted successfully.
+				please take note of Application reference number:
+				{regNum}</p>
+
+			<p style="font-size:17px;width:60%;"> Thank you for promptly submitting the necessary details and documents.
+				Your commitment to this collabarative
+				effort is highly valued, and we appreciate your proactive approach. We look forward to achieving
+				successful outcomes together. Rest assured
+				, we will reach out to you if any further details are required. </p>
+		</center>
+	</template>
+
+	<template if:true={showUpdateBankDetails}>
+		<template if:true={showSpinner}>
+			<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+		</template>
+		<template if:true={showOtpScreen}>
+			<div style="margin-left: 100px; margin-top: 35px;">
+				<b style="font-size:14px;color: #045b70;"> PLEASE SELECT AGENCY TYPE</b>
+
+				<lightning-radio-group name="agencyTypeRadioGroup" label="" options={AgencyTypeOptions}
+					value={agencyTypeSelectedForBankDetail} type="radio" class="radio-combo-inline"
+					onchange={handleAgencyTypeChangeForBankDetail}>
+				</lightning-radio-group>
+			</div>
+			<div class="spaced-content"></div>
+			<div class="spaced-content"></div>
+			<template if:true={showScreenFiveBankDetail}>
+				<template if:true={agencyTypeSelectedForBankDetailIndividual}>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<p class="center-message">Please enter your Passport Number and Email Address.</p>
+					</div>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<lightning-input type="text" variant="standard" name="Passport__c" label="Passport No."
+							required="true" placeholder="Enter Passport Number" style="width:25%;margin-right:2rem;"
+							onchange={hanldeBankDetailsChange} class="validate">
+						</lightning-input>
+						<!-- <lightning-input type="text" variant="standard" name="Signatory_RERA_Registration_No__c" label="Broker RERA Registration No"
+						placeholder="Enter Broker RERA Registration Number" style="width:25%;margin-right:2rem;" 
+					    onchange={hanldeBankDetailsChange} class="validate">
+						</lightning-input> -->
+						<lightning-input type="Email" variant="standard" name="Email__c" label="Email"
+							placeholder="Enter email address" style="width:25%;" onchange={hanldeBankDetailsChange}
+							required="true" class="validate">
+						</lightning-input>
+					</div>
+				</template>
+				<template if:false={agencyTypeSelectedForBankDetailIndividual}>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<p class="center-message">Please enter Trade License Number and Authorized email address.</p>
+					</div>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<lightning-input type="text" variant="standard" name="Trade License Number"
+							label="Trade License Number" placeholder="Enter Trade license Number"
+							style="width:25%;margin-right:2rem;" onchange={hanldeBankDetailsChange} required="true"
+							class="validate"></lightning-input>
+						<lightning-input type="Email" variant="standard" name="Email__c" label="Email"
+							placeholder="Enter email address" style="width:25%;" onchange={hanldeBankDetailsChange}
+							required="true" class="validate">
+						</lightning-input>
+					</div>
+				</template>
+				
+				<template if:false={showOtpSection}>
+					<div class="slds-align_absolute-center">
+						<button class="sendOtp btn" style="margin-right:1rem;margin-top:3rem;width:10%;"
+							onclick={handleSendOtp}>
+							Send OTP
+						</button>
+					</div>
+				</template>
+			</template>
+			<template if:true={showOtpSection}>
+				<div class="slds-align_absolute-center">
+					<div style="width:25%;margin-top:2rem;">
+						<lightning-input type="text" variant="standard" name="OTP__c"
+							label="Please enter OTP sent you email address:" placeholder="Enter otp"
+							onchange={handleOTPChange}>
+						</lightning-input>
+					</div>
+				</div>
+				<div class="slds-align_absolute-center">
+					<button class="sendOtp btn" style="margin-right:1rem;margin-top:3rem;width:10%;"
+						onclick={handleBankDetailOtpSubmit}>
+						Submit
+					</button>
+				</div>
+			</template>
+		</template>
+
+		<template if:true={showScreen5}>
+			<template if:false={isBankUploadDocsScreen}>
+				<div class="slds-align_absolute-center">
+					<b style="font-size:20px;"> Update Bank Details</b>
+				</div>
+				<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-combobox label="Bank Name" placeholder="Select Bank Name" name="Bank_Name__c"
+							options={bankNameOptions} onchange={handleBankUpdateChange} value={savedBankName}
+							class="validate" required> </lightning-combobox>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-input type="text" variant="standard" name="Bank_Account_No__c" class="validate"
+							label="Bank Account Number" onchange={handleBankUpdateChange} required="true"
+							max-length="30" value={savedBankAccNo} pattern="[0-9]*"
+							message-when-pattern-mismatch="Invalid Number">
+						</lightning-input>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-input type="text" variant="standard" name="Beneficiary_Name__c" class="validate"
+							label="Beneficiary name/Account Holder Name" onchange={handleBankUpdateChange}
+							required="true" value={savedBenfName}>
+						</lightning-input>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<!-- <lightning-input type="text" variant="standard" name="IBAN_Number__c" label={bankIbanInfo.label}
+							class="validate" onchange={handleBankUpdateChange} required="true" value={savedIbanNum}
+							pattern="[0-9a-zA-Z]{23}" message-when-pattern-mismatch="Invalid IBAN number"
+							maxlength={bankIbanInfo.maxlength}>
+						</lightning-input> -->
+						<lightning-input type="text" variant="standard" name="IBAN_Number__c" label={bankIbanInfo.label}
+							class="validate" onchange={handleBankUpdateChange} required="true" value={savedIbanNum}
+							pattern="[0-9a-zA-Z]" message-when-pattern-mismatch="Invalid IBAN number">
+						</lightning-input>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<!-- <lightning-input type="text" variant="standard" name="Bank_Branch_Name__c" class="validate"
+							label="Bank Branch Name" onchange={handleBankUpdateChange} required="true"
+							value={savedBranchName} >
+						</lightning-input> -->
+						<lightning-combobox name="Bank_Branch_Name__c" class="validate" options={bankBranchOptions}
+							required="true" label="Bank Branch Name" onchange={handleBankUpdateChange}
+							value={savedBranchName}> </lightning-combobox>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-input type="text" variant="standard" name="Swift_Code__c" label="Swift Code"
+							class="validate" onchange={handleBankUpdateChange} required="true" value={savedSwiftCode}>
+						</lightning-input>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-combobox name="Currency__c" label="Currency" value={savedcurrency}
+							options={currecyOptions} class="validate" onchange={handleBankUpdateChange} required="true">
+						</lightning-combobox>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-input type="text" variant="standard" name="Bank_Address__c" class="validate"
+							label="Bank Address" onchange={handleBankUpdateChange} required="true" value={savedbankAdd}>
+						</lightning-input>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-combobox name="Bank_Country__c" label="Bank Country" value={savedBankCountryValue}
+							class="validate" options={bankCountryOptions} onchange={handleBankUpdateChange}
+							required=true disabled={isInternational}>
+						</lightning-combobox>
+					</div>
+					<div class="slds-size_1-of-2 paddingstyle">
+						<lightning-radio-group name="Select Document" label="Select Document" options={optionsBankDoc}
+							value={selectedBankDocValue} onchange={handleRadioChangeBank} required class="validate">
+						</lightning-radio-group>
+					</div>
+
+
+				</div>
+
+				<div class="btn_footer">
+					<button class="finalnext btn" style="margin-right:1rem;" onclick={handleBankUpdateSubmission}>
+						Next
+					</button>
+
+				</div>
+			</template>
+			<template if:true={isBankUploadDocsScreen}>
+				<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+					<template for:each={documents} for:item="doc">
+						<div key={doc.Document_Type__c} class="slds-size_1-of-2 slds-box fileBox">
+							<div style="width:50%; font-size:15px; font-weight:500;">
+								<abbr if:true={doc.IsRequired__c} class="slds-required">*</abbr>{doc.Document_Type__c}
+								<p style="font-size:11px; font-weight:400;">Allowed Formats : {doc.Allowed_Formats__c}
+									Upto : {doc.Allowed_file_Size_in_MB__c}MB</p>
+
+								<!-- If Bank File is present, show Download Bank Document button -->
+								<template if:true={doc.hasBankFile}>
+									<lightning-button variant="neutral" label="Download Bank Document"
+										title="Download Bank Document" onclick={handleBankUpdateFileDownload}
+										icon-name="utility:download" class="slds-p-around_xxx-small"
+										style="margin-top:5%;display:flex;">
+									</lightning-button>
+									<p style="color:red;">Print the Form under Company Letter head with signature &
+										stamp.</p>
+								</template>
+							</div>
+
+							<div class="fileComp">
+								<!-- Conditional File Upload Input for Required and Non-Required Documents -->
+								<template if:true={doc.IsRequired__c}>
+									<lightning-input type="file" name={doc.Document_Type__c} class="validate"
+										required={doc.IsRequired__c} accept={doc.Allowed_Formats__c}
+										onchange={openfileUpload}>
+									</lightning-input>
+								</template>
+
+								<template if:false={doc.IsRequired__c}>
+									<lightning-input type="file" name={doc.Document_Type__c}
+										accept={doc.Allowed_Formats__c} onchange={openfileUpload}>
+									</lightning-input>
+								</template>
+
+								<!-- Display Uploaded Files with Delete Icon -->
+								<template if:true={doc.hasFile}>
+									<div key={doc.file.name} class="slds-text-body_small slds-col slds-size_2-of-2">
+										{doc.file.name}
+										<lightning-icon class="icon-color" icon-name="utility:delete"
+											name={doc.file.name} value={doc.Document_Type__c} size="x-small"
+											onclick={handleRemoveFile} data-file-id={doc.file.documentId}
+											data-doctype={doc.file.doctype}>
+										</lightning-icon>
+									</div>
+								</template>
+							</div>
+						</div>
+					</template>
+				</div>
+				<div class="btn_footer">
+					<button class="finalnext btn" style="margin-right:1rem;"
+						onclick={handleBankUpdateDetailsSubmission}>
+						Submit
+					</button>
+				</div>
+			</template>
+		</template>
+	</template>
+
+	<template if:true={showUpdateAgentDetails}>
+		<template if:true={showSpinner}>
+			<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+		</template>
+		<template if:true={showAgencyOtpScreen}>
+			<div style="margin-left: 100px; margin-top: 35px;">
+				<b style="font-size:14px;color: #045b70;">PLEASE SELECT AGENCY TYPE</b>
+
+				<lightning-radio-group name="agencyTypeRadioGroup" label="" options={AgencyTypeOptions}
+					value={agencyTypeSelectedonScreenFive} type="radio" class="radio-combo-inline"
+					onchange={handleAgencyTypeChangeOnScreen}>
+				</lightning-radio-group>
+			</div>
+			<div class="spaced-content"></div>
+			<div class="spaced-content"></div>
+			<div class="spaced-content"></div>
+			<template if:true={showScreenFiveSelected}>
+
+				<template if:true={agencyTypeSelectedValueonScreenFive}>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<p class="center-message">Please enter your Passport Number and Email Address.</p>
+
+
+					</div>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<lightning-input type="text" variant="standard" name="Passport__c" label="Passport No."
+							required="true" placeholder="Enter Passport Number" style="width:25%;margin-right:2rem;"
+							onchange={hanldeBankDetailsChange} class="validate">
+						</lightning-input>
+						<!-- <lightning-input type="text" variant="standard" name="Signatory_RERA_Registration_No__c" label="Broker RERA Registration No"
+					placeholder="Enter Broker RERA Registration Number" style="width:25%;margin-right:2rem;" 
+				     onchange={hanldeBankDetailsChange} class="validate">
+					</lightning-input> -->
+						<lightning-input type="Email" variant="standard" name="Email__c" label="Email"
+							placeholder="Enter email address" style="width:25%;" onchange={hanldeBankDetailsChange}
+							required="true" class="validate">
+						</lightning-input>
+					</div>
+				</template>
+				<template if:false={agencyTypeSelectedValueonScreenFive}>
+
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<p class="center-message">Please enter Trade License Number and Authorized email address.</p>
+
+					</div>
+					<div class="slds-align_absolute-center slds-p-top_large">
+						<lightning-input type="text" variant="standard" name="Trade License Number"
+							label="Trade License Number" placeholder="Enter trade license Number"
+							style="width:25%;margin-right:2rem;" onchange={hanldeBankDetailsChange} required="true"
+							class="validate"></lightning-input>
+						<lightning-input type="Email" variant="standard" name="Email__c" label="Email"
+							placeholder="Enter email address" style="width:25%;" onchange={hanldeBankDetailsChange}
+							required="true" class="validate">
+						</lightning-input>
+					</div>
+				</template>
+
+				<template if:false={showAgencyOtpSection}>
+					<div class="slds-align_absolute-center">
+						<button class="sendOtp btn" style="margin-right:1rem;margin-top:3rem;width:10%;"
+							onclick={handleSendOtp}>
+							Send OTP
+						</button>
+					</div>
+				</template>
+			</template>
+			<template if:true={showAgencyOtpSection}>
+				<div class="slds-align_absolute-center">
+					<div style="width:25%;margin-top:2rem;">
+						<lightning-input type="text" variant="standard" name="OTP__c"
+							label="Please enter OTP sent you email address:" placeholder="Enter otp"
+							onchange={handleOTPChange}>
+						</lightning-input>
+					</div>
+				</div>
+				<div class="slds-align_absolute-center">
+					<button class="sendOtp btn" style="margin-right:1rem;margin-top:3rem;width:10%;"
+						onclick={handleOtpSubmit}>
+						Submit
+					</button>
+				</div>
+			</template>
+		</template>
+
+		<!--- Added by-->
+		<template if:true={showScreen6}>
+			<template if:false={isAgentUploadDocsScreen}>
+				<div class="slds-align_absolute-center">
+					<b style="font-size:20px;"> Update Agency Details</b>
+				</div>
+				<template if:false={agencyTypeSelectedValueonScreenFive}>
+
+					<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Agency_Name__c" label="Agency Name"
+								onchange={handleAgentUpdate} required="true" class="validate" value={savedAgencyName}>
+							</lightning-input>
+						</div>
+
+						<!-- <div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Agency_Account_Manager_Name__c"
+								label="Agency Account Manager Name" onchange={handleAgentUpdate} class="validate"
+								value={savedAgencyAccountManagerName}>
+							</lightning-input>
+						</div> -->
+						<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox label="Agency Account Manager" placeholder="Select Agency Account Manager" name="Agency_Account_Manager__c"
+									options={agencyAccManagers} onchange={handleAgentUpdate} value={savedAgencyAccountManagerName}> </lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Preferred_Sales_Person__c"
+								label="Samana Sales Representative (Relationship Manager)" onchange={handleAgentUpdate} value={savedsalesPerson}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Trade_License_Number__c"
+								label="Trade License Number" onchange={handleAgentUpdate}
+								disabled={showtradeLicenseEdit} value={savedTradeLicense} minlength="4" pattern="[0-9]*"
+								message-when-pattern-mismatch="Invalid number"
+								message-when-too-short="Trade license number must have more than 4 digits">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Date" variant="standard" name="Trade_License_Expiry__c" onkeypress={preventTextEntry}
+								class="validate" label="Trade License Expiry" onchange={handleAgentUpdate}
+								value={savedtradeLicenseExpiry} date-style="short" min={today}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Email__c" class="validate"
+								label="Company Email" onchange={handleAgentUpdate} value={savedcompanyEmail}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Company_Alternate_Email_1__c"
+								label="Company Alternate Email:1" onchange={handleAgentUpdate} class="validate"
+								value={savedcompanyAlternateEmail1}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Company_Alternate_Email_2__c"
+								label="Company Alternate Email:2" onchange={handleAgentUpdate} class="validate"
+								value={savedcompanyAlternateEmail2}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-layout>
+								<lightning-layout-item style="width:12.5rem;">
+									<lightning-combobox name="Country_Code__c" label="Country code"
+										value={savedcountryCode} options={countryCodeOptions}
+										onchange={handleAgentUpdate} class="validate">
+									</lightning-combobox>
+								</lightning-layout-item>
+								<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+									<lightning-input type="text" variant="standard" name="Phone__c"
+										label="Company Phone" class="validate" onchange={handleAgentUpdate}
+										value={savedcompanyPhone} pattern="[1-9]{1}[0-9]*"
+										message-when-pattern-mismatch="Invalid phone number">
+									</lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="RERA_Number__c"
+								label="Company RERA Number" class="rera" onchange={handleAgentUpdate}
+								disabled={showReraEdit} value={savedcompanyRera}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Date" variant="standard" name="RERA_Registration_Exp_Date__c" onkeypress={preventTextEntry}
+								label="Company RERA Registration Expiry" onchange={handleAgentUpdate} class="rera"
+								value={savedcompanyReraExpiry} min={today} date-style="short">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_1__c" class="validate"
+								label="Address Line 1" onchange={handleAgentUpdate} value={savedadd1}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_2__c"
+								label="Address Line 2" onchange={handleAgentUpdate} value={savedadd2}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Country1__c" label="Country" value={savedcountry}
+								options={countryOptions} class="validate" onchange={handleAgentUpdate}>
+							</lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Cities__c" label="City" value={savedcity} options={cityOptions}
+								class="validate" onchange={handleAgentUpdate}></lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="PO_Box__c" label="PO Box"
+								onchange={handleAgentUpdate} value={savedpoCode}>
+							</lightning-input>
+						</div>
+						<template if:true={isTRNNeeded}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="TRN__c" label="TRN"
+									onchange={handleAgentUpdate} value={savedTRN} class="validate">
+								</lightning-input>
+							</div>
+						</template>
+
+						<div class="slds-size_1-of-2 paddingstyle">
+						</div>
+					</div>
+
+					<div class="slds-align_absolute-center">
+						<b style="font-size:20px;margin-top:3%;">Update Authorized Signatory Details</b>
+					</div>
+					<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+						<!-- Authorized signatory details -->
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="First_Name__c" label="First Name"
+								onchange={handleAgentUpdate} value={savedfirstName}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Last_Name__c" label="Last Name"
+								onchange={handleAgentUpdate} value={savedlastName}>
+							</lightning-input>
+						</div>
+						<template lwc:if={isCountryUAE}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="ID_Number__c"
+									label="Emirates Id number" class="validate" onchange={handleAgentUpdate}
+									value={savedidNumber} max-length="18" pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}"
+									message-when-pattern-mismatch="Invalid Id Number" disabled>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="ID_Expiry_Date__c" onkeypress={preventTextEntry}
+									label="Emirates expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savedidExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Visa_No__c" label="Visa No"
+									class="validate" onchange={handleAgentUpdate} value={savedvisaNo}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="Visa_Expiry__c" onkeypress={preventTextEntry}
+									label="Visa expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savedvisaExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+						</template>
+						<template lwc:else>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Nationality__c" label="Nationality" value={savednationality}
+									options={nationalityOptions} class="validate"
+									onchange={handleAgentUpdate}></lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="National_Id__c"
+									label="National Id Number" class="validate" onchange={handleAgentUpdate}
+									value={savednationalId}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="National_Id_Expiry__c" onkeypress={preventTextEntry}
+									label="National Id Expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savednationalIdExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+
+						</template>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Passport__c" label="Passport No."
+								class="validate" onchange={handleAgentUpdate} required="true" value={savedpassport}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="date" variant="standard" name="Passport_Exp_Date__c" onkeypress={preventTextEntry}
+								label="Passport Expiry Date" class="validate" onchange={handleAgentUpdate}
+								required="true" value={savedpassportExpiry} min={today} date-style="short">
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-layout>
+								<lightning-layout-item style="width:12.5rem;">
+									<lightning-combobox name="Signatory_Country_Code__c" label="Country code"
+										value={savedsigncountryCode} options={countryCodeOptions}
+										onchange={handleAgentUpdate} required="true" class="validate">
+									</lightning-combobox>
+								</lightning-layout-item>
+								<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+									<lightning-input type="phone" variant="standard" name="Signatory_Mobile__c"
+										class="validate" label="Authorized Signatory Mobile"
+										onchange={handleAgentUpdate} required="true" value={savedmobileNum}
+										pattern="[1-9]{1}[0-9]*" maxlength={phoneMaxLength}
+										message-when-pattern-mismatch="Invalid phone number">
+									</lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Email" variant="standard" name="Signatory_Email__c" class="validate"
+								label="Authorized Signatory Email" onchange={handleAgentUpdate} value={savedsignEmail}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-combobox name="Role__c" label="Designation" value={savedrole}
+								options={roleOptions} class="validate" onchange={handleAgentUpdate}
+								disabled="true"></lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Signatory_RERA_Registration_No__c"
+								label="Broker RERA No." onchange={handleAgentUpdate} required={updateRERARequired}
+								class="updaterera" value={savedreraNumber} disabled={updateRERADisabled}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Broker_RERA_NAME__c"
+								label="Broker RERA Name" onchange={handleAgentUpdate} required={updateRERARequired}
+								class="updaterera" value={savedreraName} disabled={updateRERADisabled}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Date" variant="standard" onkeypress={preventTextEntry}
+								name="Signatory_RERA_Registration_Exp_Date__c"
+								label="Broker RERA Registration Expiry Date" onchange={handleAgentUpdate}
+								required={updateRERARequired} class="updaterera" value={savedreraExpiry} min={today}
+								date-style="short">
+							</lightning-input>
+						</div>
+					</div>
+					<div class="btn_footer">
+						<button class="finalnext btn" style="margin-right:1rem;" onclick={handleAgentDetailSubmission}>
+							Next
+						</button>
+					</div>
+				</template>
+				<template if:true={agencyTypeSelectedValueonScreenFive}>
+
+					<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+						<!-- Authorized signatory details -->
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="First_Name__c" label="First Name"
+								onchange={handleAgentUpdate} value={savedfirstName}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Last_Name__c" label="Last Name"
+								onchange={handleAgentUpdate} value={savedlastName}>
+							</lightning-input>
+						</div>
+						<!-- <div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Agency_Account_Manager_Name__c"
+								label="Agency Account Manager Name" onchange={handleAgentUpdate} class="validate"
+								value={savedagencyAccountManagerName}>
+							</lightning-input>
+						</div> -->
+						<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox label="Agency Account Manager" placeholder="Select Agency Account Manager" name="Agency_Account_Manager__c"
+									options={agencyAccManagers} onchange={handleAgentUpdate} value={savedAgencyAccountManagerName}> </lightning-combobox>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Preferred_Sales_Person__c"
+								label="Samana Sales Representative (Relationship Manager)" onchange={handleChange} value={savedsalesPerson}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_1__c" class="validate"
+								label="Address Line 1" onchange={handleAgentUpdate} value={savedadd1}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Address_Line_2__c"
+								label="Address Line 2" onchange={handleAgentUpdate} value={savedadd2}>
+							</lightning-input>
+						</div>
+						<template lwc:if={isCountryUAE}>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="ID_Number__c"
+									label="Emirates Id number" class="validate" onchange={handleAgentUpdate}
+									value={savedidNumber} max-length="18" pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}"
+									message-when-pattern-mismatch="Invalid Id Number" disbaled="true">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="ID_Expiry_Date__c" onkeypress={preventTextEntry}
+									label="Emirates expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savedidExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="Visa_No__c" label="Visa No"
+									class="validate" onchange={handleAgentUpdate} value={savedvisaNo}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="Visa_Expiry__c" onkeypress={preventTextEntry}
+									label="Visa expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savedvisaExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+						</template>
+						<template lwc:else>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-combobox name="Nationality__c" label="Nationality" value={savednationality}
+									options={nationalityOptions} class="validate"
+									onchange={handleAgentUpdate}></lightning-combobox>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="text" variant="standard" name="National_Id__c"
+									label="National Id" class="validate" onchange={handleAgentUpdate}
+									value={savednationalId}>
+								</lightning-input>
+							</div>
+							<div class="slds-size_1-of-2 paddingstyle">
+								<lightning-input type="date" variant="standard" name="National_Id_Expiry__c" onkeypress={preventTextEntry}
+									label="National Expiry date" class="validate" onchange={handleAgentUpdate}
+									value={savednationalIdExpiry} min={today} date-style="short">
+								</lightning-input>
+							</div>
+
+						</template>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-layout>
+								<lightning-layout-item style="width:12.5rem;">
+									<lightning-combobox name="Country_Code__c" label="Country code"
+										value={savedcountryCode} options={countryCodeOptions}
+										onchange={handleAgentUpdate} class="validate">
+									</lightning-combobox>
+								</lightning-layout-item>
+								<lightning-layout-item style="width:31rem;" class="slds-p-left_small">
+									<lightning-input type="text" variant="standard" name="Phone__c"
+										label="Company Phone" class="validate" onchange={handleAgentUpdate}
+										value={savedcompanyPhone} pattern="[1-9]{1}[0-9]*"
+										message-when-pattern-mismatch="Invalid phone number">
+									</lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Email__c" class="validate"
+								label="Company Email" onchange={handleAgentUpdate} value={savedcompanyEmail}>
+							</lightning-input>
+						</div>
+
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="text" variant="standard" name="Signatory_RERA_Registration_No__c"
+								label="Broker RERA No." onchange={handleAgentUpdate} required={updateRERARequired}
+								class="updaterera" value={savedreraNumber} disabled={updateRERADisabled}>
+							</lightning-input>
+						</div>
+						<div class="slds-size_1-of-2 paddingstyle">
+							<lightning-input type="Date" variant="standard" onkeypress={preventTextEntry}
+								name="Signatory_RERA_Registration_Exp_Date__c" label="RERA Registration Expiry Date"
+								onchange={handleAgentUpdate} class="updaterera" value={savedreraExpiry} min={today}
+								date-style="short">
+							</lightning-input>
+						</div>
+					</div>
+					<div class="btn_footer">
+						<button class="finalnext btn" style="margin-right:1rem;" onclick={handleAgentDetailSubmission}>
+							Next
+						</button>
+					</div>
+				</template>
+			</template>
+			<div class="slds-is-relative">
+				<template if:true={showSpinner}>
+					<lightning-spinner variant="brand" alternative-text="Loading" size="large"></lightning-spinner>
+				</template>
+			</div>
+			<!-- documents-->
+			<template if:true={isAgentUploadDocsScreen}>
+				<div class="slds-align_absolute-center">
+					<b style="font-size:20px;margin-top:3%;">Documents to update</b>
+				</div>
+				<div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+					<!-- <div class="slds-grid slds-wrap" style="margin-top:1.5rem;">
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="agentDetails"
+						onchange={handleTradeLicenseUpload} label="Trade License" required="true">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="obj" if:true={obj.IsTradeLicense}>
+						<div key={obj.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+							{obj.Title}
+							<lightning-icon class="icon-color" name={obj.FileKey} size="x-small"
+								onclick={handlePreviewClick} icon-name="utility:preview">
+							</lightning-icon>
+							<lightning-icon class="icon-color" size="x-small" onclick={removeFile} name={obj.FileKey}
+								icon-name="utility:delete">
+							</lightning-icon>
+						</div>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="RERA Certificate" label="RERA Certificate"
+						onchange={handleRERACertificateUpload} required="true" accept=".doc, .docx, .pdf, .jpg, .png">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="file">
+						<template if:true={file.IsReraCertified}>
+							
+							<div key={file.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+								{file.Title}
+								<lightning-icon class="icon-color" size="x-small" onclick={handlePreviewClick}
+									name={file.FileKey} icon-name="utility:preview">
+								</lightning-icon>
+								<lightning-icon class="icon-color" name={file.FileKey} size="x-small"
+									onclick={removeFile} icon-name="utility:delete">
+								</lightning-icon>
+							</div>
+						</template>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="agentDetails" onchange={handlePassportUpload}
+						label="Passport copy">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="obj" if:true={obj.IsPassportCopy}>
+						<div key={obj.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+							{obj.Title}
+							<lightning-icon class="icon-color" name={obj.FileKey} size="x-small"
+								onclick={handlePreviewClick} icon-name="utility:preview">
+							</lightning-icon>
+							<lightning-icon class="icon-color" size="x-small" onclick={removeFile} name={obj.FileKey}
+								icon-name="utility:delete">
+							</lightning-icon>
+						</div>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="agentDetails" onchange={handleVisaCopy}
+						label="Visa copy">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="obj" if:true={obj.IsVisaCopy}>
+						<div key={obj.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+							{obj.Title}
+							<lightning-icon class="icon-color" name={obj.FileKey} size="x-small"
+								onclick={handlePreviewClick} icon-name="utility:preview">
+							</lightning-icon>
+							<lightning-icon class="icon-color" size="x-small" onclick={removeFile} name={obj.FileKey}
+								icon-name="utility:delete">
+							</lightning-icon>
+						</div>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="agentDetails" onchange={handleEmiratesID}
+						label="Emirates Copy">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="obj" if:true={obj.IsEmiratesID}>
+						<div key={obj.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+							{obj.Title}
+							<lightning-icon class="icon-color" name={obj.FileKey} size="x-small"
+								onclick={handlePreviewClick} icon-name="utility:preview">
+							</lightning-icon>
+							<lightning-icon class="icon-color" size="x-small" onclick={removeFile} name={obj.FileKey}
+								icon-name="utility:delete">
+							</lightning-icon>
+						</div>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="agentDetails" onchange={handleNationalID}
+						label="RERA Card">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="obj" if:true={obj.IsNationalID}>
+						<div key={obj.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+							{obj.Title}
+							<lightning-icon class="icon-color" name={obj.FileKey} size="x-small"
+								onclick={handlePreviewClick} icon-name="utility:preview">
+							</lightning-icon>
+							<lightning-icon class="icon-color" size="x-small" onclick={removeFile} name={obj.FileKey}
+								icon-name="utility:delete">
+							</lightning-icon>
+						</div>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="vatDsiclosure" label="NON VAT Disclosure"
+						onchange={handleVATDisclosure} accept=".doc, .docx, .pdf, .jpg, .png">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="file">
+						<template if:true={file.IsVATDisclosure}>
+							<div key={file.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+								{file.Title}
+								<lightning-icon class="icon-color" name={file.FileKey} size="x-small"
+									onclick={handlePreviewClick} icon-name="utility:preview">
+								</lightning-icon>
+								<lightning-icon class="icon-color" name={file.FileKey} size="x-small"
+									onclick={removeFile} icon-name="utility:delete">
+								</lightning-icon>
+							</div>
+						</template>
+					</template>
+				</div>
+				<div class="slds-size_1-of-2 paddingstyle">
+					<lightning-input type="file" variant="standard" name="others" label="Other Documents"
+						onchange={handleOtherDocs} accept=".doc, .docx, .pdf, .jpg, .png">
+					</lightning-input>
+					<template for:each={filesToUpload} for:item="file">
+						<template if:true={file.ISOtherDoc}>
+							<div key={file.Title} class="slds-text-body_small slds-col slds-size_2-of-2">
+								{file.Title}
+								<lightning-icon class="icon-color" name={file.FileKey} size="x-small"
+									onclick={handlePreviewClick} icon-name="utility:preview">
+								</lightning-icon>
+								<lightning-icon class="icon-color" name={file.FileKey} size="x-small"
+									onclick={removeFile} icon-name="utility:delete">
+								</lightning-icon>
+							</div>
+						</template>
+					</template>
+				</div>
+			</div> -->
+					<template for:each={documents} for:item="doc">
+						<div key={doc.Document_Type__c} class="slds-size_1-of-2 slds-box fileBox ">
+							<div style="width:50%; font-size:15px; font-weight:500;">
+								<abbr if:true={doc.IsRequired__c} class="slds-required">*</abbr>{doc.Document_Type__c}
+								<p style="font-size:11px; font-weight:400;">Allowed Formats : {doc.Allowed_Formats__c}
+									Upto : {doc.Allowed_file_Size_in_MB__c}MB</p>
+
+								<!-- If Bank File is present, show Download Bank Document button -->
+								<!-- <template if:true={doc.hasBankFile}>
+							<lightning-button 
+								variant="neutral" 
+								label="Download Bank Document"
+								title="Download Bank Document" 
+								onclick={handleBankUpdateFileDownload}
+								icon-name="utility:download" 
+								class="slds-p-around_xxx-small"
+								style="margin-top:5%;display:flex;">
+							</lightning-button>
+							<p style="color:red;">Print the Form under Company Letter head with signature & stamp.</p>
+						</template> -->
+							</div>
+
+							<div class="fileComp">
+								<!-- Conditional File Upload Input for Required and Non-Required Documents -->
+								<template if:true={doc.IsRequired__c}>
+									<lightning-input type="file" name={doc.Document_Type__c} class="validate"
+										required={doc.IsRequired__c} accept={doc.Allowed_Formats__c}
+										onchange={openfileUpload}>
+									</lightning-input>
+								</template>
+
+								<template if:false={doc.IsRequired__c}>
+									<lightning-input type="file" name={doc.Document_Type__c}
+										accept={doc.Allowed_Formats__c} onchange={openfileUpload}>
+									</lightning-input>
+								</template>
+
+								<!-- Display Uploaded Files with Delete Icon -->
+								<template if:true={doc.hasFile}>
+									<div key={doc.file.name} class="slds-text-body_small slds-col slds-size_2-of-2">
+										{doc.file.name}
+										<lightning-icon class="icon-color" icon-name="utility:delete"
+											data-doctype={doc.file.doctype} name={doc.file.name}
+											value={doc.Document_Type__c} size="x-small" onclick={handleRemoveFile}
+											data-file-id={doc.file.documentId}>
+										</lightning-icon>
+									</div>
+								</template>
+							</div>
+						</div>
+					</template>
+				</div>
+				<div class="btn_footer">
+
+					<button class="finalnext btn" style="margin-right:1rem;" onclick={handlePrevBtn}>
+						Previous
+					</button>
+
+					<button class="finalnext btn" style="margin-right:1rem;"
+						onclick={handleUpdateAgentDetailSubmission}>
+						Submit
+					</button>
+				</div>
+
+			</template>
+		</template>
+	</template>
+
+	<template if:true={showToastBar}>
+		<div class="slds-notify_container">
+			<div class={outerClass} role="status">
+				<span class="slds-assistive-text">{type}</span>
+				<span class={innerClass} title={toastMessage}>
+					<lightning-icon icon-name={toastIcon} alternative-text="icon" styleclass="slds-icon slds-icon_small"
+						variant="inverse" size="small"></lightning-icon>
+				</span>
+				<div class="slds-notify__content">
+					<h2 class="slds-text-heading_small">
+						<lightning-formatted-rich-text value={toastMessage}>
+						</lightning-formatted-rich-text>
+					</h2>
+				</div>
+
+				<div class="slds-notify__close">
+					<lightning-button-icon icon-name="utility:close" size="small" variant="border-filled"
+						class="slds-button slds-button_icon slds-button_icon-inverse" alternative-text="close"
+						onclick={hideToast}></lightning-button-icon>
+				</div>
+			</div>
+		</div>
+	</template>
+
+	<template if:true={showFilePreview}>
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+			aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<!-- modal header start -->
+				<header class="slds-modal__header">
+					<button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+						title="Close" onclick={hideModalBox}>
+						<lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+							size="small"></lightning-icon>
+						<span class="slds-assistive-text">Close</span>
+					</button>
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">File Preview</h2>
+				</header>
+
+				<!-- modal body start -->
+				<!-- <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					<object type="application/pdf" data={blobUrl} width="100%" height="500px"></object>
+				</div> -->
+
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					<iframe src={blobUrl} id="frame1" width="100%" height="100%" frameborder="0"></iframe>
+				</div>
+
+				<!-- modal footer start-->
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_neutral" onclick={hideModalBox}>Close</button>
+				</footer>
+
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</template>
+
+	<!-- used for uploading documents for need more info -->
+	<template if:true={haveUrlReqNum}>
+		<c-need-more-info-l-w-c req-num={reqNum}></c-need-more-info-l-w-c>
+	</template>
+
+	<template if:true={isShowModalImage}>
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+			aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container" style="min-width: 75%; min-height: 75%;">
+				<!-- modal header start -->
+				<header class="slds-modal__header">
+					<button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+						title="Close" onclick={hideModalBoxImage}>
+						<lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+							size="small">
+						</lightning-icon>
+						<span class="slds-assistive-text">Close</span>
+					</button>
+					<h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate"
+						style="color: darkgoldenrod;">File</h2>
+
+				</header>
+
+				<!-- modal body start -->
+				<div style="overflow: initial;" class="slds-modal__content  slds-p-around_medium"
+					id="modal-content-id-3">
+					<div class="slds-grid  slds-form__row ">
+						<img style="height: 500px;" src={imageData} />
+					</div>
+				</div>
+
+
+				<!-- modal footer start-->
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_neutral" onclick={hideModalBoxImage}>Done</button>
+				</footer>
+
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</template>
+
+	<template if:true={showWarningpopup}>
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+			aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<!-- modal header start -->
+				<header class="slds-modal__header">
+					<!-- <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBoxNo}>
+                <lightning-icon icon-name="utility:close"
+                   alternative-text="close"
+                   variant="inverse"
+                   size="small" ></lightning-icon>
+                <span class="slds-assistive-text">Close</span>
+             </button> -->
+					<h2 id="modal-heading-08"
+						class="slds-text-heading_medium slds-hyphenate slds-align_absolute-center">Warning</h2>
+				</header>
+
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-8">
+					<b class="slds-align_absolute-center" style="font-size:15px;">You are about to loss the data you
+						have entered. Do you want to continue?</b>
+				</div>
+
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_neutral" onclick={hideModalBoxYes}>Yes</button>
+					<button class="slds-button slds-button_neutral" onclick={hideModalBoxNo}>No</button>
+				</footer>
+
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</template>
+
+</template>

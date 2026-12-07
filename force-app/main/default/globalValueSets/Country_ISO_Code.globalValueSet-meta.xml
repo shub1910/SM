@@ -1,0 +1,1292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Afghanistan	(AFG)</fullName>
+        <default>false</default>
+        <label>Afghanistan	(AFG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Aland Islands	(ALA)</fullName>
+        <default>false</default>
+        <label>Aland Islands	(ALA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Albania	(ALB)</fullName>
+        <default>false</default>
+        <label>Albania	(ALB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Algeria	(DZA)</fullName>
+        <default>false</default>
+        <label>Algeria	(DZA)</label>
+    </customValue>
+    <customValue>
+        <fullName>American Samoa	(ASM)</fullName>
+        <default>false</default>
+        <label>American Samoa	(ASM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Andorra	(AND)</fullName>
+        <default>false</default>
+        <label>Andorra	(AND)</label>
+    </customValue>
+    <customValue>
+        <fullName>Angola	(AGO)</fullName>
+        <default>false</default>
+        <label>Angola	(AGO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Anguilla	(AIA)</fullName>
+        <default>false</default>
+        <label>Anguilla	(AIA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Antarctica	(ATA)</fullName>
+        <default>false</default>
+        <label>Antarctica	(ATA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Antigua and Barbuda	(ATG)</fullName>
+        <default>false</default>
+        <label>Antigua and Barbuda	(ATG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Argentina	(ARG)</fullName>
+        <default>false</default>
+        <label>Argentina	(ARG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Armenia	(ARM)</fullName>
+        <default>false</default>
+        <label>Armenia	(ARM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Aruba	(ABW)</fullName>
+        <default>false</default>
+        <label>Aruba	(ABW)</label>
+    </customValue>
+    <customValue>
+        <fullName>Australia	(AUS)</fullName>
+        <default>false</default>
+        <label>Australia	(AUS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Austria	(AUT)</fullName>
+        <default>false</default>
+        <label>Austria	(AUT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Azerbaijan	(AZE)</fullName>
+        <default>false</default>
+        <label>Azerbaijan	(AZE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bahamas	(BHS)</fullName>
+        <default>false</default>
+        <label>Bahamas	(BHS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bahrain	(BHR)</fullName>
+        <default>false</default>
+        <label>Bahrain	(BHR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bangladesh	(BGD)</fullName>
+        <default>false</default>
+        <label>Bangladesh	(BGD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Barbados	(BRB)</fullName>
+        <default>false</default>
+        <label>Barbados	(BRB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Belarus	(BLR)</fullName>
+        <default>false</default>
+        <label>Belarus	(BLR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Belgium	(BEL)</fullName>
+        <default>false</default>
+        <label>Belgium	(BEL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Belize	(BLZ)</fullName>
+        <default>false</default>
+        <label>Belize	(BLZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Benin	(BEN)</fullName>
+        <default>false</default>
+        <label>Benin	(BEN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bermuda	(BMU)</fullName>
+        <default>false</default>
+        <label>Bermuda	(BMU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bhutan	(BTN)</fullName>
+        <default>false</default>
+        <label>Bhutan	(BTN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bolivia	(BOL)</fullName>
+        <default>false</default>
+        <label>Bolivia	(BOL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bonaire, Sint Eustatius and Saba	(BES)</fullName>
+        <default>false</default>
+        <label>Bonaire, Sint Eustatius and Saba	(BES)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bosnia and Herzegovina	(BIH)</fullName>
+        <default>false</default>
+        <label>Bosnia and Herzegovina	(BIH)</label>
+    </customValue>
+    <customValue>
+        <fullName>Botswana	(BWA)</fullName>
+        <default>false</default>
+        <label>Botswana	(BWA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bouvet Island	(BVT)</fullName>
+        <default>false</default>
+        <label>Bouvet Island	(BVT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Brazil	(BRA)</fullName>
+        <default>false</default>
+        <label>Brazil	(BRA)</label>
+    </customValue>
+    <customValue>
+        <fullName>British Indian Ocean Territory	(IOT)</fullName>
+        <default>false</default>
+        <label>British Indian Ocean Territory	(IOT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Brunei Darussalam	(BRN)</fullName>
+        <default>false</default>
+        <label>Brunei Darussalam	(BRN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Bulgaria	(BGR)</fullName>
+        <default>false</default>
+        <label>Bulgaria	(BGR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Burkina Faso	(BFA)</fullName>
+        <default>false</default>
+        <label>Burkina Faso	(BFA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Burundi	(BDI)</fullName>
+        <default>false</default>
+        <label>Burundi	(BDI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cambodia	(KHM)</fullName>
+        <default>false</default>
+        <label>Cambodia	(KHM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cameroon	(CMR)</fullName>
+        <default>false</default>
+        <label>Cameroon	(CMR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Canada	(CAN)</fullName>
+        <default>false</default>
+        <label>Canada	(CAN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cape Verde	(CPV)</fullName>
+        <default>false</default>
+        <label>Cape Verde	(CPV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cayman Islands	(CYM)</fullName>
+        <default>false</default>
+        <label>Cayman Islands	(CYM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Central African Republic	(CAF)</fullName>
+        <default>false</default>
+        <label>Central African Republic	(CAF)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chad	(TCD)</fullName>
+        <default>false</default>
+        <label>Chad	(TCD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Chile	(CHL)</fullName>
+        <default>false</default>
+        <label>Chile	(CHL)</label>
+    </customValue>
+    <customValue>
+        <fullName>China	(CHN)</fullName>
+        <default>false</default>
+        <label>China	(CHN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Christmas Island	(CXR)</fullName>
+        <default>false</default>
+        <label>Christmas Island	(CXR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cocos (Keeling) Islands	(CCK)</fullName>
+        <default>false</default>
+        <label>Cocos (Keeling) Islands	(CCK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Colombia	(COL)</fullName>
+        <default>false</default>
+        <label>Colombia	(COL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Comoros	(COM)</fullName>
+        <default>false</default>
+        <label>Comoros	(COM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Congo	(COG)</fullName>
+        <default>false</default>
+        <label>Congo	(COG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Congo, The Democratic Republic of 	(COD)</fullName>
+        <default>false</default>
+        <label>Congo, The Democratic Republic of 	(COD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cook Islands	(COK)</fullName>
+        <default>false</default>
+        <label>Cook Islands	(COK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Costa Rica	(CRI)</fullName>
+        <default>false</default>
+        <label>Costa Rica	(CRI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cote d&apos;Ivoire	(CIV)</fullName>
+        <default>false</default>
+        <label>Cote d&apos;Ivoire	(CIV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Croatia	(HRV)</fullName>
+        <default>false</default>
+        <label>Croatia	(HRV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cuba	(CUB)</fullName>
+        <default>false</default>
+        <label>Cuba	(CUB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Curaçao	(CUW)</fullName>
+        <default>false</default>
+        <label>Curaçao	(CUW)</label>
+    </customValue>
+    <customValue>
+        <fullName>Cyprus	(CYP)</fullName>
+        <default>false</default>
+        <label>Cyprus	(CYP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Czechia	(CZE)</fullName>
+        <default>false</default>
+        <label>Czechia	(CZE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Denmark	(DNK)</fullName>
+        <default>false</default>
+        <label>Denmark	(DNK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Djibouti	(DJI)</fullName>
+        <default>false</default>
+        <label>Djibouti	(DJI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Dominica	(DMA)</fullName>
+        <default>false</default>
+        <label>Dominica	(DMA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Dominican Republic	(DOM)</fullName>
+        <default>false</default>
+        <label>Dominican Republic	(DOM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ecuador	(ECU)</fullName>
+        <default>false</default>
+        <label>Ecuador	(ECU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Egypt	(EGY)</fullName>
+        <default>false</default>
+        <label>Egypt	(EGY)</label>
+    </customValue>
+    <customValue>
+        <fullName>El Salvador	(SLV)</fullName>
+        <default>false</default>
+        <label>El Salvador	(SLV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Equatorial Guinea	(GNQ)</fullName>
+        <default>false</default>
+        <label>Equatorial Guinea	(GNQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Eritrea	(ERI)</fullName>
+        <default>false</default>
+        <label>Eritrea	(ERI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Estonia	(EST)</fullName>
+        <default>false</default>
+        <label>Estonia	(EST)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ethiopia	(ETH)</fullName>
+        <default>false</default>
+        <label>Ethiopia	(ETH)</label>
+    </customValue>
+    <customValue>
+        <fullName>Falkland Islands Malvinas	(FLK)</fullName>
+        <default>false</default>
+        <label>Falkland Islands Malvinas	(FLK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Faroe Islands	(FRO)</fullName>
+        <default>false</default>
+        <label>Faroe Islands	(FRO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Fiji	(FJI)</fullName>
+        <default>false</default>
+        <label>Fiji	(FJI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Finland	(FIN)</fullName>
+        <default>false</default>
+        <label>Finland	(FIN)</label>
+    </customValue>
+    <customValue>
+        <fullName>France	(FRA)</fullName>
+        <default>false</default>
+        <label>France	(FRA)</label>
+    </customValue>
+    <customValue>
+        <fullName>French Guiana	(GUF)</fullName>
+        <default>false</default>
+        <label>French Guiana	(GUF)</label>
+    </customValue>
+    <customValue>
+        <fullName>French Polynesia	(PYF)</fullName>
+        <default>false</default>
+        <label>French Polynesia	(PYF)</label>
+    </customValue>
+    <customValue>
+        <fullName>French Southern Territories	(ATF)</fullName>
+        <default>false</default>
+        <label>French Southern Territories	(ATF)</label>
+    </customValue>
+    <customValue>
+        <fullName>Gabon	(GAB)</fullName>
+        <default>false</default>
+        <label>Gabon	(GAB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Gambia	(GMB)</fullName>
+        <default>false</default>
+        <label>Gambia	(GMB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Georgia	(GEO)</fullName>
+        <default>false</default>
+        <label>Georgia	(GEO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Germany	(DEU)</fullName>
+        <default>false</default>
+        <label>Germany	(DEU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ghana	(GHA)</fullName>
+        <default>false</default>
+        <label>Ghana	(GHA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Gibraltar	(GIB)</fullName>
+        <default>false</default>
+        <label>Gibraltar	(GIB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Greece	(GRC)</fullName>
+        <default>false</default>
+        <label>Greece	(GRC)</label>
+    </customValue>
+    <customValue>
+        <fullName>Greenland	(GRL)</fullName>
+        <default>false</default>
+        <label>Greenland	(GRL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Grenada	(GRD)</fullName>
+        <default>false</default>
+        <label>Grenada	(GRD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guadeloupe	(GLP)</fullName>
+        <default>false</default>
+        <label>Guadeloupe	(GLP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guam	(GUM)</fullName>
+        <default>false</default>
+        <label>Guam	(GUM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guatemala	(GTM)</fullName>
+        <default>false</default>
+        <label>Guatemala	(GTM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guernsey	(GGY)</fullName>
+        <default>false</default>
+        <label>Guernsey	(GGY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guinea	(GIN)</fullName>
+        <default>false</default>
+        <label>Guinea	(GIN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guinea-Bissau	(GNB)</fullName>
+        <default>false</default>
+        <label>Guinea-Bissau	(GNB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Guyana	(GUY)</fullName>
+        <default>false</default>
+        <label>Guyana	(GUY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Haiti	(HTI)</fullName>
+        <default>false</default>
+        <label>Haiti	(HTI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Heard and Mc Donald Islands	(HMD)</fullName>
+        <default>false</default>
+        <label>Heard and Mc Donald Islands	(HMD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Holy See Vatican City State	(VAT)</fullName>
+        <default>false</default>
+        <label>Holy See Vatican City State	(VAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Honduras	(HND)</fullName>
+        <default>false</default>
+        <label>Honduras	(HND)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hong Kong	(HKG)</fullName>
+        <default>false</default>
+        <label>Hong Kong	(HKG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Hungary	(HUN)</fullName>
+        <default>false</default>
+        <label>Hungary	(HUN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Iceland	(ISL)</fullName>
+        <default>false</default>
+        <label>Iceland	(ISL)</label>
+    </customValue>
+    <customValue>
+        <fullName>India	(IND)</fullName>
+        <default>false</default>
+        <label>India	(IND)</label>
+    </customValue>
+    <customValue>
+        <fullName>Indonesia	(IDN)</fullName>
+        <default>false</default>
+        <label>Indonesia	(IDN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Iran, Islamic Republic of	(IRN)</fullName>
+        <default>false</default>
+        <label>Iran, Islamic Republic of	(IRN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Iraq	(IRQ)</fullName>
+        <default>false</default>
+        <label>Iraq	(IRQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ireland	(IRL)</fullName>
+        <default>false</default>
+        <label>Ireland	(IRL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Isle of Man	(IMN)</fullName>
+        <default>false</default>
+        <label>Isle of Man	(IMN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Israel	(ISR)</fullName>
+        <default>false</default>
+        <label>Israel	(ISR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Italy	(ITA)</fullName>
+        <default>false</default>
+        <label>Italy	(ITA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Jamaica	(JAM)</fullName>
+        <default>false</default>
+        <label>Jamaica	(JAM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Japan	(JPN)</fullName>
+        <default>false</default>
+        <label>Japan	(JPN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Jersey	(JEY)</fullName>
+        <default>false</default>
+        <label>Jersey	(JEY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Jordan	(JOR)</fullName>
+        <default>false</default>
+        <label>Jordan	(JOR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kazakstan	(KAZ)</fullName>
+        <default>false</default>
+        <label>Kazakstan	(KAZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kenya	(KEN)</fullName>
+        <default>false</default>
+        <label>Kenya	(KEN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kiribati	(KIR)</fullName>
+        <default>false</default>
+        <label>Kiribati	(KIR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Korea, Democratic People&apos;s Republic of	(PRK)</fullName>
+        <default>false</default>
+        <label>Korea, Democratic People&apos;s Republic of	(PRK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Korea, Republic of	(KOR)</fullName>
+        <default>false</default>
+        <label>Korea, Republic of	(KOR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kosovo 	(XKX)</fullName>
+        <default>false</default>
+        <label>Kosovo 	(XKX)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kuwait	(KWT)</fullName>
+        <default>false</default>
+        <label>Kuwait	(KWT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kyrgyzstan	(KGZ)</fullName>
+        <default>false</default>
+        <label>Kyrgyzstan	(KGZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lao, People&apos;s Democratic Republic	(LAO)</fullName>
+        <default>false</default>
+        <label>Lao, People&apos;s Democratic Republic	(LAO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Latvia	(LVA)</fullName>
+        <default>false</default>
+        <label>Latvia	(LVA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lebanon	(LBN)</fullName>
+        <default>false</default>
+        <label>Lebanon	(LBN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lesotho	(LSO)</fullName>
+        <default>false</default>
+        <label>Lesotho	(LSO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Liberia	(LBR)</fullName>
+        <default>false</default>
+        <label>Liberia	(LBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Libyan Arab Jamahiriya	(LBY)</fullName>
+        <default>false</default>
+        <label>Libyan Arab Jamahiriya	(LBY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Liechtenstein	(LIE)</fullName>
+        <default>false</default>
+        <label>Liechtenstein	(LIE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Lithuania	(LTU)</fullName>
+        <default>false</default>
+        <label>Lithuania	(LTU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Luxembourg	(LUX)</fullName>
+        <default>false</default>
+        <label>Luxembourg	(LUX)</label>
+    </customValue>
+    <customValue>
+        <fullName>Macao	(MAC)</fullName>
+        <default>false</default>
+        <label>Macao	(MAC)</label>
+    </customValue>
+    <customValue>
+        <fullName>Macedonia, The Former Yugoslav Republic Of	(MKD)</fullName>
+        <default>false</default>
+        <label>Macedonia, The Former Yugoslav Republic Of	(MKD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Madagascar	(MDG)</fullName>
+        <default>false</default>
+        <label>Madagascar	(MDG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malawi	(MWI)</fullName>
+        <default>false</default>
+        <label>Malawi	(MWI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malaysia	(MYS)</fullName>
+        <default>false</default>
+        <label>Malaysia	(MYS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Maldives	(MDV)</fullName>
+        <default>false</default>
+        <label>Maldives	(MDV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mali	(MLI)</fullName>
+        <default>false</default>
+        <label>Mali	(MLI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Malta	(MLT)</fullName>
+        <default>false</default>
+        <label>Malta	(MLT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Marshall Islands	(MHL)</fullName>
+        <default>false</default>
+        <label>Marshall Islands	(MHL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Martinique	(MTQ)</fullName>
+        <default>false</default>
+        <label>Martinique	(MTQ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mauritania	(MRT)</fullName>
+        <default>false</default>
+        <label>Mauritania	(MRT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mauritius	(MUS)</fullName>
+        <default>false</default>
+        <label>Mauritius	(MUS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mayotte	(MYT)</fullName>
+        <default>false</default>
+        <label>Mayotte	(MYT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mexico	(MEX)</fullName>
+        <default>false</default>
+        <label>Mexico	(MEX)</label>
+    </customValue>
+    <customValue>
+        <fullName>Micronesia, Federated States of	(FSM)</fullName>
+        <default>false</default>
+        <label>Micronesia, Federated States of	(FSM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Moldova, Republic of	(MDA)</fullName>
+        <default>false</default>
+        <label>Moldova, Republic of	(MDA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Monaco	(MCO)</fullName>
+        <default>false</default>
+        <label>Monaco	(MCO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mongolia	(MNG)</fullName>
+        <default>false</default>
+        <label>Mongolia	(MNG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Montenegro	(MNE)</fullName>
+        <default>false</default>
+        <label>Montenegro	(MNE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Montserrat	(MSR)</fullName>
+        <default>false</default>
+        <label>Montserrat	(MSR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Morocco	(MAR)</fullName>
+        <default>false</default>
+        <label>Morocco	(MAR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mozambique	(MOZ)</fullName>
+        <default>false</default>
+        <label>Mozambique	(MOZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Myanmar	(MMR)</fullName>
+        <default>false</default>
+        <label>Myanmar	(MMR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Namibia	(NAM)</fullName>
+        <default>false</default>
+        <label>Namibia	(NAM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nauru	(NRU)</fullName>
+        <default>false</default>
+        <label>Nauru	(NRU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nepal	(NPL)</fullName>
+        <default>false</default>
+        <label>Nepal	(NPL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Netherlands	(NLD)</fullName>
+        <default>false</default>
+        <label>Netherlands	(NLD)</label>
+    </customValue>
+    <customValue>
+        <fullName>New Caledonia	(NCL)</fullName>
+        <default>false</default>
+        <label>New Caledonia	(NCL)</label>
+    </customValue>
+    <customValue>
+        <fullName>New Zealand	(NZL)</fullName>
+        <default>false</default>
+        <label>New Zealand	(NZL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nicaragua	(NIC)</fullName>
+        <default>false</default>
+        <label>Nicaragua	(NIC)</label>
+    </customValue>
+    <customValue>
+        <fullName>Niger	(NER)</fullName>
+        <default>false</default>
+        <label>Niger	(NER)</label>
+    </customValue>
+    <customValue>
+        <fullName>Nigeria	(NGA)</fullName>
+        <default>false</default>
+        <label>Nigeria	(NGA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Niue	(NIU)</fullName>
+        <default>false</default>
+        <label>Niue	(NIU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Norfolk Island	(NFK)</fullName>
+        <default>false</default>
+        <label>Norfolk Island	(NFK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Northern Mariana Islands	(MNP)</fullName>
+        <default>false</default>
+        <label>Northern Mariana Islands	(MNP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Norway	(NOR)</fullName>
+        <default>false</default>
+        <label>Norway	(NOR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Oman	(OMN)</fullName>
+        <default>false</default>
+        <label>Oman	(OMN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Pakistan	(PAK)</fullName>
+        <default>false</default>
+        <label>Pakistan	(PAK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Palau	(PLW)</fullName>
+        <default>false</default>
+        <label>Palau	(PLW)</label>
+    </customValue>
+    <customValue>
+        <fullName>Palestinian Territory, Occupied	(PSE)</fullName>
+        <default>false</default>
+        <label>Palestinian Territory, Occupied	(PSE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Panama	(PAN)</fullName>
+        <default>false</default>
+        <label>Panama	(PAN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Papua New Guinea	(PNG)</fullName>
+        <default>false</default>
+        <label>Papua New Guinea	(PNG)</label>
+    </customValue>
+    <customValue>
+        <fullName>Paraguay	(PRY)</fullName>
+        <default>false</default>
+        <label>Paraguay	(PRY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Peru	(PER)</fullName>
+        <default>false</default>
+        <label>Peru	(PER)</label>
+    </customValue>
+    <customValue>
+        <fullName>Philippines	(PHL)</fullName>
+        <default>false</default>
+        <label>Philippines	(PHL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Pitcairn	(PCN)</fullName>
+        <default>false</default>
+        <label>Pitcairn	(PCN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Poland	(POL)</fullName>
+        <default>false</default>
+        <label>Poland	(POL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Portugal	(PRT)</fullName>
+        <default>false</default>
+        <label>Portugal	(PRT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Puerto Rico	(PRI)</fullName>
+        <default>false</default>
+        <label>Puerto Rico	(PRI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Qatar	(QAT)</fullName>
+        <default>false</default>
+        <label>Qatar	(QAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Republic of Serbia	(SRB)</fullName>
+        <default>false</default>
+        <label>Republic of Serbia	(SRB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Reunion	(REU)</fullName>
+        <default>false</default>
+        <label>Reunion	(REU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Romania	(ROU)</fullName>
+        <default>false</default>
+        <label>Romania	(ROU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Russia Federation	(RUS)</fullName>
+        <default>false</default>
+        <label>Russia Federation	(RUS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Rwanda	(RWA)</fullName>
+        <default>false</default>
+        <label>Rwanda	(RWA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Barthélemy	(BLM)</fullName>
+        <default>false</default>
+        <label>Saint Barthélemy	(BLM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Helena	(SHN)</fullName>
+        <default>false</default>
+        <label>Saint Helena	(SHN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Kitts &amp; Nevis	(KNA)</fullName>
+        <default>false</default>
+        <label>Saint Kitts &amp; Nevis	(KNA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Lucia	(LCA)</fullName>
+        <default>false</default>
+        <label>Saint Lucia	(LCA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Martin	(MAF)</fullName>
+        <default>false</default>
+        <label>Saint Martin	(MAF)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Pierre and Miquelon	(SPM)</fullName>
+        <default>false</default>
+        <label>Saint Pierre and Miquelon	(SPM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saint Vincent and the Grenadines	(VCT)</fullName>
+        <default>false</default>
+        <label>Saint Vincent and the Grenadines	(VCT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Samoa	(WSM)</fullName>
+        <default>false</default>
+        <label>Samoa	(WSM)</label>
+    </customValue>
+    <customValue>
+        <fullName>San Marino	(SMR)</fullName>
+        <default>false</default>
+        <label>San Marino	(SMR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sao Tome and Principe	(STP)</fullName>
+        <default>false</default>
+        <label>Sao Tome and Principe	(STP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Saudi Arabia	(SAU)</fullName>
+        <default>false</default>
+        <label>Saudi Arabia	(SAU)</label>
+    </customValue>
+    <customValue>
+        <fullName>Senegal	(SEN)</fullName>
+        <default>false</default>
+        <label>Senegal	(SEN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Seychelles	(SYC)</fullName>
+        <default>false</default>
+        <label>Seychelles	(SYC)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sierra Leone	(SLE)</fullName>
+        <default>false</default>
+        <label>Sierra Leone	(SLE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Singapore	(SGP)</fullName>
+        <default>false</default>
+        <label>Singapore	(SGP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sint Maarten	(SXM)</fullName>
+        <default>false</default>
+        <label>Sint Maarten	(SXM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Slovakia	(SVK)</fullName>
+        <default>false</default>
+        <label>Slovakia	(SVK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Slovenia	(SVN)</fullName>
+        <default>false</default>
+        <label>Slovenia	(SVN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Solomon Islands	(SLB)</fullName>
+        <default>false</default>
+        <label>Solomon Islands	(SLB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Somalia	(SOM)</fullName>
+        <default>false</default>
+        <label>Somalia	(SOM)</label>
+    </customValue>
+    <customValue>
+        <fullName>South Africa	(ZAF)</fullName>
+        <default>false</default>
+        <label>South Africa	(ZAF)</label>
+    </customValue>
+    <customValue>
+        <fullName>South Georgia &amp; The South Sandwich Islands	(SGS)</fullName>
+        <default>false</default>
+        <label>South Georgia &amp; The South Sandwich Islands	(SGS)</label>
+    </customValue>
+    <customValue>
+        <fullName>South Sudan	(SSD)</fullName>
+        <default>false</default>
+        <label>South Sudan	(SSD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Spain	(ESP)</fullName>
+        <default>false</default>
+        <label>Spain	(ESP)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sri Lanka	(LKA)</fullName>
+        <default>false</default>
+        <label>Sri Lanka	(LKA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sudan	(SDN)</fullName>
+        <default>false</default>
+        <label>Sudan	(SDN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Suriname	(SUR)</fullName>
+        <default>false</default>
+        <label>Suriname	(SUR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Svalbard and Jan Mayen	(SJM)</fullName>
+        <default>false</default>
+        <label>Svalbard and Jan Mayen	(SJM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Swaziland	(SWZ)</fullName>
+        <default>false</default>
+        <label>Swaziland	(SWZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Sweden	(SWE)</fullName>
+        <default>false</default>
+        <label>Sweden	(SWE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Switzerland	(CHE)</fullName>
+        <default>false</default>
+        <label>Switzerland	(CHE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Syrian Arab Republic	(SYR)</fullName>
+        <default>false</default>
+        <label>Syrian Arab Republic	(SYR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Taiwan, Province of China	(TWN)</fullName>
+        <default>false</default>
+        <label>Taiwan, Province of China	(TWN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tajikistan	(TJK)</fullName>
+        <default>false</default>
+        <label>Tajikistan	(TJK)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tanzania, United Republic of	(TZA)</fullName>
+        <default>false</default>
+        <label>Tanzania, United Republic of	(TZA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Thailand	(THA)</fullName>
+        <default>false</default>
+        <label>Thailand	(THA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Timor-Leste	(TLS)</fullName>
+        <default>false</default>
+        <label>Timor-Leste	(TLS)</label>
+    </customValue>
+    <customValue>
+        <fullName>Togo	(TGO)</fullName>
+        <default>false</default>
+        <label>Togo	(TGO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tokelau	(TKL)</fullName>
+        <default>false</default>
+        <label>Tokelau	(TKL)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tonga	(TON)</fullName>
+        <default>false</default>
+        <label>Tonga	(TON)</label>
+    </customValue>
+    <customValue>
+        <fullName>Trinidad and Tobago	(TTO)</fullName>
+        <default>false</default>
+        <label>Trinidad and Tobago	(TTO)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tunisia	(TUN)</fullName>
+        <default>false</default>
+        <label>Tunisia	(TUN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turkey	(TUR)</fullName>
+        <default>false</default>
+        <label>Turkey	(TUR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turkish Rep N Cyprus 	(XTX)</fullName>
+        <default>false</default>
+        <label>Turkish Rep N Cyprus 	(XTX)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turkmenistan	(TKM)</fullName>
+        <default>false</default>
+        <label>Turkmenistan	(TKM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Turks and Caicos Islands	(TCA)</fullName>
+        <default>false</default>
+        <label>Turks and Caicos Islands	(TCA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Tuvalu	(TUV)</fullName>
+        <default>false</default>
+        <label>Tuvalu	(TUV)</label>
+    </customValue>
+    <customValue>
+        <fullName>Uganda	(UGA)</fullName>
+        <default>false</default>
+        <label>Uganda	(UGA)</label>
+    </customValue>
+    <customValue>
+        <fullName>Ukraine	(UKR)</fullName>
+        <default>false</default>
+        <label>Ukraine	(UKR)</label>
+    </customValue>
+    <customValue>
+        <fullName>United Arab Emirates	(ARE)</fullName>
+        <default>false</default>
+        <label>United Arab Emirates	(ARE)</label>
+    </customValue>
+    <customValue>
+        <fullName>United Kingdom	(GBR)</fullName>
+        <default>false</default>
+        <label>United Kingdom	(GBR)</label>
+    </customValue>
+    <customValue>
+        <fullName>United States	(USA)</fullName>
+        <default>false</default>
+        <label>United States	(USA)</label>
+    </customValue>
+    <customValue>
+        <fullName>United States Minor Outlying Islands	(UMI)</fullName>
+        <default>false</default>
+        <label>United States Minor Outlying Islands	(UMI)</label>
+    </customValue>
+    <customValue>
+        <fullName>Uruguay	(URY)</fullName>
+        <default>false</default>
+        <label>Uruguay	(URY)</label>
+    </customValue>
+    <customValue>
+        <fullName>Uzbekistan	(UZB)</fullName>
+        <default>false</default>
+        <label>Uzbekistan	(UZB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Vanuatu	(VUT)</fullName>
+        <default>false</default>
+        <label>Vanuatu	(VUT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Venezuela	(VEN)</fullName>
+        <default>false</default>
+        <label>Venezuela	(VEN)</label>
+    </customValue>
+    <customValue>
+        <fullName>Vietnam	(VNM)</fullName>
+        <default>false</default>
+        <label>Vietnam	(VNM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Virgin Islands, British	(VGB)</fullName>
+        <default>false</default>
+        <label>Virgin Islands, British	(VGB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Virgin Islands, U.S.	(VIR)</fullName>
+        <default>false</default>
+        <label>Virgin Islands, U.S.	(VIR)</label>
+    </customValue>
+    <customValue>
+        <fullName>Wallis and Futuna	(WLF)</fullName>
+        <default>false</default>
+        <label>Wallis and Futuna	(WLF)</label>
+    </customValue>
+    <customValue>
+        <fullName>Western Sahara	(ESH)</fullName>
+        <default>false</default>
+        <label>Western Sahara	(ESH)</label>
+    </customValue>
+    <customValue>
+        <fullName>Yemen	(YEM)</fullName>
+        <default>false</default>
+        <label>Yemen	(YEM)</label>
+    </customValue>
+    <customValue>
+        <fullName>Zambia	(ZMB)</fullName>
+        <default>false</default>
+        <label>Zambia	(ZMB)</label>
+    </customValue>
+    <customValue>
+        <fullName>Zimbabwe	(ZWE)</fullName>
+        <default>false</default>
+        <label>Zimbabwe	(ZWE)</label>
+    </customValue>
+    <customValue>
+        <fullName>Vatican City(VAT)</fullName>
+        <default>false</default>
+        <label>Vatican City(VAT)</label>
+    </customValue>
+    <customValue>
+        <fullName>Serbia(SRB)</fullName>
+        <default>false</default>
+        <label>Serbia(SRB)</label>
+    </customValue>
+    <customValue>
+        <fullName>North Macedonia(MKD)</fullName>
+        <default>false</default>
+        <label>North Macedonia(MKD)</label>
+    </customValue>
+    <customValue>
+        <fullName>Eswatini(SWZ)</fullName>
+        <default>false</default>
+        <label>Eswatini(SWZ)</label>
+    </customValue>
+    <customValue>
+        <fullName>Kosovo (temporary code)	(XKX)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Kosovo (temporary code)	(XKX)</label>
+    </customValue>
+    <customValue>
+        <fullName>Falkland Islands (Malvinas)	(FLK)</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Falkland Islands (Malvinas)	(FLK)</label>
+    </customValue>
+    <masterLabel>Country ISO Code</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

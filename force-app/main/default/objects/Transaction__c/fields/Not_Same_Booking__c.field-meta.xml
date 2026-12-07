@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Not_Same_Booking__c</fullName>
+    <formula>IF(
+	
+OR(
+	AND( NOT( ISNULL(Receipt__r.Sales_Booking__c ) ),NOT( ISBLANK(Receipt__r.Sales_Booking__c ) ),NOT( ISNULL( Invoice_Item__r.Invoice__r.Sales_Booking__c ) ),NOT( ISBLANK( Invoice_Item__r.Invoice__r.Sales_Booking__c ) ),  NOT(CONTAINS(Receipt__r.Sales_Booking__c, Invoice_Item__r.Invoice__r.Sales_Booking__c)) ),
+	
+	AND( NOT( ISNULL(Receipt__r.Sales_Booking__c ) ),NOT( ISBLANK(Receipt__r.Sales_Booking__c ) ),NOT( ISNULL(  Debit_Memo__r.Sales_Booking__c  ) ),NOT( ISBLANK(  Debit_Memo__r.Sales_Booking__c  ) ),  NOT(CONTAINS(Receipt__r.Sales_Booking__c,  Debit_Memo__r.Sales_Booking__c )) ),
+	
+	AND( NOT( ISNULL(Credit_Memo__r.Sales_Booking__c ) ),NOT( ISBLANK(Credit_Memo__r.Sales_Booking__c ) ),NOT( ISNULL( Invoice_Item__r.Invoice__r.Sales_Booking__c ) ),NOT( ISBLANK( Invoice_Item__r.Invoice__r.Sales_Booking__c ) ),  NOT(CONTAINS(Credit_Memo__r.Sales_Booking__c, Invoice_Item__r.Invoice__r.Sales_Booking__c)) ),
+	
+	AND( NOT( ISNULL(Credit_Memo__r.Sales_Booking__c ) ),NOT( ISBLANK(Credit_Memo__r.Sales_Booking__c ) ),NOT( ISNULL( Debit_Memo__r.Sales_Booking__c ) ),NOT( ISBLANK( Debit_Memo__r.Sales_Booking__c ) ),  NOT(CONTAINS(Credit_Memo__r.Sales_Booking__c, Debit_Memo__r.Sales_Booking__c)) )
+)
+, true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Not Same Booking</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

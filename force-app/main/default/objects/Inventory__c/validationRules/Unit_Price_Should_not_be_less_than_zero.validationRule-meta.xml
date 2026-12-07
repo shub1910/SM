@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unit_Price_Should_not_be_less_than_zero</fullName>
+    <active>true</active>
+    <errorConditionFormula>Unit_Price_Number__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Unit_Price_Number__c</errorDisplayField>
+    <errorMessage>Unit Price should not be less than zero.</errorMessage>
+</ValidationRule>

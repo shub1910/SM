@@ -1,0 +1,275 @@
+<apex:page standardController="Fixed_Guaranteed_Returns__c"
+           extensions="FGRStatementController"
+           renderAs="pdf" applyBodyTag="false" applyHtmlTag="false"
+           showHeader="false" sidebar="false" standardStylesheets="false">
+    <html>
+        <head>
+            <style>
+                @page {
+                size: A4;
+                margin: 9mm 10mm 16mm 10mm;
+                @bottom-right { content: counter(page) " | {!headerName1}"; font-size: 8px; font-family: Arial, Helvetica, sans-serif; color: #000; }
+                }
+                body { font-family: Arial, Helvetica, sans-serif; font-size: 10px; color: #000; }
+                table { width: 100%; border-collapse: collapse; }
+                td, th { vertical-align: top; }
+
+                /* ---------- Header (same look as SOA) ---------- */
+                .hdr td { padding: 0; }
+                .brand  { font-size: 25px; font-weight: bold; color: #024579; padding-bottom: 2px; }
+                .brand2 { font-size: 15px; font-weight: bold; color: #000; }
+                .addr   { font-size: 11px; line-height: 1.5; width: 41%; text-align: left; }
+
+                h1 { font-size: 20px; font-weight: bold; text-align: center; margin: 30px 0 24px 0; }
+
+                /* ---------- Customer info ---------- */
+                .info td { padding: 5px 0 5px 12px; font-size: 10px; }
+                .info td.l { font-weight: bold; width: 17%; }
+                .info td.v { width: 33%; }
+
+                /* ---------- Section heading row ---------- */
+                .sec th { text-align: center; font-size: 10px; font-weight: bold; padding: 7px 0 6px 0;
+                border-top: 1px solid #ccc; border-bottom: 1.5px solid #000; width: 50%; }
+                .sec-full th { width: 100%; }
+
+                /* ---------- Key / value rows ---------- */
+                .kv td { padding: 6px 0 6px 12px; font-size: 10px; }
+                .kv td.k { width: 52%; }
+                .kv td.k2 { width: 59%; }
+                .kv td.v { }
+                .bold td { font-weight: bold; }
+                .red  td { font-weight: bold; color: #7e1c1c; }
+                .blue td { font-weight: bold; color: #151577; }
+
+                /* ---------- Payment schedule table ---------- */
+                .sched { width: 100%; border-collapse: collapse; }
+                .sched th { font-size: 10px; font-weight: bold; text-align: center; padding: 6px 4px;
+                background-color: #f2f2f2; border: 1px solid #999; }
+                .sched td { padding: 5px 4px; text-align: center; font-size: 10px; border: 1px solid #ddd; }
+                .sched td.amt, .sched th.amt { text-align: right; }
+                .sched tr.total td { font-weight: bold; background-color: #f2f2f2; border: 1px solid #999; }
+                .sched tr { page-break-inside: avoid; }
+                .sched thead { display: table-header-group; }
+
+                .gap { height: 12px; }
+                .pb  { page-break-before: always; }
+            </style>
+        </head>
+        <body>
+
+            <!-- ======================= PAGE 1 ======================= -->
+            <table class="hdr">
+                <tr>
+                    <td>
+                        <div class="brand">{!headerName1}</div>
+                        <div class="brand2">{!headerName2}</div>
+                    </td>
+                    <td class="addr">
+                        4th Floor , Building 7-Bay Square Business Bay,<br/>
+                        Dubai - United Arab Emirates<br/>
+                        Email: {!signatureEmail}<br/>
+                        Website: http://www.samanadevelopers.com
+                    </td>
+                </tr>
+            </table>
+
+            <h1>FGR STATEMENT</h1>
+
+            <!-- ============ FIRST SECTION (same as SOA, values from SOAController) ============ -->
+            <apex:outputPanel rendered="{!hasSOA}" layout="none">
+
+                <table class="info">
+                    <tr>
+                        <td class="l">Customer Name:</td><td class="v">{!soa.buyerName}</td>
+                        <td class="l">Project:</td><td class="v">{!soa.customerUnit.Project__r.Name}</td>
+                    </tr>
+                    <tr>
+                        <td class="l">Joint Purchaser:</td><td class="v">{!soa.jointBuyerNamesString}</td>
+                        <td class="l">Property:</td><td class="v">{!soa.customerUnit.Name}</td>
+                    </tr>
+                    <tr>
+                        <td class="l">Unit Type:</td><td class="v">{!soa.customerUnit.Unit_Type__c}</td>
+                        <td class="l">SPA:</td><td class="v">{!soa.existingOracleBookingNumber}</td>
+                    </tr>
+                    <tr>
+                        <td class="l">Statement Date:</td>
+                        <td class="v"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!NOW()}" /></apex:outputText></td>
+                        <td class="l">Sale Date:</td>
+                        <td class="v"><apex:outputText value="{0,date,dd-MMM-yyyy}"><apex:param value="{!soa.saleDate}" /></apex:outputText></td>
+                    </tr>
+                </table>
+
+                <div class="gap"></div>
+
+                <!-- DETAILS | COLLECTION DETAILS -->
+                <table class="sec">
+                    <tr><th>DETAILS</th><th>COLLECTION DETAILS</th></tr>
+                </table>
+                <table>
+                    <tr>
+                        <td style="width:50%;">
+                            <table class="kv">
+                                <tr><td class="k">Property Price :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.customerUnit.Selling_Price_Number__c}" /></apex:outputText></td></tr>
+                                <tr><td class="k">VAT :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.vatPercent}" /></apex:outputText></td></tr>
+                                <tr class="bold"><td class="k">Property Price Incl. VAT :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.customerUnit.Selling_Price_Inclusive_VAT__c}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Oqood Fee Charged :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.actualInvoiceDueOqoodFee}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Admin Fee Charged :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.actualInvoiceAdminFee}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Other Charges :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.actualInvoiceDueOtherCharges}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Premium Finish Charges :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.PremiumFinishTotalAmount}" /></apex:outputText></td></tr>
+                                <tr class="bold"><td class="k">Total Collectable Amount :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.toalCollectableAmount}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Total Installments Due :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.TotalInstallmentsDue}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Excess payment against future installments :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.futureInstallmentsAmount}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Penalty :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.penaltyDue}" /></apex:outputText></td></tr>
+                                <tr><td class="k">Premium Finish Charges Due :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.PremiumFinishDueAmount}" /></apex:outputText></td></tr>
+                                <tr class="bold"><td class="k">Total Due Amount :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.toalDueAmount}" /></apex:outputText></td></tr>
+                            </table>
+                        </td>
+                        <td style="width:50%;">
+                            <table class="kv">
+                                <tr><td class="k2">Amount Received (Realized Collections) :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.RealizedCollections}" /></apex:outputText></td></tr>
+                                <tr><td class="k2">Discount Allowed :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.DiscountAllowed}" /></apex:outputText></td></tr>
+                                <tr><td class="k2">Adjusted Amount :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.totalAdjustedAmount}" /></apex:outputText></td></tr>
+                                <tr><td class="k2">Refunds :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.totalRefundAmount}" /></apex:outputText></td></tr>
+                                <tr class="red"><td class="k2">Balance Due Collection (Property) :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.balDueCollection}" /></apex:outputText></td></tr>
+                                <tr class="red"><td class="k2">Balance Due Collection (Other) :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!(soa.balDueCollectionOther + soa.penaltyBal)}" /></apex:outputText></td></tr>
+                                <tr><td class="k2">Un-realized Collections :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.unrealizeCollection}" /></apex:outputText></td></tr>
+                                <tr><td class="k2">Bounced Cheques with Amount :</td>
+                                    <td class="v">
+                                        <apex:outputText value="{0, number, 0}"><apex:param value="{!soa.pdcChecueBouncedCount}" /></apex:outputText>
+                                        (<apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.pdcChecueBouncedAmount}" /></apex:outputText>)
+                                    </td></tr>
+                                <tr class="bold"><td class="k2">Total Collections :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.TotalCollections}" /></apex:outputText></td></tr>
+                                <tr class="blue"><td class="k2">Pending Collections :</td>
+                                    <td class="v"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!soa.PendingCollections}" /></apex:outputText></td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+            </apex:outputPanel>
+
+            <div class="gap"></div>
+
+            <!-- FGR AGREEMENT SUMMARY -->
+            <table class="sec sec-full">
+                <tr><th>FGR AGREEMENT SUMMARY</th></tr>
+            </table>
+            <table class="sec">
+                <tr><th>DESCRIPTION</th><th>FGR SUMMARY</th></tr>
+            </table>
+            <table>
+                <tr>
+                    <td style="width:50%;">
+                        <table class="kv">
+                            <tr><td class="k">Agreement Start Date</td><td class="v">{!stmt.agreementStartDate}</td></tr>
+                            <tr><td class="k">Agreement End Date</td><td class="v">{!stmt.agreementEndDate}</td></tr>
+                            <tr><td class="k">Duration</td><td class="v">{!stmt.duration}</td></tr>
+                        </table>
+                    </td>
+                    <td style="width:50%;">
+                        <table class="kv">
+                            <tr><td class="k2">FGR Invoiced</td><td class="v">{!stmt.fgrInvoiced}</td></tr>
+                            <tr><td class="k2">FGR Paid</td><td class="v">{!stmt.fgrPaid}</td></tr>
+                            <tr class="bold"><td class="k2">Total FGR Due</td><td class="v">{!stmt.totalFgrDue}</td></tr>
+                            <tr class="red"><td class="k2">Total Pending</td><td class="v">{!stmt.totalPending}</td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="gap"></div>
+
+            <!-- PAYMENT PATTERN -->
+            <table class="sec sec-full">
+                <tr><th>PAYMENT PATTERN</th></tr>
+            </table>
+            <table class="kv" style="width:50%;">
+                <tr><td class="k">Annual FGR Amount</td><td class="v">{!stmt.annualRent}</td></tr>
+                <tr><td class="k">No. of years</td><td class="v">{!stmt.noOfYears}</td></tr>
+                <tr><td class="k">Total FGR Amount</td><td class="v">{!stmt.totalRent}</td></tr>
+                <tr><td class="k">No. of Installments</td><td class="v">{!stmt.noOfInstallments}</td></tr>
+                <tr><td class="k">Interval</td><td class="v">{!stmt.interval}</td></tr>
+            </table>
+
+            <!-- ======================= PAGE 2 ======================= -->
+            <div class="pb"></div>
+
+            <table class="hdr">
+                <tr>
+                    <td>
+                        <div class="brand">{!headerName1}</div>
+                        <div class="brand2">{!headerName2}</div>
+                    </td>
+                    <td class="addr">
+                        4th Floor , Building 7-Bay Square Business Bay,<br/>
+                        Dubai - United Arab Emirates<br/>
+                        Email: {!signatureEmail}<br/>
+                        Website: http://www.samanadevelopers.com
+                    </td>
+                </tr>
+            </table>
+
+            <div class="gap"></div>
+
+            <table class="sec sec-full">
+                <tr><th>FGR PAYMENT SCHEDULE</th></tr>
+            </table>
+            <div class="gap"></div>
+
+            <table class="sched">
+                <thead>
+                    <tr>
+                        <th style="width:7%;">Sr.</th>
+                        <th>FGR Amount</th>
+                        <th>Due Date</th>
+                        <th>Invoiced Amount</th>
+                        <th>Paid Amount</th>
+                        <th>Balance Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <apex:repeat value="{!stmt.schedule}" var="r">
+                        <tr>
+                            <td>{!r.srNo}</td>
+                            <td class="amt">{!r.fgrAmount}</td>
+                            <td>{!r.dueDate}</td>
+                            <td class="amt">{!r.invoicedAmount}</td>
+                            <td class="amt">{!r.paidAmount}</td>
+                            <td class="amt">{!r.balanceAmount}</td>
+                        </tr>
+                    </apex:repeat>
+                    <tr class="total">
+                        <td>Total</td>
+                        <td class="amt">{!stmt.totalFgrAmount}</td>
+                        <td>-</td>
+                        <td class="amt">{!stmt.totalInvoiced}</td>
+                        <td class="amt">{!stmt.totalPaid}</td>
+                        <td class="amt">{!stmt.totalBalance}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </body>
+    </html>
+</apex:page>

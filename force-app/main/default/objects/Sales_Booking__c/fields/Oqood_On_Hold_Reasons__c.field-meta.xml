@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oqood_On_Hold_Reasons__c</fullName>
+    <label>Oqood On Hold Reasons</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Layout Change</fullName>
+                <default>false</default>
+                <label>Layout Change</label>
+            </value>
+            <value>
+                <fullName>Unit Not Updated on DLD Portal</fullName>
+                <default>false</default>
+                <label>Unit Not Updated on DLD Portal</label>
+            </value>
+            <value>
+                <fullName>Parking Mismatch</fullName>
+                <default>false</default>
+                <label>Parking Mismatch</label>
+            </value>
+            <value>
+                <fullName>Awaiting Previous Buyer Cancellation</fullName>
+                <default>false</default>
+                <label>Awaiting Previous Buyer Cancellation</label>
+            </value>
+            <value>
+                <fullName>Awaiting Updated SPA</fullName>
+                <default>false</default>
+                <label>Awaiting Updated SPA</label>
+            </value>
+            <value>
+                <fullName>Client Document Expired</fullName>
+                <default>false</default>
+                <label>Client Document Expired</label>
+            </value>
+            <value>
+                <fullName>Client KYC Update Required in DLD Portal</fullName>
+                <default>false</default>
+                <label>Client KYC Update Required in DLD Portal</label>
+            </value>
+            <value>
+                <fullName>Client to Merge the Participant number in Trustee</fullName>
+                <default>false</default>
+                <label>Client to Merge the Participant number in Trustee</label>
+            </value>
+            <value>
+                <fullName>Per PC/Sales Director Request</fullName>
+                <default>false</default>
+                <label>Per PC/Sales Director Request</label>
+            </value>
+            <value>
+                <fullName>Investor Deal - Not to be Register</fullName>
+                <default>false</default>
+                <label>Investor Deal - Not to be Register</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Management Instructions</fullName>
+                <default>false</default>
+                <label>Management Instructions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

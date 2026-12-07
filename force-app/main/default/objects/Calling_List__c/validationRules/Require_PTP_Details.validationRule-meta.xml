@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_PTP_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Call_Outcome__c, &quot;Promise to pay-OD&quot;),
+        ISPICKVAL(Call_Outcome__c, &quot;Promise to pay-Advance&quot;),
+        ISPICKVAL(Call_Outcome__c, &quot;Promise to pay-Partial OD&quot;)
+    ),
+    OR(
+        ISBLANK(Promise_to_pay_date__c),
+        ISBLANK(Promise_to_Pay_Amount__c)
+    ),
+  ISCHANGED(Call_Outcome__c)
+)</errorConditionFormula>
+    <errorDisplayField>Promise_to_pay_date__c</errorDisplayField>
+    <errorMessage>Please fill Promise to Pay Date and Amount when Call Outcome is &apos;PTP&apos;.</errorMessage>
+</ValidationRule>

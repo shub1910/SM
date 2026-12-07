@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cases_In_finance_Queue</fullName>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Mode_of_payment__c</columns>
+    <columns>Existing_Customer_Unit__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Amount__c</columns>
+    <columns>Bank_Name__c</columns>
+    <columns>Project__c</columns>
+    <columns>Remarks__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Pending for Finance Approval</value>
+    </filters>
+    <label>Cases In finance Queue</label>
+    <sharedTo>
+        <group>Finance_Team</group>
+    </sharedTo>
+</ListView>

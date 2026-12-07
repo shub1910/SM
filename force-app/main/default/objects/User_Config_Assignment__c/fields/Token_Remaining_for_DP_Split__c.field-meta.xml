@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Token_Remaining_for_DP_Split__c</fullName>
+    <description>Remaining token for DP Split</description>
+    <externalId>false</externalId>
+    <formula>Token_Max_for_DP_Split__c - Token_Utilized_for_DP_Split__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Remaining token for DP Split</inlineHelpText>
+    <label>Token Remaining for DP Split</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

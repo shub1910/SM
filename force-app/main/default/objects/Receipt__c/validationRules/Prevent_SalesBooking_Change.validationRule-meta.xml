@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_SalesBooking_Change</fullName>
+    <active>true</active>
+    <description>If SalesBooking is assigned to a receipt, then it can’t be changed</description>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+ISCHANGED( Sales_Booking__c ),
+NOT(ISBLANK(PRIORVALUE(Sales_Booking__c ))),
+NOT(ISBLANK(OIC_Paas_Id__c)),
+PRIORVALUE(Sales_Booking__c ) != Sales_Booking__c 
+)</errorConditionFormula>
+    <errorMessage>If SalesBooking is assigned to a receipt, then it can’t be changed</errorMessage>
+</ValidationRule>

@@ -1,0 +1,65 @@
+<template>
+    <div class="slds-p-horizontal_medium">
+        <div class="">
+            <lightning-spinner if:true={isLoading} alternative-text="loading..." size="medium"></lightning-spinner>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    <template lwc:if={showCustomerSelection}>
+                        <lightning-combobox name="Unit" label="Unit" placeholder="Select Unit"
+                                options={customerunitOptions} onchange={handleUnitChange} value={selectedUnit} required="true"
+                        >
+                        </lightning-combobox>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_2-of-3 slds-p-horizontal_small slds-p-top_x-large" >
+                    <lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA} onchange={handleCustomerPOAChange} ></lightning-input>
+                </div>
+
+                <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    <lightning-input type="number" name="Rebate Amount" required value={rebateAmount} label="Rebate Amount" step=".001"></lightning-input>
+                </div>
+
+                <div class="slds-size_1-of-3 slds-p-around_x-small">
+                    <lightning-combobox name="Rebate Type" label="Rebate Type" required="true"
+                                placeholder="Rebate Type" options={rebateTypeOptions} onchange={handleRebateTypeChange} value={rebateType}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-size_1-of-3 slds-p-around_x-small" > </div>
+
+                <div class="slds-size_2-of-3 slds-p-around_x-small" >
+                    <lightning-textarea
+                        class="descriptionClass"
+                        label="Notes"
+                        placeholder="Add your Notes here"
+                        value={comment}
+                        required="true"
+                        onchange={handleComments}>
+                    </lightning-textarea>
+                </div>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-gutters">
+                    <lightning-card title="Rebate Documents">
+                        <c-crm_-upload-docs parent="" document-list={documentList} class="CustomerPOA" 
+                        onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                    >
+                        </c-crm_-upload-docs>
+
+                    </lightning-card>
+                </div>
+            </div>
+            <div class="slds-p-around_medium slds-align_absolute-center">
+                <lightning-button  label="Cancel" class="slds-var-m-left_x-small" onclick={handleCancel}></lightning-button>
+                <!-- <template lwc:if={makeSubmitEnable}> -->
+                    <lightning-button variant="Brand" label="Submit" class="slds-var-m-left_x-small" onclick={handleSubmit}></lightning-button>
+                <!-- </template> -->
+                <!-- <template lwc:else>
+                    <lightning-button variant="Brand" label="Submit" class="slds-var-m-left_x-small" disabled onclick={handleSubmit}></lightning-button>
+                </template> -->
+            </div>
+
+
+        </div>
+    </div>
+</template>

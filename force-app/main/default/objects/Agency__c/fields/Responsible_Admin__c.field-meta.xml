@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Responsible_Admin__c</fullName>
+    <label>Responsible Admin</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Akmal</fullName>
+                <default>false</default>
+                <label>Akmal</label>
+            </value>
+            <value>
+                <fullName>Chastine</fullName>
+                <default>false</default>
+                <label>Chastine</label>
+            </value>
+            <value>
+                <fullName>Kate</fullName>
+                <default>false</default>
+                <label>Kate</label>
+            </value>
+            <value>
+                <fullName>Nina</fullName>
+                <default>false</default>
+                <label>Nina</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

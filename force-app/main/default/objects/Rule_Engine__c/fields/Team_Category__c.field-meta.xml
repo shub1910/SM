@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team_Category__c</fullName>
+    <defaultValue>&apos;All&apos;</defaultValue>
+    <description>For which team this rule applies</description>
+    <inlineHelpText>To which team the rule is applicable</inlineHelpText>
+    <label>Team Category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All</fullName>
+                <default>false</default>
+                <label>All</label>
+            </value>
+            <value>
+                <fullName>Direct Sales</fullName>
+                <default>false</default>
+                <label>Direct Sales</label>
+            </value>
+            <value>
+                <fullName>Indirect Sales</fullName>
+                <default>false</default>
+                <label>Indirect Sales</label>
+            </value>
+            <value>
+                <fullName>Agency Team</fullName>
+                <default>false</default>
+                <label>Agency Team</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

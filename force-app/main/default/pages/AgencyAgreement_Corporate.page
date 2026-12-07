@@ -1,0 +1,527 @@
+<apex:page standardController="Agency__c" extensions="AgencyAgreementPdfController" renderAs="pdf" contentType="application/pdf#Agency_Agreement_{!agency.Agency_Full_Name__c}.pdf" title="Agency Agreement" applyHtmlTag="false" applyBodyTag="false" showHeader="false" sidebar="false">
+
+<html>
+<head>
+    <style>
+        @page {
+            size: A4;
+            margin: 120px 40px 120px 40px;
+            @top-center {
+                content: element(header);
+            }
+            @bottom-center {
+                content: element(footer);
+            }
+        }
+        ol.main-list {
+                counter-reset: main;
+                padding-left: 0;
+                margin-left: 0; 
+                list-style: none;
+                }
+                ol.main-list > li {
+                counter-increment: main;
+                margin-bottom: 6px;
+                display: table;
+                }
+                ol.main-list > li::before {
+                content: counter(main) ". ";
+                font-weight: bold;
+                display: table-cell;
+                width: 2.2em;
+                }
+                ol.sub-list {
+                counter-reset: sub;
+                list-style: none;
+                padding-left: 0;
+                margin-left:-15px;
+                }
+                ol.sub-list > li {
+                counter-increment: sub;
+                margin-bottom: 4px;
+                display: table;
+                }
+                ol.sub-list > li::before {
+                content: counter(main) "." counter(sub) " ";
+                display: table-cell;
+                font-weight: normal;
+                width: 2.5em;
+                flex-shrink: 0;
+                }
+                ol.sub-sub-list {
+                counter-reset: subsub;
+                list-style: none;
+                padding-left: 0;
+                margin-left: 0; 
+                }
+                ol.sub-sub-list > li {
+                counter-increment: subsub;
+                margin-bottom: 3px;
+                display: table;
+                }
+                ol.sub-sub-list > li::before {
+                content: counter(main) "." counter(sub) "." counter(subsub) " ";
+                display: table-cell;
+                width: 3.5em;
+                flex-shrink: 0;
+                }
+
+       body {
+        font-family: Calibri, sans-serif;
+        font-size: 10pt;
+        line-height: 1.5;
+        color: #000;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+
+        p, li {
+            text-align: justify;
+             margin: 2px 0;
+             line-height: 1.3;
+        }
+            h1, h2, h3, h4 {
+                margin-top: 8px;
+                margin-bottom: 4px;
+                line-height: 1.2;
+            }
+            
+        .signature-block {
+            margin-top: 40px;
+        }
+
+        div.header {
+            position: running(header);
+        }
+
+        div.footer {
+            position: running(footer);
+            font-size: 10pt;
+            text-align: center;
+        }
+
+        .footer-table td {
+            width: 33%;
+            text-align: center;
+            vertical-align: bottom;
+            padding-top: 20px;
+        }
+        .contract-title {
+        font-weight: bold;
+        font-size: 14pt;
+        text-align: center;
+        text-transform: uppercase;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .contract-date {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .intro-paragraph {
+        text-align: center;
+        margin-bottom: 20px;
+        
+    }
+    .pagenumber:before {
+    content: counter(page);
+}
+
+.totalpages:before {
+    content: counter(pages);
+}
+
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <table style="width: 100%;">
+        <tr>
+            <td style="width: 60%; font-weight: bold; font-size: 14pt;">
+                {!agency.Related_Entity__r.name}
+            </td>
+            <td style="width: 40%; font-size: 9pt; text-align: left;">
+                4th Floor, Building 7, Bay Square, Business Bay, Dubai - United Arab Emirates<br/>
+                Email: agency@samanadevelopers.com<br/>
+                Website: www.samanadevelopers.com
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<hr style="border: 0; border-top: 1px solid #000; margin-bottom: 8px;" />
+    <table class="footer-table" style="width: 100%;">
+        <tr>
+            <td style="color: white;"><b>Agency_Sign</b></td>
+            <td style="color: white;"><b>Samana_Sign</b></td>
+            <td style="color: white;"><b>Samana_stamp</b></td>
+        </tr>
+    </table>
+    <p style="margin-top: 5px;">Page <span class="pagenumber"></span> of <span class="totalpages"></span></p>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<p class="contract-date">Date: {!todayFormatted}</p>
+
+<!-- Title -->
+<div class="contract-title">BROKERAGE AGENCY/AGENT AGREEMENT</div>
+
+<!-- First Paragraph -->
+<p class="intro-paragraph">
+    (the “Agreement”) This Agreement is made on {!todayFormatted} (the “Effective Date”) by and between:
+</p>
+<p><b>{!agency.Related_Entity__r.name}</b>, holding a DED License No. 794387, Address – 4th Floor, Building 7-Bay Square, Business Bay, Emirate of Dubai, United Arab Emirates. <b>("The Developer")</b>.
+</p>
+
+<p><b>Company:</b> {!agency.Agency_Full_Name__c}</p>
+<p><b>Trade License:</b> {!agency.Trade_License_Number__c}</p>
+<p><b>Passport No:</b> {!primaryEmployee.Passport__c}</p>
+<p><b>Nationality:</b> {!agency.Nationality__c}</p>
+<p><b>Address:</b> {!agency.Address_With_Country__c}</p>
+
+<h4><b>Contact Details:</b></h4>
+<p><b>Landline:</b> {!agency.Company_Telephone_No__c}</p>
+<p><b>Mobile:</b> {!primaryEmployee.Only_Country_Code__c} {!primaryEmployee.Signatory_Mobile__c}</p>
+<p><b>Email:</b> {!primaryEmployee.Signatory_Email__c}</p>
+
+
+<p><b>(“the Agency”)</b></p>
+
+<p>(The Developer and the Agency may individually be referred to as "Party" or collectively as "Parties" under this Agreement). 
+</p>
+<p class="section-title">WHEREAS</p>
+        <table style="width: 100%; font-size: 10pt; line-height: 1.3; border-collapse: collapse;">
+            <tr>
+                <td style="width: 3%; vertical-align: top; padding: 0 4px 0 0;">a.</td>
+                <td style="text-align: justify; padding: 0;">
+
+                   The Developer is interested in selling certain units owned and/or Developed by the Developer or its Subsidiaries and Related Companies.
+</td>
+            </tr>
+            <tr>
+                <td style="width: 3%; vertical-align: top; padding: 0 4px 0 0;">b. </td>
+                <td style="text-align: justify; padding: 0;">
+
+                    The Agency has offered to provide real-estate marketing and promotional services to the Developer for the purpose of selling such Units.
+                </td>
+            </tr>
+        </table><br/>
+
+<p>NOW THEREFORE the Parties hereby agree as follows:</p>
+
+<ol class="main-list">
+                <li>
+                    <b>Interpretation</b>
+                    <ol class="sub-list">
+                        <li>In this Agreement, "Units" shall mean any individual units of property (such as an apartment in a building) contained within projects that are under development by the Developer, description of which projects shall be provided to the Agency from time to time.</li>
+                    </ol>
+                </li>
+                <li>
+                    <b>Mandate</b>
+                    <ol class="sub-list">
+                        <li>The Developer hereby grants to the Agency and the Agency accepts for the period commencing from the Effective Date non-exclusive mandate to the market and offer the Units for sale to any bona fide expected purchaser ("Expected Purchaser") on the terms and conditions specified in this Agreement or as otherwise may be stipulated by the Developer from time to time.</li>
+                    </ol>
+                </li>
+                <li>
+                    <b>Conditions of Sale</b>
+                    <ol class="sub-list">
+                        <li>A listing of the purchase prices for the Units shall be provided to the Agency from time to time and the Agency shall list and market the Units at the sale and purchase price. However, the Developer can refuse any Purchaser at its sole discretion without disclosing any reason. Agency's Obligations and Acknowledgements</li>
+                    </ol>
+                </li>
+                <li>
+                    <b>Agency/Agent's Obligations and Acknowledgements</b>
+                    <ol class="sub-list">
+                        <li>The Agency declares that it is duly authorized, registered and licensed by the concerned and competent authorities as per the laws, rules and regulations applicable to conduct the real estate brokerage activities in the Emirate of Dubai.</li>
+                        <li>The Agency duly acknowledges and confirms that the Agency shall only provide the Official Company bank account details as per the Trade License name, and the Agency further acknowledge that the payments against this Agreement shall be made to the Bank Account as mentioned below:
+                    <p><b>Bank Name:</b>{!agency.Bank_Name__c}</p>
+                    <p><b>Account Number:</b> {!agency.Bank_Account_Number__c}</p>
+                    <p><b>Account Title:</b> {!agency.Beneficiary_Name__c}</p>
+                    <p><b>Branch With Address:</b> {!agency.Bank_Branch_Name__c} {!agency.Bank_Address__c}</p>
+                    <p><b>City:</b>{!agency.Bank_City__c}</p>
+                    <p><b>Country:</b> {!agency.Bank_Country__c}</p>
+                    <p><b>IBAN Number:</b> {!agency.IBAN_Number__c}</p>
+                    <p><b>Currency:</b> {!agency.Bank_Currency__c}</p></li>
+                    <li>The Agency shall facilitate to conclude the deal of sale of unit(s) till signing of the Sale and Purchase Agreement between the Purchaser and the Developer. Only such completed transactions shall be considered as “Sale”.</li>
+                    <li>The Agency undertakes not to promote any information which is contradictory to the information provided by the Developer for the Purpose of Marketing of the Projects.</li>
+                    <li>The Agency understands and agrees to sign and execute a reservation form for each and every unit prior to the execution of the Sale.</li>
+                    <li>The Agency agrees that it has no authority, under this Agreement or otherwise, to receive any funds from Purchasers Directly or indirectly and/or to sign or execute any documentation whatsoever on behalf of the Developer.</li>
+                    <li>The Agency shall not make any representation or give any representations, warranty or guarantee in respect of a Unit without the Developer’s prior written consent.</li>
+                    <apex:outputPanel rendered="{!isCorporateReraDubai}" layout="none">
+                    <li>It shall be a condition precedent to the coming into force of this Agreement, the commencement or continuation of any rights or obligations of the Parties hereunder, and the Agency’s entitlement to receive any Commission, that the Agency provides to the Developer all documents, information, declarations, confirmations, and forms as may be required by the Developer from time to time, in a form and substance satisfactory to the Developer in its sole and absolute discretion (the “Condition Precedent”).</li>
+                    <li>Without limitation, such documents may include:
+                            <ol class="sub-sub-list">
+                                <li>Valid and current know-your-customer (KYC) documentation relating to the Agency and its authorised signatories, including passport(s), Emirates ID(s), residency visa(s), and proof of address;</li>
+                                <li>Where the Agency is a legal entity, all corporate documents including but not limited to trade license, certificate of incorporation, memorandum and articles of association (or equivalent constitutional documents), shareholding structure, board resolutions, authorised signatory details, and ultimate beneficial owner (UBO) declarations;</li>
+                                <li>Any additional documents, confirmations, undertakings, or information requested by the Developer in connection with compliance, regulatory, audit, anti‑money laundering, sanctions screening, or internal policy requirements.</li>
+                            </ol>
+                        </li>
+                    <li>The Developer shall have the right, at any time during the Term, to request updated, renewed, corrected, or additional documents, and the Agency shall promptly comply with such request to the satisfaction of the Developer.</li>
+                    <li>Failure by the Agency to satisfy or continue to satisfy the Condition Precedent shall entitle the Developer, without prejudice to any other right or remedy, to:
+                            <ol class="sub-sub-list">
+                                <li>Participation and activities under this Agreement;</li>
+                                <li>Withhold, defer, or delay payment of any Commission; and/or</li>
+                                <li>Terminate this Agreement with immediate effect by written notice</li>
+                            </ol>
+                        </li>
+                        </apex:outputPanel>
+                    <apex:outputPanel rendered="{!isCorporateOtherEmirate}" layout="none">
+                    <li>It shall be a condition precedent to the coming into force of this Agreement, the commencement or continuation of any rights or obligations of the Parties hereunder, and the Agency’s entitlement to receive any Commission, that the Agency provides to the Developer all documents, information, declarations, confirmations, and forms as may be required by the Developer from time to time, in a form and substance satisfactory to the Developer in its sole and absolute discretion (the “Condition Precedent”).</li>
+                    <li>Without limitation, such documents may include:
+                            <ol class="sub-sub-list">
+                                <li>Valid and current know-your-customer (KYC) documentation relating to the Agency and its authorised signatories, including passport(s), Emirates ID(s), residency visa(s), and proof of address;</li>
+                                <li>Where the Agency is a legal entity, all corporate documents including but not limited to trade license, certificate of incorporation, memorandum and articles of association (or equivalent constitutional documents), shareholding structure, board resolutions, authorised signatory details, and ultimate beneficial owner (UBO) declarations;</li>
+                                <li>Any additional documents, confirmations, undertakings, or information requested by the Developer in connection with compliance, regulatory, audit, anti‑money laundering, sanctions screening, or internal policy requirements.</li>
+                            </ol>
+                        </li>
+                    <li>The Developer shall have the right, at any time during the Term, to request updated, renewed, corrected, or additional documents, and the Agency shall promptly comply with such request to the satisfaction of the Developer.</li>
+                    <li>Failure by the Agency to satisfy or continue to satisfy the Condition Precedent shall entitle the Developer, without prejudice to any other right or remedy, to:
+                            <ol class="sub-sub-list">
+                                <li>Participation and activities under this Agreement;</li>
+                                <li>Withhold, defer, or delay payment of any Commission; and/or</li>
+                                <li>Terminate this Agreement with immediate effect by written notice</li>
+                            </ol>
+                        </li>
+                        </apex:outputPanel>    
+                    </ol>
+                    
+                    <li>
+    <b>Commission</b>
+    <ol class="sub-list">
+        <li>The Developer shall pay the Agency a commission as consideration for the Agency carrying out its services under this Agreement for the sale of any Units for which it has been expressly mandated by the Developer in writing to sell such Units, and such mandate includes a list of purchase prices for each of such Units for which the Agency is selling on behalf of the Developer.</li>
+        <li>The commission shall be calculated as a percentage of the purchase price paid by the Purchaser for a Unit, and payable in UAE Dirhams ("Commission") as calculated and accepted in Annexure of this Agreement. The Developer may amend the commission amount stated in Annexure of this Agreement with or without cause at any time during the course of the Term by giving the Agency a written notice of its intention to do so and the updated commission structure shall take immediate effect upon issuance of such notice.</li>
+        <li>The Agency shall be paid a commission of 6 % for each sale executed by the Agency following the Sales Criteria given herein. Furthermore, the Parties do hereby acknowledge and confirm that the Agency shall not be entitled to any other remuneration including compensation other than Commission in accordance with the terms and conditions of this Agreement.</li>
+        <li>No Commission shall be payable to the Agency unless each of the following conditions have been complied with:
+            <ol class="sub-sub-list">
+                <li>The Purchaser of a Unit has signed a binding and unconditional sale agreement relating to that Unit on the standard form provided by the Developer (or on terms otherwise agreed by the Developer) ("Sale Agreement") and the Developer has received and countersigned an original of the Sale Agreement, and.</li>
+                <li>The Agency is not in default of any of its obligations under this Agreement.</li>
+                <li>A minimum payment as mentioned in Annexure 1 (Commission Schedule) is paid by the purchaser and duly received by the Developer.</li>
+                <li>DLD charge and Admin fee is received by the developer from the purchaser.</li>
+                <li>All the required documents / terms &amp; conditions from the Developer are fulfilled by the Purchaser &amp; Agency.</li>
+                <li>All PDC’s with relevant documentation will be submitted by the client along with proof of address and other required documents.</li>
+            </ol>
+        </li>
+
+        <li>The Commission shall be due in accordance with the terms and conditions mentioned herein and shall bepaid to the Agency after of Sale after meeting the criteria of required for each Sale. Notwithstanding the generality of foregoing, the Agency fully understands that in the event where the Developer may face any delays for release of any funds due to involvement of government authorities, the Developer shall have the right to delay the commission in accordance with the delay caused by the authorities.</li>
+        <li>The Agency understands that all the commissions earned by the Agency in accordance with the terms and conditions of this Agreement, shall be solely disbursed to the bank account as mentioned in clause 4.2 of this Agreement. The Agency further undertakes and confirms that Agency shall only issue an invoice with the same bank account details as mentioned here-above and in case of failure, the Agency indemnifies the Developer for any and all claims raised for such Payment(s). Furthermore, the Parties hereby accept and acknowledge that no communication between the Parties shall supersede the terms and conditions of this Agreement and all the necessary amendments to be made in the Agreement shall be made in writing and shall be signed and stamped by both parties in order to be considered as part of this Agreement.</li> 
+        <li>The Agency shall provide the <u>Developer</u> with a signed invoice on its letterhead of the Commission due, clearly showing the location, plot/building number, area, Purchaser’s name, sales price, amount collected and the Commission due.</li>
+        <li>The Developer confirms that it may be instructing other agents for and in connection with marketing and selling the Properties. In the event that the Agency and another Agency secure a Sale Agreement in respect of the same Unit, preference shall be given to the Sale Agreement first entered into, and the Commission shall be paid accordingly. Where the exact timings of the transactions cannot be determined, the decision of the Developer shall be considered final and binding.</li>
+        <li>The Agency acknowledges that any Commission payable in terms of this Agreement shall be inclusive of all taxes or other deduc tions levied by any government or other appropriate authority and the Agency acknowledges being solely responsible and liable to pay all such deductions.</li>
+        <li>The Agency hereby ensures that the Agency shall follow up with the Purchaser(s) for the timely payments of the PDCs or otherw ise and the commission shall be considered earned from the sales which are twenty-five percent paid by the Purchaser and received by the Developer. In the event where the Purchaser may default and fails to complete a payment of twenty-five percent of the total unit price, the Developer in its sole and absolute discretion may declare the commission unearned. Notwithstanding and without prejudice, any payments made by the Developer to the Agency in connection to any unmerited sales shall be treated as prepaid commission paid in good faith, and in the event of unmerited sales, prepaid commission by the Developer to the Agency shall be recompense by the Agency or may be adjusted with any merited sales (if any) by the Developer.</li>
+        <apex:outputPanel rendered="{!isCorporateReraDubai}" layout="none">
+                    <li>Notwithstanding anything to the contrary in this Agreement, the Developer shall be entitled, at any time and without prior notice, to set off, withhold, deduct, net, or retain against any Commission payable or becoming payable to the Agency, any amounts owed or claimed to be owed by the Agency to the Developer, whether arising under this Agreement or otherwise, and whether such amounts are actual, contingent, present, or future. Without limitation, the Developer may exercise its rights under this clause in respect of:
+                            <ol class="sub-sub-list">
+                                <li>Any Commission paid or payable which is subsequently determined to be unearned, refundable, forfeited, or subject to clawback under this Agreement;</li>
+                                <li>Any losses, damages, penalties, fines, liabilities, costs or expenses (including legal and regulatory costs) suffered or incurred by the Developer arising out of or in connection with any breach of this Agreement, misrepresentation, non‑compliance, or default by the Agency or the Purchaser introduced by the Agency;</li>
+                                <li>Any amounts required to be reversed or recovered due to purchaser default, regulatory action, sanctions, or anti‑money laundering or compliance issues.</li>
+                            </ol>
+                        </li>
+        <li>The exercise by the Developer of its rights under this clause shall not limit, waive, or prejudice any other right or remedy available to the Developer under this Agreement or applicable law.</li>     
+                        </apex:outputPanel>
+                        
+        <apex:outputPanel rendered="{!isCorporateOtherEmirate}" layout="none">
+                    <li>Notwithstanding anything to the contrary in this Agreement, the Developer shall be entitled, at any time and without prior notice, to set off, withhold, deduct, net, or retain against any Commission payable or becoming payable to the Agency, any amounts owed or claimed to be owed by the Agency to the Developer, whether arising under this Agreement or otherwise, and whether such amounts are actual, contingent, present, or future. Without limitation, the Developer may exercise its rights under this clause in respect of:
+                            <ol class="sub-sub-list">
+                                <li>Any Commission paid or payable which is subsequently determined to be unearned, refundable, forfeited, or subject to clawback under this Agreement;</li>
+                                <li>Any losses, damages, penalties, fines, liabilities, costs or expenses (including legal and regulatory costs) suffered or incurred by the Developer arising out of or in connection with any breach of this Agreement, misrepresentation, non‑compliance, or default by the Agency or the Purchaser introduced by the Agency;</li>
+                                <li>Any amounts required to be reversed or recovered due to purchaser default, regulatory action, sanctions, or anti‑money laundering or compliance issues.</li>
+                            </ol>
+                        </li>
+        <li>The exercise by the Developer of its rights under this clause shall not limit, waive, or prejudice any other right or remedy available to the Developer under this Agreement or applicable law.</li>     
+                        </apex:outputPanel>
+                      </ol>
+                  </li>
+
+       
+                <li>
+                    <b>Audit</b>
+                    <ol class="sub-list">
+                        <li>The Agency acknowledges and agrees that the Developer or its authorized agent shall be entitled to audit and investigate (upon serving a seven (7) days’ written notice to the Agency where all documents collected, prepared or otherwise held by the Agency in connection with the Agency's performance of its obligations under this Agreement.</li>
+                    </ol>
+                </li>
+                
+                 <li>
+                    <b>Intellectual Property Rights</b>
+                    <ol class="sub-list">
+                        <li>The Agency shall not affect or permit the removal, renewal or alteration of, or the making of any addition to, any trademark, trade name, domain name, notice, nameplate, serial number or patent number or other reference to intellectual property rights referred to in any advertisements, catalogues, brochures, literature or other materials supplied by the Developer without the Developer's prior written consent.</li>
+                        <li>No license is granted or implied to the Agency by this Agreement in respect of any intellectual property rights including the domain name to which the Developer may be entitled except as expressly provided in this Agreement Neither shall agency attempt to register any similar Intellectual Properties in any jurisdiction across the globe in any class of Universal Niece Classification of Trademarks and Copy Rights.</li>
+                    </ol>
+                </li>
+                
+                <li>
+                    <b>Confidentiality</b>
+                    <ol class="sub-list">
+                        <li><p>The Agency shall not use nor disclose any technical, financial, marketing or any other information which may be deemed confidential by the Developer ("Confidential Information") without the prior written consent of the Developer. Where any Confidential Information of the Developer is received by the Agency, the latter shall treat the same with reasonable care.</p> <p>The Agency may disclose Confidential. Information only to those of its employees who need to know such information for the purposes of carrying out its obligations under this Agreement, and any receiving party shall certify that such employees have previously agreed either as a condition of employment or in order to obtain the Confidential Information, to be bound by terms and conditions substantially similar to those terms and conditions applicable to the Agency under this Agreement. In the event of a breach of these confidentiality provisions, the Developer shall be entitled to seek injunctive relief in addition to its legal and other equitable remedies.</p></li>
+                    </ol>
+                </li>
+                
+                
+                   <li>
+    <b>Termination</b>
+    <ol class="sub-list">
+        <li style="text-align: left;">This Agreement will terminate:<br/>
+            a) with immediate effect upon receipt by the Agency of a written notice of termination by the Developer; or on expiry of one (1) year from the date of this Agreement, unless the Developer agrees to extend the period of this Agreement.
+            <br/>
+            b) on expiry of one (1) year from the date of this Agreement, unless the Seller agrees to extend the period of this Agreement.
+        </li>
+        <li>In the event of the termination of this Agreement, the Parties shall have 3 months to settle the outstanding obligations towards each other’s.</li>
+        <li>Upon termination of this Agreement, the Agency shall be entitled to any Commission which was due to be paid to the Agency by the Developer as on the date of termination.</li>
+        <li>The termination of this Agreement shall not terminate, affect or impair any rights, or obligations given before the termination of the Agreement by the Agency to the Developer in connection to the performance of the obligations given in this Agreement.</li>
+        <li>Upon termination or expiry of this Agreement, any documentation relating to the Unit issued to the Agency by the Developer mu st be promptly returned to the Developer.</li>
+    </ol>
+</li>
+           
+               <li>
+                    <b>Indemnity</b>
+                    <ol class="sub-list">
+                        <li>The Developer shall at no time be held liable to any third party for or in respect of any representations, warranties, acts or commissions made solely by the Agency or the Agency nominees, shareholders, officers, employees and representatives relating to this Agreement.</li>
+                        <li>The Agency shall indemnify and hold harmless the Developer from and against all liabilities, losses, damages, claims, suits and expenses, including legal expenses, incurred by the Developer relating to or arising out of the Agency representations, warranties, acts or omissions in connection with the collection of any payments from Purchasers.</li>
+                    </ol><br/>
+                </li>    
+                    
+                    
+                    <li>
+                    <b>Force Majeure:</b>
+                    <ol class="sub-list">
+                        <li>In the event where the Developer may fails to complete any or part of the obligations of the Agreement due to any Force Majeure which are, an act of God including without limitation an act of GOD, acts of public enemy, war (whether war be declared or not),invasion, act of foreign enemies hostilities, or threat of any of the forgoing; any labor dispute including without limitation strike, lockout or boycott, pandemic situation i.e. Covid-19, the act of any government, or authority (Developer or any other act, matter or cause beyond the control of the Developer, the Agency hereby understand that in such event the Agreement shall not be considered as if breached by the Developer and the Agency shall have no right to claim any monetary or punitive damages and/or claims from the Developer in any jurisdiction(s)</li>
+                        </ol>
+                </li> 
+                
+                <li>
+                    <b>Compliance</b>
+                    <ol class="sub-list">
+                        <li>The Agency hereby undertakes the responsibility to ensure that the Purchaser is neither sanctioned nor engaged in money laundering, has no criminal record and in compliance with the international anti-money laundering laws. In the event where the Developer may receive any notice in connection to the violation of any Compliance and/or the Anti-Money Laundering Laws by the Purchaser from any government, semi-government and/or international regulatory authorities at any time during or after the completion of the Project, the Developer in its sole and absolute discretion may terminate the agreement with the Purchaser without any prior written notice and/or surrender the funds/properties of the Purchaser to the concerned authorities. Furthermore, any commission earned/paid in connection to such sales shall be treated unearned and null and void, and in case where there are any commissions are paid in connection to said sales, the Agency understands the obligation to recompense paid commission back to the Developer.</li>
+                        </ol>
+                </li>
+                
+                 
+                 <li>
+                    <b>Governing Law</b>
+                    <ol class="sub-list">
+                    <li>In the event of any dispute, which is not resolved amicably shall be presented before the Dubai International Arbitration Centre in presence of three arbitrators’ panels and Ten Thousand Dirhams Only shall be the maximum claimable attorney fees by the winning party.</li>
+                        </ol>
+                </li> <br/><br/>
+                <p><b>IN WITNESS WHEREOF</b> the Parties have executed this Agreement the day and year first above written.</p>
+                </li>
+            </ol><br/><br/><br/>
+            
+            <table style="width: 100%; margin-top: 40px; position: relative;">
+    <tr>
+        <!-- Left: Agency Signature Block -->
+        <td style="width: 45%; vertical-align: top; position: relative;">
+            <span style="color: white; font-size: 1px; position: absolute; top: -12px; left: 0;">\anchorText("Agency_Sign")</span>
+            <hr style="border: 0; border-top: 1px solid #000; margin-top: 5px;" />
+            <p style="margin: 4px 0;">Agency: {!agency.Agency_Full_Name__c}</p>
+            <p style="margin: 4px 0;">Authorized Signatory Name:</p>
+            <p style="margin: 4px 0;"> {!primaryEmployee.First_Name__c} {!primaryEmployee.Last_Name__c}</p>
+            <p style="margin: 4px 0;">Title: {!primaryEmployee.Role__c}</p>
+        </td>
+
+        <!-- Spacer -->
+        <td style="width: 10%;"></td>
+
+        <!-- Right: Samana Developers Signature & Stamp -->
+        <td style="width: 45%; vertical-align: top; position: relative;">
+            <span style="color: white; font-size: 1px; position: absolute; top: -12px; left: 0;">\anchorText("Samana_Sign")</span>
+            <span style="color: white; font-size: 1px; position: absolute; top: -12px; left: 50%;">\anchorText("Samana_Stamp")</span>
+            <hr style="border: 0; border-top: 1px solid #000; margin-top: 5px;" />
+            <p style="text-align: right; margin: 4px 0;"><b>Samana Developers</b></p>
+        </td>
+    </tr>
+</table>
+
+<div style="page-break-before: always;"></div>
+
+
+<h3 style="text-align: center;"><u>ANNEXURE 1</u></h3>
+<h4 style="text-align: center;"><u>COMMISSION SCHEDULE</u></h4>
+
+<p>The Seller agrees to pay the Commission to the Agency for selling  <b><em>the Units</em></b> in Samana <b><u>Projects as</u></b> the following:</p>
+
+<table style="width: 100%; border-collapse: collapse; border: 2px solid black;">
+    <tr>
+        <th style="width: 50%; padding: 8px; border: 2px solid black;">Amount</th>
+        <th style="width: 50%; padding: 8px; border: 2px solid black;">Payable Upon</th>
+    </tr>
+    <tr>
+        <td style="width: 50%; vertical-align: top; padding: 8px; border: 2px solid black; border-right: 2px solid black;">
+            <strong>Commission Method 1</strong><br/><br/>
+            Commission: 6% as per commission slab mentioned in agreement with <b>PDC’S</b>
+        </td>
+        <td style="width: 50%; vertical-align: top; padding: 8px; border: 2px solid black;">
+            The Seller receives Down payment (15%) of the Purchase Price, Oqood payment (4%), Registration fees and payments that are up-to-date according to the payment schedule along with PDC’s, if applicable, from the Purchaser in clear funds.
+        </td>
+    </tr>
+    <tr>
+        <td style="width: 50%; padding: 8px; border: 2px solid black; border-right: 2px solid black;">
+            <strong>Total Commission = 6%</strong>
+        </td>
+        <td style="width: 50%; padding: 8px; border: 2px solid black;">
+            <strong>Realized Amount = 15%</strong>
+        </td>
+    </tr>
+</table>
+
+
+<p style="text-align: center; font-weight: bold; margin: 10px 0;"><b>OR</b></p>
+
+<table style="width: 100%; border-collapse: collapse; border: 2px solid black;">
+    <tr>
+        <td style="width: 50%; vertical-align: top; padding: 8px; border: 2px solid black; border-right: 1px solid black;">
+            <strong>Commission Method 2</strong><br/><br/>
+            Commission: Commission 6% as per commission slab mentioned in agreement <b>without PDC’S</b>
+        </td>
+        <td style="width: 50%; vertical-align: top; padding: 8px; border: 2px solid black;">
+            The Seller receiving Down payment (20%) and above of the Purchase Price, Oqood payment (4%), Registration fees and payments that are up-to-date according to the payment schedule, if applicable, from the Purchaser in clear funds.
+        </td>
+    </tr>
+    <tr>
+        <td style="width: 50%; padding: 8px; border: 2px solid black; border-right: 1px solid black;">
+            <strong>Total Commission = 6%</strong>
+        </td>
+        <td style="width: 50%; padding: 8px; border: 2px solid black;">
+            <strong>Realized Amount = 20%</strong>
+        </td>
+    </tr>
+</table>
+
+<br/>
+<br/>
+
+
+
+<p style="text-align: center; text-decoration: underline;"><strong>DISCLAIMER:</strong></p>
+<ol>
+    <li style="text-align: center; text-decoration: underline;">
+        <strong>
+            The Developer reserves the right to modify the percentage of the Downpayment with or without any cause or prior
+            notification of any project at any time.
+        </strong>
+    </li>
+    <li style="text-align: center; text-decoration: underline;">
+        <strong>
+            In case of any promotional announcement circulated in writing from the Developer, the respective down payment as per the
+            Terms &amp; Conditions will be considered for the commission release for the units booked during the promotion.
+        </strong>
+    </li>
+</ol>
+
+
+
+</body>
+</html>
+</apex:page>

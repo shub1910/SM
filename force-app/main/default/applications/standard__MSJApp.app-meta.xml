@@ -1,0 +1,1566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>MSJ App</label>
+    <navType>Console</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Account Manager/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Agency Admin Users/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Agency Operation Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Agency Relation Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Agent Onboarding Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>API Integration Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Audit CAO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Audit CAO Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Business  Analyst READ ONLY</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CEO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CEO Profile/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CFO/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Chatter External User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Chatter Free User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Chatter Moderator User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Chief finance Officer/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CMO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Collection Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Collection Executive Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>collection Executive Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>ContractManager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>COO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CPQ Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CRM Agent/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CRM Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>CRM Executive Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Customer Community Plus User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Data Team Access</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Digital Team Managers/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Finance</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Finance Director/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Finance Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>finance Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Group Director</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Guest License User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Handover Team\No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Head - Channel Relations\No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Head of Agency</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Head of Project/No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Head of Sales/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Identity User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Inventory Approval Site Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Inventory Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Invoice Payment Gateway Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Lead Creation Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Lead Manager/No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Legal Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing Head</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing Operations Admin/No User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Marketing Team/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>MarketingProfile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Minimum Access - API Only Integrations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Minimum Access - Salesforce</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>MIS Analytics/No User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Partner Community User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Payment Gateway Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Payment Redirect Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Project  HOD</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Promotion Venue</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Property Consultant</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>QR Code Invoice Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>QR Code Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>QR Code-Receipt Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Admin HOD</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Admin_no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Admin/ no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Admin/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Insights Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Operation Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales Operations Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Sales VP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Salesadmin_PC/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Salesforce API Only System Integrations/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>SolutionManager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Standard</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Telesales Agents</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>TradeInApproveRejectSite Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>PDC_Record_Page_Read_Only</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>PDC__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Data Migration Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Account Manager/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Agency Admin Users/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Agency Operation Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Agency Relation Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Agent Onboarding Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>API Integration Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Audit CAO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Audit CAO Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Business  Analyst READ ONLY</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CCO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CEO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CEO Profile/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CFO/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Chatter External User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Chatter Free User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Chatter Moderator User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Chief finance Officer/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Chief Sales Officer</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CMO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Collection Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Collection Executive Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>collection Executive Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>ContractManager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>COO</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CPQ Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CRM Agent/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CRM Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>CRM Executive Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Customer Community Plus User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Data Team Access</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Digital Team Managers/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Finance</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Finance Director/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Finance Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>finance Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Group Director</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Guest License User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Handover Team\No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Head - Channel Relations\No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Head of Agency</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Head of Project/No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Head of Sales/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Identity User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Inventory Approval Site Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Inventory Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Invoice Payment Gateway Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Lead Creation Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Lead Manager/No user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Legal Team</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing Head</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing Operations Admin/No User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Marketing Team/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>MarketingProfile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>MD</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Minimum Access - API Only Integrations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Minimum Access - Salesforce</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>MIS Analytics/No User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Partner Community User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Payment Gateway Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Payment Redirect Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Project  HOD</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Promotion Venue</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Property Consultant</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>QR Code Invoice Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>QR Code Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>QR Code-Receipt Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Admin HOD</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Admin_no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Admin/ no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Admin/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Executive</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Insights Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Operation Manager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Operations</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Operations Read Only</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales Operations Restricted Access</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Sales VP</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Salesadmin_PC/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Salesforce API Only System Integrations/no user</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Samana Restricted</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>SolutionManager</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Standard</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Data Migration Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>Telesales Agents</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Case_Record_Page_PDC_Update</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Case</pageOrSobjectType>
+        <recordType>Case.PDC_Update</recordType>
+        <type>Flexipage</type>
+        <profile>TradeInApproveRejectSite Profile</profile>
+    </profileActionOverrides>
+    <tabs>standard-JourneyHome</tabs>
+    <tabs>standard-SalesforceJourney</tabs>
+    <tabs>standard-JourneyMap</tabs>
+    <tabs>Furniture_Package__c</tabs>
+    <tabs>Appointment__c</tabs>
+    <uiType>Lightning</uiType>
+    <workspaceConfig>
+        <mappings>
+            <tab>Appointment__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Furniture_Package__c</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-JourneyHome</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-JourneyMap</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-SalesforceJourney</tab>
+        </mappings>
+    </workspaceConfig>
+</CustomApplication>

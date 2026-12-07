@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicable</fullName>
+    <active>true</active>
+    <label>Applicable</label>
+    <picklistValues>
+        <picklist>Credit_Memo_Type__c</picklist>
+        <values>
+            <fullName>Broker deal credit note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Early settlement Discount JV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FGR Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FGR Units Credit Note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investor deal credit note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Penalty Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer from Other Unit CN</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Currency__c</picklist>
+        <values>
+            <fullName>AED</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OMR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Data_Migration_Status__c</picklist>
+        <values>
+            <fullName>Mismatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>OraclePaymentStatus__c</picklist>
+        <values>
+            <fullName>PAID</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>OracleStatus__c</picklist>
+        <values>
+            <fullName>Applied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartiallyPaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

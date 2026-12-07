@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Memo_type_is_required</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR(ISPICKVAL(Credit_Memo_Type__c,&apos;&apos;) )</errorConditionFormula>
+    <errorMessage>Credit Memo Type need to be specified.</errorMessage>
+</ValidationRule>

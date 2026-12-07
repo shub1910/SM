@@ -1,0 +1,46 @@
+<apex:page showHeader="false" sidebar="false" StandardController="EOI__c" recordSetVar="cs">
+    <apex:includeLightning /> 
+    <apex:slds />
+    <div id="lightning" /> 
+    
+    <div id="loading">
+        <div role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+            <span class="slds-assistive-text">Loading...</span>
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+    
+    <script>
+    var vfRetURLInSFX = '{!JSENCODE($CurrentPage.parameters.vfRetURLInSFX)}';
+    var filterName = vfRetURLInSFX.substring(vfRetURLInSFX.indexOf("=") + 1);
+    var parameterVal = '{!$CurrentPage.parameters.Id}';
+
+    $Lightning.use("c:genrateEOIApp", function() {
+        $Lightning.createComponent("c:generateEOI",
+                                   {
+                                       "toast" : showToast,
+                                       "filterName" : filterName,
+                                       "paramValue" : parameterVal
+                                   },
+                                   "lightning",
+                                   function(cmp) {
+                                       document.getElementById('loading').style.display = 'none';
+                                       console.log('LWC Componenet added in VF page');
+                                   });
+    });
+    
+    function showToast(type, message) {
+        console.log('::InVF page::'+type);
+        if(typeof sforce != 'undefined' && sforce && sforce.one) {
+            sforce.one.showToast({
+                
+                "message": message,
+                
+                "type": type
+                
+            });
+        }
+    }
+    </script>
+</apex:page>

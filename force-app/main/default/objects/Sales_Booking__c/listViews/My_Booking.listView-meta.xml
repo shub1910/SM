@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Booking</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>List_of_Units__c</columns>
+    <columns>Deal_Status__c</columns>
+    <columns>SPA_Status__c</columns>
+    <columns>OQOOD__c</columns>
+    <columns>DP_OK__c</columns>
+    <columns>KYC_Done__c</columns>
+    <columns>Account__c</columns>
+    <columns>Lead__c</columns>
+    <columns>Project_Name__c</columns>
+    <columns>Deal_Submission_Date__c</columns>
+    <columns>Existing_Oracle_Sales_Booking_No__c</columns>
+    <columns>DER_No__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Booking</label>
+</ListView>

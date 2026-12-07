@@ -1,0 +1,84 @@
+<template>
+    <div class="slds-is-relative">
+        <!-- Loading Spinner -->
+        <lightning-spinner if:true={isLoaded} size="medium" variant="brand"></lightning-spinner>
+
+        <!-- Error Display -->
+        <template if:true={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span class="slds-assistive-text">error</span>
+                <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small">
+                    <lightning-icon icon-name="utility:error" size="small" variant="inverse"></lightning-icon>
+                </span>
+                <h2>{error}</h2>
+            </div>
+        </template>
+
+ 
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_12-of-12">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_12-of-12 ">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_12-of-12">
+                                    <template if:true={hasDocuments}>
+                                        <table class="records-table">
+                                            <thead>
+                                                <tr class="slds-text-title">
+                                                    <th>File Name</th>
+                                                    <th>Type</th>
+                                                    <th>Preview</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={uploadedDocList} for:item="row">
+                                                    <tr key={row.name}>
+                                                        <td>{row.name}</td>
+                                                        <td>{row.documentType}</td>
+                                                        <td>
+                                                            <template if:true={row.documentID}>
+                                                                <lightning-icon 
+                                                                    icon-name="utility:preview" 
+                                                                    size="x-small" 
+                                                                    style="cursor: pointer;"
+                                                                    data-id={row.documentID}
+                                                                    onclick={documentPreviewHandler}
+                                                                    class="preview-icon">
+                                                                </lightning-icon>
+                                                            </template>
+                                                        </td>
+                                                        <td>{row.createdByName}</td>
+                                                        <td>
+                                                            <lightning-formatted-date-time 
+                                                                value={row.createdDate}
+                                                                year="numeric" 
+                                                                month="numeric" 
+                                                                day="numeric"
+                                                                hour="2-digit"
+                                                                minute="2-digit">
+                                                            </lightning-formatted-date-time>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </template>
+
+                                    <!-- No Documents Message -->
+                                    <template if:false={hasDocuments}>
+                                        <div class="slds-box slds-theme_shade slds-text-align_center">
+                                            <lightning-icon icon-name="utility:file" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                                            <p class="slds-text-heading_small">No documents available</p>
+                                            <p class="slds-text-body_regular">Documents will appear here once they are uploaded.</p>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</template>

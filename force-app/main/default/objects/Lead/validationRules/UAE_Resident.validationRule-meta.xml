@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UAE_Resident</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( UAE_Resident__c = TRUE, ISCHANGED(UAE_Resident__c),
+
+    OR(ISBLANK(National_Id__c), ISBLANK (Passport__c))
+    
+ )</errorConditionFormula>
+    <errorMessage>You have to fill National ID and Passport#</errorMessage>
+</ValidationRule>

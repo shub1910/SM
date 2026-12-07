@@ -1,0 +1,4 @@
+<aura:component implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <c:taskUpdateAction recordId="{!v.recordId}" onclosequickaction="{!c.handleClose}" />
+</aura:component>

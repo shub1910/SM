@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Doc_Type__c</fullName>
+    <description>Comma-separated document types that trigger redaction when previewed</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Doc Type</label>
+    <length>1000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

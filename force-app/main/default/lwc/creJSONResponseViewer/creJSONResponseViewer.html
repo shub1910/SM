@@ -1,0 +1,107 @@
+<template>
+    <lightning-card title="CRE Commission Response" icon-name="standard:opportunity">
+
+        <template if:true={error}>
+            <div class="slds-p-around_medium slds-text-color_error">
+                {error}
+            </div>
+        </template>
+
+        <template if:true={hasData}>
+
+            <div class="slds-p-around_medium">
+
+                <div class="summary-box">
+                    <div class="summary-item">
+                        <span class="label">Sales Booking Number</span>
+                        <span class="value">
+                            {jsonData.salesBookingNumber}
+                        </span>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="label">Commission Detail Id</span>
+                        <span class="value">
+                            {jsonData.commissionDetailId}
+                        </span>
+                    </div>
+                </div>
+
+                <template if:true={hasPayables}>
+                    <template for:each={payables} for:item="payable">
+
+                        <div key={payable.id}
+                             class="payable-card">
+
+                            <div class="payable-header">
+                                {payable.supplierType}
+                            </div>
+
+                            <div class="payable-grid">
+
+                                <div>
+                                    <div class="field-label">
+                                        Commission %
+                                    </div>
+                                    <div>
+                                        {payable.commissionPercent}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="field-label">
+                                        Commission Amount
+                                    </div>
+                                    <div>
+                                        {payable.commissionAmount}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="field-label">
+                                        Final Amount
+                                    </div>
+                                    <div class="amount">
+                                        {payable.finalAmount}
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <template if:true={payable.adjustments.length}>
+
+                                <div class="adjustment-section">
+
+                                    <div class="adjustment-title">
+                                        Adjustments
+                                    </div>
+
+                                    <template
+                                        for:each={payable.adjustments}
+                                        for:item="adj">
+
+                                        <div key={adj.type}
+                                             class="adjustment-row">
+
+                                            <span>{adj.type}</span>
+                                            <span>{adj.amount}</span>
+
+                                        </div>
+
+                                    </template>
+
+                                </div>
+
+                            </template>
+
+                        </div>
+
+                    </template>
+                </template>
+
+            </div>
+
+        </template>
+
+    </lightning-card>
+</template>

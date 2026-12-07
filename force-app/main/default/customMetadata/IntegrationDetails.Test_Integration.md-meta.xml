@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Test_Integration</label>
+    <protected>false</protected>
+    <values>
+        <field>ClientID__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ClientSecret__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Endpoint__c</field>
+        <value xsi:type="xsd:string">https://samana-oic-dev-axe3ukorejyp-dx.identity.oraclecloud.com/oauth2/v1/token</value>
+    </values>
+    <values>
+        <field>Scope__c</field>
+        <value xsi:type="xsd:string">https://samana-oic-dev-axe3ukorejyp-dx.integration.me-dubai-1.ocp.oraclecloud.com:443urn:opc:resource:consumer::all</value>
+    </values>
+    <values>
+        <field>Usename__c</field>
+        <value xsi:type="xsd:string">zzzz4e531138a9294423b17c9775b6796089</value>
+    </values>
+    <values>
+        <field>password__c</field>
+        <value xsi:type="xsd:string">zzzidcscs-44c3f887-ee89-44b5-bf6c-95f92742f216</value>
+    </values>
+</CustomMetadata>

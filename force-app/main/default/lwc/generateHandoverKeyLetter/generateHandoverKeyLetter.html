@@ -1,0 +1,21 @@
+<template>
+    <div class="slds-theme_default" style="position:relative;">
+        <lightning-spinner alternative-text="Handover Key Letter will be generated shortly." size="small" variant="brand" ></lightning-spinner>
+    </div>
+
+ <template if:true={showMissingFieldCard}>
+        <lightning-card title=" Missing Required Fields">
+            <div class="slds-p-around_medium">
+                <p class="slds-text-color_error slds-m-bottom_small">
+                    Please complete the following fields before proceeding:
+                </p>
+                <ul class="slds-list_dotted">
+                    <template for:each={missingFields} for:item="field">
+                        <li key={field}>{field}</li>
+                    </template>
+                </ul>
+            </div>
+        </lightning-card>
+    </template>
+
+</template>

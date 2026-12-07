@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Generate_Undertaking_and_Move_in_Letter</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <hasMenubar>false</hasMenubar>
+    <hasScrollbars>true</hasScrollbars>
+    <hasToolbar>false</hasToolbar>
+    <height>600</height>
+    <isResizable>true</isResizable>
+    <linkType>url</linkType>
+    <masterLabel>Generate Undertaking and Move in Letter</masterLabel>
+    <openType>newWindow</openType>
+    <position>none</position>
+    <protected>false</protected>
+    <showsLocation>false</showsLocation>
+    <showsStatus>false</showsStatus>
+    <url>/one/one.app?strRecordId={!CASESAFEID(Case.Id)}&amp;docName=Discharge_Letter_Move_IN_Undertaking#eyJjb21wb25lbnREZWYiOiJjOmdlbmVyYXRlRG9jIiwiYXR0cmlidXRlcyI6e30sInN0YXRlIjp7fX0=</url>
+</WebLink>

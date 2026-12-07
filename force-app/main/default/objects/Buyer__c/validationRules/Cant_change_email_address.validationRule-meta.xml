@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cant_change_email_address</fullName>
+    <active>true</active>
+    <description>IF( (ISCHANGED(Email__c) || ISCHANGED(Mobile__c) ) &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $User.Id !=&apos;005Vo00000N7tML&apos; &amp;&amp; $User.Id !=&apos;005Vo00000OMFLy&apos;, true, false)</description>
+    <errorConditionFormula>IF( (ISCHANGED(Email__c) || ISCHANGED(Mobile__c) ) &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $User.Id !=&apos;005Vo00000N7tML&apos; &amp;&amp; $User.Id !=&apos;005Vo00000OMFLy&apos;, true, false)</errorConditionFormula>
+    <errorMessage>Cannot change Email &amp; Mobile on Buyers, Please contact System Admin in order to update this Buyer</errorMessage>
+</ValidationRule>

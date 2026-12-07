@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Document Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Valid Trade License</fullName>
+                <default>true</default>
+                <label>Valid Trade License</label>
+            </value>
+            <value>
+                <fullName>Valid RERA Certificate</fullName>
+                <default>false</default>
+                <label>Valid RERA Certificate</label>
+            </value>
+            <value>
+                <fullName>Bank Confirmation Letter with Signature</fullName>
+                <default>false</default>
+                <label>Bank Confirmation Letter with Signature</label>
+            </value>
+            <value>
+                <fullName>VAT Certificate</fullName>
+                <default>false</default>
+                <label>VAT Certificate</label>
+            </value>
+            <value>
+                <fullName>VAT Declaration</fullName>
+                <default>false</default>
+                <label>VAT Declaration</label>
+            </value>
+            <value>
+                <fullName>POA and MOA</fullName>
+                <default>false</default>
+                <label>POA and MOA</label>
+            </value>
+            <value>
+                <fullName>Emirates ID Copy of Authorized Signatory</fullName>
+                <default>false</default>
+                <label>Emirates ID Copy of Authorized Signatory</label>
+            </value>
+            <value>
+                <fullName>Signatory Passport Copy</fullName>
+                <default>false</default>
+                <label>Signatory Passport Copy</label>
+            </value>
+            <value>
+                <fullName>Visa</fullName>
+                <default>false</default>
+                <label>Visa</label>
+            </value>
+            <value>
+                <fullName>Other Documents</fullName>
+                <default>false</default>
+                <label>Other Documents</label>
+            </value>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>EID</fullName>
+                <default>false</default>
+                <label>EID</label>
+            </value>
+            <value>
+                <fullName>Cancelled Cheque Copy / SOA</fullName>
+                <default>false</default>
+                <label>Cancelled Cheque Copy / SOA</label>
+            </value>
+            <value>
+                <fullName>National Id</fullName>
+                <default>false</default>
+                <label>National Id</label>
+            </value>
+            <value>
+                <fullName>TRN</fullName>
+                <default>false</default>
+                <label>TRN</label>
+            </value>
+            <value>
+                <fullName>PP Copy (Authorized Signatories)</fullName>
+                <default>false</default>
+                <label>PP Copy (Authorized Signatories)</label>
+            </value>
+            <value>
+                <fullName>Visa / EID</fullName>
+                <default>false</default>
+                <label>Visa / EID</label>
+            </value>
+            <value>
+                <fullName>Shareholder / Partner&apos;s Documents (PP,EID,VISA)</fullName>
+                <default>false</default>
+                <label>Shareholder / Partner&apos;s Documents (PP,EID,VISA)</label>
+            </value>
+            <value>
+                <fullName>Certificate of Incorporation / Company Registration Certificate</fullName>
+                <default>false</default>
+                <label>Certificate of Incorporation / Company Registration Certificate</label>
+            </value>
+            <value>
+                <fullName>RERA / ORN Certificate</fullName>
+                <default>false</default>
+                <label>RERA / ORN Certificate</label>
+            </value>
+            <value>
+                <fullName>Broker Card</fullName>
+                <default>false</default>
+                <label>Broker Card</label>
+            </value>
+            <value>
+                <fullName>NOC</fullName>
+                <default>false</default>
+                <label>NOC - BANK ACCOUNT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

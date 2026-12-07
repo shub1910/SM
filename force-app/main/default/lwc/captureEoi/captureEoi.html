@@ -1,0 +1,834 @@
+<template>
+    <lightning-card>
+
+        <div class="header">
+            <div class="title">
+                <h1>Expression of Interest</h1>
+            </div>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <template if:true={showSpinner}>
+                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+            </template>
+
+            <lightning-record-edit-form id="recordViewForm" object-api-name="EOI__c" onsubmit={handleSubmit}
+                onsuccess={handleSuccess} onerror={handleError}>
+
+                <div class="slds-grid slds-wrap">
+
+                    <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                        <div style="display:flex;cursor:pointer;" onclick={handleAccordian} data-name="information">
+                            <template if:true={showrightInfo}>
+                                <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <template if:false={showrightInfo}>
+                                <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">Booking
+                                Details</p>
+                        </div>
+                    </div>
+
+                    <template if:false={showrightInfo}>
+
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="bookingType">Booking Type</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Booking_Type__c" name="Booking_Type__c"
+                                disabled={disableAllFields} data-id="bookingType" variant="label-hidden"
+                                value={bookingType} onchange={handleChange} class="validate inputwidth" required="true">
+                            </lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="project">Project Name</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Project__c" name="Project__c" data-id="project"
+                                variant="label-hidden" onchange={handleChange} class="inputwidth" 
+                                disabled={disableAllFields} value={eoiData.Project__c}>
+                            </lightning-input-field>
+                        </div>
+
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="buyerType">Existing Lead ? </label>
+                            <abbr title="required" class="slds-required">*</abbr>
+
+                            <lightning-input-field field-name="Existing_Lead__c" name="Existing_Lead__c"
+                                onchange={handleChange} data-id="ExistingLead" variant="label-hidden"
+                                disabled={disableAllFields} class="validate inputwidth" required="true"
+                                value={eoiData.Existing_Lead__c}>
+                            </lightning-input-field>
+                        </div>
+
+                        <template if:true={isEexistingLead}>
+
+                            <div class="slds-col slds-size_4-of-12 paddingstyle">
+                                <lightning-record-picker
+                                label="Tag Existing Lead"
+                                object-api-name="Lead"
+                                value={eoiData.Lead__c}
+                                placeholder="Search Lead"
+                                filter={leadFilter}
+                                matching-info={leadMatching}
+                                display-info={leadDisplay}
+                                sort-by={leadSortBy}
+                                onchange={handleLeadChange}
+                                disabled={disableAllFields}
+                                required>
+                            </lightning-record-picker>
+                            
+                            </div>
+
+                        </template>
+
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="buyerType">Buyer Type</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Buyer_Type__c" name="Buyer_Type__c"
+                                onchange={handleChange} data-id="buyerType" variant="label-hidden"
+                                disabled={disableBuyerType} class="validate inputwidth" required="true"
+                                value={eoiData.Buyer_Type__c}>
+                            </lightning-input-field>
+                        </div>
+
+                        
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="buyerType">Fly-in</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="FlyIn__c" name="FlyIn__c" 
+                                onchange={handleChange} data-id="FlyIn" variant="label-hidden"
+                                 class="validate inputwidth" required="true"
+                                value={eoiData.FlyIn__c}>
+                            </lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 paddingstyle">
+                        <c-campaign-combobox label = "Campaign" record-id={eoiData.Lead__c} filter= "Roadshow" oncampaignchange={handleChange}></c-campaign-combobox>
+                       </div>
+
+
+                        <div if:true={isAgencyNameRequired} class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="agencyname">Agency Name</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Agency_Name__c" name="Agency_Name__c"
+                                disabled={disableAllFields} data-id="agencyname" variant="label-hidden"
+                                onchange={handleChange} class="inputwidth" value={eoiData.Agency_Name__c}>
+                            </lightning-input-field>
+                        </div>
+
+                        <!-- <div if:true={isAgencyNameRequired} class="slds-size_4-of-12 paddingstyle">
+                            <label for="agencyemp">Unregistered Agent</label>
+                            <lightning-input-field field-name="Agent__c" name="Agent__c" data-id="unregagent"
+                                variant="label-hidden" onchange={handleChange} class="inputwidth"
+                                value={eoiData.Agent__c} disabled={disableUnregisteredAgent}>
+                            </lightning-input-field>
+                        </div> -->
+
+                        <div if:true={isAgencyNameRequired} class="slds-col slds-size_4-of-12 paddingstyle">
+                            <label for="AgencyRMName">Agency RM Name</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Agency_RM_Name__c" name="Agency_RM_Name__c" required
+                                disabled={disableAllFields} data-id="agencyrmname" variant="label-hidden"
+                                onchange={handleChange} class="inputwidth" value={eoiData.Agency_RM_Name__c}>
+                            </lightning-input-field>
+                        </div>
+
+                    </template>
+
+                    <!-- First Applicant -->
+                    <template if:true={showIndividualFields}>
+                        <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                            <div style="display:flex;cursor:pointer;" onclick={handleAccordian}
+                                data-name="firstApplicant">
+                                <template if:true={showrightFirst}>
+                                    <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <template if:false={showrightFirst}>
+                                    <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">
+                                    Buyer/ Customer Details</p>
+                            </div>
+                        </div>
+                        <template if:false={showrightFirst}>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="add1">First Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="First_Name__c" name="First_Name__c" data-id="add1"
+                                    class="validate inputwidth" variant="label-hidden" onchange={handleChange}
+                                    disabled={eoiDataDisable.First_Name__c} required="true" value={eoiData.First_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="add1">Middle Name</label>
+                                <lightning-input-field field-name="Middle_Name__c" name="Middle_Name__c" data-id="add1"
+                                    class="inputwidth" variant="label-hidden" onchange={handleChange}
+                                    value={eoiData.Middle_Name__c} disabled={eoiDataDisable.Middle_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="add2">Last Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Last_Name__c" name="Last_Name__c" data-id="add2"
+                                    onchange={handleChange} class="validate inputwidth" variant="label-hidden"
+                                    required="true" value={eoiData.Last_Name__c} disabled={eoiDataDisable.Last_Name__c}>
+                                </lightning-input-field>
+
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="country">Email Address</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Email_Address__c" name="Email_Address__c"
+                                    data-id="country" onchange={handleChange} class="validate inputwidth"
+                                    disabled={eoiDataDisable.Email_Address__c} variant="label-hidden" required="true"
+                                    value={eoiData.Email_Address__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <lightning-layout>
+                                    <lightning-layout-item style="width:20rem;margin-top:-0.2rem;">
+                                        <lightning-combobox name="Country_Code__c" label="Country code"
+                                            options={countryCodeOptions} onchange={handleChange} required
+                                            class="validate" value={eoiData.Country_Code__c} disabled={eoiDataDisable.Country_Code__c}>
+                                        </lightning-combobox>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item style="width:10rem;margin-left:1rem;">
+                                        <label for="city">Mobile</label>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                        <lightning-input type="phone" label="Mobile" name="Mobile__c" data-id="city"
+                                            onchange={handleChange} class="validate" variant="label-hidden"
+                                            required="true" maxlength="13" minlength="5"
+                                            onkeypress={keyPressHandler}
+                                            message-when-pattern-mismatch="Invalid phone number"
+                                            value={eoiData.Mobile__c} disabled={eoiDataDisable.Mobile__c}>
+                                        </lightning-input>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">  <!--K1-->
+                                <label for="country">Nationality</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Country__c" name="Country__c" data-id="country"
+                                    onchange={handleChange} class="validate inputwidth" variant="label-hidden"
+                                    required="true" value={eoiData.Country__c} disabled={eoiDataDisable.Country__c}>
+                                </lightning-input-field>
+                            </div>
+                                <div class="slds-size_4-of-12 paddingstyle">
+                                    <label for="pobox">Country Of Residence</label> <!--K1-->
+                                    <abbr title="required" class="slds-required">*</abbr>
+                                    <lightning-input-field field-name="Country_of_Residence__c" name="Country_of_Residence__c"
+                                        data-id="pobox" onchange={handleChange} class="validate inputwidth"
+                                        variant="label-hidden" required="true" value={eoiData.Country_of_Residence__c}
+                                        disabled={eoiDataDisable.Country_of_Residence__c}>
+                                    </lightning-input-field>
+                                </div>
+                            <template if:true={passportRequired}>
+                                <div class="slds-size_4-of-12 paddingstyle">
+                                    <label for="pobox">Passport No</label>
+                                    <template if:true={passportRequired}>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                    </template>
+                                    <lightning-input-field field-name="Passport_No__c" name="Passport_No__c"
+                                        data-id="pobox" onchange={handleChange} class="passport inputwidth validate"
+                                        variant="label-hidden" required={passportRequired}
+                                        value={eoiData.Passport_No__c} disabled={eoiDataDisable.Passport_No__c}> <!--K1-->
+                                    </lightning-input-field>
+                                </div>
+                                <div class="slds-size_4-of-12 paddingstyle">
+                                    <label for="passportExpiry">Passport Expiry</label>
+                                    <template if:true={passportRequired}>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                    </template>
+                                    <lightning-input type="Date" name="Passport_Expiry_Date__c" data-id="passportExpiry"
+                                        variant="label-hidden" class="passport inputwidth validate"
+                                        onchange={handleChange} required="true" min={today} date-style="short"
+                                        value={eoiData.Passport_Expiry_Date__c} disabled={eoiDataDisable.Passport_Expiry_Date__c}> <!--K1-->
+                                    </lightning-input>
+                                </div>
+                            </template>
+                            <template if:true={emiratesReq}>
+                                <div class="slds-size_4-of-12 paddingstyle">
+                                    <label for="pobox">National/Emirates Id No</label>
+                                    <template if:true={emiratesReq}>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                    </template>
+                                    <lightning-input type="text" label="National_ID_Number__c"
+                                        name="National_ID_Number__c" data-id="pobox" onchange={handleChange}
+                                        class={emiratesReqClass} variant="label-hidden"
+                                        pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}" onkeyup={formatEmiratesId}
+                                        required={emiratesReq} value={eoiData.National_ID_Number__c}
+                                        max-length="17" disabled={eoiDataDisable.National_ID_Number__c}> <!--K1-->
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-size_4-of-12 paddingstyle">
+                                    <label for="nationalIdExpiry">National/Emirates Id Expiry</label>
+                                    <template if:true={emiratesReq}>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                    </template>
+                                    <lightning-input type="Date" name="National_ID_Expiry_Date__c"
+                                        data-id="nationalIdExpiry" variant="label-hidden"
+                                        class={emiratesReqClass} required={emiratesReq}
+                                        onchange={handleChange} min={today} date-style="short"
+                                        value={eoiData.National_ID_Expiry_Date__c} disabled={eoiDataDisable.National_ID_Expiry_Date__c}>  <!--K1-->
+                                    </lightning-input>
+                                </div>
+                            </template>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="address">Address</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="First_Applicant_Address__c"
+                                    name="First_Applicant_Address__c" data-id="address" onchange={handleChange}
+                                    class="validate inputwidth" variant="label-hidden" required="true"
+                                    value={eoiData.First_Applicant_Address__c} disabled={eoiDataDisable.First_Applicant_Address__c}> <!--K1-->
+                                </lightning-input-field>
+                            </div>
+
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="city">City</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Cities__c" name="Cities__c" data-id="city"
+                                    onchange={handleChange} class="validate inputwidth" variant="label-hidden"
+                                    required="true" value={eoiData.Cities__c} disabled={eoiDataDisable.Cities__c}>
+                                </lightning-input-field>  <!--K1-->
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="postal">Postal Code</label>
+                                <!-- <abbr title="required" class="slds-required">*</abbr> -->
+                                <lightning-input type="text" label="Postal Code" name="Postal_Code__c" data-id="postal"
+                                    onchange={handleChange} class="inputwidth" variant="label-hidden" pattern="[0-9]*"  disabled={eoiDataDisable.Postal_Code__c}
+                                    message-when-pattern-mismatch="Invalid Postal Code" value={eoiData.Postal_Code__c}
+                                    >
+                                </lightning-input>  <!--K1-->
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={showCompanyFields}>
+                        <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                            <div style="display:flex;cursor:pointer;" onclick={handleAccordian} data-name="company">
+                                <template if:true={showrightCompany}>
+                                    <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <template if:false={showrightCompany}>
+                                    <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <p style="font-weight:600;font-size:15px;margin-top:-0.4%;">Corporate Buyers
+                                </p>
+                            </div>
+                        </div>
+                        <template if:false={showrightCompany}>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="repFirstName">Representative First Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Representative_First_Name__c"
+                                    name="Representative_First_Name__c" data-id="repFirstName" variant="label-hidden"
+                                    class="validate inputwidth" onchange={handleChange} required="true"
+                                    value={eoiData.Representative_First_Name__c} disabled={eoiDataDisable.Representative_First_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="repFirstName">Representative Middle Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Representative_Middle_Name__c"
+                                    name="Representative_Middle_Name__c" data-id="repFirstName" variant="label-hidden"
+                                    class="validate inputwidth" onchange={handleChange} required="true"
+                                    value={eoiData.Representative_Middle_Name__c} disabled={eoiDataDisable.Representative_Middle_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="repLastName">Representative Last Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Representative_Last_Name__c"
+                                    name="Representative_Last_Name__c" data-id="repLastName" variant="label-hidden"
+                                    class="validate inputwidth" onchange={handleChange} required="true"
+                                    value={eoiData.Representative_Last_Name__c} disabled={eoiDataDisable.Representative_Last_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <!-- Changes added by Arundhati on 4-oct-2024 for respresentative firstname and lastname -->
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="companyName">Company Name</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Company_Name__c" name="Company_Name__c"
+                                    data-id="companyName" variant="label-hidden" class="validate inputwidth"
+                                    onchange={handleChange} required="true" value={eoiData.Company_Name__c}
+                                    disabled={eoiDataDisable.Company_Name__c}>
+                                </lightning-input-field>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="companyEmail">Company Email</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input-field field-name="Company_Email__c" name="Company_Email__c"
+                                    data-id="companyEmail" variant="label-hidden" class="validate inputwidth"
+                                    onchange={handleChange} required="true" value={eoiData.Company_Email__c}
+                                    disabled={eoiDataDisable.Company_Email__c}>
+                                </lightning-input-field>
+                            </div>
+                            <!-- changes made by Arundhati bhure on 4-oct-2024 for adding mobile nad moible country code field for company information -->
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <lightning-layout>
+                                    <lightning-layout-item style="width:20rem;margin-top:-0.2rem;">
+                                        <lightning-combobox name="Country_Code__c" label="Country code"
+                                            options={countryCodeOptions} onchange={handleChange} required
+                                            class="validate" value={eoiData.Country_Code__c} disabled={eoiDataDisable.Country_Code__c}>
+                                        </lightning-combobox>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item style="width:10rem;margin-left:1rem;">
+                                        <label for="city">Mobile</label>
+                                        <abbr title="required" class="slds-required">*</abbr>
+                                        <lightning-input type="phone" label="Mobile" name="Mobile__c" data-id="city"
+                                            onchange={handleChange} class="validate" variant="label-hidden"
+                                            required="true" pattern="[1-9]{1}[0-9]*" maxlength="13"
+                                            onkeypress={keyPressHandler}
+                                            message-when-pattern-mismatch="Invalid phone number"
+                                            value={eoiData.Mobile__c} disabled={eoiDataDisable.Mobile__c}>
+                                        </lightning-input>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </div>
+                            <!-- changes made by Arundhati bhure on 4-oct-2024 for adding mobile nad moible country code field for company information -->
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="tradeLicense">Trade License No</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input type="text" name="Trade_License_Number__c" data-id="tradeLicense"
+                                    variant="label-hidden" class="validate inputwidth" onchange={handleChange}
+                                    required="true" pattern="[0-9]*" message-when-pattern-mismatch="Invalid number"
+                                    value={eoiData.Trade_License_Number__c} disabled={eoiDataDisable.Trade_License_Number__c}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="tradeLicenseExpiry">Trade License Expiry</label>
+                                <abbr title="required" class="slds-required">*</abbr>
+                                <lightning-input type="Date" name="Trade_License_Expiry_Date__c"
+                                    data-id="tradeLicenseExpiry" variant="label-hidden" class="validate inputwidth"
+                                    onchange={handleChange} required="true" min={today} date-style="short"
+                                    value={eoiData.Trade_License_Expiry_Date__c} disabled={eoiDataDisable.Trade_License_Expiry_Date__c}>
+                                </lightning-input>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- Unit Preference - Start -->
+                    <template if:true={showUnitPreference}>
+                        <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                            <div style="display:flex;cursor:pointer;" onclick={handleAccordian}
+                                data-name="unitPreference">
+                                <template if:true={showrightUnitPreference}>
+                                    <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <template if:false={showrightUnitPreference}>
+                                    <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                    </lightning-icon>
+                                </template>
+                                <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">Unit
+                                    Preferences
+                                </p>
+                            </div>
+                            <template if:false={disableAllFields}>
+                                <template if:false={showrightUnitPreference}>
+                                    <lightning-button icon-name="action:new" alternative-text="Add Row" size="small"
+                                        title="Add New Row" onclick={addNewRow} label="Add New Row" name="AddNewRow"
+                                        style="cursor: pointer;margin-top: 20px;float: right;">
+                                    </lightning-button>
+                                </template>
+                            </template>
+                        </div>
+                        <template if:false={showrightUnitPreference}>
+                            <div style="width: 100%;margin-top: 15px;margin-left: 25px">
+                                <template for:each={unitPreferenceList} for:item="preference" for:index="indx">
+                                    <div key={preference.index}>
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium">
+                                                <lightning-combobox name="Unit_Preference__c" label="Unit Preference" required class="validate"
+                                                    data-id={indx} value={preference.Unit_Preference__c}
+                                                    options={unitPreferenceValueSet} disabled={disableAllFields}
+                                                    onchange={unitPreferenceValueChanged}>
+                                                </lightning-combobox>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                                style="margin-left: 10px;">
+                                                <lightning-input type="Number" label="Required Amount Per Unit (AED)"
+                                                    disabled onchange={unitPreferenceValueChanged} name="amountPerUnit"
+                                                    value={preference.amountPerUnit} data-id={indx} step="any"
+                                                    min={preference.minimunEoiAmount}
+                                                    message-when-range-underflow={preference.minAmtErrMsg}>
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                                style="margin-left: 10px;">
+                                                <lightning-input type="Number" label="No Of Units"
+                                                    onchange={unitPreferenceValueChanged} name="No_Of_Units__c" required
+                                                    value={preference.No_Of_Units__c} disabled={disableAllFields}
+                                                    data-id={indx} step="1" min="1" class ="validate"
+                                                    message-when-range-underflow="The minimum allowed Unit is 1">
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                                style="margin-left: 10px;">
+                                                <lightning-input type="Number" label="Required EOI Amount (AED)"
+                                                    onchange={unitPreferenceValueChanged} name="EOI_Amount__c"
+                                                    value={preference.EOI_Amount__c} data-id={indx} step="any" disabled>
+                                                </lightning-input>
+                                            </div>
+                                            <template if:false={disableAllFields}>
+                                                <template if:true={preference.showDeleteButton}>
+                                                    <div class="slds-col slds-size_1-of-12 slds-p-vertical_medium">
+                                                        <div class="slds-col slds-p-left_large"
+                                                            style="padding-top: 20px;">
+                                                            <lightning-icon icon-name="action:delete" data-id={indx}
+                                                                alternative-text="Delete Unit Preference" size="x-small"
+                                                                title="Delete Unit Preference"
+                                                                disabled={disableAllFields}
+                                                                onclick={removeUnitPreference} style="cursor: pointer;"
+                                                                class="slds-float_left ">
+                                                            </lightning-icon>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <div style="width: 100%;margin-top: 15px;margin-left: 25px">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium">
+                                        <lightning-input type="Number" label="Total Required EOI Amount (AED)"
+                                            name="totalEOIAmount" disabled value={totalEOIAmount}>
+                                        </lightning-input>
+                                    </div>
+                                    <template if:true={disableDP}>
+                                        <div class="slds-col slds-size_4-of-12 slds-p-around_medium">
+                                            <label for="bankName">Additional Remarks</label>
+                                            <lightning-input-field field-name="Additional_Comments__c"
+                                                name="Additional_Comments__c" type="text" data-id="additionalRemarks"
+                                                onchange={handleChange} class="inputwidth" disabled={disableAllFields}
+                                                value={eoiData.Additional_Comments__c} variant="label-hidden">
+                                            </lightning-input-field>
+                                        </div>
+                                    </template>
+
+                                    <!-- <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                        style="margin-left: 10px;"></div>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                        style="margin-left: 10px;"></div>
+                                    <div class="slds-col slds-size_2-of-12 slds-p-vertical_medium"
+                                        style="margin-left: 10px;">
+
+                                    </div> -->
+                                </div>
+                            </div>
+
+                            <!-- <template if:true={disableDP}>
+                                <div style="width: 100%;margin-top: 15px;margin-left: 25px">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_2-of-12 slds-p-around_medium">
+                                            <label for="bankName">Additional Remarks</label>
+                                            <lightning-input-field field-name="Additional_Comments__c"
+                                                name="Additional_Comments__c" type="text" data-id="additionalRemarks"
+                                                onchange={handleChange} class="inputwidth" disabled={disableAllFields}
+                                                value={eoiData.Additional_Comments__c} variant="label-hidden">
+                                            </lightning-input-field>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template> -->
+                        </template>
+                    </template>
+                    <!-- Unit Preference - End -->
+
+                    <!-- Payment Details -->
+                    <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                        <div style="display:flex;cursor:pointer;" onclick={handleAccordian} data-name="payments">
+                            <template if:true={showrightPayment}>
+                                <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <template if:false={showrightPayment}>
+                                <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">Payment
+                                Details</p>
+                        </div>
+                    </div>
+
+                    <template if:false={showrightPayment}>
+                        <div class="slds-size_4-of-12 paddingstyle">
+                            <label for="bankName">Deposit Amount</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input field-name="Deposit_Amount__c" name="Deposit_Amount__c" type="number"
+                                data-id="depositAmount" onchange={handleChange} class="validate inputwidth"
+                                variant="label-hidden" required="true" min={minimunEoiAmount} disabled={disableDP}
+                                message-when-range-underflow={minAmtErrMsg} value={eoiData.Deposit_Amount__c}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-size_4-of-12 paddingstyle">
+                            <label for="currency">Currency</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input-field field-name="Currency__c" name="Currency__c" data-id="currency"
+                                class="validate inputwidth" variant="label-hidden" onchange={handleChange}
+                                required="true" value={eoiData.Currency__c} disabled>
+                            </lightning-input-field>
+                        </div>
+
+                        <div class="slds-size_4-of-12 paddingstyle">
+                            <label for="bankName">Exchange Rate To AED</label>
+                            <abbr title="required" class="slds-required">*</abbr>
+                            <lightning-input field-name="Exchange_Rate__c" name="Exchange_Rate__c"
+                                disabled={hideExchangeRate} data-id="exchangeRate" class="validate inputwidth"
+                                variant="label-hidden" type="number" onchange={handleChange} step="any"
+                                value={eoiData.Exchange_Rate__c}>
+                            </lightning-input>
+                        </div>
+
+                        <template if:false={disableDP}>
+                            <div class="slds-size_4-of-12 paddingstyle">
+                                <label for="bankName">Additional Remarks</label>
+                                <lightning-input-field field-name="Additional_Comments__c" name="Additional_Comments__c"
+                                    type="text" data-id="additionalRemarks" onchange={handleChange} class="inputwidth"
+                                    disabled={disableAllFields} value={eoiData.Additional_Comments__c}
+                                    variant="label-hidden">
+                                </lightning-input-field>
+                            </div>
+                        </template>
+
+                    </template>
+
+                    <!-- Proof Of Payment Details -->
+                    <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                        <div style="display:flex;cursor:pointer;" onclick={handleAccordian}
+                            data-name="proofOfPaymentDetails">
+                            <template if:true={showpopDetails}>
+                                <lightning-icon icon-name="utility:chevronright" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <template if:false={showpopDetails}>
+                                <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                                </lightning-icon>
+                            </template>
+                            <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">Proof of
+                                Payment Details</p>
+                        </div>
+                        <template if:false={disableAllFields}>
+                            <template if:false={showpopDetails}>
+                                <lightning-button icon-name="action:new" alternative-text="Add Row" size="small"
+                                    title="Add New Pop" onclick={addNewPOPRow} label="Add New Pop" name="AddNewPop"
+                                    style="cursor: pointer; margin-top: 1.5rem; float: right; margin-bottom: 1rem">
+                                </lightning-button>
+                            </template>
+                        </template>
+                    </div>
+
+                    <template if:false={showpopDetails}>
+                        <div style="width: 100%;margin-top: 30px;">
+                            <template for:each={popList} for:index="popindex" for:item="popInstance">
+                                <div key={popInstance.index}>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-size_2-of-12 paddingstyle">
+                                            <lightning-combobox name="Payment_Mode__c" label="Mode of payment" class="validate"
+                                                data-id={popInstance.index} options={paymentModeOptions} required
+                                                disabled={disableAllFields} onchange={popDetailsChanged}
+                                                value={popInstance.Payment_Mode__c}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <div class="slds-size_2-of-12 paddingstyle">
+                                            <lightning-input type="number" label="Sales Claimed Amount (AED)"
+                                                formatter="currency" step="0.01"
+                                                class="validate salesClaimedAED inputwidth" onchange={popDetailsChanged}
+                                                name="Sales_Claimed_Amount__c"
+                                                value={popInstance.Sales_Claimed_Amount__c} data-id={popindex} required
+                                                disabled={disableAllFields} min="0"
+                                                message-when-range-underflow="The amount should be greater than 0">
+                                            </lightning-input>
+                                        </div>
+
+                                        <div class="slds-size_2-of-12 paddingstyle">
+                                            <lightning-input type="Text" label="POP Reference No."
+                                                class="validate transactionNumber inputwidth"
+                                                onchange={popDetailsChanged} name="Proof_of_Payment_Reference__c"
+                                                value={popInstance.Proof_of_Payment_Reference__c} data-id={popindex}
+                                                required pattern="[A-Za-z0-9 ]*" disabled={disableAllFields}
+                                                message-when-pattern-mismatch="Invalid Reference Number">
+                                            </lightning-input>
+                                        </div>
+
+                                        <div class="slds-size_2-of-12 paddingstyle">
+                                            <lightning-input type="date" label="POP Transaction Date"  name="Payment_Date__c"
+                                                data-id={popindex} min={today} 
+                                                class="validate transactionDate inputwidth" 
+                                                onchange={popDetailsChanged} required
+                                                value={popInstance.Payment_Date__c} disabled={disableAllFields}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <template if:true={popInstance.showBankFields}>
+                                            <div class="slds-size_2-of-12 paddingstyle">
+                                                <lightning-input type="Text" label="Bank Name"
+                                                    class="validate bankName inputwidth" onchange={popDetailsChanged}
+                                                    name="Bank_Name__c" value={popInstance.Bank_Name__c}
+                                                    data-id={popindex} required disabled={disableAllFields}>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <template if:true={popInstance.showCreditCard}>
+                                            <!-- <div class="slds-size_2-of-12 paddingstyle">
+                                                <lightning-input type="Text" label="POP Reference No."
+                                                    class="validate transactionNumber inputwidth"
+                                                    onchange={popDetailsChanged} name="Proof_of_Payment_Reference__c"
+                                                    value={popInstance.Proof_of_Payment_Reference__c} data-id={popindex}
+                                                    required pattern="[A-Za-z0-9 ]*" disabled={disableAllFields}
+                                                    message-when-pattern-mismatch="Invalid Reference Number">
+                                                </lightning-input>
+                                            </div> -->
+
+                                            <div class="slds-size_2-of-12 paddingstyle">
+                                                <lightning-input type="Text" label="Authorization Code"
+                                                    class="validate authorizationCode inputwidth"
+                                                    onchange={popDetailsChanged} name="Authorization_Code__c"
+                                                    value={popInstance.Authorization_Code__c} data-id={popindex}
+                                                    required pattern="[A-Za-z0-9 ]*" disabled={disableAllFields}
+                                                    message-when-pattern-mismatch="Invalid Authorization Code">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <template if:true={popInstance.showChequeFields}>
+                                            <div class="slds-size_2-of-12 paddingstyle">
+                                                <lightning-input type="Text" label="Cheque Issued By"
+                                                    class="validate chequeIssuedBy inputwidth"
+                                                    onchange={popDetailsChanged} name="Cheque_Issued_By__c"
+                                                    value={popInstance.Cheque_Issued_By__c} data-id={popindex} required
+                                                    disabled={disableAllFields}>
+                                                </lightning-input>
+                                            </div>
+
+                                            <div class="slds-size_2-of-12 paddingstyle">
+                                                <lightning-input type="Text" label="ID #of issuer (PP/EID)"
+                                                    class="validate issuerId inputwidth" onchange={popDetailsChanged}
+                                                    name="ID_of_issuer_PP_EID__c"
+                                                    value={popInstance.ID_of_issuer_PP_EID__c} data-id={popindex}
+                                                    required pattern="[A-Za-z0-9 ]*"
+                                                    message-when-pattern-mismatch="Invalid Id"
+                                                    disabled={disableAllFields}>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <template if:false={disableAllFields}>
+                                            <template if:true={popInstance.showpopDelButton}>
+                                                <div class="slds-size_1-of-12 paddingstyle" style="margin-top: 20px;">
+                                                    <lightning-icon icon-name="action:delete" data-id={popindex}
+                                                        alternative-text="Delete Mode Of Payment" size="x-small"
+                                                        title="Delete Mode Payment" onclick={removePopMop}
+                                                        style="cursor: pointer;" class="slds-float_left">
+                                                    </lightning-icon>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </lightning-record-edit-form>
+
+            <template if:true={showFilesScreen}>
+                <div class="slds-box slds-theme_shade" style="width:100%;height:3rem;margin-bottom:1rem;">
+                    <div style="display:flex;cursor:pointer;" onclick={handleAccordian} data-name="uploadFiles">
+                        <template if:true={showrightFiles}>
+                            <lightning-icon icon-name="utility:chevronright" size="x-small">
+                            </lightning-icon>
+                        </template>
+                        <template if:false={showrightFiles}>
+                            <lightning-icon icon-name="utility:chevrondown" size="x-small">
+                            </lightning-icon>
+                        </template>
+                        <p style="font-weight:600; font-size:15px; margin-top:-0.2%; margin-left:5px">
+                            Upload Files </p>
+                    </div>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                    <div class="slds-grid slds-wrap">
+                        
+                        <template for:each={documentsToUpload} for:item="doc" for:index="index">
+                            <div key={doc} class="slds-size_2-of-12 slds-col paddingstyle">
+                                <lightning-input
+                                    type="file"
+                                    label={doc.documentName}
+                                    accept={acceptedFormats}
+                                    required={doc.required}
+                                    data-index={index}
+                                    data-record-id={doc.parentRecordId}
+                                    onchange={handleFileUpload}>
+                                </lightning-input>
+                
+                                <template if:true={doc.isUploading}>
+                                    <div class="custom-spinner-container slds-m-top_x-small">
+                                        <div class="custom-spinner"></div>
+                                        <span class="spinner-text">Uploading File...</span>
+                                    </div>
+                                </template>
+                
+                                <template if:true={doc.uploadedFiles}>
+                                    <ul class="slds-m-top_small">
+                                        <template for:each={doc.uploadedFiles} for:item="file" for:index="fileIndex">
+                                            <li key={file.contentDocumentId} class="slds-m-bottom_x-small slds-grid slds-grid_align-spread slds-align-middle">
+                                                <span>
+                                                    {file.fileName}
+                                                    <template if:false={file.isDeleting}>
+                                                        <lightning-button-icon
+                                                            class="slds-m-left_small"
+                                                            icon-name="utility:delete"
+                                                            variant="bare"
+                                                            alternative-text="Delete"
+                                                            title="Delete"
+                                                            data-doc-index={index}
+                                                            data-file-index={fileIndex}
+                                                            data-id={file.contentDocumentId}
+                                                            onclick={removeDocument}>
+                                                        </lightning-button-icon>
+                                                    </template>
+                                                </span>
+                                                <template if:true={file.isDeleting}>
+                                                    <div class="custom-spinner-container">
+                                                        <div class="custom-spinner"></div>
+                                                    </div>
+                                                </template>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                
+                            </div>
+                        </template>
+                        
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showFilesScreen}>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_brand" onclick={handleSave} title="Submit">Submit
+                        EOI</button>
+                </footer>
+            </template>
+            <template if:false={showFilesScreen}>
+                <div class="slds-m-top_medium slds-clearfix">
+                    <lightning-button label="Next" variant="brand" onclick={handleNext} class="slds-float_right">
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

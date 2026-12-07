@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout Amendment</fullName>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Assignment executed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Document Archival</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Document Verification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Draft</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Escalated</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate AOPT Letter</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate NOC</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate SPA%2FAGS Agreement</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress CCO Discount Approval</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress Collection HOD</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress Operation HOD</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Initiate Fund Transfer</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Manager Rejected</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>New</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>On Hold</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for COCD Verification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for Resolution</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for finance validation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Submitted</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Under Review Finance</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Upload Documents</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Waiting to communicate to Complainant</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

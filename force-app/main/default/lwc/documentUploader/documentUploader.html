@@ -1,0 +1,102 @@
+<template>
+    <div class="slds-card custom-card">
+        <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+        <div class="custom-header">
+            <div class="title-with-icon">
+                <lightning-icon icon-name="doctype:pdf" size="small" class="doc-icon"></lightning-icon>
+                <h2>Documents</h2>
+            </div>
+            <button class="upload-btn" onclick={handleAddDocument}>
+                {buttonLabel}
+            </button>
+        </div>
+
+        <div class="disclaimer">
+            Disclaimer : File size upto 4MB is only allowed to upload.
+        </div>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                    <th>Preview</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={documents} for:item="doc" for:index="idx">
+                    <tr key={doc.index}>
+                        <td class="doc-number">{doc.docName}</td>
+                        <td>{doc.documentType}</td>
+                        <td>
+                            <template if:false={doc.fileUploaded}>
+                                <div class="slds-form-element">
+                                    <div class="custom-file-upload">
+                                        <lightning-input type="file"
+                                        accept={acceptedFormats}
+                                        data-docid={doc.index}  required={doc.isRequired}
+                                        onchange={handleFileInputChange}>
+                                  </lightning-input>
+                       
+                                    </div>
+                                </div>
+                            </template>
+                            <template if:true={doc.fileUploaded}>
+                                <div class="slds-grid">
+                                    <div class="slds-col">
+                                        <lightning-button-icon icon-name="utility:delete" alternative-text="Remove"
+                                            onclick={handleRemoveFile} data-docid={doc.index}>
+                                        </lightning-button-icon>
+                                    </div>
+                                </div>
+                            </template>
+                        </td>
+                        <td>
+                            <template if:true={doc.fileUploaded}>
+                                <lightning-icon icon-name="utility:preview" size="small" class="preview-icon"
+                                    data-docid={doc.index} onclick={documentPreviewHandler}></lightning-icon>
+                            </template>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+        <!-- Modal section -->
+        <template if:true={showModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h1>{buttonLabel}</h1>
+                        <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="slds-grid">
+                            <div class="slds-col">
+                                <lightning-combobox label="Document Type" value={documenttype}
+                                    placeholder="-- Select -- " options={doctypePickVal} onchange={handleDocumentType}
+                                    required></lightning-combobox>
+                            </div>
+                            <template if:true={showfileUpload}>
+                                <div class="slds-col">
+                                   <lightning-input type="file"
+                                        accept={acceptedFormats}
+                                        onchange={handleAdditionalFileInputChange}>
+                                    </lightning-input>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={confirmUpload}>Confirm</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_Status__c</fullName>
+    <label>Termination Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Developer Notice Generated</fullName>
+                <default>false</default>
+                <label>Developer Notice Generated</label>
+            </value>
+            <value>
+                <fullName>Developer notice sent to customer</fullName>
+                <default>false</default>
+                <label>Developer notice sent to customer</label>
+            </value>
+            <value>
+                <fullName>Initial Approval Pending with DLD</fullName>
+                <default>false</default>
+                <label>Initial Approval Pending with DLD</label>
+            </value>
+            <value>
+                <fullName>Sent DLD notice to customer</fullName>
+                <default>false</default>
+                <label>Sent DLD notice to customer</label>
+            </value>
+            <value>
+                <fullName>DLD notice Delivered/Public Announcement</fullName>
+                <default>false</default>
+                <label>Deliver the DLD Notice/Public Announcement</label>
+            </value>
+            <value>
+                <fullName>Apply for final approval</fullName>
+                <default>false</default>
+                <label>Apply for final approval</label>
+            </value>
+            <value>
+                <fullName>Final Termination</fullName>
+                <default>false</default>
+                <label>Final Termination</label>
+            </value>
+            <value>
+                <fullName>Default Notice Generated and sent</fullName>
+                <default>false</default>
+                <label>Default Notice Generated and sent</label>
+            </value>
+            <value>
+                <fullName>Default Notice Closed</fullName>
+                <default>false</default>
+                <label>Default Notice Closed</label>
+            </value>
+            <value>
+                <fullName>Remedy Notice Generated and sent</fullName>
+                <default>false</default>
+                <label>Remedy Notice Generated and sent</label>
+            </value>
+            <value>
+                <fullName>Remedy Notice Closed</fullName>
+                <default>false</default>
+                <label>Remedy Notice Closed</label>
+            </value>
+            <value>
+                <fullName>Terminated</fullName>
+                <default>false</default>
+                <label>Terminated</label>
+            </value>
+            <value>
+                <fullName>Closed Customer Settled</fullName>
+                <default>false</default>
+                <label>Closed Customer Settled</label>
+            </value>
+            <value>
+                <fullName>Closed - NCC</fullName>
+                <default>false</default>
+                <label>Closed - NCC</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

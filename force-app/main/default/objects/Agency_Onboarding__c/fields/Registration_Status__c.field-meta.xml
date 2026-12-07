@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Registration_Status__c</fullName>
+    <label>Registration Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Under Approval – Stage 1 Documents</fullName>
+                <default>false</default>
+                <label>Under Approval – Stage 1 Documents</label>
+            </value>
+            <value>
+                <fullName>Approved – Stage 1 Completed</fullName>
+                <default>false</default>
+                <label>Approved – Stage 1 Completed</label>
+            </value>
+            <value>
+                <fullName>Stage 2 Pending</fullName>
+                <default>false</default>
+                <label>Stage 2 Pending</label>
+            </value>
+            <value>
+                <fullName>Stage 2 Under Review</fullName>
+                <default>false</default>
+                <label>Stage 2 Under Review</label>
+            </value>
+            <value>
+                <fullName>Send For RFI</fullName>
+                <default>false</default>
+                <label>Send For RFI</label>
+            </value>
+            <value>
+                <fullName>Fully Approved</fullName>
+                <default>false</default>
+                <label>Fully Approved</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

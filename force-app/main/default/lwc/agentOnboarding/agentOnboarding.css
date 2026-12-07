@@ -1,0 +1,270 @@
+.next-section {
+	padding: 20px 0px;
+	padding-bottom: 0px;
+}
+button.reader {
+		background: #ad9752;
+		border: 1px solid transparent;
+		padding: 0px;
+		width: 20px;
+		height: 20px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		position: absolute;
+		bottom: 8px;
+		right: 15px;
+}
+button.btn:focus{
+	outline:none;
+	box-shadow:none;
+}
+.spaced-content {
+    margin-bottom: 100px; /* Adjust spacing as needed */
+}
+.form-field{
+	padding:35px 0px;
+}
+.form-field label {
+	font-size: 17px;
+	margin-bottom: 10px;
+}
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full page height */
+    text-align: center;
+}
+
+.center-message {
+    font-size: 1.0rem; /* Adjust as needed */
+    color: #333; /* Text color */
+}
+button.onboard {
+	background: #ad9752;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+button.bankupdate {
+	background: #D3D3D3;
+	border: 1px solid transparent;
+	color: black;
+	margin-right : 0;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+button.agentDetail {
+	background: #D3D3D3;
+	border: 1px solid transparent;
+	color: black;
+	margin-right : 1rem;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+button.next:hover{
+	color: #fff;
+}
+
+.navBar {
+	font-size: 16px;
+	margin-left : -4.2%;
+}
+
+.paddingstyle {
+	margin-left : 6rem;
+	width: 25%;
+	margin-top:1rem;
+}
+
+button.finalnext {
+	background: #ad9752;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+button.finalnextdisable {
+	background:grey;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+	cursor: not-allowed;
+}
+button.finalnext:hover{
+	color: #fff;
+}
+
+.btn_footer{
+	float:right;
+	margin-top:3rem;
+	margin-right:4rem;
+	margin-bottom:5rem;
+}
+
+.info{
+	margin-left:10rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+	background:#ad9752;
+	color:white;
+}
+
+.personal {
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+}
+
+.bank{
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+}
+
+.attach{
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+}
+
+.circle1{
+	margin-left:10rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+}
+
+.circle2{
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+	background: #ad9752;
+	color:white;
+}
+.circle3{
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+	background: #ad9752;
+	color:white;
+}
+.circle4{
+	margin-left:1rem;
+	margin-top:5rem;
+	border-radius:50%;
+	width:2rem;
+	background: #ad9752;
+	color:white;
+}
+
+.documents{
+	font-size: 15px;
+	margin-left: 6%;
+}
+
+.mainFileComp{
+	margin-top : 2%;
+}
+
+.fileBox {
+	width : 40%;
+	margin-left: 6%;
+	margin-bottom:2%;
+}
+
+.fileComp{
+	float:right;
+	margin-top : -6%;
+}
+
+.documentnames{
+	font-size: 15px;
+	margin-left: -6%;
+}
+.documentnames1{
+	font-size: 15px;
+	margin-left: 4%;
+}
+
+/*.filecompStyle{
+	margin-left : 2rem;
+	width: 30%;
+	margin-top:2rem;
+}*/
+
+.filecompStyle{
+	//margin-left : 2rem;
+	width: 70%;
+	margin-top:1rem;
+	margin-left:6%;
+}
+
+button.sendOtp {
+	background: #ad9752;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 180px;
+	padding: 0px;
+	border-radius: 20px;
+	text-transform: capitalize;
+}
+
+button.download {
+	background: #ad9752;
+	border: 1px solid transparent;
+	color: #fff;
+	margin: ;
+	font-size: 15px;
+	height: 40px;
+	text-align: center;
+	width: 85%;
+	padding: 0px;
+	border-radius: 10rem;
+	text-transform: capitalize;
+}

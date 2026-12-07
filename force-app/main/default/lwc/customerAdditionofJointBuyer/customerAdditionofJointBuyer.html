@@ -1,0 +1,1525 @@
+<template>
+    <div >
+        <lightning-spinner if:true={showSpinner} ></lightning-spinner>
+        <!--<template if:true={showScreen1}>-->
+        <div  class="slds-p-around_large">
+            <div class="slds-box slds-box_small" >
+                    <span><b>Outstanding Amount : </b>
+                        <lightning-formatted-number value={cuDetails.Balance_to_Pay__c} maximum-fraction-digits="2">
+                        </lightning-formatted-number>  </span>
+                    <span  class="slds-p-left_x-large"> <b>Admin Fee  : </b> 
+                        <lightning-formatted-number value={assignmentFees}  maximum-fraction-digits="2">
+                        </lightning-formatted-number> 
+                     </span>
+            </div>
+        </div>
+
+        <div class="slds-grid slds-wrap">
+          
+
+            <!-- <div class="slds-p-around_small slds-col slds-size_1-of-6">
+                    <lightning-combobox
+                        name="Request_Type__c"
+                        label="Case Request Type"
+                        value={buyerPrimaryData.Request_Type__c}
+                        placeholder="Select request type"
+                        options={requestTypeValueSet}
+                        onchange={buyerDetailChanged} 
+                        class="ReqField"
+                        required
+                        disabled="true"
+                        >
+                    </lightning-combobox>
+            </div> -->
+
+            <!-- <div class="slds-p-around_small slds-col slds-size_1-of-6" if:true={reqSubTypeAction.showReqSubType} >
+                <lightning-combobox
+                    name="Request_Sub_Type__c"
+                    label="Case Sub Request Type"
+                    value={buyerPrimaryData.Request_Sub_Type__c}
+                    placeholder="Select sub type"
+                    options={requestSubTypeValueSet}
+                    onchange={buyerDetailChanged} 
+                    class="ReqField"
+                    required
+                    disabled="true"
+                    >
+                </lightning-combobox>
+        </div> -->
+
+        <div class="slds-p-around_small slds-col slds-size_1-of-6"  if:true={reqSubTypeAction.showResaleField}>
+            <lightning-combobox
+                name="Buyer_Type__c"
+                label="Buyer Type"
+                value={buyerPrimaryData.Buyer_Type__c}
+                placeholder="Select type"
+                options={buyerTypeValueSet}
+                onchange={buyerDetailChanged} 
+                class="ReqField"
+                required
+                disabled="true"
+                >
+            </lightning-combobox>
+        </div>
+
+          <!-- <div class=" slds-p-around_small slds-col slds-size_1-of-6"  if:true={reqSubTypeAction.showResaleField}>
+                <lightning-combobox
+                    name="Nationality"
+                    label="Nationality"
+                    value={buyerPrimaryData.Nationality}
+                    placeholder="Select Nationality"
+                    options={buyerNationalityValueSet}
+                    onchange={buyerDetailChanged} 
+                    disabled={disablePrimaryFormfields}
+                    >
+                </lightning-combobox>
+
+            </div>
+
+            <div class="slds-p-around_small slds-col slds-size_1-of-6"  if:true={reqSubTypeAction.showResaleField}>
+                <lightning-combobox
+                    name="Country"
+                    label="Country"
+                    value={buyerPrimaryData.Country}
+                    placeholder="Select Country"
+                    options={buyerCountryValueSet}
+                    onchange={buyerDetailChanged} 
+                    disabled={disablePrimaryFormfields}
+                    >
+                </lightning-combobox>
+
+            </div> -->
+
+            <!--<div class="slds-p-around_small slds-col slds-size_1-of-6"  if:true={reqSubTypeAction.showResaleField}>
+                   <lightning-combobox
+                    name="RelationType"
+                    label="Relationship with Buyer"
+                    value={buyerPrimaryData.RelationType}
+                    placeholder="Select Relation Type"
+                    options={realtionTypeValueSet}
+                    onchange={buyerDetailChanged} 
+                    disabled={disablePrimaryFormfields}
+                    required
+                    class="ReqField"
+                    >
+                     </lightning-combobox>
+            </div> Removed 8thJan25-->
+
+            <!--<div class="slds-p-around_small slds-col slds-size_1-of-6"  if:true={reqSubTypeAction.showResaleField}>
+                <lightning-input type="Date" label={dateType} name="Date_of_Birth__c"
+                    max={maxDate}
+                    value={buyerPrimaryData.Date_of_Birth__c}
+                    onchange={buyerDetailChanged} 
+                    disabled={disablePrimaryFormfields}
+                    class="ReqField"  
+                    required
+                    >
+                </lightning-input>
+               
+            </div>-->
+            <template if:true={showCourtOrders}>
+                <div class="slds-p-around_small slds-col slds-size_1-of-8"  if:true={reqSubTypeAction.showResaleField}>
+                    
+                    <lightning-input   class="slds-p-top_medium" 
+                        type="checkbox" label="Court Orders" name="Court_Orders__c" checked={buyerPrimaryData.Court_Orders__c}
+                        onchange={buyerDetailChanged} value={buyerPrimaryData.Court_Orders__c} disabled={disablePrimaryFormfields}
+                    > </lightning-input>
+
+                </div>
+            </template>
+            <!-- <template if:false={showCourtOrders}>
+                <div class="slds-p-around_small slds-col slds-size_2-of-12"  if:true={reqSubTypeAction.showResaleField}>
+                    
+                    <lightning-input   class="slds-p-top_medium" 
+                        type="checkbox" label="Assignment Fee Waiver" name="Assignment_Fee_Wave_Off__c" checked={buyerPrimaryData.Assignment_Fee_Wave_Off__c}
+                        onchange={buyerDetailChanged} value={buyerPrimaryData.Assignment_Fee_Wave_Off__c} disabled={disablePrimaryFormfields}
+                    > </lightning-input>
+
+                </div>
+            </template>
+            <div class="slds-p-around_small slds-col slds-size_1-of-8"  if:true={reqSubTypeAction.showResaleField}>
+                
+                <lightning-input   class="slds-p-top_medium" 
+                 type="checkbox" label="Buyer POA" name="Buyer_POA" checked={buyerPrimaryData.Buyer_POA}
+                 onchange={buyerDetailChanged} value={buyerPrimaryData.Buyer_POA} disabled={disablePrimaryFormfields}
+                > </lightning-input>
+
+            </div>
+            <div class="slds-p-around_small slds-col slds-size_1-of-8"  if:true={reqSubTypeAction.showResaleField}>
+                
+                <lightning-input   class="slds-p-top_medium" 
+                 type="checkbox" label="Seller POA" name="Seller_POA"
+                 onchange={buyerDetailChanged} value={buyerPrimaryData.Seller_POA}  checked={buyerPrimaryData.Seller_POA} disabled={disablePrimaryFormfields}
+                > </lightning-input>
+
+            </div>
+            
+            <div class="slds-p-around_small slds-col slds-size_1-of-7"  if:true={reqSubTypeAction.showResaleField}>
+                
+                <lightning-input   class="slds-p-top_medium" 
+                 type="checkbox" label="Agency Available ?" name="Agency_Available" disabled={disablePrimaryFormfields}
+                 onchange={buyerDetailChanged} value={buyerPrimaryData.Agency_Available} checked={buyerPrimaryData.Agency_Available}
+                > </lightning-input>
+
+            </div> -->
+
+
+            <div class="slds-p-around_small slds-col slds-size_1-of-8"
+                if:true={reqSubTypeAction.showResaleField}
+            >
+                <lightning-combobox
+                    name="noOfJointBuyer"
+                    label="Joint Buyers"
+                    value={buyerPrimaryData.noOfJointBuyer}
+                    placeholder="Select count"
+                    options={jbCountValueSet}
+                    onchange={buyerDetailChanged} 
+                    class="ReqField"
+                    required
+                    disabled={disablePrimaryFormfields}
+                    >
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-size_2-of-8" style="margin-top: 2.5%;margin-left: 2%;"><!--Manoj-->
+                <h4><lightning-input type="checkbox" label="is Customer POA?" checked={isCustomerPOA} onchange={isCustomerPOAHandler} disabled={disablePrimaryFormfields}></lightning-input></h4>
+            </div>
+            
+           <template if:true={showIndivFields}>
+            <div class="slds-col slds-size_1-of-8" style="margin-top: 2.5%">
+                <h4><lightning-input type="checkbox" label="is Oqood Available?" checked={isOqoodCopy} onchange={isOqoodCopyHandler} disabled=true></lightning-input></h4>
+            </div>
+          </template>
+        
+        
+        </div></br>
+
+        <div class="slds-grid slds-gutters">
+
+            <div class="slds-col">
+                <div class="slds-p-around_small" > 
+                    <lightning-button name="Proceed" if:false={disablePrimaryFormfields}
+                        icon-name="utility:arrow_right" class='NextButton'
+                        label="Next" variant="brand" onclick={handleProceed}
+                    >
+                    </lightning-button> 
+
+                    <lightning-button name="Edit" if:true={disablePrimaryFormfields}
+                        icon-name="utility:edit"
+                        label="Edit " variant="brand" onclick={handleEdit} disabled={isEditVisible}
+                    >
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+      
+        <template if:true={showDetails}>
+            <!--<lightning-card title="POA Documents (Max file size upto be 5 MB)" if:true={showPOASection}>
+                <div  class="slds-p-left_medium" >
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2"  if:true={buyerPrimaryData.Buyer_POA}>
+                        
+                            <template if:true={buyerPrimaryData.Buyer_POA}>
+                                <div >  
+                                <c-crm_-upload-docs parent="buyerPOA" document-list={lstBuyerPOA} class="BuyerPOA"
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} 
+                                    ondelete ={addToDeleteList}
+                                    list-ref-name ="lstBuyerPOA" onupdatereflist={updateListReference}
+                                    >
+                                    </c-crm_-upload-docs>
+                                </div>
+                            </template>
+                    
+                        </div>
+                        <div class="slds-col slds-size_1-of-2" if:true={buyerPrimaryData.Seller_POA}>
+                            <div >
+                            <template if:true={buyerPrimaryData.Seller_POA}>
+                            
+                                    <c-crm_-upload-docs parent="sellerPOA" document-list={lstSellerPOA} class="SellerPOA"
+                                        onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList} 
+                                        list-ref-name ="lstSellerPOA" onupdatereflist={updateListReference}
+                                        >
+                                    </c-crm_-upload-docs>
+                            
+                                </template>
+                        </div>
+                        </div>
+                        </div>
+                </div>
+            </lightning-card>-->
+
+            <lightning-card title="Additional Documents (Max file size upto be 5 MB)"  class="slds-p-vertical_medium" >
+                <div  class="slds-p-left_medium" >
+                    
+                        <c-crm_-upload-docs parent="case" document-list={docListAdditional} class="AdditionalDocs ReqDocument"
+                            onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                            list-ref-name ="docListAdditional" onupdatereflist={updateListReference} isadditionalrequired="false"
+                        >
+                        </c-crm_-upload-docs >
+                    
+                </div>
+            </lightning-card>
+            
+
+              
+
+                <!-- Agency Details-->
+                <lightning-card title="Agency Details" if:true={buyerPrimaryData.Agency_Available}>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-4"> 
+                            <lightning-input type="text" class="slds-p-around_x-small"
+                            name="untrackedAgency" label="Unresgistered Agency" onchange={agencyDetailChanged}
+                            value={agencyDetails.untrackedAgency}
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <div class="slds-p-top_large slds-p-around_x-small" >
+                                    <c-custom-lookup-l-w-c-component s-object-api-name="Agency__c" label="Search Agency"
+                                    onlookupupdate={handleAgencyValueChanged}  default-record-id ={agencyDetails.existingAgency}
+                                    ></c-custom-lookup-l-w-c-component>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </lightning-card>
+        </template>
+        
+        <template if:true={individualBuyer} >
+            <!--<lightning-card title="Existing Buyers">
+                <c-get-existingbuyer unit-id={customerUnitId}> </c-get-existingbuyer>
+            </lightning-card> -->
+            <br/><br/>
+            <lightning-card title="Joint Buyer Details">
+               
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                        <lightning-combobox
+                            class="slds-p-around_x-small ReqDataField"
+                            name="Channel__c"
+                            label="Channel"
+                            placeholder="Select Channel"
+                            options={channelValueSetForPrimaryBuyer}
+                            value={primarybuyerChannel} 
+                            onchange={handleChannelChangeForPrimaryBuyer}
+                            required
+                            data-id={primaryBuyer.Id}
+                            
+                        >
+                        </lightning-combobox>
+                    </div> 
+                </div>
+                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                
+                <div class="slds-grid slds-wrap">
+                   
+                    <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                        <lightning-input class="slds-p-around_x-small ReqDataField" type="text" required
+                            label="First Name" name="First_Name__c" value={primaryBuyer.First_Name__c} 
+                            onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                            >
+                        </lightning-input>
+                    </div>
+                    <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                        <lightning-input class="slds-p-around_x-small"  type="text"  data-id={primaryBuyer.Id}
+                        label="Middle Name" name="Middle_Name__c"  value={primaryBuyer.Middle_Name__c}
+                        onchange={handledPrimaryBuyerDetailChanged} >
+                        </lightning-input>
+                    </div>
+                    <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                        <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"  data-id={primaryBuyer.Id}
+                        label="Last Name" name="Last_Name__c"  value={primaryBuyer.Last_Name__c}
+                        onchange={handledPrimaryBuyerDetailChanged} required >
+                        </lightning-input>
+                    </div>
+                    
+                    <template if:true={showArabicNames} >
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small ReqDataField" type="text" required
+                                label="Arabic First Name" name="First_Name_Arabic__c" value={primaryBuyer.First_Name_Arabic__c} 
+                                onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                >
+                            </lightning-input>
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small"  type="text"  data-id={primaryBuyer.Id}
+                            label="Arabic Middle Name" name="Middle_Name_In_Arabic__c"  value={primaryBuyer.Middle_Name_In_Arabic__c}
+                            onchange={handledPrimaryBuyerDetailChanged} >
+                            </lightning-input>
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"  data-id={primaryBuyer.Id}
+                            label="Arabic Last Name" name="Arabic_Last_Name__c"  value={primaryBuyer.Arabic_Last_Name__c}
+                            onchange={handledPrimaryBuyerDetailChanged} required >
+                            </lightning-input>
+                        </div>
+                    </template>
+                </div>
+                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                <div class="slds-grid slds-wrap">
+                   
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-combobox
+                                name="Nationality__c"
+                                label="Nationality"
+                                value={primaryBuyer.Nationality__c}
+                                placeholder="Select Nationality"
+                                options={buyerNationalityValueSet}
+                                class="slds-p-around_x-small ReqDataField"
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                required
+                                data-id={primaryBuyer.Id}
+                                disabled={primaryBuyer.disableNationality}
+                            >
+                            </lightning-combobox>
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-combobox
+                                name="Country_of_Residence__c"
+                                label="Country of Residence"
+                                value={primaryBuyer.Country_of_Residence__c}
+                                placeholder="Select Country"
+                                options={buyerCountryValueSet}
+                                class="slds-p-around_x-small ReqDataField"
+                                required
+                                data-id={primaryBuyer.Id}
+                                disabled={primaryBuyer.disableCountry}
+                                onchange={handledPrimaryBuyerDetailChanged}>
+                            </lightning-combobox>
+                        </div>
+                        
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-combobox  label="City" data-id={primaryBuyer.Id} 
+                            value={primaryBuyer.AllCities__c}   name="AllCities__c"
+                                options={cityOptions} onchange={handledPrimaryBuyerDetailChanged} required>
+                            </lightning-combobox>
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                           
+                            <lightning-input class="slds-p-around_x-small" type="text" label="Nationality(Arabic)" name="Arabic_Nationality__c"
+                            value={primaryBuyer.Arabic_Nationality__c} onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}>
+                        </lightning-input>
+                            
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small" type="text"
+                            label="Address Line 1" name="Address_Line_1__c"  value={primaryBuyer.Address_Line_1__c}
+                            onchange={handledPrimaryBuyerDetailChanged}  data-id={primaryBuyer.Id} >
+                            </lightning-input>
+                        </div>
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small"  type="text"
+                            label="Address Line 2" name="Address_Line_2__c"  value={primaryBuyer.Address_Line_2__c}
+                            onchange={handledPrimaryBuyerDetailChanged}  data-id={primaryBuyer.Id} >
+                            </lightning-input>
+                        </div>
+                               
+                    </div>
+                    
+                    <div class="slds-grid slds-wrap">
+                        
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-combobox
+                                class="slds-p-around_x-small ReqDataField"
+                                name="Country_Code__c"
+                                label="Mobile Country Code"
+                                placeholder="Select code"
+                                options={mobileCountryCodeValueSet}
+                                value={primaryBuyer.Country_Code__c} 
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                required
+                                data-id={primaryBuyer.Id}>
+                            </lightning-combobox>
+                        </div> 
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  type="tel" pattern="^[1-9][0-9]{7,}$" max-length="15"
+                            label="Mobile" name="Mobile__c" value={primaryBuyer.Mobile__c}  required
+                             onchange={handledPrimaryBuyerDetailChanged}  data-id={primaryBuyer.Id}
+                             onkeypress={keyPressHandler}
+                            >
+                            </lightning-input>
+                        </div>
+                       
+                        <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small ReqDataField" type="email"
+                            label="Email" name="Email__c"  value={primaryBuyer.Email__c}  required  data-id={primaryBuyer.Id}
+                            onchange={handledPrimaryBuyerDetailChanged}
+                            pattern=".+@.+\..+"
+                            >
+                            </lightning-input>
+                        </div>
+                       
+                        
+                    </div>
+                    <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                    <div class="slds-grid slds-wrap">
+                        
+                        <template if:false={primaryBuyer.showNationalID}>
+                            <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input class="slds-p-around_x-small" type="text" label="National ID" name="National_ID__c"
+                                value={primaryBuyer.National_ID__c} onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}>
+                            </lightning-input>
+                            </div>
+                            <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input type="date" class="slds-p-around_x-small "  min={today}
+                                    label="National Expiry Date" name="National_Expiry_Date__c"  value={primaryBuyer.National_Expiry_Date__c}
+                                    onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                >
+                                </lightning-input>
+                            </div>
+                            </template>
+                            <template if:true={primaryBuyer.showNationalID}>
+                            <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input class="slds-p-around_x-small ReqDataField" type="text" label="Emirates ID" name="National_ID__c"
+                                    value={primaryBuyer.National_ID__c} onchange={handledPrimaryBuyerDetailChanged} required data-id={primaryBuyer.Id} max-length="18" pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}"
+									message-when-pattern-mismatch="Invalid Id Number" variant="standard">
+                                </lightning-input>
+                            </div>
+                            <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  required min={today}
+                                    label="Emirates Expiry Date" name="National_Expiry_Date__c"  value={primaryBuyer.National_Expiry_Date__c}
+                                    onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}>
+                                </lightning-input>
+                            </div>
+                            </template>
+                            <template if:true={primaryBuyer.isPassportReq}>
+                                <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  label="Passport Number"
+                                        type="text" required  pattern="[a-zA-Z0-9]*"
+                                        name="Passport_Number__c"  value={primaryBuyer.Passport_Number__c}  data-id={primaryBuyer.Id}
+                                        onchange={handledPrimaryBuyerDetailChanged}  max-length="20"
+                                    ></lightning-input>
+                                </div>
+                                <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  required min={today}
+                                        label="Passport Expiry Date" name="Passport_Expiry_Date__c"  value={primaryBuyer.Passport_Expiry_Date__c}
+                                        onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                    >
+                                    </lightning-input>
+                                </div>
+                            </template>
+                            <template if:false={primaryBuyer.isPassportReq}>
+                                <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small "  label="Passport Number"
+                                        type="text"   pattern="[a-zA-Z0-9]*"
+                                        name="Passport_Number__c"  value={primaryBuyer.Passport_Number__c}  data-id={primaryBuyer.Id}
+                                        onchange={handledPrimaryBuyerDetailChanged}  max-length="20"
+                                    ></lightning-input>
+                                </div>
+                                <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input type="date" class="slds-p-around_x-small "   min={today}
+                                        label="Passport Expiry Date" name="Passport_Expiry_Date__c"  value={primaryBuyer.Passport_Expiry_Date__c}
+                                        onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                    >
+                                    </lightning-input>
+                                </div>
+                            </template>
+                       
+                        <template if:false={primaryBuyer.isVisaMandatory}>
+                        <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small "
+                               label="Visa Number" 
+                                type="text"
+                                name="Visa_Number__c"
+                                value={primaryBuyer.Visa_Number__c}  
+                                onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                max-length="20"
+                            ></lightning-input>
+                        </div>
+                        <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input type="date" class="slds-p-around_x-small"  min={today}
+                                label="Visa Expiry Date" name="Visa_Expiry_Date__c"  value={primaryBuyer.Visa_Expiry_Date__c}
+                                onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                            >
+                            </lightning-input>
+                        </div>
+                    </template>
+                    <template if:true={primaryBuyer.isVisaMandatory}>
+                        <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"
+                               label="Visa Number" required
+                                type="text"
+                                name="Visa_Number__c"
+                                value={primaryBuyer.Visa_Number__c}  
+                                onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                                max-length="20"
+                            ></lightning-input>
+                        </div>
+                        <div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                            <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  required min={today}
+                                label="Visa Expiry Date" name="Visa_Expiry_Date__c"  value={primaryBuyer.Visa_Expiry_Date__c}
+                                onchange={handledPrimaryBuyerDetailChanged} data-id={primaryBuyer.Id}
+                            >
+                            </lightning-input>
+                        </div>
+                    </template>
+                    </div>    
+                       
+                        <!-- <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox
+                                class="slds-p-around_x-small ReqDataField"
+                                name="Platform_Source__c"
+                                label="Platform Source"
+                                placeholder="Select platform source"
+                                options={platformSourceValueSetForPrimaryBuyer}
+                                value={primaryBuyer.Platform_Source__c} 
+                                onchange={handlePlatformSourceChangeForPrimaryBuyer}
+                                required
+                                data-id={primaryBuyer.Id}
+                            >
+                            </lightning-combobox>
+                        </div>  -->
+                        <!-- <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox
+                                class="slds-p-around_x-small ReqDataField"
+                                name="Medium__c"
+                                label="Medium"
+                                placeholder="Select medium"
+                                options={mediumValueSetForPrimaryBuyer}
+                                value={primaryBuyer.Medium__c} 
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                required
+                                data-id={primaryBuyer.Id}
+                            >
+                            </lightning-combobox>
+                        </div>  -->
+                        <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                        <div class="slds-grid slds-wrap">
+                            <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input type="date" class="slds-p-around_x-small ReqDataField" 
+                                    label="Date Of Birth" name="Date_of_Birth__c"  max={maxDate}
+                                    value={buyerPrimaryData.Date_of_Birth__c}
+                                    disabled={primaryBuyer.disableDOB_R}
+                                    onchange={handledPrimaryBuyerDetailChanged}
+                                    required
+                                    data-id={primaryBuyer.Id}
+                                >
+                                </lightning-input>
+                            </div>
+                            <!--<div   class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  label="Ownership Percentage "
+                                    type="number" step="1"  data-id={primaryBuyer.Id}
+                                    name="Ownership_Percentage__c"  value={primaryBuyer.Ownership_Percentage__c}
+                                    onchange={handledPrimaryBuyerDetailChanged}
+                                    required max="100" min="1"  message-when-range-overflow="Entry can't exceed 100"
+                                    message-when-range-underflow = "Entry can't be less than 1"
+                                    disabled={disableOwnershipPercentage}
+                                ></lightning-input>
+                            </div>-->
+                        </div>
+                    <!-- For documents-->
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                          <span class="slds-truncate slds-p-horizontal_small" title="Upload Document">Upload Document (Max file size upto be 5 MB)</span>
+                        </h3>
+                        <div class="slds-section__content">
+                           <!-- <template for:each={docList} for:item="doc" for:index="indx" >
+                                <div class="slds-grid slds-gutters" key={doc}>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        
+                                        <label class="slds-form-element__label" for="form-element-03"> {doc.docName}
+                                        <abbr if:true={doc.req} class="slds-required" title="required">* </abbr>
+                                        </label>
+                                    </div>
+                                    <div class="slds-col slds-size_3-of-12">
+                                     
+
+                                        <lightning-file-upload label={doc.docName}
+                                            name="fileUploader" 
+                                            data-index={indx} data-doc={doc.docName} data-buyer="primaryBuyer"
+                                            class="slds_float_left ReqDocument BuyerDoc"
+                                            onuploadfinished={handleDocUploadFinished}>
+                                        </lightning-file-upload>
+                                    </div>
+                                </div>
+                               
+                            </template>-->
+                            
+                            <c-crm_-upload-docs parent="primaryBuyer" document-list={primaryBuyer.docList} class="primaryBuyerDocUpload"
+                                onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                                list-ref-name ="primaryBuyer.docList" onupdatereflist={updateListReference}
+                                >
+                            </c-crm_-upload-docs>
+                           
+                            <!--<div class="slds-p-around_medium" style="padding-top: 40px;">
+                                <c-document-uploader record-id={primaryBuyer.Id} is-required-to-parse = "true"
+                                    document-list={primaryBuyer.docList}  onfilechange={handleFileChange}
+                                    onupdatefilesuploaded={handleEachfileUpload}>
+                                </c-document-uploader>
+                            </div>-->
+                           
+                        </div>
+                      </div>
+
+                </lightning-card>
+
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col">
+                    <div class="slds-p-around_small" >
+                        <lightning-button name="Add joint buyer" disabled={disableAddJB}
+                         label="Add joint buyer" variant="brand" onclick={handleAddBuyer}
+                         icon-name="utility:add"
+                        >
+                        </lightning-button>
+    
+                    </div>
+                </div>
+            </div>
+
+
+            <template for:each={lstJointBuyers} for:item="jb" for:index="indx">
+                <div class="slds-section slds-is-open" key={jb}>
+                    <div class="slds-grid slds-gutters" style="background:#f3f3f3;">
+                        <div class="slds-col">
+                            <h3 class="slds-section__title slds-theme_shade">
+                                <span class="slds-truncate slds-p-horizontal_small" >
+                                    Joint Buyer Details 
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-icon icon-name="action:delete" alternative-text="Delete"
+                            title="Delete"  size="x-small" data-index={indx} class="slds-float_right"
+                            onclick={deleteJointBuyer}
+                        >
+                        </lightning-icon>
+                        </div>
+                    </div>
+                        
+                    <div class="slds-section__content">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                <lightning-combobox
+                                    class="slds-p-around_x-small ReqDataField"
+                                    name="Channel__c"
+                                    label="Channel"
+                                    placeholder="Select Channel"
+                                    options={channelValueSetForJointBuyer}
+                                    value={jointBuyerChannel} 
+                                    onchange={handleChannelChangeForJointBuyer}
+                                    required
+                                    data-id={jb.Id} data-index={indx}
+                                >
+                                </lightning-combobox>
+                            </div> 
+                        </div>
+                        <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                            <div class="slds-grid slds-wrap" >
+                            
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField" type="text" data-index={indx}
+                                        label="First Name" name="First_Name__c" value={jb.First_Name__c}  required
+                                        data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged} >
+                                    </lightning-input>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small" type="text" data-index={indx}
+                                        label="Middle Name" name="Middle_Name__c" value={jb.Middle_Name__c}  
+                                        data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged} >
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  type="text" data-index={indx}
+                                        label="Last Name" name="Last_Name__c"  value={jb.Last_Name__c} data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged}  required >
+                                    </lightning-input>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField" type="text" data-index={indx}
+                                        label="Arabic First Name" name="First_Name_Arabic__c" value={jb.First_Name_Arabic__c}  
+                                        data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged} >
+                                    </lightning-input>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small" type="text" data-index={indx}
+                                        label="Arabic Middle Name" name="Middle_Name_In_Arabic__c" value={jb.Middle_Name_In_Arabic__c}  
+                                        data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged} >
+                                    </lightning-input>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  type="text" data-index={indx}
+                                        label="Arabic Last Name" name="Arabic_Last_Name__c"  value={jb.Arabic_Last_Name__c} data-id={jb.Id}
+                                        onchange={handledSecondaryBuyerDetailChanged}  required >
+                                    </lightning-input>
+                                </div>
+                        </div>
+                        <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                            <div class="slds-grid slds-wrap">
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-combobox
+                                        name="Nationality__c"
+                                        label="Nationality"
+                                        data-index={indx}
+                                        value={jb.Nationality__c}
+                                        placeholder="Select Nationality"
+                                        options={buyerNationalityValueSet}
+                                        class="slds-p-around_x-small ReqDataField"
+                                        onchange={handledSecondaryBuyerDetailChanged}
+                                        required data-id={jb.Id}>
+                                    </lightning-combobox>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-combobox
+                                        class="slds-p-around_x-small ReqDataField"
+                                        required
+                                        name="Country_of_Residence__c"
+                                        label="Country of Residence"
+                                        value={jb.Country_of_Residence__c}  
+                                        placeholder="Select Country"
+                                        options={jbBuyerCountryValueSet}
+                                        onchange={handledSecondaryBuyerDetailChanged} 
+                                        data-index={indx} data-id={jb.Id}>
+                                     </lightning-combobox>
+                                </div>
+                                
+                                <!--<div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small"  type="text" data-index={indx}
+                                        label="City" name="City__c"  value={jb.City__c} 
+                                        onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id} >
+                                    </lightning-input>
+                                </div>-->
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-combobox  label="City" data-id={jb.Id}  value={jb.AllCities__c}   name="AllCities__c"
+                                        options={cityOptions} onchange={handledSecondaryBuyerDetailChanged} data-index={indx} required>
+                                    </lightning-combobox>
+                                </div> 
+                           
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                           
+                                    <lightning-input class="slds-p-around_x-small" type="text" label="Nationality(Arabic)" name="Arabic_Nationality__c"
+                                    value={jb.Arabic_Nationality__c} onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}>
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small" type="text" data-index={indx}
+                                    label="Address Line 1" name="Address_Line_1__c"  value={jb.Address_Line_1__c} 
+                                    onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id} >
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small"  type="text" data-index={indx}
+                                    label="Address Line 2" name="Address_Line_2__c"  value={jb.Address_Line_2__c} 
+                                    onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id} >
+                                    </lightning-input>
+                                </div>
+                            
+                            
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-combobox
+                                        class="slds-p-around_x-small ReqDataField"
+                                        name="Country_Code__c"
+                                        label="Mobile Country Code"
+                                        placeholder="Select code"
+                                        options={mobileCountryCodeValueSet}
+                                        data-index={indx}
+                                        value={jb.Country_Code__c} 
+                                        onchange={handledSecondaryBuyerDetailChanged} 
+                                        required
+                                        data-id={jb.Id}
+                                    >
+                                    </lightning-combobox>
+                                </div>
+                                <div  class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  type="tel" data-index={indx}
+                                    label="Mobile" name="Mobile__c" value={jb.Mobile__c}  required onkeypress={keyPressHandler}
+                                    onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}>
+                                    </lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField" type="email" data-index={indx}
+                                    label="Email" name="Email__c"  value={jb.Email__c}  required
+                                    onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id} 
+                                    pattern=".+@.+\..+"
+                                    >
+                                    </lightning-input>
+                                </div>
+                            </div>
+                            
+                            <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+
+                            <div class="slds-grid slds-wrap">
+                                <template if:false={jb.showNationalID}>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input class="slds-p-around_x-small" type="text" label="National ID" name="National_ID__c"
+                                        value={jb.National_ID__c} data-index={indx} onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}>
+                                    </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input type="date" class="slds-p-around_x-small "  min={today}
+                                            label="National Expiry Date" name="National_Expiry_Date__c"  value={jb.National_Expiry_Date__c}
+                                            data-index={indx} onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}>
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                <template if:true={jb.showNationalID}>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input class="slds-p-around_x-small ReqDataField" type="text" label="Emirates ID" name="National_ID__c"
+                                            value={jb.National_ID__c} data-index={indx} onchange={handledSecondaryBuyerDetailChanged} required data-id={jb.Id}>
+                                        </lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input type="date" class="slds-p-around_x-small ReqDataField" required min={today}
+                                            label="Emirates Expiry Date" name="National_Expiry_Date__c"  value={jb.National_Expiry_Date__c}
+                                            data-index={indx} onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}>
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                <template if:true={jb.isPassportReqJb}>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input class="slds-p-around_x-small ReqDataField" 
+                                            label="Passport Number" data-index={indx} required
+                                            type="text"    pattern="[a-zA-Z0-9]*"
+                                            name="Passport_Number__c" value={jb.Passport_Number__c}  
+                                            onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input type="date" class="slds-p-around_x-small ReqDataField" required min={today}
+                                            label="Passport Expiry Date" name="Passport_Expiry_Date__c"  value={jb.Passport_Expiry_Date__c}
+                                            data-index={indx} onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}
+                                        >
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                                 <template if:false={jb.isPassportReqJb}>
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input class="slds-p-around_x-small " 
+                                                label="Passport Number" data-index={indx} 
+                                                type="text"    pattern="[a-zA-Z0-9]*"
+                                                name="Passport_Number__c" value={jb.Passport_Number__c}  
+                                                onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}
+                                            ></lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" class="slds-p-around_x-small "  min={today}
+                                                label="Passport Expiry Date" name="Passport_Expiry_Date__c"  value={jb.Passport_Expiry_Date__c}
+                                                data-index={indx} onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id}
+                                            >
+                                            </lightning-input>
+                                        </div>
+                                    </template>
+                                   
+                                    <template if:false={jb.isVisaMandatory}>
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input class="slds-p-around_x-small "
+                                            label="Visa Number" data-index={indx}
+                                                type="text"
+                                                name="Visa_Number__c"
+                                                value={jb.Visa_Number__c}  
+                                                onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}
+                                            ></lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" class="slds-p-around_x-small"  
+                                                label="Visa Expiry Date" name="Visa_Expiry_Date__c"  value={jb.Visa_Expiry_Date__c} min={today}
+                                                data-index={indx} onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}
+                                            >
+                                        </lightning-input>
+                                        </div>
+                                    </template>
+                                <template if:true={jb.isVisaMandatory}>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input class="slds-p-around_x-small ReqDataField"
+                                        label="Visa Number" data-index={indx} required
+                                            type="text"
+                                            name="Visa_Number__c"
+                                            value={jb.Visa_Number__c}  
+                                            onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                        <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  required min={today}
+                                            label="Visa Expiry Date" name="Visa_Expiry_Date__c"  value={jb.Visa_Expiry_Date__c}
+                                            data-index={indx} onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}>
+                                    </lightning-input>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top"></div>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  max={maxDate}
+                                        label="Date Of Birth" name="Date_of_Birth__c"  value={jb.Date_of_Birth__c}
+                                        data-index={indx} onchange={handledSecondaryBuyerDetailChanged}  required data-id={jb.Id}
+                                    >
+                                    </lightning-input>
+                                </div>
+
+                               <!---<div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  label="Ownership Percentage"
+                                        type="number" step="1" data-index={indx}
+                                        name="Ownership_Percentage__c"  value={jb.Ownership_Percentage__c}
+                                        onchange={handledSecondaryBuyerDetailChanged} data-id={jb.Id}
+                                        required  max="100" min="1"  message-when-range-overflow="Entry can't exceed 100 "
+                                        message-when-range-underflow = "Entry can't be less than 1"
+                                    ></lightning-input>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                    <lightning-input class="slds-p-around_x-small"  label="Remarks"
+                                        type="text" data-id={jb.Id}
+                                        name="Remarks__c"  value={jb.Remarks__c}
+                                        onchange={handledSecondaryBuyerDetailChanged}
+                                        data-index={indx}
+                                    ></lightning-input>
+                                </div>-->
+                            </div>
+                        </div>
+
+                             <!-- For documents-->
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title slds-theme_shade">
+                            <span class="slds-truncate slds-p-horizontal_small" title="Upload Document">Upload Document (Max file size upto be 5 MB)</span>
+                            </h3>
+                            <div class="slds-section__content">
+                                
+                                <c-crm_-upload-docs parent={indx} document-list={jb.docList} class="primaryBuyerDocUpload"
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                                    list-ref-name ={indx} onupdatereflist={updateListReference}
+                                >
+                                </c-crm_-upload-docs>
+                            
+                                
+                            </div>
+                        </div>
+
+                    </div>
+                    
+
+            </template>
+
+        </template>
+
+        <template if:true={corporateBuyer} >
+           
+            <lightning-card title="Buyer Details">
+
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField" type="text"
+                                label="Name" name="Name" value={primaryBuyer.Name}   data-id={primaryBuyer.Id}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableFields}
+                                required
+                                >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"
+                            label="Company" name="Company__c"  value={primaryBuyer.Company__c}  data-id={primaryBuyer.Id}
+                            onchange={handledPrimaryBuyerDetailChanged}
+                            disabled={primaryBuyer.disableFields} required
+                            >
+                            </lightning-input>
+                        </div>
+                        
+                        <template if:true={showArabicNames} >
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"
+                                label="Arabic Company Name" name="Arabic_Company_Name__c"  value={primaryBuyer.Arabic_Company_Name__c}  data-id={primaryBuyer.Id}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                required
+                                >
+                                </lightning-input>
+                            </div>
+                        </template>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"  data-id={primaryBuyer.Id}
+                                label="Authorized Person Name" name="Authorized_Person_Name__c"  
+                                value={primaryBuyer.Authorized_Person_Name__c}
+                                onchange={handledPrimaryBuyerDetailChanged} 
+                                disabled={primaryBuyer.disableFields}
+                                required
+                                >
+                        </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small"  type="text"  data-id={primaryBuyer.Id}
+                                label="Authorized Person Designation" name="Authorized_Person_Designation__c"  
+                                value={primaryBuyer.Authorized_Person_Designation__c}
+                                onchange={handledPrimaryBuyerDetailChanged} 
+                                disabled={primaryBuyer.disableFields}
+                                >
+                        </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox  data-id={primaryBuyer.Id}
+                                class="slds-p-around_x-small ReqDataField"
+                                name="Country_Code__c"
+                                label="Mobile Country Code"
+                                placeholder="Select code"
+                                options={mobileCountryCodeValueSet}
+                                value={primaryBuyer.Country_Code__c} 
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableFields}
+                                required
+                            >
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  type="tel"  data-id={primaryBuyer.Id}
+                            label="Mobile" name="Mobile__c" value={primaryBuyer.Mobile__c} onkeypress={keyPressHandler}
+                            onchange={handledPrimaryBuyerDetailChanged}
+                            disabled={primaryBuyer.disableFields}
+                            required
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField" type="email"  data-id={primaryBuyer.Id}
+                            label="Email" name="Email__c"  value={primaryBuyer.Email__c} 
+                            onchange={handledPrimaryBuyerDetailChanged} 
+                            disabled={primaryBuyer.disableFields} required
+                            pattern=".+@.+\..+"
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input type="date" class="slds-p-around_x-small ReqDataField"  data-id={primaryBuyer.Id}
+                                label="Company Registration date" name="Company_Registration_Date__c" max={maxDate}
+                                value={primaryBuyer.Company_Registration_Date__c}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableDOB_R} required
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small" type="text"  data-id={primaryBuyer.Id}
+                            label="Address Line 1" name="Address_Line_1__c"  value={primaryBuyer.Address_Line_1__c}
+                            onchange={handledPrimaryBuyerDetailChanged} 
+                            disabled={primaryBuyer.disableFields}
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small"  type="text"  data-id={primaryBuyer.Id}
+                            label="Address Line 2" name="Address_Line_2__c"  value={primaryBuyer.Address_Line_2__c}
+                            onchange={handledPrimaryBuyerDetailChanged}
+                            disabled={primaryBuyer.disableFields}
+                            >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small"  type="text"  data-id={primaryBuyer.Id}
+                                label="City" name="City__c"  value={primaryBuyer.City__c} 
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableFields}
+                                >
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-combobox
+                                name="Country_of_Registration__c"  data-id={primaryBuyer.Id}
+                                label="Country of Registration"
+                                value={primaryBuyer.Country_of_Registration__c}
+                                placeholder="Select Country"
+                                options={buyerCountryValueSet}
+                                class="slds-p-around_x-small ReqDataField"
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableCountry}
+                                required
+                            >
+                        </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  label="Trade License Number"
+                                type="text"  data-id={primaryBuyer.Id}
+                                name="Trade_License_Number__c"  value={primaryBuyer.Trade_License_Number__c}
+                                onchange={handledPrimaryBuyerDetailChanged} 
+                                disabled={primaryBuyer.disableFields}
+                                required
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  label="Trade License Expiry Date"
+                                type="date"  data-id={primaryBuyer.Id} min={today}
+                                name="Trade_License_Expiry_Date__c"  value={primaryBuyer.Trade_License_Expiry_Date__c}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                disabled={primaryBuyer.disableFields} required
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small ReqDataField"  label="Ownership Percentage"
+                                type="number" step="1"  data-id={primaryBuyer.Id}
+                                name="Ownership_Percentage__c"  value={primaryBuyer.Ownership_Percentage__c}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                                required  max="100" min="1"  message-when-range-overflow="Entry can't exceed 100 "
+                                message-when-range-underflow = "Entry can't be less than 1"
+                                disabled={disableOwnershipPercentage}
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-4">
+                            <lightning-input class="slds-p-around_x-small"  label="Remarks"
+                                type="text" data-id={primaryBuyer.Id}
+                                name="Remarks__c"  value={primaryBuyer.Remarks__c}
+                                onchange={handledPrimaryBuyerDetailChanged}
+                            ></lightning-input>
+                        </div>
+                        
+                    </div>
+
+                    <!-- for documents -->
+
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                          <span class="slds-truncate slds-p-horizontal_small" title="Upload Document">Upload Document (Max file size upto be 5 MB)</span>
+                        </h3>
+                        <div class="slds-section__content">
+                           
+                            <c-crm_-upload-docs parent="primaryBuyer" document-list={primaryBuyer.docList} class="primaryBuyerDocUpload"
+                                onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                                list-ref-name ="primaryBuyer.docList" onupdatereflist={updateListReference}
+                            >
+                            </c-crm_-upload-docs>
+                        </div>
+                        <!--<div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                            <lightning-button class="slds-float_right slds-p-top_x-small"
+                                variant="neutral" name="addDocuments" label="Add Documents"
+                                data-id={primaryBuyer.Id} title="Add Addtional Documents" icon-name="utility:add"
+                                onclick={handleBuyerNameChange2}></lightning-button>
+                        </div>-->
+                        
+                       <!--<div class="slds-p-around_medium" style="padding-top: 40px;">
+                            <c-document-uploader record-id={primaryBuyer.Id} data-id={primaryBuyer.Id}
+                                document-list={primaryBuyer.docList} onfilechange={handleFileChange}
+                                onupdatefilesuploaded={handleEachfileUpload}>
+                            </c-document-uploader>
+                        </div>-->
+                       
+
+                       
+                      </div>
+                </lightning-card>
+
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col">
+                    <div class="slds-p-around_small" >
+                        <lightning-button name="Add joint buyer"  disabled={disableAddJB}
+                         label="Add joint buyer" variant="brand" onclick={handleAddBuyer}
+                         icon-name="utility:add"
+                        >
+                        </lightning-button>
+    
+                    </div>
+                </div>
+            </div>
+
+            <template for:each={lstJointBuyers} for:item="jb" for:index="indx">
+
+                <div class="slds-section slds-is-open" key={jb}>
+                    <div class="slds-grid slds-gutters" style="background:#f3f3f3;">
+                        <div class="slds-col">
+                            <h3 class="slds-section__title slds-theme_shade">
+                                <span class="slds-truncate slds-p-horizontal_small" >
+                                    Joint Buyer Details 
+                                </span>
+                            </h3>
+                        </div>
+						<div class="slds-col">
+							<lightning-icon icon-name="action:delete" alternative-text="Delete" title="Delete" size="x-small" data-index={indx}
+								class="slds-float_right" onclick={deleteJointBuyer}>
+							</lightning-icon>
+						</div>
+                    </div>
+                    <div class="slds-section__content">
+                        
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField" type="text"
+                                    label="Name" name="Name" value={jb.Name}  data-index={indx}  data-id={jb.Id}
+                                    onchange={handledSecondaryBuyerDetailChanged} required
+                                    >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  type="text"  data-id={jb.Id}
+                                 label="Company" name="Company__c"  value={jb.Company__c}  data-index={indx}
+                                 onchange={handledSecondaryBuyerDetailChanged} 
+                                 required
+                                 >
+                                </lightning-input>
+                            </div>
+
+                            <template if:true={showArabicNames} >
+                                <div class="slds-col slds-size_1-of-4">
+                                    <lightning-input class="slds-p-around_x-small ReqDataField"  type="text" data-index={indx}
+                                    label="Arabic Company Name" name="Arabic_Company_Name__c"  value={jb.Arabic_Company_Name__c}  data-id={jb.Id}
+                                    onchange={handledSecondaryBuyerDetailChanged}
+                                    required
+                                    >
+                                    </lightning-input>
+                                </div>
+                            </template>
+
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  type="text" data-index={indx}
+                                    label="Authorized Person Name" name="Authorized_Person_Name__c"  
+                                    value={jb.Authorized_Person_Name__c} data-id={jb.Id}
+                                    onchange={handledSecondaryBuyerDetailChanged} required
+                                >
+                               </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small"  type="text" data-index={indx}
+                                    label="Authorized Person Designation" name="Authorized_Person_Designation__c"  
+                                    value={jb.Authorized_Person_Designation__c}  data-id={jb.Id}
+                                    onchange={handledSecondaryBuyerDetailChanged} 
+                                >
+                               </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-combobox  data-index={indx}
+                                    class="slds-p-around_x-small ReqDataField"  data-id={jb.Id}
+                                    name="Country_Code__c"
+                                    label="Mobile Country Code"
+                                    placeholder="Select code"
+                                    options={mobileCountryCodeValueSet}
+                                    value={jb.Country_Code__c} 
+                                    onchange={handledSecondaryBuyerDetailChanged}
+                                    required
+                                >
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  type="tel" data-index={indx}
+                                 label="Mobile" name="Mobile__c" value={jb.Mobile__c}  data-id={jb.Id} onkeypress={keyPressHandler}
+                                 onchange={handledSecondaryBuyerDetailChanged} required 
+                                 >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField" type="email" data-index={indx}
+                                 label="Email" name="Email__c"  value={jb.Email__c}  data-id={jb.Id} 
+                                 onchange={handledSecondaryBuyerDetailChanged} required 
+                                 pattern=".+@.+\..+"
+                                 >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input type="date" class="slds-p-around_x-small ReqDataField" data-index={indx}
+                                    label="Company Registration date" name="Company_Registration_Date__c" max={maxDate}
+                                    value={jb.Company_Registration_Date__c}  data-id={jb.Id}
+                                    onchange={handledSecondaryBuyerDetailChanged} required
+                                 >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small" type="text" data-index={indx}
+                                 label="Address Line 1" name="Address_Line_1__c"  value={jb.Address_Line_1__c}
+                                 onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id} >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small"  type="text" data-index={indx}
+                                 label="Address Line 2" name="Address_Line_2__c"  value={jb.Address_Line_2__c}
+                                 onchange={handledSecondaryBuyerDetailChanged}  data-id={jb.Id} >
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small"  type="text" data-index={indx}
+                                    label="City" name="City__c"  value={jb.City__c}  data-id={jb.Id} 
+                                    onchange={handledSecondaryBuyerDetailChanged}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-combobox data-index={indx}  data-id={jb.Id}
+                                    name="Country_of_Registration__c"
+                                    label="Country of Registration"
+                                    value={jb.Country_of_Registration__c}
+                                    placeholder="Select Country"
+                                    options={jbBuyerCountryValueSet}
+                                    class="slds-p-around_x-small ReqDataField"
+                                    onchange={handledSecondaryBuyerDetailChanged}
+                                    required
+                                >
+                            </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  label="Trade License Number"
+                                    type="text" data-index={indx}  required  data-id={jb.Id}
+                                    name="Trade_License_Number__c"  value={jb.Trade_License_Number__c}
+                                    onchange={handledSecondaryBuyerDetailChanged}
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  label="Trade License Expiry Date"
+                                    type="date" data-index={indx}  data-id={jb.Id} min={today}
+                                    name="Trade_License_Expiry_Date__c"  value={jb.Trade_License_Expiry_Date__c}
+                                    onchange={handledSecondaryBuyerDetailChanged} required
+                                ></lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small ReqDataField"  label="Ownership Percentage"
+                                    type="number" step="1" data-index={indx}  data-id={jb.Id}
+                                    name="Ownership_Percentage__c"  value={jb.Ownership_Percentage__c}
+                                    onchange={handledSecondaryBuyerDetailChanged} required  max="100" min="1" 
+                                    message-when-range-overflow="Entry can't exceed 100"
+                                    message-when-range-underflow = "Entry can't be less than 1"
+                                   
+                                ></lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-4">
+                                <lightning-input class="slds-p-around_x-small"  label="Remarks"
+                                    type="text" data-id={jb.Id}
+                                    name="Remarks__c"  value={jb.Remarks__c}
+                                    onchange={handledSecondaryBuyerDetailChanged}
+                                    data-index={indx} 
+                                ></lightning-input>
+                            </div>
+                            
+                        </div>
+
+
+                         <!-- For documents-->
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title slds-theme_shade">
+                            <span class="slds-truncate slds-p-horizontal_small" title="Upload Document">Upload Documents (Max file size upto be 5 MB)</span>
+                            </h3>
+                            <div class="slds-section__content">
+                               
+                                <c-crm_-upload-docs parent={indx} document-list={jb.docList} class="primaryBuyerDocUpload"
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} ondelete ={addToDeleteList}
+                                    data-index={indx}  data-id={jb.Id}
+                                    list-ref-name ="primaryBuyer.docList" onupdatereflist={updateListReference}
+                                >
+                                </c-crm_-upload-docs>
+                            
+                            
+                        </div>
+                      </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <!--</template>-->
+
+        <template if:true={showExistingBuyer}>
+            <lightning-card title="Existing Buyers">
+                <div class="slds-col slds-size_12-of-12">
+                    <!-- <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered"> -->
+                     <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered"> 
+                        <thead>
+                            <!-- <tr class="slds-line-height_reset"> -->
+                            <tr class="slds-line-height_reset custom-header">
+                                <template for:each={tableHeaders} for:item="header">
+                                    <th key={header} class="slds-text-title_bold">
+                                        {header}
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={listOfBuyersExistingPlusNew} for:item="buyer">
+                                <tr key={buyer.buyerId}>
+                                    <td>
+                                        {buyer.Name}
+                                    </td>
+                                    <td>
+                                        {buyer.EmailId}
+                                    </td>
+                                    <td>
+                                        {buyer.actionType}
+                                    </td>
+                                    <td class="ownership-percentage-cell">
+                                            <lightning-input type="number" value={buyer.OwnershipPercent} data-id={buyer.buyerId} data-mobile={buyer.buyerMobile}
+                                                onchange={handleOwnershipChange} minimum="1" maximum="100" step="0.01" message-when-range-overflow="Entry can't exceed 100"
+                                                message-when-range-underflow = "Entry can't be less than 1">
+                                            </lightning-input>
+                                            <!-- <div if:true={showError} class="slds-text-color_error">
+                                                Please enter a percentage greater than 0.
+                                            </div> -->
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr >
+                                <td colspan="3" style="text-align: right; font-weight: bold;">
+                                    Total Ownership Percentage:
+                                </td>
+                                <td  style="text-align: left; font-weight: bold">
+                                    <lightning-formatted-number value={totalPercentExistingCount} minimum-fraction-digits="2">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </lightning-card>
+        </template>
+
+            <div style="background:#f3f3f3">
+                <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_6-of-12">
+                            <span></span>
+                        </div>
+                    <div class="slds-col slds-size_6-of-12">
+                        <div if:true={showScreen1}>
+                        <!-- <lightning-button label="Save As Draft" name="Draft" variant="brand" if:true={showButtons}  
+                        class="" onclick={handleSaveAsDraft} 
+                         >
+                        </lightning-button> -->
+
+                        <lightning-button label="Cancel" variant="brand" onclick={handleCancel} 
+                        class="slds-p-horizontal_x-small" if:true={showButtons}
+                         >
+                        </lightning-button>
+                        <lightning-button label="Cancel" variant="brand" onclick={handleCancel} 
+                        class="slds-p-horizontal_x-large slds-float_right" if:false={showButtons}
+                         >
+                        </lightning-button>
+                        <template if:true={showExistingBuyer}>
+                            <lightning-button label="Submit" variant="brand" if:true={showButtons} 
+                            onclick={handleSaveBuyer} name="Submit"
+                            class=""
+                            >
+                            </lightning-button>
+                        </template>
+
+                        <template if:true={showButtons}><lightning-button if:false={showExistingBuyer}  label="Next" variant="brand" onclick={handleNext} class="slds-p-horizontal_x-small" >  </lightning-button></template>
+                            <!--<lightning-button label="Next" variant="brand" onclick={handleNext} class="slds-p-horizontal_x-large">  </lightning-button>
+                            <lightning-button label="Cancel" variant="brand" onclick={handleCancel} 
+                            class="slds-p-horizontal_x-large" 
+                            >
+                            </lightning-button>-->
+                        </div>
+
+                        <!--<div if:true={showScreen2}>
+                            <lightning-button label="Save As Draft" name="Draft" variant="brand" if:true={showButtons}  
+                            class="" onclick={handleSaveAsDraft} 
+                            >
+                            </lightning-button>
+
+                            <lightning-button label="Cancel" variant="brand" onclick={handleCancel} 
+                            class="slds-p-horizontal_x-large" if:true={showButtons}
+                            >
+                            </lightning-button>
+                            <lightning-button label="Cancel" variant="brand" onclick={handleCancel} 
+                            class="slds-p-horizontal_x-large slds-float_right" if:false={showButtons}
+                                >
+                            </lightning-button>
+                            <lightning-button label="Submit" variant="brand" if:true={showButtons} 
+                                onclick={handleSaveBuyer} name="Submit"
+                            class=""
+                                >
+                            </lightning-button>
+                            <lightning-button label="Back" variant="brand" onclick={handleBack} class="slds-p-horizontal_x-large">  </lightning-button>
+                        </div>-->
+                        <!--<lightning-button label="Next" variant="brand" onclick={handleNext} class="">  </lightning-button>-->
+                    </div>
+                </div>
+            </div>
+            <!-- <template if:true={showExistingBuyers}>
+                <lightning-card title="Existing Buyers">
+                    <c-get-existingbuyer unit-id={customerUnitId}></c-get-existingbuyer>
+                </lightning-card>
+            </template> -->
+    </div>
+</template>

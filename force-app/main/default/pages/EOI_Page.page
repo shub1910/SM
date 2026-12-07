@@ -1,0 +1,241 @@
+<apex:page renderAs="pdf" applyHtmlTag="false" applyBodyTag="false" sidebar="false" showHeader="false" standardController="EOI__c" extensions="EOIController">
+    <head>
+        <style type="text/css">
+            .inlineTable {
+            display: inline-block;
+            }
+        </style>
+    </head>
+    <apex:includeLightning /> <body>
+        
+        <center>
+            <b>EXPRESSION OF INTEREST (“EOI”)</b>
+        </center><br/><br/>
+        <p>
+            Date : &nbsp;
+            <apex:outputText value="{0,date,dd/MM/yyyy}">
+                
+                <apex:param value="{!TODAY()}" />
+                
+            </apex:outputText>
+        </p><br/>
+        
+            <table width="100%" cellspacing="0" cellpadding="0" border="1" style="margin-right:2%;">
+                 <thead>
+        <tr style="text-align: center;">
+            <th style="font-size: 14px; border-bottom: 2px solid #000; padding: 5px;">DEVELOPER</th>
+            <th style="font-size: 14px; border-bottom: 2px solid #000; padding: 5px;">PROJECT NAME/DEVELOPMENT NAME</th>
+        </tr>
+    </thead>
+                 <tbody>
+         
+         <tr>
+                    <td style="font-size: 14px; text-align: center; padding: 5px; border-bottom: 1px solid #ddd;">
+                        {!companyName}
+                    </td>
+                    <td style="text-align: center; padding: 5px; border-bottom: 1px solid #ddd;">
+                       {!projectName}
+                    </td>
+               </tr>
+          
+              
+    </tbody>
+    </table><br/><br/><br/>
+        
+        <apex:form >
+    <table border="1" style="border-collapse:collapse;width:100%">
+        <thead>
+            <tr><th>UNIT TYPE</th>
+             <th>PREFERENCE</th></tr>
+        </thead>
+         <tbody>
+            <tr>
+                <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">1 BHK</td>
+                <td >
+                    <apex:outputPanel rendered="{!unitPreference == '1 BHK'}">
+                        <img src="/img/checkbox_checked.gif"/> 
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!unitPreference != '1 BHK'}">
+                        <img src="/img/checkbox_unchecked.gif"/> 
+                    </apex:outputPanel>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">2 BHK + MAID</td>
+                <td>
+                    <apex:outputPanel rendered="{!unitPreference == '2 BHK+MAID'}">
+                        <img src="/img/checkbox_checked.gif"/> 
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!unitPreference != '2 BHK+MAID'}">
+                        <img src="/img/checkbox_unchecked.gif"/> 
+                    </apex:outputPanel>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">3 BHK + MAID + CLOSED KITCHEN</td>
+                <td>
+                    <apex:outputPanel rendered="{!unitPreference == '3 BHK+MAID+CLOSED KITCHEN'}">
+                        <img src="/img/checkbox_checked.gif"/> 
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!unitPreference != '3 BHK+MAID+CLOSED KITCHEN'}">
+                        <img src="/img/checkbox_unchecked.gif"/> 
+                    </apex:outputPanel>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</apex:form>
+      <!--  <p>
+            <b>DEPOSIT AMOUNT: &nbsp; AED &nbsp; {!depositAmt} &nbsp; MODE OF PAYMENT: &nbsp;{!modeOfPayment}</b>
+        </p>-->
+    <div>
+    <table border="1" style="border-collapse:collapse;width:100%">
+        <thead>
+            <tr>
+                <th>DEPOSIT AMOUNT:</th>
+                <th style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">{!depositAmt}</th>
+                <th>MODE OF PAYMENT:</th>
+                <th style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">{!modeOfPayment}</th>
+            </tr>
+        </thead>
+      
+    </table>
+    </div><br/><br/><br/>
+        <div>
+            <i>INTERESTED PARTY INFORMATION</i><br/><br/>
+            <table border="1" style="border-collapse:collapse;width:100%">
+                <thead>
+                    <tr>
+                        <th>Payment Type</th>
+                         <th>Interested Party 1</th>  
+                         <th>Interested Party 2</th>
+                       </tr>
+                </thead>
+                <tbody>
+                   
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">NAME(AS PER PASSPORT)</td>
+                        <td>{!firstName1} &nbsp;{!middleName1} &nbsp;{!lastName1}</td>
+                         <td>{!firstName2} &nbsp;{!lastName2}</td>
+                    </tr>
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">PASSPORT NO</td>
+                        <td>{!passport1}</td>
+                         <td>{!passport2}</td>
+                      
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">EMIRATES ID NO</td>
+                        <td>{!eidNumber1}</td>
+                         <td>{!eidNumber2}</td>
+                     
+                    </tr>
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">EMAIL ADDRESS</td>
+                        <td>{!email1}</td>
+                         <td>{!email2}</td>
+                     
+                    </tr>
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">Anticipated Handover</td>
+                        <td>{!companyName}</td>
+                          <td>{!companyName}</td>
+                         
+                       
+                    </tr>
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">COMPANY NAME</td>
+                        <td>{!companyName}</td>
+                          <td>{!companyName}</td>
+                       
+                    </tr>
+                     <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">TRADE LICENSE NO</td>
+                        <td>{!tradeLicense}</td>
+                         <td>-</td>
+                        
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">PO BOX</td>
+                        <td>{!poBox1}</td>
+                         <td>{!poBox2}</td>
+                     
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;">CITY</td>
+                        <td>{!city1}</td>
+                         <td>{!city2}</td>
+                      
+                    </tr>
+                    <tr>
+                        <td style="font-size: 14px; text-align: left; padding: 5px; border-bottom: 1px solid #ddd;"> Resident Country</td>
+                        <td>{!country1}</td>
+                        <td>{!country2}</td>
+                       
+                    </tr>
+                </tbody>
+            </table>
+    </div><br/>
+        
+        <div>
+            <i>AGENT INFORMATION</i><br/><br/>
+            <table border="1" style="border-collapse:collapse;width:100%">
+                <tbody>
+                    <tr>
+                        <td style="width:50%">
+                            Payments Type
+                        </td>
+                        <td style="width:50%">{!modeOfPayment}</td>
+                    </tr>
+                    <tr>
+                        <td style="width:50%">Name (As Per Passport)</td>
+                        <td style="width:50%">{!agentRec.User__r.Name}</td>
+                    </tr>
+                    <tr>
+                        <td style="width:50%">Passport No</td>
+                        <td style="width:50%">{!agentRec.Passport_Number__c}</td>
+                    </tr>
+                    <tr>
+                        <td style="width:50%">Emirates Id No</td>
+                        <td style="width:50%"></td>
+                    </tr>
+                     <tr>
+                        <td style="width:50%">Email Address</td>
+                        <td style="width:50%">{!agentRec.Email__c}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+     <!--  <div style="page-break-before:always"> -->
+           
+            <p style="font-size:13px;"/>
+                <i>TERMS &amp; CONDITIONS</i><br/><br/>
+                <ol>
+        <li>I hereby express my interest in signing the Developer’s standard offer to purchase (the “Offer to Purchase”) when a property within the Project/Development becomes available for sale (“Property”).</li>
+        <li>I acknowledge that the Offer to Purchase for the Property for any sale is conditional on the Developer accepting my offer.</li>
+        <li>I understand that I must sign the Offer to Purchase and comply with the obligations therein immediately intimating my interest in a certain unit.</li>
+        <li>In accordance with this EOI, I confirm that I have delivered the Deposit amounts to the Developer, otherwise this EOI is considered cancelled.</li>
+        <li>I acknowledge that the Developer shall be entitled to reject this EOI without providing any reason and upon his sole discretion.</li>
+        <li>I acknowledge that this EOI does not relate to a particular property within the Development and is a general expression of interest relating to the Development.</li>
+        <li>I acknowledge and accept that any prices or payment terms presented by or discussed with the Developer are subject to change and that the starting prices and deposit amounts referred to (if mentioned) in this EOI may not be final. The final price and payment terms relating to the purchase of the Property (if any) will be set out within the Offer to Purchase.</li>
+        <li>I accept that this expression of interest is non-transferable and non-assignable by me and I agree to keep this EOI confidential and shall not disclose its contents to any third party, other than my legal or financial advisors, or as otherwise required by law.</li>
+    </ol>
+    <br/><br/>
+
+<div style="display: flex; justify-content: space-between; width: 100%;">
+    <div class="inlineTable" style="text-align:center; width: 30%;">
+        _______________________<br/>
+        [Name of the Interested Party 1]
+    </div>
+    <div class="inlineTable" style="text-align:center; width: 30%;">
+        _______________________<br/>
+        [Name of the Interested Party 2]
+    </div>
+    <div class="inlineTable" style="text-align:center; width: 30%;">
+        _______________________<br/>
+        [Name of the Developer]
+    </div>
+    </div>
+    </body>
+</apex:page>

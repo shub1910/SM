@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SB_Cancelled__c</fullName>
+    <formula>IF( OR( ISPICKVAL( Deal_Status__c , &apos;Auto Rejected&apos;),ISPICKVAL( Deal_Status__c , &apos;AML Rejected&apos;),ISPICKVAL( Deal_Status__c , &apos;Rejected&apos;),ISPICKVAL( Deal_Status__c , &apos;Cancelled&apos;),ISPICKVAL( Deal_Status__c , &apos;Auto Cancelled&apos;),ISPICKVAL( Deal_Status__c , &apos;KYC Rejected&apos;),ISPICKVAL( Deal_Status__c , &apos;Proof Of Payment Rejected&apos;),ISPICKVAL( Deal_Status__c , &apos;Token Payment Rejected&apos;) ,ISPICKVAL( Deal_Status__c , &apos;Resale Completed&apos;)) , true, false)</formula>
+    <label>SB Cancelled</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

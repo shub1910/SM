@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Digital_team_bookings</fullName>
+    <columns>NAME</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Digital team bookings</label>
+    <sharedTo>
+        <group>Marketing_Managers</group>
+    </sharedTo>
+</ListView>

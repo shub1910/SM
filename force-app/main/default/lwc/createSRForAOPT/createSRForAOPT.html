@@ -1,0 +1,206 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_4-of-12 slds-p-left_medium">
+            <template if:false={projectsNotFound}>
+                <lightning-combobox label="Property Name" value={projectName} name="property" placeholder="Select Project"
+                                    options={listOfProjects} onchange={handleProjectChange} disabled={isDraftVisibility}></lightning-combobox>
+            </template>
+        </div>
+        <!-- <div class="slds-col slds-size_4-of-12 slds-p-around_xx-small">
+            <template if:false={bookingNotFound}>
+                <lightning-combobox label="Booking Name" value={bookingName} name="booking" placeholder="Select Booking"
+                                    options={listOfBookings} onchange={handleBookingChange}></lightning-combobox>
+            </template>
+        </div>
+        <div class="slds-col slds-size_4-of-12 slds-p-around_xx-small">
+            <template if:false={unitNotFound}>
+                <lightning-combobox label="Unit Name" value={unitName} name="unit" placeholder="Select Unit"
+                                    options={listOfUnits} onchange={handleUnitChange}></lightning-combobox>
+            </template>
+        </div> -->
+    </div>
+    <template if:true={recordsNotFound}>
+        <div class="slds-grid slds-wrap slds-p-around_xx-small">
+            <div class="slds-col slds-size_12-of-12">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records Found</b>
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:false={unitNotFound}>
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+            <div class="slds-col slds-size_12-of-12">
+                <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th style="width: 60px;">
+                                <!-- <template if:false={isDraftVisibility}>
+                                    <lightning-input class="masterCheckbox" type="checkbox" variant="label-hidden"
+                                    label=" " onchange={handleMasterCheckbox} disabled={isDisable}></lightning-input>
+                                </template> -->
+                                
+                            </th>
+                            <template for:each={tableHeaders} for:item="header">
+                                <th key={header}>
+                                    {header}
+                                </th>
+                            </template>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={listOfUnits} for:item="unit">
+                            <tr key={unit.customerUnit.Id}>
+                                <td style="width: 60px;"> 
+                                    <template if:false={isDraftVisibility}>
+                                        <lightning-input class="childCheckbox" type="checkbox" variant="label-hidden" disabled={isDisable}
+                                        label=" " checked={unit.isChecked} name={unit.customerUnit.Id} onchange={handleTableCheckbox}></lightning-input>
+                                    </template>
+                                    
+                                </td>
+                               <!--  <td>
+                                    <span data-id={unit.customerUnit.Sales_Booking__r.Id} onclick={redirectToUnitHandler}
+                                        style="color:#093a6b;cursor: pointer;">{unit.customerUnit.Sales_Booking__r.Name}</span>
+                                </td> -->
+                                <td>
+                                    <span data-id={unit.customerUnit.Id} onclick={redirectToUnitHandler}
+                                        style="color:#093a6b;cursor: pointer;">{unit.customerUnit.Name}</span>
+                                </td>
+                                <td class="text-wrap" style="text-wrap: auto;">
+                                    {unit.paymentPlan.Payment_Plan__r.Name}
+                                </td>
+                                <td>
+                                    <lightning-formatted-number
+                                        value={unit.customerUnit.Selling_Price_Number__c} minimum-fraction-digits="2"></lightning-formatted-number>
+                                </td>
+                                <td>
+                                    <lightning-formatted-number
+                                        value={unit.customerUnit.Paid_Amount__c} minimum-fraction-digits="2"></lightning-formatted-number>
+                                </td>
+                                <td>
+                                    <lightning-formatted-number
+                                        value={unit.customerUnit.Outstanding_Amont__c} minimum-fraction-digits="2"></lightning-formatted-number>
+                                </td>
+                                <td>
+                                    {unit.customerUnit.Status__c}
+                                </td>
+                                <td>
+                                    <lightning-button variant="success" label="Generate SOA" title="Successful action" data-id={unit.customerUnit.Id} data-name={unit.customerUnit.Name} onclick={handleClick} class="slds-m-left_x-small my-brand"></lightning-button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <template if:false={isDraftVisibility}>
+            <template if:false={isDisable}>
+                <div class="slds-grid slds-wrap slds-p-around_medium">
+                    <div class="slds-col slds-size_12-of-12">
+                        <lightning-button variant="brand" label="Proceed"  onclick={proceedHandler} class="slds-m-left_x-small slds-float_right" disabled={isDisabledProceedHandler}></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <template if:false={isDisable}>
+            <template if:true={isDisplayAggregatedLineItems}>
+                <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                    <div class="slds-size_12-of-12">
+                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                            <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+                                <div style="border: 1px solid #ececec;">
+                                    <div class="headerApproval">
+                                        <lightning-icon icon-name="standard:payment_gateway" size="medium"
+                                        class="custom-icon"></lightning-icon>
+                                        <h1 class="header-textSB">Original Payment Plan</h1>
+                                    </div>
+                                    
+                                    <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                        <div class="slds-size_12-of-12 slds-p-around_small">
+                                            <c-aggregated-line-items-modification-component hide-milestone="true" scheduled-aggregated-line-items={originalAggregatedPPs} is-editable={isEditableFirstTable} booking-id={customerUnitsBookingId} onaggregatedppchange={updatedAggregatedPlansHandler}></c-aggregated-line-items-modification-component>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium" >
+                                <div style="border: 1px solid #ececec;">
+                                    <div class="headerApproval">
+                                        <lightning-icon icon-name="standard:contract_payment" size="medium"
+                                        class="custom-icon"></lightning-icon>
+                                        <h1 class="header-textSB">Revised Payment Plan</h1>
+                                    </div>
+                                    <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                                        <div class="slds-size_12-of-12 slds-p-around_small">
+                                            <c-aggregated-line-items-modification-component hide-milestone="true" scheduled-aggregated-line-items={revisedAggregatedPPs} is-editable={isEditableSecondTable} booking-id={customerUnitsBookingId} selected-payment-plan-and-its-revised-installments={selectedPaymentPlanAndItsRevisedInstallments} is-draft-visibility={isDraftVisibility} onaggregatedppchange={updatedAggregatedPlansHandler} scheduled-aggregated-line-items-onload={scheduledAggregatedLineItemsOnload}></c-aggregated-line-items-modification-component>
+                                            <!-- <c-aggregated-line-items-modification-component scheduled-aggregated-line-items={revisedAggregatedPPs} is-editable={isEditableSecondTable} booking-id={customerUnitsBookingId} selected-payment-plan-and-its-revised-installments={selectedPaymentPlanAndItsRevisedInstallments} is-draft-visibility={isDraftVisibility} onaggregatedppchange={updatedAggregatedPlansHandler}></c-aggregated-line-items-modification-component> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                    <div class="slds-col slds-size_12-of-12 slds-p-right_medium">
+                        <lightning-button variant="brand" label="Proceed & Next"  onclick={proceedPaymentPlansHandler} class="slds-m-left_x-small slds-float_right"></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <template if:true={isDisable}>
+            <div class="slds-grid slds-wrap ">
+                <div class="slds-col slds-size_2-of-12 slds-p-left_medium">
+                    <lightning-input type="checkbox" label="Is Buyer POA" value={isBuyerPOA} onchange={isBuyerPOAHandler} checked={isBuyerPOA}></lightning-input>
+                </div>
+                 <div class="slds-col slds-size_2-of-12 slds-p-around_xx-small">
+                    <lightning-button variant="success" icon-name="utility:download" label="Download CRF Form"  onclick={handleCRFFormClick} class="slds-m-left_x-small my-brand"></lightning-button>
+                </div> 
+            </div>
+            <div class="slds-grid slds-wrap ">
+                <template if:true={isBuyerPOA}>
+                    <div class="slds-col slds-size_6-of-12 slds-p-left_medium">
+                        <c-crm_-upload-docs parent="case" document-list={buyerPOADocList} class="buyerDoc ReqDocument"
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} onloading={spinnerHandler}>
+                        </c-crm_-upload-docs >
+                        <!-- <lightning-file-upload
+                            variant="label-hidden" 
+                            accept=".xlsx, .xls, .csv, .png, .doc, .docx, .pdf, .jpg, .jpeg, .tif"
+                            onuploadfinished={openfileUpload}>
+                        </lightning-file-upload> -->
+                    </div>
+                </template>
+            </div>
+            <!-- document list component will place here -->
+            <div class="sldsCardpaddingSB slds-grid slds-wrap slds-p-around_xx-small">
+                <div class="slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-p-around_medium">
+                    <div style="border: 1px solid #ececec;">
+                        <div class="headerApproval">
+                            <lightning-icon icon-name="standard:document_reference" size="medium"
+                            class="custom-icon"></lightning-icon>
+                            <h1 class="header-textSB">AOPT Documents</h1>
+                        </div>
+                        <div class="sldsCardpaddingSB slds-grid slds-wrap">
+                            <div class="slds-size_12-of-12 slds-p-around_small">
+                                <c-crm_-upload-docs parent="case" document-list={documentListForAOPT} class="aoptDocs ReqDocument"  isadditionalrequired="true"
+                                    onaddtomap={handleAddToMap}  onupdatetomap={handleUpdateToMap} onloading={spinnerHandler}>
+                                </c-crm_-upload-docs >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_xx-small">
+                <div class="slds-col slds-size_12-of-12 slds-p-right_medium">
+                    <lightning-button variant="brand" label="Submit" data-name="Submit"  onclick={_2ndScreenproceedHandler} class="slds-m-left_x-small slds-float_right"></lightning-button>
+                   <!-- <lightning-button variant="brand" label="Save as draft"  data-name="Save as draft" onclick={_2ndScreenproceedHandler} class="slds-m-left_x-small slds-float_right"></lightning-button>-->
+                    <lightning-button variant="neutral" label="Previous"  onclick={_2ndScreenPreviousHandler} class="slds-m-left_x-small slds-float_right"></lightning-button>
+                    <!--<lightning-button variant="brand" label="Cancel"  class="slds-m-left_x-small slds-float_right" onclick={cancelHandler}></lightning-button>-->
+                </div>
+            </div>
+        </template>
+    </template>
+</template>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Direct_Deposit</fullName>
+    <columns>NAME</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>Mode_of_Payment__c</columns>
+    <columns>Depositor_Name__c</columns>
+    <columns>Receipt_Amount_Number__c</columns>
+    <columns>Bank_Trxn__c</columns>
+    <columns>Cheque__c</columns>
+    <columns>GL_Date__c</columns>
+    <columns>Receipt_Method_Name__c</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Description__c</columns>
+    <columns>OIC_Paas_Id__c</columns>
+    <columns>Oracle_Receipt_Status__c</columns>
+    <columns>Operating_Unit_Name__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Mode_of_Payment__c</field>
+        <operation>equals</operation>
+        <value>Direct Deposit</value>
+    </filters>
+    <label>Direct Deposit</label>
+    <sharedTo>
+        <group>Finance_Team</group>
+    </sharedTo>
+</ListView>

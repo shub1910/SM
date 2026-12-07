@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="TAS Allocation Management" icon-name="custom:custom17">
+        <div class="slds-p-around_medium">
+            <lightning-spinner if:true={showSpinner} alternative-text="Processing..."></lightning-spinner>
+
+            <div class="slds-grid slds-wrap slds-box slds-theme_shade slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <h2 class="slds-text-heading_small">Upload TAS Data</h2>
+                    <p class="slds-text-body_small">Allowed: .xlsx, .xls, .csv</p>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                    <lightning-button variant="brand" label="Download Sample" icon-name="utility:download" onclick={downloadSampleFile}></lightning-button>
+                </div>
+            </div>
+
+            <lightning-input type="file" label="Select File" accept=".xlsx, .xls, .csv" onchange={handleFileChange}></lightning-input>
+
+            <template if:true={isFileLoaded}>
+                <div class="slds-m-top_small slds-text-color_success">
+                    <b>File Loaded: {fileName}</b>. Click 'Upload TAS' to finalize.
+                </div>
+            </template>
+
+            <div class="slds-m-top_medium">
+                <lightning-button label="Refresh" variant="neutral" onclick={handleRefresh} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button label="Upload TAS" variant="brand" onclick={handleUpload} disabled={isUploadDisabled}></lightning-button>
+            </div>
+
+            <template if:true={isFailed}>
+                <div class="slds-m-top_large">
+                    <h3 class="slds-text-heading_label slds-m-bottom_small" style="color:red">FAILED RECORDS: {errorsInUpsert.length}</h3>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr>
+                                <th>Row</th>
+                                <th>Error Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={errorsInUpsert} for:item="err">
+                                <tr key={err.rowIdentifier}>
+                                    <td>{err.rowIdentifier}</td>
+                                    <td style="color:red">{err.errorMessage}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <template if:true={isSuccess}>
+                <div class="slds-m-top_medium slds-notify slds-notify_alert slds-theme_success">
+                    {noOfSuccessRecords} Records Uploaded successfully!
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

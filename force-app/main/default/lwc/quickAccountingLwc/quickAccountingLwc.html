@@ -1,0 +1,69 @@
+<template>
+    <div style="background-color: white;">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_2-of-12">
+                <img style="width: 18.5rem; margin-top:50%;" src={Quick_Accounting_Logo} class="slds-m-left_x-small">
+            </div>
+            <div class="slds-col slds-size_10-of-12">
+                <lightning-tabset style="font-size: 18px; " active-tab-value="1">
+                    <lightning-tab label="Create Entries" value="1">
+                        <div class="warning-msg">
+                            <template for:each={linkList} for:item="item">
+                                <div key={item} style="margin-right:3rem ;">
+                                    <ul>
+                                        <h3 class="heading">{item.linkHeader}</h3>
+                                        <template for:each={item.optionList} for:item="str" for:index="index">
+                                            <li key={str}>
+                                                <a style="font-size: 16px;" href="#" onclick={handleLinkClick}
+                                                    name={str.apiName}>{str.Name}</a>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-tab>
+
+                    <!--<lightning-tab label="Setup" value="2">
+                        <div class="warning-msg">
+                            <template for:each={setupLink} for:item="item">
+                                <div key={item} style="margin-right:3rem ;">
+                                    <ul>
+                                        <h2 class="heading">{item.linkHeader}</h2>
+                                        <template for:each={item.optionList} for:item="str" for:index="index">
+                                            <li key={str}>
+                                                <a style="font-size: 16px;" href="#" onclick={handleLinkClick}
+                                                    name={str.apiName}>{str.Name}</a>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-tab>-->
+
+                    <lightning-tab label="Run Reports" value="2">
+                        <div class="warning-msg">
+                            <template for:each={reportLink} for:item="item">
+                                <div key={item} style="margin-right:3rem ;" class="slds-grid slds-gutters">
+                                    <div class="slds-col">
+                                    <ul>
+                                        <h2 class="heading">{item.linkHeader}</h2>
+                                        <template for:each={item.optionList} for:item="str" for:index="index">
+                                            <li key={str}>
+                                                <a style="font-size: 16px;" href="#" onclick={handleLinkClick}
+                                                    name={str.apiName}>{str.Name}</a>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-tab>
+                    </lightning-tabset>
+
+            </div>
+        </div>
+        </div>
+</template>

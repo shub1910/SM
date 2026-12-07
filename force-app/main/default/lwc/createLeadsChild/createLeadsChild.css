@@ -1,0 +1,72 @@
+.buttonCenter{
+    text-align-last: center;
+}
+
+.borderTop{
+    border-top: 1px solid #c3bfbf;
+}
+.customers {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .customers td, .customers th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  utton.section-control.slds-button.slds-button_reset.slds-accordion__summary-action {
+    background: red;
+}
+  .customers tr:nth-child(even){background-color: #f2f2f2;}
+  
+  .customers tr:hover {background-color: #ddd;}
+  
+  .customers th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0176d3;
+    color: white;
+  }
+
+  .white-utility-icon {
+    --sds-c-icon-color-foreground-default: white;
+}
+
+input, label {
+  display:block;
+}
+.slds-form-element__control.slds-grow {
+  padding-left: 25% !important;
+}
+.headerApproval {
+  display: flex;
+  align-items: center;
+  background-color: #0176d3;
+ padding: 10px;
+ border: 1px solid #ececec;
+}
+.header-textSB {
+  margin-left: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+}
+.custom-icon {
+  --sds-c-icon-color-foreground-default : white;
+}
+.sldsCardpaddingSB{
+  /*  padding : 20px; */
+  margin-top:20px;
+  background-color: white;
+}
+.nextBtn{
+  margin-left: auto;
+}
+.button-container {
+  display: flex;
+  justify-content: flex-end; /* Aligns content to the right */
+  gap: 10px; /* Adds spacing between buttons */
+}

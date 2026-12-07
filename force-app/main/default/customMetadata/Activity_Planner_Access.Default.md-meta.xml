@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Agency_Activity_Types__c</field>
+        <value xsi:type="xsd:string">Agency Meeting,Agent Query,Calls,Site Visit</value>
+    </values>
+    <values>
+        <field>Agency_Meeting_Activity__c</field>
+        <value xsi:type="xsd:string">Agency Meeting</value>
+    </values>
+    <values>
+        <field>Allowed_Categories__c</field>
+        <value xsi:type="xsd:string">Indirect Sales</value>
+    </values>
+    <values>
+        <field>Allowed_Departments__c</field>
+        <value xsi:type="xsd:string">Agency Team</value>
+    </values>
+    <values>
+        <field>Allowed_Profiles__c</field>
+        <value xsi:type="xsd:string">System Administrator,Agency Operation Team,Agency Relation Manager,Head of Agency,Property Consultant</value>
+    </values>
+    <values>
+        <field>Err_Activity_Status_Required__c</field>
+        <value xsi:type="xsd:string">Activity Status is required.</value>
+    </values>
+    <values>
+        <field>Err_Activity_Type_Required__c</field>
+        <value xsi:type="xsd:string">Activity Type is required.</value>
+    </values>
+    <values>
+        <field>Err_Agency_Required__c</field>
+        <value xsi:type="xsd:string">Agency Name is required.</value>
+    </values>
+    <values>
+        <field>Err_Meeting_Dates_Invalid__c</field>
+        <value xsi:type="xsd:string">Meeting End Date and Time can’t be before Meeting Start Date and Time.</value>
+    </values>
+    <values>
+        <field>Err_Meeting_Dates_Required__c</field>
+        <value xsi:type="xsd:string">Meeting Start and End Date/Time are required.</value>
+    </values>
+    <values>
+        <field>Err_Mode_Required__c</field>
+        <value xsi:type="xsd:string">Mode of Meeting is required for Meeting.</value>
+    </values>
+    <values>
+        <field>Err_No_Access__c</field>
+        <value xsi:type="xsd:string">You are not authorized to access this feature.</value>
+    </values>
+    <values>
+        <field>Err_Project_Required__c</field>
+        <value xsi:type="xsd:string">Project is required for Site Visit.</value>
+    </values>
+    <values>
+        <field>Err_Subject_Required__c</field>
+        <value xsi:type="xsd:string">Subject is required.</value>
+    </values>
+    <values>
+        <field>Meeting_Past_Days_Limit__c</field>
+        <value xsi:type="xsd:double">4.0</value>
+    </values>
+    <values>
+        <field>Restricted_Activity_Types__c</field>
+        <value xsi:type="xsd:string">Agency Meeting</value>
+    </values>
+    <values>
+        <field>Restricted_Categories__c</field>
+        <value xsi:type="xsd:string">Indirect Sales</value>
+    </values>
+    <values>
+        <field>Restricted_Departments__c</field>
+        <value xsi:type="xsd:string">Sales Operations</value>
+    </values>
+    <values>
+        <field>Restricted_Profiles__c</field>
+        <value xsi:type="xsd:string">Property Consultant</value>
+    </values>
+    <values>
+        <field>Site_Visit_Activity__c</field>
+        <value xsi:type="xsd:string">Site Visit</value>
+    </values>
+    <values>
+        <field>Training_Activity_Types__c</field>
+        <value xsi:type="xsd:string">Training</value>
+    </values>
+</CustomMetadata>

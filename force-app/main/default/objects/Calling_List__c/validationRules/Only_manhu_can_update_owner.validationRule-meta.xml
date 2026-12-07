@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_manhu_can_update_owner</fullName>
+    <active>false</active>
+    <errorConditionFormula>NOT(AND(ISCHANGED(OwnerId),NOT(OR($User.Id == &quot;005Vo00000N6ltuIAB&quot;,
+																														$User.Id == &quot;005Vo00000N7tMNIAZ&quot;,
+																														$Profile.Name == &quot;System Administrator&quot;
+																														)
+																										)
+			))</errorConditionFormula>
+    <errorMessage>you are not authorize to update owner !!</errorMessage>
+</ValidationRule>

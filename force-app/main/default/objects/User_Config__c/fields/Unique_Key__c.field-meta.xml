@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unique_Key__c</fullName>
+    <description>For defining the value we will be referring. It can be profile, role, category, any value. Based on the purpose we will be defining this. This is for identify, based on what we need to tag to the respective users. Based on the purpose and key we will be checking this record is available, if not we will be creating this record</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Specific key which we should use to identify which config to be checked</inlineHelpText>
+    <label>Unique Key</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

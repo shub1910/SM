@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Litigation</fullName>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Assignment executed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Communicate to complainant</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Complaint Analysis</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Document Archival</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Document Verification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Download Copy of Oqood</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Download Copy of SPA</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Download Unit Layout</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Download and Share the copy of SPA</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Draft</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Escalated</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate AOPT Letter</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate NOC</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Generate SPA%2FAGS Agreement</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress CCO Discount Approval</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress Collection HOD</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In-Progress Operation HOD</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Initiate Fund Transfer</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Manager Rejected</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>New</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>On Hold</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending For Finance Multi Allocation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for Bank Clearance Confirmation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for COCD Verification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for CRM Validation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for Customer Notification</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for Resolution</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for SPA Execution</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for SPA generation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending for finance validation</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending with CRM Team</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pending with Legal Team</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Refund%2FBank Clearance Confirmation from customer</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>SPA Executed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Send Executed SPA</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Send Project updates</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Share copy of Documents</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Share project updates</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Submitted</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Under Review Finance</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Updates from Development Team</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Upload Documents</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Waiting for Signed SPA to be received</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Waiting to communicate to Complainant</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

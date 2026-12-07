@@ -1,0 +1,314 @@
+.attachFileClass.slds-file-selector__dropzone .attachFileClass.slds-file-selector__button:after{
+    content: 'Upload' !important;
+    font-size: .8125rem !important;
+    color: rgba(27, 82, 151, 1.0) !important;
+  }
+  .buttonCenter {
+    text-align-last: center;
+  }
+  
+  .borderTop {
+    border-top: 1px solid #c3bfbf;
+  }
+  
+  td{
+    overflow: visible !important;
+  }
+  .customers {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .customers td,
+  .customers th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  .customers tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  .customers tr:hover {
+    background-color: #ddd;
+  }
+  
+  .customers th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0176d3;
+    color: white;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    background-color: #0176d3;
+    padding: 10px;
+    margin: 10px;
+  }
+  
+  .header2 {
+    display: flex;
+    align-items: center;
+    /* background-color: #0176d3; */
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-top: 1px solid rgb(218, 214, 214);
+  }
+  
+  .custom-icon {
+    --sds-c-icon-color-foreground-default: white;
+  }
+  
+  .header-text {
+    margin-left: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+  }
+  
+  .header-text2 {
+    margin-left: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    /* color: white; */
+  }
+  
+  .nextBtn {
+    margin-left: auto;
+    order: 2;
+  }
+  
+  .customers2 {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .customers2 td,
+  .customers2 th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  .customers2 tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  .customers2 tr:hover {
+    background-color: #ddd;
+  }
+  
+  .customers2 th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0a487a;
+    color: white;
+  }
+  
+  .myBtnBrand {
+    --sds-c-button-brand-color-background: #080863;
+  }
+  
+  .sldsCardpaddingSB {
+    /*  padding : 20px; */
+    margin-top: 20px;
+    background-color: white;
+    width: fit-content;
+  }
+  
+  .headerApproval {
+    display: flex;
+    align-items: center;
+    background-color: #ececec;
+    padding: 10px;
+    border: 1px solid #ececec;
+  }
+  
+  .header-textSB {
+    margin-left: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #898989;
+  }
+  
+  .approvalTable2 {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  
+  .approvalTable2 td,
+  .approvalTable2 th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  .approvalTable2 tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  .approvalTable2 tr:hover {
+    background-color: #ddd;
+  }
+  
+  .approvalTable2 th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0d71c1;
+    color: white;
+    font-weight: bold;
+  }
+  
+  .right-align {
+    margin-left: auto;
+  }
+  
+  .my-brand {
+    --sds-c-button-brand-color-background: #0a487a;
+  }
+  
+  .custom-icon-token-amount {
+    --sds-c-icon-color-foreground-default: #0d71c1;
+  }
+  
+  .applied-discount {
+    width: fit-content;
+    display: flex;
+    justify-content: start;
+  } 
+  .applied-promotion {
+    width: 15rem;
+    display: flex;
+    justify-content: start;
+  }
+
+  /* for table width */
+  .table-container {
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+  th, td {
+    max-width: 150px; /* Adjust based on content */
+    white-space: normal; /* Prevent text wrapping */
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed; /* Forces equal column distribution */
+  }
+
+th:nth-child(1), 
+td:nth-child(1) {
+    width: fit-content;
+    text-overflow: ellipsis; /* Truncate text if it overflows */
+    white-space: normal; /* Prevent wrapping */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.approvalTable2 {
+    position: relative; /* Ensure the dropdown respects positioning */
+    overflow: visible; /* Prevent dropdown from being clipped */
+}
+.c-custom-lookup-l-w-c-component {
+    position: relative;
+}
+.custom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  background-color: #ececec;
+  padding: 12px;
+}
+
+.title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-with-icon h2 {
+  color: #666;
+  font-weight: normal;
+  font-size: 1.125rem;
+}
+/* Card Styling */
+.fgr-card {
+  background-color: #fcfcfc;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.fgr-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: #0176d3;
+  color: #fff;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.fgr-icon {
+  margin-right: 0.75rem;
+  --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.fgr-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Input Area */
+.fgr-border {
+  border-top: 1px solid #d8dde6;
+  padding: 1rem;
+  background: #fff;
+}
+
+.fgr-col {
+  padding: 0.75rem;
+}
+
+/* Buttons */
+.fgr-button-row {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.fgr-button {
+  margin-left: 1rem;
+  background-color: #0176d3;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.fgr-button:hover {
+  background-color: #0258a0;
+}
+
+/* Document Uploader */
+.fgr-docs {
+  padding: 1rem;
+  background-color: #f4f6f9;
+  border: 1px solid #d8dde6;
+  border-radius: 6px;
+  margin: 1rem;
+}

@@ -1,0 +1,291 @@
+<template>
+    <div class="page-wrapper">
+        <div class="a4-container">
+
+
+            <div class="title-wrapper">
+                <span class="custom-title">Activity Planner</span>
+            </div>
+
+            <template if:true={accessChecked}>
+                <template if:true={hasAccess}>
+                    <lightning-card>
+                        <div class="slds-p-around_small">
+                            <lightning-layout multiple-rows>
+
+                                <lightning-layout-item size="6" class="slds-p-right_small">
+                                    <template if:true={isTypeReady}>
+                                        <lightning-combobox label="Activity Type" options={typeOptions}
+                                            value={activityType} required onchange={handleTypeChange}
+                                            disabled={isPropertyConsultantIndirect}>
+                                        </lightning-combobox>
+                                    </template>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="6" class="slds-p-left_small">
+                                    <template if:true={isStatusReady}>
+                                        <lightning-combobox label="Activity Status" options={statusOptions}
+                                            value={activityStatus} required onchange={handleStatusChange}>
+                                        </lightning-combobox>
+                                    </template>
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="12">
+                                    <lightning-input label="Subject" required data-field="subject" value={subject}
+                                        onchange={handleInputChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="12" class="relative">
+                                    <lightning-input type="search" label="Agency Name" value={agencySearchKey} required
+                                        onchange={handleAgencySearch} disabled={isRecordActionContext}>
+                                    </lightning-input>
+
+                                    <template if:true={hasFilteredAgencies}>
+                                        <div class="lookup-box">
+                                            <template for:each={filteredAgencies} for:item="agency">
+                                                <div key={agency.id} class="lookup-item" data-id={agency.id}
+                                                    data-name={agency.name} onclick={handleAgencySelect}>
+                                                    {agency.name}
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+
+                                <template if:false={isAgencySelectedFromLookup}>
+                                    <template if:false={isRecordActionContext}>
+                                        <lightning-layout-item size="12">
+                                            <lightning-input label="Unregistered Agency" value={agencyIfNotAny}
+                                                data-field="agencyIfNotAny" onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </lightning-layout-item>
+                                    </template>
+                                </template>
+
+                                <lightning-layout-item size="12">
+                                    <lightning-input label="Person You Met" data-field="personYouMet"
+                                        required={isPropertyConsultantIndirect} value={personYouMet}
+                                        onchange={handleInputChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="12">
+                                    <template if:true={isDesignationReady}>
+                                        <lightning-combobox label="Designation" options={designationOptions}
+                                            required={isPropertyConsultantIndirect} value={designation}
+                                            onchange={handleDesignationChange}>
+                                        </lightning-combobox>
+                                    </template>
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="12">
+                                    <lightning-input type="email" label="Email" data-field="email" value={email}
+                                        required={isPropertyConsultantIndirect} pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                                        message-when-pattern-mismatch="Enter a valid email (example@domain.com)"
+                                        onchange={handleInputChange}>
+                                    </lightning-input>
+
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="12">
+                                    <template if:true={isModeReady}>
+                                        <lightning-combobox label="Mode of Meeting" options={modeOptions}
+                                            value={modeOfMeeting} required={isModeRequired} onchange={handleModeChange}>
+                                        </lightning-combobox>
+                                    </template>
+                                </lightning-layout-item>
+
+                                <template if:true={showMeetingDateFields}>
+                                    <lightning-layout-item size="6" class="slds-p-right_small">
+                                       <lightning-input type="datetime-local" label="Meeting Start Date and Time"
+    required={isMeetingDatesRequired} min={minMeetingDate}
+    value={meetingStart} onchange={handleMeetingStartChange}>
+</lightning-input>
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item size="6" class="slds-p-left_small">
+                                        <lightning-input type="datetime-local" label="Meeting End Date and Time"
+                                            required={isMeetingDatesRequired} value={meetingEnd}
+                                            onchange={handleMeetingEndChange}>
+                                        </lightning-input>
+                                    </lightning-layout-item>
+                                </template>
+
+                                <template if:true={showCountryField}>
+                                    <lightning-layout-item size="12">
+                                        <lightning-combobox label="Country" options={countryOptions} value={country}
+                                            required={isPropertyConsultantIndirect} onchange={handleCountryChange}>
+                                        </lightning-combobox>
+                                    </lightning-layout-item>
+                                </template>
+
+                                <lightning-layout-item size="12">
+                                    <lightning-input type="number" min="1" label="Number of Attendants"
+                                        required={isPropertyConsultantIndirect} value={attendants}
+                                        data-field="attendants" onchange={handleInputChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12" class="relative">
+                                    <lightning-input type="search" label="Search Projects" required={isProjectRequired}
+                                        data-id="projectSearch" value={projectSearchKey} onchange={handleProjectSearch}>
+                                    </lightning-input>
+                                    <template if:true={hasFilteredProjects}>
+                                        <div class="lookup-box">
+                                            <template for:each={filteredProjects} for:item="project">
+                                                <div key={project.id} class="lookup-item" data-id={project.id}
+                                                    data-name={project.name} onclick={handleProjectSelect}>
+                                                    {project.name}
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+
+
+                                <template if:true={hasSelectedProjects}>
+                                    <lightning-layout-item size="12">
+                                        <div class="project-pill-container">
+                                            <template for:each={selectedProjects} for:item="project">
+                                                <lightning-pill key={project.id} label={project.name} name={project.id}
+                                                    onremove={handleRemoveProject} disabled={disableProjectRemove}>
+                                                </lightning-pill>
+                                            </template>
+                                        </div>
+                                    </lightning-layout-item>
+                                </template>
+
+
+                                <lightning-layout-item size="12">
+                                    <lightning-input label="Future Projects" value={FutureProjects}
+                                        data-field="FutureProjects" onchange={handleInputChange}>
+                                    </lightning-input>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12">
+                                    <lightning-textarea label="Remarks" required={isRemarksRequired} value={remarks}
+                                        data-field="remarks" onchange={handleInputChange}>
+                                    </lightning-textarea>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="6" class="slds-p-right_small">
+
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label custom-upload-label photo-label">
+                                            <abbr class="slds-required" title="required">*</abbr>
+                                            Upload Photo
+                                        </label>
+
+                                        <div class="slds-form-element__control">
+                                            <lightning-file-upload label="" record-id={userId} accept=".jpg,.jpeg,.png"
+                                                disabled={isPhotoLimitReached} onuploadfinished={handlePhotoUpload}>
+                                            </lightning-file-upload>
+                                        </div>
+
+                                        <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                            Max 1 file, 3 MB.<br/>
+                                            Accepted formats: JPG, JPEG, PNG
+                                        </div>
+
+                                        <template if:true={showPhotoRequiredError}>
+                                            <div class="slds-form-element__help">
+                                                Complete this field.
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <template if:true={hasUploadedPhotos}>
+                                        <div class="project-pill-container slds-m-top_small">
+                                            <template for:each={tempUploadedPhotos} for:item="photo">
+                                                <lightning-pill key={photo.documentId} label={photo.name}
+                                                    name={photo.documentId} onremove={handleRemovePhoto}>
+                                                </lightning-pill>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+
+
+                                <lightning-layout-item size="6" class="slds-p-left_small">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label custom-upload-label">
+                                            Upload Documents
+                                        </label>
+
+
+                                        <div class="slds-form-element__control">
+                                            <lightning-file-upload label="" record-id={userId} multiple
+                                                disabled={isDocumentLimitReached}
+                                                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+                                                onuploadfinished={handleDocumentUpload}>
+                                            </lightning-file-upload>
+                                        </div>
+
+                                        <div class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                            Max 3 files, 3 MB each.<br/>
+                                            Accepted formats: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG
+                                        </div>
+                                    </div>
+
+                                    <template if:true={hasUploadedDocuments}>
+                                        <div class="project-pill-container slds-m-top_small">
+                                            <template for:each={tempUploadedDocuments} for:item="doc">
+                                                <lightning-pill key={doc.documentId} label={doc.name}
+                                                    name={doc.documentId} onremove={handleRemoveDocument}>
+                                                </lightning-pill>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+
+                                <template if:true={showCommentsField}>
+                                    <lightning-layout-item size="12" class="slds-m-top_medium">
+                                        <lightning-textarea label="Comments if file not uploaded" value={comments}
+                                            required={isCommentsRequired} onchange={handleCommentsChange}>
+                                        </lightning-textarea>
+                                    </lightning-layout-item>
+                                </template>
+
+                                <lightning-layout-item size="12" class="slds-align_absolute-center slds-m-top_large">
+                                    <lightning-button variant="brand" label="Submit" onclick={handleFinalSubmit}>
+                                    </lightning-button>
+                                </lightning-layout-item>
+
+                            </lightning-layout>
+                        </div>
+                    </lightning-card>
+                </template>
+            </template>
+
+            <template if:false={hasAccess}>
+                <div class="slds-p-around_large slds-text-align_center">
+
+                    <lightning-icon icon-name="utility:lock" size="large"
+                        class="slds-m-bottom_small slds-text-color_error">
+                    </lightning-icon>
+
+                    <p class="slds-text-heading_medium slds-m-bottom_x-small">
+                        Access Restricted
+                    </p>
+
+                    <p class="slds-text-body_regular slds-m-top_small">
+                        <span class="slds-text-color_error slds-text-heading_small">
+                <b>You are not authorized to access this page.</b>
+            </span>
+                    </p>
+
+                    <p class="slds-text-heading_medium slds-text-color_error slds-m-top_small">
+                        <b>Please reach out to Agency Operations Team for further Access</b>
+                    </p>
+
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

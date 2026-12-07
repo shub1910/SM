@@ -1,0 +1,15 @@
+.custom-container{
+	color : black;
+}
+
+@media (min-width: 30em) {
+    .other-value {
+        width: 30%;
+    }
+}
+@media (min-width: 30em) {
+    .other-label {
+        padding-right: 2rem; /* adjust spacing */
+        width: 55%;          /* override default width */
+    }
+}

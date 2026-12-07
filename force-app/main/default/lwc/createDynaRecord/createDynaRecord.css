@@ -1,0 +1,307 @@
+/* ==================== EXISTING ACCORDION CARD STYLES ==================== */
+.accordion-card {
+    background-color: #ffffff;
+    border-radius: 0.25rem;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 0.375rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    transition: box-shadow 0.2s ease;
+}
+
+.accordion-card:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Padding for the accordion body */
+.lightning-accordion-section .slds-accordion__content {
+    padding: 0.375rem;
+}
+
+/* ==================== CUSTOM ACCORDION STYLES ==================== */
+.accordion-section {
+    background-color: #ffffff;
+    border-radius: 0.25rem;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 0.375rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    transition: box-shadow 0.2s ease;
+    position: relative;
+    overflow: visible;
+}
+
+.accordion-section:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Accordion Header */
+.accordion-header {
+    display: flex;
+    align-items: center;
+    padding: 0.750rem 0.5rem;
+    background-color: #ffffff;
+    cursor: pointer;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.accordion-header:hover {
+    /* background-color: #0026ff63; */
+}
+
+.accordion-icon {
+    margin-right: 0.25rem;
+}
+
+.accordion-title {
+    flex: 1;
+    font-size: 0.975rem;
+    font-weight: 600;
+    margin: 0;
+    color: #080707;
+    padding-left: 5px;
+}
+
+.accordion-chevron {
+    transition: transform 0.3s ease;
+}
+
+.accordion-chevron.expanded {
+    transform: rotate(180deg);
+}
+
+/* Accordion Body */
+.accordion-body {
+    overflow: visible;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+    position: relative;
+    background-color: #f3f2f2;
+
+}
+
+.accordion-body.collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+}
+
+.accordion-body.expanded {
+    max-height: 5000px;
+    opacity: 1;
+    padding: 0.375rem;
+}
+
+/* ==================== RELATED LIST CONTAINER ==================== */
+.related-list-container .accordion-section {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+}
+
+.related-list-body {
+    padding: 0.125rem 0.25rem;
+}
+
+/* ==================== RELATED LIST STYLES ==================== */
+.relatedList {
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.relatedList .slds-page-header {
+    background-color: #fafaf9;
+    padding: 0.375rem 0.5rem;
+    border-bottom: 1px solid #dddbda;
+}
+
+.relatedList .slds-text-heading_small {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #080707;
+}
+
+/* ==================== RELATED LIST ROW WRAPPER ==================== */
+.related-list-row-wrapper {
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.25rem 1.75rem 0.25rem 0.375rem;
+    margin-bottom: 0.25rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    overflow: visible;
+}
+
+.related-list-row-wrapper:hover {
+    background-color: #fafaf9;
+    border-color: #c9c7c5;
+}
+
+.related-list-row-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+/* Delete Button */
+.delete-button-container {
+    position: absolute;
+    top: 0.125rem;
+    right: 0.125rem;
+}
+
+/* Layout Overrides */
+.related-list-row-wrapper lightning-layout {
+    margin: 0 !important;
+    overflow: visible;
+}
+
+.related-list-row-wrapper lightning-layout-item {
+    padding: 0.125rem 0.25rem !important;
+}
+
+.related-list-row-wrapper .slds-p-around_small {
+    padding: 0 !important;
+}
+
+/* ==================== ERROR STYLES ==================== */
+.custom-error {
+    color: #c23934;
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+    margin-top: -0.125rem;
+    padding-left: 0.125rem;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .accordion-title {
+        font-size: 0.8125rem;
+    }
+
+    .related-list-row-wrapper {
+        padding: 0.25rem 1.5rem 0.25rem 0.25rem;
+    }
+}
+
+/* ==================== LIGHTNING LAYOUT ==================== */
+lightning-layout-item {
+    padding: 0.125rem 0.25rem;
+    position: relative;
+    overflow: visible;
+}
+
+lightning-layout {
+    overflow: visible;
+}
+
+
+  
+
+/* ==================== FIELD DENSITY ==================== */
+.related-list-row-wrapper .slds-form-element {
+    margin-bottom: 0.0625rem;
+}
+
+.related-list-row-wrapper .slds-form-element__label {
+    font-size: 0.6875rem;
+    margin-bottom: 0.0625rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.related-list-row-wrapper .slds-input,
+.related-list-row-wrapper .slds-select,
+.related-list-row-wrapper .slds-textarea {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.25rem;
+    min-height: 1.5rem;
+}
+
+/* Global compact fields */
+.slds-form-element {
+    margin-bottom: 0.25rem;
+}
+
+.slds-form-element__label {
+    font-size: 0.8125rem;
+    margin-bottom: 0.125rem;
+}
+
+.slds-input,
+.slds-select,
+.slds-textarea {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.slds-input {
+    min-height: 2rem;
+}
+
+/* ==================== FILE UPLOAD COMPACT ==================== */
+.related-list-row-wrapper .slds-file-selector,
+.related-list-row-wrapper .slds-file-selector__dropzone {
+    margin-bottom: 0.0625rem;
+    padding: 0.1875rem 0.25rem;
+}
+
+.related-list-row-wrapper .slds-file-selector__button {
+    padding: 0.125rem 0.375rem;
+    font-size: 0.6875rem;
+}
+
+.related-list-row-wrapper .slds-pill {
+    padding: 0.0625rem 0.25rem;
+    font-size: 0.6875rem;
+}
+
+/* ==================== BUTTON SPACING ==================== */
+.slds-grid_align-end {
+    justify-content: flex-end;
+}
+
+.slds-grid_align-spread {
+    justify-content: space-between;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes slideDown {
+    from { max-height: 0; opacity: 0; }
+    to { max-height: 5000px; opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { max-height: 5000px; opacity: 1; }
+    to { max-height: 0; opacity: 0; }
+}
+
+.accordion-body.expanding {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.accordion-body.collapsing {
+    animation: slideUp 0.3s ease forwards;
+}
+
+
+/* Keep wrapper always on top */
+.zindex-wrapper {
+    position: relative;
+    z-index: 2;  
+}
+
+.custom-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #080707;
+}
+
+/* Required asterisk on the left */
+.required-asterisk {
+    color: #c23934;
+    font-weight: 700;
+    margin-right: 0.125rem;  /* small space between asterisk and label */
+}

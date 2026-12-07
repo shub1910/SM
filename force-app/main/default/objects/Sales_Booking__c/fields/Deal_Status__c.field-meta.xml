@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Status__c</fullName>
+    <label>Deal Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>URRF Generated</fullName>
+                <default>false</default>
+                <label>URRF Generated</label>
+            </value>
+            <value>
+                <fullName>URRF Sent</fullName>
+                <default>false</default>
+                <label>URRF Sent</label>
+            </value>
+            <value>
+                <fullName>URF Time Out</fullName>
+                <default>false</default>
+                <label>URF Time Out</label>
+            </value>
+            <value>
+                <fullName>Awaiting more information on POP</fullName>
+                <default>false</default>
+                <label>Awaiting more information on POP</label>
+            </value>
+            <value>
+                <fullName>AML Verification In Progress</fullName>
+                <default>false</default>
+                <label>AML Verification In Progress</label>
+            </value>
+            <value>
+                <fullName>Under Verification</fullName>
+                <default>false</default>
+                <label>Under Verification</label>
+            </value>
+            <value>
+                <fullName>Verified</fullName>
+                <default>false</default>
+                <label>Verified</label>
+            </value>
+            <value>
+                <fullName>Pending SPA Generation</fullName>
+                <default>false</default>
+                <label>Pending SPA Generation</label>
+            </value>
+            <value>
+                <fullName>SPA Generated</fullName>
+                <default>false</default>
+                <label>SPA Generated</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Execution in Progress</fullName>
+                <default>false</default>
+                <label>SPA Generated - Execution in Progress</label>
+            </value>
+            <value>
+                <fullName>Sold</fullName>
+                <default>false</default>
+                <label>Sold</label>
+            </value>
+            <value>
+                <fullName>Under Sales Admin Review</fullName>
+                <default>false</default>
+                <label>Under Sales Admin Review</label>
+            </value>
+            <value>
+                <fullName>KYC Verified</fullName>
+                <default>false</default>
+                <label>KYC Verified</label>
+            </value>
+            <value>
+                <fullName>Pending AML</fullName>
+                <default>false</default>
+                <label>Pending AML</label>
+            </value>
+            <value>
+                <fullName>Handover Letter - Execution in Progress</fullName>
+                <default>false</default>
+                <label>Handover Letter - Execution in Progress</label>
+            </value>
+            <value>
+                <fullName>Resale Completed</fullName>
+                <default>false</default>
+                <label>Resale Completed</label>
+            </value>
+            <value>
+                <fullName>DLD Termination Completed</fullName>
+                <default>false</default>
+                <label>DLD Termination Completed</label>
+            </value>
+            <value>
+                <fullName>Under Cancellation</fullName>
+                <default>false</default>
+                <label>Under Cancellation</label>
+            </value>
+            <value>
+                <fullName>Proof Of Payment Rejected</fullName>
+                <default>false</default>
+                <label>Proof Of Payment Rejected</label>
+            </value>
+            <value>
+                <fullName>AML Rejected</fullName>
+                <default>false</default>
+                <label>AML Rejected</label>
+            </value>
+            <value>
+                <fullName>KYC Rejected</fullName>
+                <default>false</default>
+                <label>KYC Rejected</label>
+            </value>
+            <value>
+                <fullName>Token Payment Rejected</fullName>
+                <default>false</default>
+                <label>Token Payment Rejected</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

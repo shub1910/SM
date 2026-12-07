@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Rule 4</label>
+    <protected>false</protected>
+    <values>
+        <field>Approver_Role__c</field>
+        <value xsi:type="xsd:string">HOD Operations;HOD Finance;CEO</value>
+    </values>
+    <values>
+        <field>Maximum_Amount__c</field>
+        <value xsi:type="xsd:double">9.99999999E8</value>
+    </values>
+    <values>
+        <field>Minimum_Amount__c</field>
+        <value xsi:type="xsd:double">100000.0</value>
+    </values>
+    <values>
+        <field>Reason_Category__c</field>
+        <value xsi:type="xsd:string">Advance_Payment</value>
+    </values>
+</CustomMetadata>

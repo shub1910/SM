@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Line_Item__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to the Payment Line Item matched by Due Date from the active Payment Plan of the linked Sales Booking. Added by Akshay.</description>
+    <label>Payment Line Item</label>
+    <referenceTo>Payment_Line_Item__c</referenceTo>
+    <relationshipName>DDS_Records</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

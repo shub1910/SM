@@ -1,0 +1,307 @@
+<template>
+    <div class="fullscreen-container">
+        <template if:true={displaySpinner}>
+            <lightning-spinner class="spins" alternative-text="Loading..." size="large" variant="brand"></lightning-spinner>
+        </template>
+        <div class="scrollable-content">
+            <div class="navbar slds-m-left_medium slds-m-top_medium">
+                <div class="dropdown slds-m-around_x-small">
+                    <button class="dropbtn" onclick={navigateToHomePage} >Home</button>
+                </div>
+                <div class="dropdown slds-m-around_x-small" >
+                    <button class="dropbtn" onclick={generateNotices}>Generate Notices</button>
+                    
+                </div>
+
+                <div class="dropdown slds-m-around_x-small" if:true={AllOtherBtnsVisible}>
+                    <button class="dropbtn"  onclick={showSendEmails}>Send Email Notices
+                    </button>
+                    <template if:true={SendEmailOptions}>
+                        <div class="dropdown-content" >
+                        </div>
+                    </template>
+                </div>
+             <!--   <div class="dropdown slds-m-around_x-small" if:true={AllOtherBtnsVisible}>
+                    <button class="dropbtn"  name="Handover Notice 2 signed" onclick={PreviewDoc}>Print/Preview</button>
+                </div>
+                <div class="dropdown slds-m-around_x-small">
+                    <button class="dropbtn" onclick={download} >Export Units</button>
+                </div>-->
+            </div>
+            <div class="slds-clearfix fontbold slds-m-top_large slds-m-left_medium">
+                <lightning-input type="search" class="slds-float_left btns2" label="Search Unit"
+                    onchange={handleSearch} value={searchKey} style="width:9% !important;"></lightning-input>
+              <!--  <lightning-combobox class="slds-float_left btns2" dropdown-alignment="auto" label="Unit Name" name="Unit Name" value={value}
+                    placeholder="Unit Name" options={unitNameValueSet} onchange={handleChanged}>
+                </lightning-combobox>-->
+                <template lwc:if={showProjectNdBuilding}>
+                    <lightning-combobox  class="slds-float_left btns2" dropdown-alignment="auto" name="Project Name" value={projectValue} label="Project Name"
+                        data-vname="projectValue"
+                        placeholder="Project Name" options={projNameValueSet} onchange={handleFilterChanged}>
+                    </lightning-combobox>
+                    <lightning-combobox name="Buildings Name" class="slds-float_left btns2" label="Buildings Name" style="width:8% !important;"
+                        data-vname="building"
+                        placeholder="Buildings" value={building} options={getBldForProj} onchange={handleFilterChanged}>
+                    </lightning-combobox>
+                </template>
+                
+                <lightning-combobox dropdown-alignment="auto" class="slds-float_left btns2" name="Snag Completed" value={snagCompleted} label='Snag Completed'
+                    data-vname="snagCompleted"
+                    placeholder="Snag Completed" options={snagCompletedValueSet} onchange={handleFilterChanged} style="width:12% !important;">
+                </lightning-combobox>
+              
+                <lightning-combobox name="Show Entries" class="slds-float_right btns3" label="Show Entries" dropdown-alignment="auto"
+                    placeholder="Select Entries" value={entries} options={entiresOpions} onchange={handlePaginations}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-clearfix fontbold slds-m-top_medium slds-m-left_medium">
+                <lightning-button variant="Reset" label="Reset" class="slds-float_left btns2 paddings"
+                    title="Reset Filter" onclick={reset}></lightning-button>
+              <!--  <lightning-button variant="Upload File" label="Upload File" class="slds-float_left btns2 paddings"
+                    title="Upload File" onclick={OpenUploadFileModal}></lightning-button> -->
+                <lightning-button label="Refresh" title="Refresh" icon-name="utility:refresh" onclick={refresh} class="slds-float_left btns2 paddings"></lightning-button>
+            </div>
+
+            <div style="text-align: center;">
+                <lightning-button label="Previous" class="slds-m-right_x-small button-color" variant="brand" onclick={previousPage} disabled={disablePrevious}></lightning-button>
+                <span class="slds-m-right_x-small slds-m-left_x-small"><b>Page {PageNumber}</b></span>
+                <lightning-button label="Next" class="slds-m-right_x-small button-color" variant="brand" onclick={nextPage} disabled={disableNext}></lightning-button>            
+                <span class="slds-m-top_x-small slds-m-left_x-small" style="float: right; vertical-align: middle;"><b style="vertical-align: middle;">Total Units : {unitCount}</b></span>
+            </div>
+           
+            <div class="slds-table--header-fixed_container" style="padding-top: 0;">
+                <div class="slds-scrollable tableFixHead " style={tableHeight}>
+                    <template if:true={showSpinner}>
+                        <lightning-spinner class="spins" alternative-text="Loading..." size="large" variant="brand"></lightning-spinner>
+                    </template>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th class="tableHeading fixFirstTwoCol" scope="col" style="text-align: center;left:0; z-index: 7;">
+                                    <div>
+                                        <lightning-input onchange={handleMasterCheckbox} type="checkbox" checked={selectedAll}></lightning-input>
+                                    </div>
+                                </th>
+                                <th class="tableHeading fixFirstTwoCol" scope="col" style="left:50px;z-index: 7;">
+                                    <div class="slds-truncate" style="color:white" title="Unit Name">Unit Name</div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <div class="slds-truncate" style="color:white" title="Project Name">Project Name</div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <div class="slds-truncate" style="color:white" title="Preview Email">Preview Email</div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Notice Generated Date"
+                                        value={noticeGeneratedDate} placeholder="Notice Generated Date" data-vname="noticeGeneratedDate"
+                                        options={noticeGenDateValueSet} onchange={handleFilterChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Notice Generated Date"
+                                    onclick={changeOrder}> Notice Generated Date
+                                    <template lwc:if={changeNoticeGeneratedDateOrder}>
+                                        <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC" data-field="Notice_Generated_Date__c"
+                                            size="x-small" alternative-text="ASC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-icon icon-name="utility:arrowdown" variant="bare" data-order="ASC" data-field="Notice_Generated_Date__c"
+                                            size="x-small" alternative-text="DESC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                    </template>
+                                    </div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Customer Name" value={customerName}
+                                        data-vname="customerName"
+                                        placeholder="Customer Name" options={customerNameValueSet} onchange={handleFilterChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Customer Name">Customer Name
+                                    </div>
+                                </th>
+                                <th class="tableHeading" scope="col">                                
+                                    <div class="slds-truncate" style="color:white" title="Building">Building</div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Paid Percentage"
+                                        value={paidPercentValue} placeholder="Paid Percentage"
+                                        data-vname="paidPercentValue"
+                                        options={paidPercentageValueSet} onchange={handleFilterChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Paid Percentage">Paid Percentage</div> 
+                                </th>
+
+                                <th class="tableHeading" scope="col">
+                                    <div class="slds-truncate" style="color:white" title="Selling Price">Selling Price</div> 
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Floor" value={floorValue} data-vname="floorValue"
+                                        placeholder="Floor" options={getFloorBasedOnProjectBuilding} onchange={handleFilterChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Floor">Floor</div>
+                                </th>
+                                
+                                <th class="tableHeading" scope="col"> 
+                                    <lightning-combobox dropdown-alignment="auto" name="Snag Completed" value={snagCompleted}
+                                        data-vname="snagCompleted"
+                                        placeholder="Snag Completed" options={snagCompletedValueSet} onchange={handleFilterChanged}>
+                                    </lightning-combobox>                              
+                                    <div class="slds-truncate" style="color:white" title="Snag Completed">SnagCompleted</div>
+                                </th>
+                             
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="First Notice Date" value={hNSDate}
+                                        data-vname="hNSDate"
+                                        placeholder="First Notice Date" options={hnsDateValueSet} 
+                                        onchange={handleFilterChanged}> </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="First Notice Date" onclick={changeOrder}>First Notice Date
+                                        <template lwc:if={changeNoticeSentDateOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC" data-field="Handover_Notice_Sent_Date__c"
+                                                size="x-small" alternative-text="ASC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare" data-order="ASC" data-field="Handover_Notice_Sent_Date__c"
+                                                size="x-small" alternative-text="DESC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                    </div>
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Reminder Date" value={nrDate}
+                                        data-vname="nrDate"
+                                        placeholder="Notice Reminder Date" options={noticeReminderDateValueSet}
+                                        onchange={handleFilterChanged}> </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Notice Reminder Date"  onclick={changeOrder}>Notice Reminder Date
+                                        <template lwc:if={changeReminderNoticeSentDateOrder}>
+                                            <lightning-icon icon-name="utility:arrowup" variant="bare" data-order="DESC" data-field="Notice_Reminder1_Date__c"
+                                                size="x-small" alternative-text="ASC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:arrowdown" variant="bare" data-order="ASC" data-field="Notice_Reminder1_Date__c"
+                                                size="x-small" alternative-text="DESC" class="slds-m-left_xx-small sort-icon"></lightning-icon>
+                                        </template>
+                                    </div>
+                                </th>
+                               
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Appointment Status"
+                                        value={Appointment_Status} placeholder="Appointment Status"
+                                        options={appointment_statusArrayOptions} onchange={AppointmentStatusChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Appointment Status">Appointment Status</div> 
+                                </th>
+                                
+                                <th class="tableHeading" scope="col">
+                                    <div class="slds-truncate" style="color:white" title="Nationality">Nationality</div> 
+                                </th>
+
+                                
+
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Amount Paid"
+                                        value={amountPaid} placeholder="Amount Paid"
+                                        data-vname="amountPaid"
+                                        options={amountPaidValueSet} onchange={handleFilterChanged}>
+                                    </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Amount Paid">Amount Paid</div> 
+                                </th>
+                                <th class="tableHeading" scope="col">
+                                    <lightning-combobox dropdown-alignment="auto" name="Notice Type"
+                                        value={noticeType} placeholder="Notice Type" data-vname="noticeType"
+                                        options={noticeTypeValueSet} onchange={handleFilterChanged}>
+                                     </lightning-combobox>
+                                    <div class="slds-truncate" style="color:white" title="Notice Type">Notice Type</div> 
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={visibleRecords} for:item="unitdata" for:index="index">
+                                <tr key={unitdata.Id} class={unitdata.className}>
+
+                                    <td scope="col" style="left:0px;" class={unitdata.className}>
+                                        <div>
+                                            <lightning-input type="checkbox" value={unitdata.Name} onchange={handleCUCheckbox}
+                                            class="all-checkbox" data-id={unitdata.Id} data-index={index} data-rowindex={unitdata.Rowindex} checked={unitdata.IsCheck}>
+                                            </lightning-input>
+                                        </div>
+                                    </td>
+                                    <td scope="col" class={unitdata.className}  style="left:50px;" >
+                                        <div>
+                                            <a href={unitdata.cuLink} target="_blank">
+                                                {unitdata.Name}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td scope="col">
+                                        <div if:true={unitdata.Project__r}>
+                                            <a href={unitdata.projectLink} target="_blank">
+                                                {unitdata.Project__r.Name}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td scope="col">
+                                      <!--  <a onclick={handleEmailModal} name="Handover_Reminder">Preview Email </a>
+                                        -->
+                                    </td>
+                                    <td scope="col">
+                                        <div if:true={unitdata.Notice_Generated_Date__c}>
+                                            {unitdata.Notice_Generated_Date__frmtd}
+                                            
+                                        </div>
+                                    </td>
+                                    <td scope="col">
+                                        <div if:true={unitdata.Account__r}>
+                                            <a href={unitdata.accLink} target="_blank">
+                                                {unitdata.Account__r.Name}
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td scope="col">
+                                        <div>
+                                            <a href={unitdata.buildingRecordLink}
+                                            target="_blank">{unitdata.Building_Name__c}</a>
+                                        </div>
+                                    </td>
+                                    <td scope="col">
+                                        <div> {unitdata.Paid_Percentage__c}</div>
+                                    </td>
+                                    <td scope="col">
+                                        <div> {unitdata.Selling_Price_Number__c}</div>
+                                    </td>
+                                    <td scope="col">
+                                        <div>
+                                                {unitdata.Floor_Code__c}
+                                        </div>
+                                    </td>
+                                   
+                                    <td scope="col">
+                                        <div if:true={unitdata.Snags_Completed__c}>Yes</div>
+                                        <div if:false={unitdata.Snags_Completed__c}>No</div>
+                                    </td>
+
+                                    <td scope="col">
+                                        <div>{unitdata.First_Notice_Date__c}</div>
+                                    </td>   
+                                    <td scope="col">
+                                        <div>{unitdata.Reminder1_Notice_Date__c}</div>
+                                    </td>       
+
+                                    <td scope="col">
+                                        <div> </div>
+                                    </td>
+                                    <td scope="col">
+                                        <div if:true={unitdata.Account__r} >{unitdata.Account__r.Nationality__c}  </div>
+                                    </td>
+                                    
+                                    <td scope="col">
+                                        <div> {unitdata.Paid_Amount__c} </div>
+                                    </td> 
+                                    <td scope="col">
+                                        <div> {unitdata.Notice_Type__c} </div>
+                                    </td>  
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <template if:true={data.length}>
+        <div class="slds-card">
+            <div class="custom-card-header">
+                <lightning-icon icon-name="custom:custom59" alternative-text="Receipts" size="small"
+                    class="header-icon"></lightning-icon>
+                <span class="header-title"><h1> PDC Update records ({recordCount}) </h1></span>
+             </div>
+
+            <div class="slds-scrollable_x">
+                <lightning-datatable
+                    key-field="Id"
+                    data={data}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="4" class="slds-text-align_right">Total Cheque Amount :</td>
+                            <td>
+                                <lightning-formatted-number value={totalChequeAmount}
+                                    format-style="currency"></lightning-formatted-number>
+                            </td>
+                        </tr>
+                    </tfoot>
+            </table>
+        </div>
+    </template>
+
+    <template if:false={data.length}>
+        <lightning-card title="PDC Update Records">
+            <div class="slds-p-around_medium">No data to display.</div>
+        </lightning-card>
+    </template>
+</template>

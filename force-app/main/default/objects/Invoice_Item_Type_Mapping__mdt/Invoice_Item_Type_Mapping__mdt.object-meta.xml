@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Defines the mapping between Invoice Types and their corresponding Invoice Item Types.
+This metadata is used to automatically generate multiple invoice items when an invoice of a specific type is created. Each record represents one item type associated with an invoice type.</description>
+    <label>Invoice Item Type Mapping</label>
+    <pluralLabel>Invoice Item Type Mappings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign_Member__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Campaign Member</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>User.ProfileName__c</field>
+            <operation>equals</operation>
+            <value>Property Consultant</value>
+        </filterItems>
+        <filterItems>
+            <field>User.IsActive</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>User.Catogory__c</field>
+            <operation>equals</operation>
+            <value>Indirect Sales</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Campaign_Members</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

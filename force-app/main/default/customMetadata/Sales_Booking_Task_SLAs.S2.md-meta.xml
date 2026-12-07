@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <description>S2</description>
+    <label>S2</label>
+    <protected>false</protected>
+    <values>
+        <field>Due_Date__c</field>
+        <value xsi:type="xsd:double">5.0</value>
+    </values>
+    <values>
+        <field>Owner_s_Manager_SLA__c</field>
+        <value xsi:type="xsd:double">1440.0</value>
+    </values>
+    <values>
+        <field>Process_Name__c</field>
+        <value xsi:type="xsd:string">Sales Booking</value>
+    </values>
+    <values>
+        <field>Queue_SLA_Mails__c</field>
+        <value xsi:type="xsd:string">testrejection@yopmail.com</value>
+    </values>
+    <values>
+        <field>Queue_SLA__c</field>
+        <value xsi:type="xsd:double">43200.0</value>
+    </values>
+    <values>
+        <field>Recreate_task__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Task_Name__c</field>
+        <value xsi:type="xsd:string">Verify the KYC Details</value>
+    </values>
+    <values>
+        <field>Task_Owner_SLA__c</field>
+        <value xsi:type="xsd:double">1440.0</value>
+    </values>
+    <values>
+        <field>Tier_1_SLA_Mails__c</field>
+        <value xsi:type="xsd:string">testrejectionsecond@yopmail.com</value>
+    </values>
+    <values>
+        <field>Tier_2_SLA_Mails__c</field>
+        <value xsi:type="xsd:string">testrejectionsecond@yopmail.com</value>
+    </values>
+    <values>
+        <field>Tier_3_SLA_Mails__c</field>
+        <value xsi:type="xsd:string">testrejectionsecond@yopmail.com</value>
+    </values>
+    <values>
+        <field>Tier_3__c</field>
+        <value xsi:type="xsd:double">1440.0</value>
+    </values>
+</CustomMetadata>

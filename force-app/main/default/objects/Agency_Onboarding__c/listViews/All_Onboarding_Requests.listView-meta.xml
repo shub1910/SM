@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Onboarding_Requests</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>RECORDTYPE</columns>
+    <columns>Agency_Type__c</columns>
+    <columns>Agency_Name__c</columns>
+    <columns>Agency_Sub_Type__c</columns>
+    <columns>Status__c</columns>
+    <columns>Trade_License_Category__c</columns>
+    <columns>Trade_License_Number__c</columns>
+    <columns>Trade_License_Expiry__c</columns>
+    <columns>TRN__c</columns>
+    <columns>TRN_No__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>notEqual</operation>
+        <value>Approved,Rejected,Cancelled,Draft</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Agency_Onboarding__c.Agency_Registration</value>
+    </filters>
+    <label>All Pending Onboarding Requests</label>
+    <sharedTo>
+        <role>Broker_Admin</role>
+        <role>Head_Of_Agency</role>
+    </sharedTo>
+</ListView>

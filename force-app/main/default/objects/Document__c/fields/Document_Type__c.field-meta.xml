@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <label>Document Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Signed SPA</fullName>
+                <default>false</default>
+                <label>Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Unit Plan</fullName>
+                <default>false</default>
+                <label>Unit Plan</label>
+            </value>
+            <value>
+                <fullName>Floor Plan</fullName>
+                <default>false</default>
+                <label>Floor Plan</label>
+            </value>
+            <value>
+                <fullName>Plot Plan</fullName>
+                <default>false</default>
+                <label>Plot Plan</label>
+            </value>
+            <value>
+                <fullName>EOI</fullName>
+                <default>false</default>
+                <label>EOI</label>
+            </value>
+            <value>
+                <fullName>Proof of Payment</fullName>
+                <default>false</default>
+                <label>Proof of Payment</label>
+            </value>
+            <value>
+                <fullName>Sales Offer</fullName>
+                <default>false</default>
+                <label>Sales Offer</label>
+            </value>
+            <value>
+                <fullName>Broker Agreement</fullName>
+                <default>false</default>
+                <label>Broker Agreement</label>
+            </value>
+            <value>
+                <fullName>Broker NOC</fullName>
+                <default>false</default>
+                <label>Broker NOC</label>
+            </value>
+            <value>
+                <fullName>Trade License</fullName>
+                <default>false</default>
+                <label>Trade License</label>
+            </value>
+            <value>
+                <fullName>RERA Certificate</fullName>
+                <default>false</default>
+                <label>RERA Certificate</label>
+            </value>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>Emirates ID</fullName>
+                <default>false</default>
+                <label>Emirates ID</label>
+            </value>
+            <value>
+                <fullName>Bank Account</fullName>
+                <default>false</default>
+                <label>Bank Account</label>
+            </value>
+            <value>
+                <fullName>Cheque Copy</fullName>
+                <default>false</default>
+                <label>Cheque Copy</label>
+            </value>
+            <value>
+                <fullName>POS Receipt</fullName>
+                <default>false</default>
+                <label>POS Receipt</label>
+            </value>
+            <value>
+                <fullName>GCC ID</fullName>
+                <default>false</default>
+                <label>GCC ID</label>
+            </value>
+            <value>
+                <fullName>VAT Certificate</fullName>
+                <default>false</default>
+                <label>VAT Certificate</label>
+            </value>
+            <value>
+                <fullName>VAT Disclosure</fullName>
+                <default>false</default>
+                <label>VAT Disclosure</label>
+            </value>
+            <value>
+                <fullName>Visa</fullName>
+                <default>false</default>
+                <label>Visa</label>
+            </value>
+            <value>
+                <fullName>National ID</fullName>
+                <default>false</default>
+                <label>National ID</label>
+            </value>
+            <value>
+                <fullName>Cash Payment Proof</fullName>
+                <default>false</default>
+                <label>Cash Payment Proof</label>
+            </value>
+            <value>
+                <fullName>Signed URRF</fullName>
+                <default>false</default>
+                <label>Signed URRF</label>
+            </value>
+            <value>
+                <fullName>Broker Invoice</fullName>
+                <default>false</default>
+                <label>Broker Invoice</label>
+            </value>
+            <value>
+                <fullName>Generated URRF</fullName>
+                <default>false</default>
+                <label>Generated URRF</label>
+            </value>
+            <value>
+                <fullName>Generated SPA</fullName>
+                <default>false</default>
+                <label>Generated SPA</label>
+            </value>
+            <value>
+                <fullName>POA Passport</fullName>
+                <default>false</default>
+                <label>POA Passport</label>
+            </value>
+            <value>
+                <fullName>Residence Civil Card</fullName>
+                <default>false</default>
+                <label>Residence Civil Card</label>
+            </value>
+            <value>
+                <fullName>Certificate of Incorporation</fullName>
+                <default>false</default>
+                <label>Certificate of Incorporation</label>
+            </value>
+            <value>
+                <fullName>Brokerage Certificate</fullName>
+                <default>false</default>
+                <label>Brokerage Certificate</label>
+            </value>
+            <value>
+                <fullName>Broker ID Card</fullName>
+                <default>false</default>
+                <label>Broker ID Card</label>
+            </value>
+            <value>
+                <fullName>Generated SOA</fullName>
+                <default>false</default>
+                <label>Generated SOA</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>Receipt</fullName>
+                <default>false</default>
+                <label>Receipt</label>
+            </value>
+            <value>
+                <fullName>Driving License</fullName>
+                <default>false</default>
+                <label>Driving License</label>
+            </value>
+            <value>
+                <fullName>Power Of Atorney</fullName>
+                <default>false</default>
+                <label>Power Of Atorney</label>
+            </value>
+            <value>
+                <fullName>CRF</fullName>
+                <default>false</default>
+                <label>CRF</label>
+            </value>
+            <value>
+                <fullName>SOA</fullName>
+                <default>false</default>
+                <label>SOA</label>
+            </value>
+            <value>
+                <fullName>Passport copy for the board member</fullName>
+                <default>false</default>
+                <label>Passport copy for the board member</label>
+            </value>
+            <value>
+                <fullName>Authorized Signatory passport copy</fullName>
+                <default>false</default>
+                <label>Authorized Signatory passport copy</label>
+            </value>
+            <value>
+                <fullName>Witness passport copy</fullName>
+                <default>false</default>
+                <label>Witness passport copy</label>
+            </value>
+            <value>
+                <fullName>COCD</fullName>
+                <default>false</default>
+                <label>COCD</label>
+            </value>
+            <value>
+                <fullName>Buyer POA</fullName>
+                <default>false</default>
+                <label>Buyer POA</label>
+            </value>
+            <value>
+                <fullName>AOPT</fullName>
+                <default>false</default>
+                <label>AOPT</label>
+            </value>
+            <value>
+                <fullName>Buyer Power Of Atorney</fullName>
+                <default>false</default>
+                <label>Buyer Power Of Atorney</label>
+            </value>
+            <value>
+                <fullName>Seller Power Of Atorney</fullName>
+                <default>false</default>
+                <label>Seller Power Of Atorney</label>
+            </value>
+            <value>
+                <fullName>Generated NOC</fullName>
+                <default>false</default>
+                <label>Generated NOC</label>
+            </value>
+            <value>
+                <fullName>Customer POA</fullName>
+                <default>false</default>
+                <label>Customer POA</label>
+            </value>
+            <value>
+                <fullName>Handover Notice</fullName>
+                <default>false</default>
+                <label>Handover Notice</label>
+            </value>
+            <value>
+                <fullName>Early Handover Notice</fullName>
+                <default>false</default>
+                <label>Early Handover Notice</label>
+            </value>
+            <value>
+                <fullName>Cancellation Notice</fullName>
+                <default>false</default>
+                <label>Cancellation Notice</label>
+            </value>
+            <value>
+                <fullName>Generated LOA</fullName>
+                <default>false</default>
+                <label>Generated LOA</label>
+            </value>
+            <value>
+                <fullName>Bank details valid proof</fullName>
+                <default>false</default>
+                <label>Bank details valid proof</label>
+            </value>
+            <value>
+                <fullName>Affection Plan</fullName>
+                <default>false</default>
+                <label>Affection Plan</label>
+            </value>
+            <value>
+                <fullName>Title Deed</fullName>
+                <default>false</default>
+                <label>Title Deed</label>
+            </value>
+            <value>
+                <fullName>Oqood</fullName>
+                <default>false</default>
+                <label>Oqood</label>
+            </value>
+            <value>
+                <fullName>Partially Executed SPA</fullName>
+                <default>false</default>
+                <label>Partially Executed SPA</label>
+            </value>
+            <value>
+                <fullName>Customer Signed SPA</fullName>
+                <default>false</default>
+                <label>Customer Signed SPA</label>
+            </value>
+            <value>
+                <fullName>Pre Title Deed</fullName>
+                <default>false</default>
+                <label>Pre Title Deed</label>
+            </value>
+            <value>
+                <fullName>PDC</fullName>
+                <default>false</default>
+                <label>PDC</label>
+            </value>
+            <value>
+                <fullName>Reinstatement Document</fullName>
+                <default>false</default>
+                <label>Reinstatement Document</label>
+            </value>
+            <value>
+                <fullName>Early Settlement Document</fullName>
+                <default>false</default>
+                <label>Early Settlement Document</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

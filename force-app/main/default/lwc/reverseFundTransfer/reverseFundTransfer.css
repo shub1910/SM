@@ -1,0 +1,25 @@
+/* Ensure modal covers the whole viewport */
+.slds-modal {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10500; /* ensure it's above all other elements */
+}
+
+/* Center the container */
+.slds-modal__container {
+    margin: auto;
+    max-width: 40rem;
+}
+
+/* Backdrop should cover the full screen too */
+.slds-backdrop_open {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10400;
+}

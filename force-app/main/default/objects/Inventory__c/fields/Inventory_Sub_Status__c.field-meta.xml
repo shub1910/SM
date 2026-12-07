@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inventory_Sub_Status__c</fullName>
+    <label>Inventory Sub Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>URRF Timeout</fullName>
+                <default>false</default>
+                <label>URRF Timeout</label>
+            </value>
+            <value>
+                <fullName>Auto Reject</fullName>
+                <default>false</default>
+                <label>Auto Reject</label>
+            </value>
+            <value>
+                <fullName>DP Short</fullName>
+                <default>false</default>
+                <label>DP Short</label>
+            </value>
+            <value>
+                <fullName>Customer Request</fullName>
+                <default>false</default>
+                <label>Customer Request</label>
+            </value>
+            <value>
+                <fullName>Investor Cancelled-Resale</fullName>
+                <default>false</default>
+                <label>Investor Cancelled-Resale</label>
+            </value>
+            <value>
+                <fullName>For Sales Management</fullName>
+                <default>false</default>
+                <label>For Sales Management</label>
+            </value>
+            <value>
+                <fullName>For Engineering</fullName>
+                <default>false</default>
+                <label>For Engineering</label>
+            </value>
+            <value>
+                <fullName>Not Launched</fullName>
+                <default>false</default>
+                <label>Not Launched</label>
+            </value>
+            <value>
+                <fullName>For CEO</fullName>
+                <default>false</default>
+                <label>For CEO</label>
+            </value>
+            <value>
+                <fullName>Investor Resale</fullName>
+                <default>false</default>
+                <label>Investor Resale</label>
+            </value>
+            <value>
+                <fullName>Inv Control</fullName>
+                <default>false</default>
+                <label>Inv Control</label>
+            </value>
+            <value>
+                <fullName>For Re-pricing</fullName>
+                <default>false</default>
+                <label>For Re-pricing</label>
+            </value>
+            <value>
+                <fullName>AML Rejected</fullName>
+                <default>false</default>
+                <label>AML Rejected</label>
+            </value>
+            <value>
+                <fullName>KYC Reject</fullName>
+                <default>false</default>
+                <label>KYC Reject</label>
+            </value>
+            <value>
+                <fullName>POP Reject</fullName>
+                <default>false</default>
+                <label>POP Reject</label>
+            </value>
+            <value>
+                <fullName>Road Show</fullName>
+                <default>false</default>
+                <label>Road Show</label>
+            </value>
+            <value>
+                <fullName>Open House</fullName>
+                <default>false</default>
+                <label>Open House</label>
+            </value>
+            <value>
+                <fullName>JV Unit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>JV Unit</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Title_Deed_Status__c</fullName>
+    <description>Created this for Bitrix-30828</description>
+    <label>Title Deed Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Only Pre-Title Deed Issued</fullName>
+                <default>false</default>
+                <label>Only Pre-Title Deed Issued</label>
+            </value>
+            <value>
+                <fullName>Only Title Deed Issued</fullName>
+                <default>false</default>
+                <label>Only Title Deed Issued</label>
+            </value>
+            <value>
+                <fullName>Both Pre-Title Deed &amp; Title Deed Issued</fullName>
+                <default>false</default>
+                <label>Both Pre-Title Deed &amp; Title Deed Issued</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

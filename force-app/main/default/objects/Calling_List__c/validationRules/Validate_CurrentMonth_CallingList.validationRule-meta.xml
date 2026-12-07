@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_CurrentMonth_CallingList</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(Call_Outcome__c),
+TEXT(PRIORVALUE(Call_Outcome__c)) = &quot;Deactivated – historical Calling List&quot;,
+RecordType.DeveloperName  = &quot;Collection_List&quot;,
+OR(
+MONTH(DATEVALUE(CreatedDate)) &lt;&gt; MONTH(TODAY()),
+YEAR(DATEVALUE(CreatedDate)) &lt;&gt; YEAR(TODAY())
+)
+)</errorConditionFormula>
+    <errorMessage>Please update the details in the current month calling list</errorMessage>
+</ValidationRule>

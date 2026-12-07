@@ -1,0 +1,53 @@
+.dummy{
+    color : black;
+}
+
+/* Styling for total amounts in headers */
+.slds-table thead th {
+    position: relative;
+}
+
+.slds-table thead th .slds-text-body_small {
+    font-weight: 600;
+    margin-top: 4px;
+    padding: 2px 4px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* Ensure proper spacing for nested tables */
+.customers.slds-table {
+    margin-bottom: 0;
+}
+
+/* Style for percentage column */
+td:last-child {
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Highlight total row styling */
+.total-row {
+    background-color: #f3f3f3;
+    font-weight: bold;
+    border-top: 2px solid #0176d3;
+}
+
+/* Currency formatting */
+.currency-amount {
+    text-align: right;
+    font-family: monospace;
+    font-weight: 500;
+}
+
+/* Success and error status colors */
+.slds-text-color_success {
+    color: #4bca81 !important;
+    font-weight: 600;
+}
+
+.slds-text-color_error {
+    color: #ea001e !important;
+    font-weight: 600;
+}

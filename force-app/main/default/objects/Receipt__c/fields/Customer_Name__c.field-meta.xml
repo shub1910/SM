@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Name__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    TEXT(Third_Party_Cheque__c) = &quot;Yes&quot;,
+    Third_Party_Customer_Name__c,
+    IF(
+        ISBLANK(EOI__c),
+        IF(
+            Customer_Unit__r.Account__r.IsPersonAccount,
+            Customer_Unit__r.Account__r.FirstName &amp; &quot; &quot; &amp; Customer_Unit__r.Account__r.LastName,
+            Customer_Unit__r.Account__r.Name
+        ),
+        IF(
+            EOI__r.Account__r.IsPersonAccount,
+            EOI__r.Account__r.FirstName &amp; &quot; &quot; &amp; EOI__r.Account__r.LastName,
+            EOI__r.Account__r.Name
+        )
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Customer Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

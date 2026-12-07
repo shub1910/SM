@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_After_Paid__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Governs only the duplicate guard - the latest commission of the line must ALWAYS be Rejected to retrigger. When true (Bonus/Additional/Special), an earlier COMPLETED (Paid) commission on the line does not block retrying the rejected one; only an earlier commission still in the approval chain blocks. When false (Standard), any earlier active commission including Paid blocks, preventing a duplicate standard beside a paid one.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Allow After Paid</label>
+    <type>Checkbox</type>
+</CustomField>

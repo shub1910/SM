@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>my_Agencies</fullName>
+    <columns>NAME</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Pending Onboarding Agencies</label>
+    <sharedTo>
+        <role>Broker_Admin</role>
+        <role>Head_Of_Agency</role>
+    </sharedTo>
+</ListView>

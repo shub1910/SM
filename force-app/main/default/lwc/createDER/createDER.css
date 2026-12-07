@@ -1,0 +1,282 @@
+/* Modal Container */
+.modal-container {
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  width: 70vw;
+  max-width: 75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+}
+
+/* Card Styles */
+.sldsCardpaddingSB {
+  margin-top: 1.25rem;
+  background-color: var(--lwc-colorBackground);
+  border: 1px solid var(--lwc-colorBorder);
+  border-radius: var(--lwc-borderRadiusMedium);
+}
+
+/* Header Styles */
+.headerSB {
+  display: flex;
+  align-items: center;
+  background-color: var(--lwc-colorBackgroundAlt);
+  padding: 0.75rem;
+  border-radius: var(--lwc-borderRadiusMedium) var(--lwc-borderRadiusMedium) 0 0;
+}
+
+.header-textSB {
+  margin-left: 0.625rem;
+  font-size: 1.1rem;
+  font-weight: var(--lwc-fontWeightBold);
+  color: var(--lwc-colorTextDefault);
+}
+
+/* .custom-icon {
+  --sds-c-icon-color-foreground: var(--lwc-brandAccessible);
+} */
+
+/* Table Styles */
+.table-container {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.customers {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--lwc-fontFamily);
+}
+
+.customers th,
+.customers td {
+  padding: 0.75rem;
+  border: 1px solid var(--lwc-colorBorder);
+}
+
+.customers th {
+  background-color: var(--lwc-brandAccessible);
+  color: var(--lwc-colorTextInverse);
+  font-weight: var(--lwc-fontWeightBold);
+}
+
+.customers tr:nth-child(even) {
+  background-color: var(--lwc-colorBackground);
+}
+
+.customers tr:hover {
+  background-color: var(--lwc-colorBackgroundRowHover);
+}
+
+/* File Upload Styles */
+.attachFileClass.slds-file-selector__dropzone .slds-file-selector__button:after {
+  content: 'Upload Files';
+  font-size: 0.8125rem;
+  color: var(--lwc-brandAccessible);
+}
+
+/* Link Styles */
+a {
+  color: var(--lwc-brandAccessible);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Summary Styles */
+.slds-dl_horizontal__label {
+  color: var(--lwc-colorTextLabel);
+  font-size: 0.875rem;
+  padding-right: 0.75rem;
+  text-align: right;
+}
+
+.slds-dl_horizontal__detail {
+  font-size: 0.875rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  .modal-container {
+      width: 90vw;
+      padding: 1rem;
+  }
+  
+  .customers {
+      font-size: 0.875rem;
+  }
+  
+  .customers th,
+  .customers td {
+      padding: 0.5rem;
+  }
+  
+  .slds-dl_horizontal__label,
+  .slds-dl_horizontal__detail {
+      text-align: left;
+  }
+}
+
+/* Payment Plan Modal Styles */
+.payment-plan-modal {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.payment-plan-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.payment-plan-table th,
+.payment-plan-table td {
+  padding: 0.75rem;
+  border: 1px solid var(--lwc-colorBorder);
+}
+
+.payment-plan-table th {
+  background-color: var(--lwc-brandAccessible);
+  color: var(--lwc-colorTextInverse);
+  font-weight: var(--lwc-fontWeightBold);
+}
+
+.payment-plan-table tr:nth-child(even) {
+  background-color: var(--lwc-colorBackground);
+}
+
+.payment-plan-table tr:hover {
+  background-color: var(--lwc-colorBackgroundRowHover);
+}
+
+.total-percentage {
+  font-weight: bold;
+  color: var(--lwc-brandAccessible);
+}
+
+.percentage-warning {
+  color: var(--lwc-colorTextError);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.changepplan_backdrop{
+  background-color: rgba(252, 252, 252, 0.4);
+}
+.no-right-padding{
+    padding-right: 0px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  background-color: var(--lwc-colorBackground);
+  border: 1px solid var(--lwc-colorBorder);
+  border-radius: var(--lwc-borderRadiusSmall);
+}
+
+.document-name {
+  flex-grow: 1;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.document-delete {
+  flex-shrink: 0;
+}
+
+/* Upload Progress Styles */
+.upload-progress {
+  margin-top: 0.5rem;
+}
+
+/* Document List Container */
+.document-list-container {
+  max-height: 12rem;
+  overflow-y: auto;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--lwc-colorBorder);
+  border-radius: var(--lwc-borderRadiusSmall);
+}
+
+/* Empty State Message */
+.empty-state {
+  color: var(--lwc-colorTextPlaceholder);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* DP Split Toggle Styles */
+.dp-split-toggle {
+  display: flex;
+  align-items: center;
+  margin-right: 1.25rem;
+}
+
+.dp-split-toggle .toggle-label {
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--lwc-colorTextLabel);
+}
+
+/* Error Message Styles */
+.dp-error-alert {
+  border: 1px solid var(--lwc-colorBorderError);
+  border-radius: var(--lwc-borderRadiusMedium);
+  color: var(--lwc-colorTextError);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.dp-error-icon {
+  margin-right: 0.5rem;
+  --sds-c-icon-color-foreground: var(--lwc-colorTextError);
+}
+
+/* Updated percentage warning styles */
+.percentage-warning {
+  color: var(--lwc-colorTextError);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: rgba(194, 57, 52, 0.05);
+  border-radius: var(--lwc-borderRadiusSmall);
+  border-left: 3px solid var(--lwc-colorBorderError);
+}
+
+h1.fgr-title{
+  text-align: left;
+  font-size: medium;
+}
+.fgr-title-secondary{
+  text-align: left;
+  font-size: smaller;
+}
+.modal-title-secondary{
+  text-align: left;
+  font-size: small;
+}
+
+/*adarsh for furniture package*/
+.furniture-units-table td,
+.furniture-units-table th {
+    white-space: normal;
+    word-wrap: break-word;
+    vertical-align: top; 
+}
+.toggle-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height:60px
+}

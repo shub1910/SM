@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue_Amount__c</fullName>
+    <description>installment amounts overdue by more than 45 days (invoice type: Payment Plan Invoices).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Installment Overdue by Due Days &gt; 45</inlineHelpText>
+    <label>Installment Overdue Amount (Excl VAT)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

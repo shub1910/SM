@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_Only</fullName>
+    <active>true</active>
+    <label>Read_Only</label>
+    <picklistValues>
+        <picklist>Default__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Hide_On_DER__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Unit_Type__c</picklist>
+        <values>
+            <fullName>1 Bedroom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B Duplex%2FPool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B L %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B L %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B M %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B M %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B Plunge Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B Pool - Duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B S</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 Bedroom %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B Duplex%2FPool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B L %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B L %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B M %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B Pool - Duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B Pool - Sky Villa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B Pool - Study</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Bedroom %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B Duplex%2FPool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B L %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B L%2FS %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B M %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B Pool - Duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 Bedroom %2B S %2B Pool - Sky Villa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B Duplex%2FPool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B L %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B M %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B M %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B Pool - Duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B Pool - Sky Villa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B S %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 Bedroom %2B S %2B Pool - Sky Villa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apartment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Penthouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shop</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Store</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Studio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Studio %2B Plunge Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Studio %2B Pool</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Villa</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

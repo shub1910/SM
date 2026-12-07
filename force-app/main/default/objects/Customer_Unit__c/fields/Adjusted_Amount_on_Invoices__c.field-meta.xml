@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Adjusted_Amount_on_Invoices__c</fullName>
+    <label>Adjusted Amount</label>
+    <summarizedField>Invoice__c.Adjusted_Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>Invoice__c.Invoice_Category__c</field>
+        <operation>equals</operation>
+        <value>Actual</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Cancelled__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Invoice__c.Reversal_Invoice__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Invoice__c.Customer_Unit__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

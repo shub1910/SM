@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Need_for_More_Info_Resale</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, &quot;Need More Information&quot;),
+    OR(
+       CONTAINS(Subject, &quot;Generation of Relevant Invoices&quot;),
+       CONTAINS(Subject, &quot;Confirm Payments for NOC Issuance&quot;),
+       CONTAINS(Subject, &quot;Generate and Send Resale NOC&quot;),
+       CONTAINS(Subject, &quot;Upload Transfer Certificate&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>Need more information is not applicable for this task.</errorMessage>
+</ValidationRule>

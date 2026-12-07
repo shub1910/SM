@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Rejected_to_Add_in_Addition_of_joint_Buyer_Action_1</name>
+        <label>Rejected to Add in Addition of joint Buyer Action 1</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <actionName>RejectAdditionToJointBuyer</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Assign_to_Case</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>RejectAdditionToJointBuyer</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_to_Case</name>
+        <label>Assign to Case</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Case_Record_Id.Rejection_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Please_enter_reason_to_be_cancelled</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case_Record</targetReference>
+        </connector>
+    </assignments>
+    <description>Added orgwide email address in this version</description>
+    <environments>Default</environments>
+    <interviewLabel>RejectToAddJointBuyer {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RejectToAddJointBuyer</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Case_Record_Id</name>
+        <label>Get Case Record Id</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Rejected_to_Add_in_Addition_of_joint_Buyer_Action_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getOrgwideEmail_Address</name>
+        <label>getOrgwideEmail Address</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>cancelledReason</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Address</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>samana_noreply@samanadevelopers.com</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Case_Record</name>
+        <label>Update Case Record</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <connector>
+            <targetReference>Case_is_cancelled</targetReference>
+        </connector>
+        <inputReference>Get_Case_Record_Id</inputReference>
+    </recordUpdates>
+    <screens>
+        <name>cancelledReason</name>
+        <label>cancelledReason</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Get_Case_Record_Id</targetReference>
+        </connector>
+        <fields>
+            <name>Please_enter_reason_to_be_cancelled</name>
+            <fieldText>Please enter reason</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Case_is_cancelled</name>
+        <label>Case is cancelled</label>
+        <locationX>176</locationX>
+        <locationY>782</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Final</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Case is successfully cancelled.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getOrgwideEmail_Address</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>SRCancellationEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;/head&gt;
+&lt;body style=&quot;font-family: Arial, sans-serif; color: #333; direction: ltr; padding: 20px;&quot;&gt;
+    &lt;div style=&quot;width: 100%;&quot;&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; background-color: #13294b;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteEN?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+     {!Get_Case_Record_Id.Account.FirstName}   &lt;div style=&quot;margin-bottom: 20px;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Hi  {!Get_Case_Record_Id.Account.FirstName}  {!Get_Case_Record_Id.Account.LastName} ,&lt;/p&gt;       
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;We are pleased to inform you that your service request ( {!Get_Case_Record_Id.Subject}) regarding &quot;{!Get_Case_Record_Id.RecordType.Name}&quot; has been canceled. We sincerely apologize for any inconvenience this may cause.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Our team’s comments:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!Get_Case_Record_Id.Rejection_Reason__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Should you have any questions or if there&apos;s anything further we can assist you with, please don&apos;t hesitate to reach out. We are here to help and ensure that all your needs are met.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;Thank you for your understanding, and we remain at your service for any future assistance.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 60px; font-size: 12px; color: #555;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;Best Regards,&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;SAMANA Developers Team&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1727854195000/samana_logo&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;Head Office:4th Floor, Building 7-Bay Square Business Bay, Dubai – United Arab Emirates&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; background-color: #13294b; direction: rtl;&quot;&gt;
+            &lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/SamanaLogoWhiteAR?&quot; width=&quot;200&quot; alt=&quot;&quot;&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-bottom: 20px; margin-top: 60px; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-size: 20px; font-weight: bold; margin-bottom: 20px;&quot;&gt;&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt; {!Get_Case_Record_Id.Account.FirstName}  {!Get_Case_Record_Id.Account.LastName}لعميل]،&lt;/p&gt;            
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;نود إعلامك بأنه، تم إلغاء طلب الخدمة رقم ({!Get_Case_Record_Id.Subject}) بخصوص &quot;{!Get_Case_Record_Id.RecordType.Name}&quot;.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;تعليقات فريقنا:&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;{!Get_Case_Record_Id.Rejection_Reason__c}&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;إذا واجهت أي مشاكل أخرى أو كنت بحاجة إلى مساعدة إضافية، فلا تتردد في التواصل معنا مجدداً.&lt;/p&gt;
+            &lt;p style=&quot;margin-bottom: 20px;&quot;&gt;شكراً لإتاحة الفرصة لنا لمساعدتك. رضاك مهم لنا، ونحن دائماً هنا لمساعدتك.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;margin-top: 40px; margin-bottom: 20px; font-size: 12px; color: #555; direction: rtl;&quot;&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;تفضلوا بقبول فائق الاحترام،&lt;/p&gt;
+            &lt;p style=&quot;font-weight: bold;&quot;&gt;فريق سامانا للتطويرالعقاري&lt;/p&gt;
+            &lt;p&gt;&lt;img src=&quot;https://samanadevelopers--partial--c.sandbox.vf.force.com/resource/1736406797000/samanaLogoBWAR?&quot; width=&quot;150&quot;&gt;&lt;/p&gt;
+            &lt;p&gt;المكتب الرئيسي: الطابق الرابع، المبنى 7، ميدان الخليج، الخليح التجاري، دبي – الإمارات العربية المتحدة&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>currentRecordId</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>currentRecordId.Id</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>SRCancellationEmailSubject</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Cancellation of Service Request</stringValue>
+        </value>
+    </variables>
+</Flow>

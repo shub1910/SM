@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ts_confirm_meeting_en</label>
+    <protected>false</protected>
+    <values>
+        <field>Agent_Initiated__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>CTI_WhatsApp_Configuration__c</field>
+        <value xsi:type="xsd:string">TeleSales_Team_Creds</value>
+    </values>
+    <values>
+        <field>Department__c</field>
+        <value xsi:type="xsd:string">Telesales Team</value>
+    </values>
+    <values>
+        <field>Is_Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Number_of_Parameters__c</field>
+        <value xsi:type="xsd:double">3.0</value>
+    </values>
+    <values>
+        <field>Object_Name__c</field>
+        <value xsi:type="xsd:string">Lead</value>
+    </values>
+    <values>
+        <field>Parameter_API_Names__c</field>
+        <value xsi:type="xsd:string">Lead_Name__c,Meeting_Requested_Date_Time__c</value>
+    </values>
+    <values>
+        <field>Template_Body__c</field>
+        <value xsi:type="xsd:string">Hello {1},
+We truly appreciate your interest in Samana Developers’ projects. Your meeting is confirmed for {2} at {3} https://maps.google.com/?q=25.185070,55.279732. We look forward to meeting you and assisting you personally.</value>
+    </values>
+    <values>
+        <field>Template_With_Parameters__c</field>
+        <value xsi:type="xsd:string">Yes</value>
+    </values>
+</CustomMetadata>

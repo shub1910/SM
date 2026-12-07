@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AO_Bank_Update_Finance_Queue_Task</fullName>
+    <filterScope>Queue</filterScope>
+    <label>AO Bank Update Finance Queue</label>
+    <queue>AO_Bank_Update_Finance_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

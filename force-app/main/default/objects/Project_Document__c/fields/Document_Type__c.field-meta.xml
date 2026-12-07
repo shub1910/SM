@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <label>Document Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BROCHURE</fullName>
+                <default>false</default>
+                <label>BROCHURE</label>
+            </value>
+            <value>
+                <fullName>MARKETING_ASSETS</fullName>
+                <default>false</default>
+                <label>MARKETING_ASSETS</label>
+            </value>
+            <value>
+                <fullName>PAYMENT_PLAN</fullName>
+                <default>false</default>
+                <label>PAYMENT_PLAN</label>
+            </value>
+            <value>
+                <fullName>PROPERTY_IMAGE</fullName>
+                <default>false</default>
+                <label>PROPERTY_IMAGE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

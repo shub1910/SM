@@ -1,0 +1,15 @@
+<template>
+    <div class="pagination-container">
+        <div class="pagination-info">
+            <!-- Displaying current page and total pages -->
+            <span>Page {currentPage} of {totalPages}</span>
+        </div>
+        <div class="pagination-buttons">
+            <!-- Pagination buttons -->
+            <lightning-button class="pagination-button" label="First" icon-name="utility:back" icon-position="left" onclick={handleFirstPage} disabled={disableFirstPrev}></lightning-button>
+            <lightning-button class="pagination-button" label="Previous" icon-name="utility:left" onclick={handlePreviousPage} disabled={disableFirstPrev}></lightning-button>
+            <lightning-button class="pagination-button" label="Next" icon-name="utility:right" onclick={handleNextPage} disabled={disableNextLast}></lightning-button>
+            <lightning-button class="pagination-button" label="Last" icon-name="utility:forward" icon-position="right" onclick={handleLastPage} disabled={disableNextLast}></lightning-button>
+        </div>
+    </div>
+</template>

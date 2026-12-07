@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Customer_Unit_Change</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+ISCHANGED(Customer_Unit__c),
+NOT(ISBLANK(PRIORVALUE(Customer_Unit__c))),
+NOT(ISBLANK(OIC_Paas_Id__c)),
+PRIORVALUE(Customer_Unit__c) != Customer_Unit__c
+)</errorConditionFormula>
+    <errorMessage>If customer unit is assigned to a receipt, then it can’t be changed</errorMessage>
+</ValidationRule>

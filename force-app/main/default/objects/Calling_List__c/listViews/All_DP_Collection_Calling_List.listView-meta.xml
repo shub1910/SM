@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_DP_Collection_Calling_List</fullName>
+    <columns>NAME</columns>
+    <columns>Sales_Booking__c</columns>
+    <columns>Type__c</columns>
+    <columns>Project_Completion__c</columns>
+    <columns>Account__c</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>Collection_Bucket__c</columns>
+    <columns>Overdue_Amount__c</columns>
+    <columns>Preferred_Language__c</columns>
+    <columns>Call_Outcome__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>DP</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Calling_List__c.Collection_List</value>
+    </filters>
+    <label>All DP Collection Calling List</label>
+    <sharedTo>
+        <role>Collection_Manager</role>
+        <role>Collections_Admin</role>
+    </sharedTo>
+</ListView>

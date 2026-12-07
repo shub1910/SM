@@ -1,0 +1,218 @@
+<template>
+	<div class="slds-p-around_medium">
+	<lightning-card variant="narrow" icon-name="standard:relationship" title="Inventory detail view">
+		<br/>
+		<br/>
+		<div class="slds-p-around_medium">
+			<!--lightning-record-form class="redit" record-id={recordId} object-api-name="Inventory__c" layout-type="Full" 
+																columns="2" mode="edit" onsubmit={handleSubmit}>
+					<lightning-input-field field-name={inventoryEndDate}></lightning-input-field>
+				<lightning-messages></lightning-messages>
+			</lightning-record-form-->
+			<lightning-record-edit-form object-api-name="Inventory__c" record-id={recordId} onsubmit={handleSubmit} onload={handleOnLoad}>
+				<div class="slds-grid slds-wrap slds-p-right_x-large">
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={inventoryName}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={floor}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={project} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitName} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={projectCountry}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitCode} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={building} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={inventoryStatus} class="inventoryStatusValue">
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={user}>
+						</lightning-input-field>
+					</div>
+					<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={event} >
+						</lightning-input-field>
+					</div>-->
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitView} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={areaSQMT}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={genericInventory} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={terraceAreaSQMT}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={businessType} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={saleableAreaSQMT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitCategory} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={roadSize}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={grossArea}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitPosition} >
+						</lightning-input-field>
+					</div>
+					<!--<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={plotPlan} >
+						</lightning-input-field>
+					</div>-->
+					<!--div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={plotAreaSQMT}>
+						</lightning-input-field>
+					</div-->
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={plotAreaSQFT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={farAreaSQMT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={farAreaSQFT}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={maxPermisableAreaSQMT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={maxPermisableAreaSQFT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={maxSaleableAreaSQMT}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={maxSaleableAreaSQFT}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitPrice} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={areaSQFT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={tokenAmount}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={terraceAreaSQFT} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitPlanFormula} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={premiseNumber}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={floorPlanFormula} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={unitType} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={startDate} class="startDateValue" required="true">
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={endDate} class="endDateValue" required="true">
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={bathrooms}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={bedrooms} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={apartmentType}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={laundry} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={guestRoom} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={maidRoom}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={usageType} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={parkingSlot} >
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={storage}>
+						</lightning-input-field>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_x-large">
+						<lightning-input-field field-name={furnished} >
+						</lightning-input-field>
+					</div>
+				</div>
+				<br/>
+				<lightning-button class="slds-m-top_small slds-align_absolute-center" type="submit" label="Create new Inventory" variant="brand">
+				</lightning-button>
+			</lightning-record-edit-form>
+		</div>
+	</lightning-card>
+	</div>
+</template>

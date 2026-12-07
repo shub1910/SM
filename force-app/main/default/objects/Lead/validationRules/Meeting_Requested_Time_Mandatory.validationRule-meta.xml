@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Meeting_Requested_Time_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( NOT( ISPICKVAL(Status,&quot;Qualified&quot;) ) ,OR(ISPICKVAL(Lead_Sub_Status__c, &quot;Meeting Scheduled&quot;),ISPICKVAL(Lead_Sub_Status__c, &quot;Meeting to be scheduled&quot;),ISPICKVAL(Lead_Sub_Status__c, &quot;Viewing Scheduled&quot;)),ISBLANK(Meeting_Requested_Date_Time__c),OR(ISCHANGED(Lead_Sub_Status__c),ISCHANGED(Meeting_Requested_Date_Time__c)))</errorConditionFormula>
+    <errorDisplayField>Meeting_Requested_Date_Time__c</errorDisplayField>
+    <errorMessage>Meeting Requested Date Times is required</errorMessage>
+</ValidationRule>

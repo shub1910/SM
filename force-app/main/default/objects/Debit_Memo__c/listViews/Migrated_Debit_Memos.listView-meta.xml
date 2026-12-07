@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Migrated_Debit_Memos</fullName>
+    <columns>NAME</columns>
+    <columns>Transaction_Type__c</columns>
+    <columns>Debit_Amount_Number__c</columns>
+    <columns>Customer_Unit__c</columns>
+    <columns>Applied_Amount_Number__c</columns>
+    <columns>Debit_Memo_Date__c</columns>
+    <columns>Project_Name__c</columns>
+    <columns>Status__c</columns>
+    <columns>Synch_Debit_Memo_to_Oracle__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Is_Migrated__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Migrated Debit Memos</label>
+    <sharedTo>
+        <group>Finance_Team</group>
+    </sharedTo>
+</ListView>

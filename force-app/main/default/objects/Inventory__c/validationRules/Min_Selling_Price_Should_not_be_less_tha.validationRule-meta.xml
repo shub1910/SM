@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Min_Selling_Price_Should_not_be_less_tha</fullName>
+    <active>true</active>
+    <errorConditionFormula>Min_Selling_Price__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Min_Selling_Price__c</errorDisplayField>
+    <errorMessage>Minimum Selling Price should not be less than zero.</errorMessage>
+</ValidationRule>

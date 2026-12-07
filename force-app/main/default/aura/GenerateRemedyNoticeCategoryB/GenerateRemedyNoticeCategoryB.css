@@ -1,0 +1,70 @@
+.THIS .flexContent{display:flex;margin-bottom: 7px;}
+.THIS .flexContent div{display:flex;align-items:center;}
+.THIS .flexContent span{width:100%;} 
+.THIS .flexContent .slds-form-element__label{min-width: 45px;}
+.THIS .marginLeft{margin-left:8px;}
+.THIS .modalHead {margin: -15px -35px 15px;}
+.THIS .slds-form-element__icon  {
+    display: none !important;
+} 
+
+.THIS .modal-body.scrollable.slds-modal__content.slds-p-around--medium {position:relative;}
+.THIS.productDiv {position:relative;    height: 300px;}
+.THIS .modalFooter { bottom: -300px; margin: 0 -31px -25px; position: absolute; left: 0; right: 0; }
+.THIS div#modalbody * {
+    font-size: 15px;
+}
+.THIS div#productDiv * {
+    height: 320px;
+    max-height:320px;
+    width: 100%; 
+    overflow-y: auto; 
+    font-size:12px;
+}
+.THIS .slds-input {
+        cursor: default;
+}
+
+.THIS input.has-error {
+    margin-bottom: 25px;
+    background-color: rgb(255, 255, 255);
+    border-color: rgb(194, 57, 52);
+    box-shadow: rgb(194, 57, 52) 0 0 0 1px inset;
+    background-clip: padding-box;
+}
+
+.THIS .slds-modal__content{
+    overflow-y:auto !important;
+    height:unset !important;
+    max-height:unset !important;
+}
+
+.THIS ul.has-error {
+    position: absolute;
+    margin-top: 35px !important;
+    font-weight: bold;
+}
+
+.THIS .slds-spinner_container {
+    top: 98px!important;
+    bottom: 97px!important;
+}
+
+.THIS .error-icon svg { 
+    fill: white;
+}
+
+@media (max-width: 48em){
+.THIS .slds-table_header-fixed tbody tr:first-child td,
+.THIS .slds-table--header-fixed tbody tr:first-child td    
+    {border-top: 1px solid rgb(221, 219, 218) !important;}
+
+
+.THIS .discription-field input{min-width:100% !important}
+}
+
+.THIS .slds-modal__content:last-child{    padding-left: 0;
+    padding-right: 0;
+}
+
+.THIS .borderBtm {border-top:2px solid #999; width:75%;}

@@ -1,0 +1,526 @@
+<apex:page title="Customer Statement" 
+           standardController="Customer_Unit__c" 
+           extensions="SOAController" 
+           applyHtmlTag="false" 
+           applyBodyTag="false" 
+           sidebar="false" 
+           showHeader="false" 
+           standardStylesheets="false">
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <style type="text/css">
+            /* Standard styles for clean HTML rendering without pagination */
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
+                padding: 15px;
+                color: #000;
+                line-height: 1.2;
+                font-size: 11px;
+            }
+
+            .header-container, .footer-branding-container {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .footer-branding-container {
+                margin-top: 40px;
+                border-top: 1px solid #eee;
+                padding-top: 20px;
+            }
+
+            .logo-placeholder {
+                max-width: 180px;
+                height: auto;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .business-name-main {
+                font-size: 24px;
+                color: #024579;
+                font-weight: bold;
+            }
+
+            .business-name-sub {
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            .header-address {
+                font-size: 10px;
+                text-align: left;
+            }
+
+            .important-box {
+                width: 50%;
+                border: 1px solid #000;
+                margin-bottom: 15px;
+                border-collapse: collapse;
+                background-color: #fffafa;
+            }
+
+            .important-text {
+                color: #ff0000;
+                font-weight: bold;
+                padding: 8px;
+                text-decoration: underline;
+                font-size: 11px;
+            }
+
+            .main-title {
+                text-align: center;
+                font-size: 22px;
+                margin: 15px 0;
+            }
+
+            .info-table {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .info-table td {
+                padding: 4px;
+                vertical-align: top;
+            }
+
+            .divider {
+                border-top: 0.5px solid black;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .section-header-table {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+
+            .section-header-table td {
+                text-align: center;
+                font-weight: bold;
+                font-size: 12px;
+            }
+
+            .data-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 10px;
+            }
+
+            .data-table th {
+                background-color: #f2f2f2;
+                border: 1px solid #000;
+                padding: 6px;
+                font-size: 10px;
+                text-align: center;
+            }
+
+            .data-table td {
+                border: 1px solid #000;
+                padding: 6px;
+                text-align: center;
+                font-size: 10px;
+            }
+
+            .footer {
+                margin-top: 30px;
+                padding: 10px 0;
+                border-top: 0.5px solid black;
+                width: 100%;
+            }
+
+            .text-red { color: rgb(126, 28, 28); font-weight: bold; }
+            .text-blue { color: rgb(21, 21, 119); font-weight: bold; }
+            .font-bold { font-weight: bold; }
+            .text-right { text-align: right; }
+            .bg-grey { background-color: #f9f9f9; }
+
+            .subtotal-container {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            tr { page-break-inside: avoid; }
+        </style>
+    </head>
+    <body>
+        <!-- HEADER BRANDING -->
+        <div class="header-container">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:50%">
+                        <!-- Replace with Absolute URL for API Consistency -->
+                        <img src="YOUR_PUBLIC_LOGO_URL" alt="Logo" class="logo-placeholder" onerror="this.style.display='none'" />
+                        <div class="business-name-main">{!BussinessName_Part1}</div>
+                        <div class="business-name-sub">{!BussinessName_Part2}</div>
+                    </td>
+                    <td style="width:10%"></td>
+                    <td style="width:40%" class="header-address">
+                        4th Floor, Building 7-Bay Square Business Bay,<br/>
+                        Dubai - United Arab Emirates<br/>
+                        Email:  Email: {!SignatureEmail} Website:<br/>
+                        http://www.samanadevelopers.com
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- IMPORTANT BOX (TOP) -->
+        <table class="important-box">
+            <tr>
+                <td class="important-text">
+                    Important:<br/>
+                    Please ensure your unique booking number {!customerUnit.Sales_Booking__r.SB_Number__c} is included in the payment remarks/comments section for all transfers. Payments with the SB number will be processed faster, while those without it may be delayed.
+                </td>
+            </tr>
+        </table>
+
+        <div class="main-title">Customer Statement</div>
+
+        <!-- CUSTOMER INFO -->
+        <table class="info-table">
+            <tr>
+                <td style="width:50%">
+                    <table style="width:100%">
+                        <tr><td style="width:40%">Customer Name:</td><td>{!buyerName}</td></tr>
+                        <tr><td>Joint Purchaser:</td><td>{!jointBuyerNamesString}</td></tr>
+                        <tr><td>Unit Type:</td><td>{!customerUnit.Unit_Type__c}</td></tr>
+                        <tr><td>Statement Date:</td><td><apex:outputText value="{0,date, dd-MMM-yyyy}"><apex:param value="{!NOW()}" /></apex:outputText></td></tr>
+                    </table>
+                </td>
+                <td style="width:50%">
+                    <table style="width:100%">
+                        <tr><td style="width:40%">Project:</td><td>{!customerUnit.Project__r.Name}</td></tr>
+                        <tr><td>Property:</td><td>{!customerUnit.Name}</td></tr>
+                        <tr><td>SPA Number:</td><td>{!existingOracleBookingNumber}</td></tr>
+                        <tr><td>Sale Date:</td><td><apex:outputText value="{0,date, dd-MMM-yyyy}"><apex:param value="{!saleDate}" /></apex:outputText></td></tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <div class="divider"></div>
+        <table class="section-header-table">
+            <tr><td style="width:50%">Details</td><td style="width:50%">Collection Details</td></tr>
+        </table>
+        <div class="divider"></div>
+
+        <!-- SUMMARY SPLIT -->
+        <table style="width:100%">
+            <tr>
+                <td style="width:50%; vertical-align: top;">
+                    <table style="width:100%">
+                        <tr><td>Property Price :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!customerUnit.Selling_Price_Number__c}" /></apex:outputText></td></tr>
+                        <tr><td>VAT :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!vatPercent}" /></apex:outputText></td></tr>
+                        <tr class="font-bold"><td>Property Price Incl. VAT :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!customerUnit.Selling_Price_Inclusive_VAT__c}" /></apex:outputText></td></tr>
+                        <tr><td>Oqood Fee Charged :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!actualInvoiceDueOqoodFee}" /></apex:outputText></td></tr>
+                        <tr><td>Admin Fee Charged :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!actualInvoiceAdminFee}" /></apex:outputText></td></tr>
+                        <tr><td>Other Charges :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!actualInvoiceDueOtherCharges}" /></apex:outputText></td></tr>
+                        <tr><td>Premium Finish Charges :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!PremiumFinishDueAmount}" /></apex:outputText></td></tr>
+                        <tr class="font-bold"><td>Total Collectable Amount :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!toalCollectableAmount}" /></apex:outputText></td></tr>
+                        <tr><td>Total Installments Due :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!TotalInstallmentsDue}" /></apex:outputText></td></tr>
+                        <tr><td>Excess payment against future installments :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!futureInstallmentsAmount}" /></apex:outputText></td></tr>
+                        <tr><td>Penalty :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!penaltyDue}" /></apex:outputText></td></tr>
+                        <tr class="font-bold"><td>Total Due Amount :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,##0.00}"><apex:param value="{!toalDueAmount}" /></apex:outputText></td></tr>
+                    </table>
+                </td>
+                <td style="width:50%; vertical-align: top;">
+                    <table style="width:100%">
+                        <tr><td>Amount Received(Realized Collections) :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!RealizedCollections}" /></apex:outputText></td></tr>
+                        <tr><td>Discount Allowed :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!DiscountAllowed}" /></apex:outputText></td></tr>
+                        <tr><td>Adjusted Amount :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!totalAdjustedAmount}" /></apex:outputText></td></tr>
+                        <tr><td>Refunds:</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!totalRefundAmount}" /></apex:outputText></td></tr>
+                        <tr class="text-red"><td>Balance Due Collection(Property) :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!balDueCollection}" /></apex:outputText></td></tr>
+                        <tr class="text-red"><td>Balance Due Collection(Other) :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!(balDueCollectionOther+penaltyBal)}" /></apex:outputText></td></tr>
+                        <tr><td>Un-realized Collections :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!unrealizeCollection}" /></apex:outputText></td></tr>
+                        <tr><td>Bounced Cheques (Count: {!pdcChecueBouncedCount}) :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!pdcChecueBouncedAmount}" /></apex:outputText></td></tr>
+                        <tr class="font-bold"><td>Total Collections :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!TotalCollections}" /></apex:outputText></td></tr>
+                        <tr class="text-blue"><td>Pending Collections :</td><td class="text-right"><apex:outputText value="{0, number, ###,###,###,###,##0.00}"><apex:param value="{!PendingCollections}" /></apex:outputText></td></tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- DUE AMOUNT DETAILS TABLE -->
+        <div style="margin: 20px 0 10px 0" class="font-bold">Due Amount Details</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Due Amount (AED)</th>
+                    <th>Paid Amount (AED)</th>
+                    <th>Balance Due Collections (AED)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Installments</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!TotalInstallmentsDue}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!TotalInstallmentsPaid}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!TotalInstallmentsBal}" /></apex:outputText></td>
+                </tr>
+                <tr class="bg-grey">
+                    <td>Future Installment</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!futureInstallmentDueAmount}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!futureInstallmentPaidAmount}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!futureInstallmentBalanceDue}" /></apex:outputText></td>
+                </tr>
+                <tr>
+                    <td>Oqood Fee</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceDueOqoodFee}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoicePaidOqoodFee}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceBalOqoodFee}" /></apex:outputText></td>
+                </tr>
+                <tr class="bg-grey">
+                    <td>Admin Fee</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceDueAdminFee}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceDueAdminFee - actualInvoiceBalAdminFee}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceBalAdminFee}" /></apex:outputText></td>
+                </tr>
+                <tr>
+                    <td>Other charges</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceDueOtherCharges}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoicePaidOtherCharges}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!actualInvoiceBalOtherCharges}" /></apex:outputText></td>
+                </tr>
+                <tr class="bg-grey">
+                    <td>Penalty</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!penaltyDue}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!penaltyPaid}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!penaltyBal}" /></apex:outputText></td>
+                </tr>
+                <tr>
+                    <td>Premium Finish Charges</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!PremiumFinishDueAmount}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!PremiumFinishPaidAmount}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!PremiumFinishBalanceDue}" /></apex:outputText></td>
+                </tr>
+                <tr class="font-bold">
+                    <td>Total</td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!toalDueAmount}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!RealizedCollections}" /></apex:outputText></td>
+                    <td><apex:outputText value="{0, number, ###,##0.00}"><apex:param value="{!balDueCollection}" /></apex:outputText></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- PAYMENT SCHEDULE -->
+        <div class="font-bold">PAYMENT SCHEDULE</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Sr.#</th>
+                    <th>Due Date</th>
+                    <th>Installment Amount</th>
+                    <th>VAT Amount</th>
+                    <th>Installment Amount Incl. VAT</th>
+                    <th>Penalty</th>
+                    <th>Installment Status</th>
+                    <th>Received Amount</th>
+                    <th>Overdue Amount</th>
+                    <th>Delay Day</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:variable var="serialNo" value="{!1}" />
+                <apex:repeat value="{!paymentLineItems}" var="item">
+                    <tr>
+                        <td>{!serialNo}</td>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!item.pliPaymentDate}" /></apex:outputText></td>
+                        <td>{!item.pliDueAmountNumber}</td>
+                        <td>{!item.pliVatAmount}</td>
+                        <td class="font-bold">{!item.pliDueAmountIncVat}</td>
+                        <td>{!item.pliPenalty}</td>
+                        <td>{!item.pliInvoiceStatus}</td>
+                        <td>{!item.pliPaidAmountNumber}</td>
+                        <td>{!item.pliOverDueAmount}</td>
+                        <td>{!item.pliDueDays}</td>
+                    </tr>
+                    <apex:variable var="serialNo" value="{!serialNo+1}" />
+                </apex:repeat>
+            </tbody>
+        </table>
+
+        <!-- REALIZED RECEIPTS -->
+        <div class="font-bold">RECEIPTS (Realized)</div>
+        <table class="data-table">
+            <thead>
+                <tr><th>Date</th><th>Receipt No.</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!releaseReceipts}" var="receipt">
+                    <tr>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!receipt.receiptDate}" /></apex:outputText></td>
+                        <td>{!receipt.receiptNumber}</td>
+                        <td class="font-bold">{!receipt.receiptAmountNumber}</td>
+                        <td>{!receipt.receiptstatus}</td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        <div class="subtotal-container">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:60%; font-size:12px; font-family: Arial, sans-serif"><b>Sub Total</b></td>
+                    <td style="width:40%; font-size:12px; font-family: Arial, sans-serif">
+                        <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                            <apex:param value="{!totalReleaseReceiptsAmount}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </table>
+            <div style="border: 0.5px solid black; width: 100%;"></div>
+        </div>
+
+        <!-- UNREALIZED RECEIPTS -->
+        <div class="font-bold">RECEIPTS Unrealized/PDCs Date</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Receipt No.</th>
+                    <th>Cheque No.</th>
+                    <th>Maturity Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!pdcReceiptsList}" var="unapplied">
+                    <tr>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!unapplied.receiptDate}" /></apex:outputText></td>
+                        <td>{!unapplied.receiptNumber}</td>
+                        <td>{!unapplied.cheque}</td>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!unapplied.chequedate}" /></apex:outputText></td>
+                        <td class="font-bold">{!unapplied.unAppliedAmount}</td>
+                        <td>{!unapplied.receiptstatus}</td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        <div class="subtotal-container">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:69%; font-size:12px; font-family: Arial, sans-serif"><b>Sub Total</b></td>
+                    <td style="width:31%; font-size:12px; font-family: Arial, sans-serif">
+                        <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                            <apex:param value="{!unrealizeCollection}" />
+                        </apex:outputText>  
+                    </td>
+                </tr>
+            </table>
+            <div style="border: 0.5px solid black; width: 100%;"></div>
+            <table style="width:100%">
+                <tr>
+                    <td style="width:69%; font-size:12px; font-family: Arial, sans-serif"><b>Grand Total-Receipts</b></td>
+                    <td style="width:31%; font-size:12px; font-family: Arial, sans-serif">
+                        <apex:outputText value="{0, number, ###,###,###,###,##0.00}">
+                            <apex:param value="{!grandtotalReceiptsAmount}" />
+                        </apex:outputText>  
+                    </td>
+                </tr>
+            </table>
+            <div style="border: 0.5px solid black; width: 100%;"></div>
+        </div>
+
+        <!-- ADJUSTMENTS -->
+        <div class="font-bold">Fund Transfers (FT) / Adjustments</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Adjustment Type</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!debitMemoFT}" var="dmFT">
+                    <tr>
+                        <td>Debit Memo</td>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!dmFT.debitMemoDate}" /></apex:outputText></td>
+                        <td>FT to Unit {!dmFT.debitMemoSB}</td>
+                        <td>{!dmFT.debitAmountNumber}</td>
+                    </tr>
+                </apex:repeat>
+                <apex:repeat value="{!creditMemoFT}" var="cmFT">
+                    <tr>
+                        <td>Credit Memo</td>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!cmFT.creditMemoDate}" /></apex:outputText></td>
+                        <td>{!cmFT.creditMemoType} ({!cmFT.creditMemoSB})</td>
+                        <td>{!cmFT.creditAmountNumber}</td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+
+        <!-- OTHER CHARGES DETAIL -->
+        <div class="font-bold">Other Charges Detail</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Ref#</th>
+                    <th>Due Date</th>
+                    <th>Description</th>
+                    <th>Amount(AED)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!invoiceOtherChargesList}" var="invoiceOther">
+                    <tr>
+                        <td>{!invoiceOther.invoiceName}</td>
+                        <td><apex:outputText value="{0,date,dd/MM/yyyy}"><apex:param value="{!invoiceOther.invoiceDueDate}" /></apex:outputText></td>
+                        <td>{!invoiceOther.transactiontype}</td>
+                        <td class="font-bold">{!invoiceOther.invoiceAmountNumber}</td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+
+        <!-- FOOTER (Stationary/Final) -->
+        <div class="footer">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:50%; text-align: left;">{!BussinessName_Part1}</td>
+                    <td style="width:50%; text-align: right;">Property Ref: {!customerUnit.Name}</td>
+                </tr>
+            </table>
+            <div style="text-align:center; font-size: 8px; margin-top: 5px;">
+                This is a computer-generated document and does not require a signature.
+            </div>
+        </div>
+
+        <!-- BOTTOM BRANDING (Exact Copy of Header) -->
+        <div class="footer-branding-container">
+            <table style="width:100%">
+                <tr>
+                    <td style="width:50%">
+                        <img src="YOUR_PUBLIC_LOGO_URL" alt="Logo" class="logo-placeholder" onerror="this.style.display='none'" />
+                        <div class="business-name-main">{!BussinessName_Part1}</div>
+                        <div class="business-name-sub">{!BussinessName_Part2}</div>
+                    </td>
+                    <td style="width:10%"></td>
+                    <td style="width:40%" class="header-address">
+                        4th Floor, Building 7-Bay Square Business Bay,<br/>
+                        Dubai - United Arab Emirates<br/>
+                        Email: info@samana-group.com Website:<br/>
+                        http://www.samanadevelopers.com Phone: +971 4 563 9510
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- IMPORTANT BOX (BOTTOM) -->
+        <table class="important-box">
+            <tr>
+                <td class="important-text">
+                    Important:<br/>
+                    Please ensure your unique booking number {!customerUnit.Sales_Booking__r.SB_Number__c} is included in the payment remarks/comments section for all transfers. Payments with the SB number will be processed faster, while those without it may be delayed.
+                </td>
+            </tr>
+        </table>
+    </body>
+    </html>
+</apex:page>

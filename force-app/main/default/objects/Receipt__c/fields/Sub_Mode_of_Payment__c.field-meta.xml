@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Mode_of_Payment__c</fullName>
+    <description>This field will capture the payment mechanism(e.g. credit card, debit card, crypto) when the Mode of Payment is E-Portal. Currently this is used for Receipts created from Anacity.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This field will capture the payment mechanism(e.g. credit card, debit card, crypto) when the Mode of Payment is E-Portal. Currently this is used for Receipts created from Anacity.</inlineHelpText>
+    <label>Sub-Mode of Payment</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

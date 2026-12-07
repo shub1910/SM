@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Document</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Passport</fullName>
+                <default>true</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>Visa</fullName>
+                <default>false</default>
+                <label>Visa</label>
+            </value>
+            <value>
+                <fullName>National ID</fullName>
+                <default>false</default>
+                <label>National ID</label>
+            </value>
+            <value>
+                <fullName>POA Passport</fullName>
+                <default>false</default>
+                <label>POA Passport</label>
+            </value>
+            <value>
+                <fullName>Valid Trade License</fullName>
+                <default>false</default>
+                <label>Valid Trade License</label>
+            </value>
+            <value>
+                <fullName>Emirates Id</fullName>
+                <default>false</default>
+                <label>Emirates Id</label>
+            </value>
+            <value>
+                <fullName>Guardian Document</fullName>
+                <default>false</default>
+                <label>Guardian Document</label>
+            </value>
+            <value>
+                <fullName>Bank Letter</fullName>
+                <default>false</default>
+                <label>Bank Letter</label>
+            </value>
+            <value>
+                <fullName>Passport of authorized person</fullName>
+                <default>false</default>
+                <label>Passport of authorized person</label>
+            </value>
+            <value>
+                <fullName>EID of authorized person</fullName>
+                <default>false</default>
+                <label>EID of authorized person</label>
+            </value>
+            <value>
+                <fullName>Trade License</fullName>
+                <default>false</default>
+                <label>Trade License</label>
+            </value>
+            <value>
+                <fullName>Customer Email attachment for payment method</fullName>
+                <default>false</default>
+                <label>Customer Email attachment for payment method</label>
+            </value>
+            <value>
+                <fullName>MOA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>MOA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,1565 @@
+<apex:page standardController="Agency__c"
+           extensions="AgencyAgreementPdfController"
+           renderAs="pdf"
+           contentType="application/pdf#Agency_Agreement_{!agency.Agency_Full_Name__c}.pdf"
+           title="Agency Agreement"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           showHeader="false"    
+           sidebar="false">
+
+<html>
+<head>
+    <style>
+        @page {
+            size: A4;
+            margin: 120px 40px 90px 40px;
+
+            @top-center {
+                content: element(header);
+            }
+            @bottom-center {
+                content: element(footer);
+            }
+        }
+
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            font-size: 9pt;
+            color: #000;
+            line-height: 1.35;
+        }
+
+        div.header {
+            position: running(header);
+            font-size: 8pt;
+        }
+
+        div.footer {
+            position: running(footer);
+            font-size: 8pt;
+        }
+
+        .page-num:before {
+            content: counter(page);
+        }
+
+        .page-total:before {
+            content: counter(pages);
+        }
+
+        .doc-title {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 6px 0 10px 0;
+        }
+
+        .doc-subtitle {
+            text-align: center;
+            font-size: 7pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0 0 8px 0;
+        }
+
+        .section-heading {
+            font-weight: bold;
+            margin: 8px 0 4px 0;
+        }
+
+        .small {
+            font-size: 7pt;
+        }
+
+        .tiny {
+            font-size: 6pt;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .agreement-table,
+        .definition-table,
+        .annex-table,
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .agreement-table td,
+        .definition-table td,
+        .annex-table td,
+        .annex-table th {
+            border: 1px solid #000;
+            padding: 4px;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+
+        .agreement-num {
+            width: 5%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .agreement-label {
+            width: 15%;
+            font-weight: bold;
+        }
+
+        .agreement-value {
+            width: 80%;
+        }
+
+        .definition-key {
+            width: 18%;
+            font-weight: bold;
+        }
+
+        .definition-value {
+            width: 32%;
+        }
+
+        .signature-line {
+            display: inline-block;
+            width: 120px;
+            border-bottom: 1px solid #000;
+            height: 12px;
+            vertical-align: bottom;
+        }
+
+        p {
+            margin: 3px 0;
+            text-align: justify;
+        }
+
+        ul.plain-list {
+            margin: 3px 0 3px 16px;
+            padding-left: 10px;
+        }
+
+        ul.plain-list li {
+            margin: 2px 0;
+        }
+
+        /* Auto numbering */
+        ol.main-list {
+            counter-reset: main;
+            list-style: none;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        ol.main-list > li {
+            counter-increment: main;
+            display: table;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        ol.main-list > li:before {
+            content: counter(main) ". ";
+            display: table-cell;
+            width: 2.2em;
+            font-weight: bold;
+            vertical-align: top;
+        }
+
+        ol.main-list > li > .clause-body {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        ol.sub-list {
+            counter-reset: sub;
+            list-style: none;
+            padding-left: 0;
+            margin: 4px 0 0 0;
+        }
+
+        ol.sub-list > li {
+            counter-increment: sub;
+            display: table;
+            width: 100%;
+            margin-bottom: 2px;
+        }
+
+        ol.sub-list > li:before {
+            content: counter(main) "." counter(sub) " ";
+            display: table-cell;
+            width: 3em;
+            vertical-align: top;
+        }
+
+        ol.sub-list > li > .clause-body {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        ol.sub-sub-list {
+            counter-reset: subsub;
+            list-style: none;
+            padding-left: 0;
+            margin: 4px 0 0 0;
+        }
+
+        ol.sub-sub-list > li {
+            counter-increment: subsub;
+            display: table;
+            width: 100%;
+            margin-bottom: 1px;
+        }
+
+        ol.sub-sub-list > li:before {
+            content: "(" counter(subsub, lower-alpha) ") ";
+            display: table-cell;
+            width: 2.5em;
+            vertical-align: top;
+        }
+
+        ol.sub-sub-list > li > .clause-body {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        ol.roman-list {
+            list-style-type: lower-roman;
+            margin: 4px 0 0 20px;
+            padding-left: 10px;
+        }
+
+        ol.roman-list li {
+            margin: 2px 0;
+        }
+
+        .annex-table th {
+            font-weight: bold;
+            text-align: left;
+            }.running-footer-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                height: 44px;
+            }
+            
+            .running-footer-table td {
+                border: none;
+                padding: 0;
+                font-size: 8pt;
+            }
+            
+            .running-footer-left {
+                width: 40%;
+                text-align: left;
+                padding-left: 28px;
+            }
+            
+            .running-footer-center {
+                width: 50%;
+                text-align: center;
+            }
+            
+            .running-footer-right {
+                width: 43%;
+                text-align: left;
+                padding-left: 28px;
+            }
+            
+            .top-row {
+                height: 10px;
+                vertical-align: top;
+            }
+            
+            .bottom-row {
+                height: 34px;
+                vertical-align: bottom;
+            }
+            
+            .footer-line {
+                display: inline-block;
+                width: 70px;
+                border-bottom: 1px solid #000;
+                height: 10px;
+                vertical-align: middle;
+                margin-left: 6px;
+            }
+            
+            .footer-ref {
+                font-size: 7pt;
+            }
+            .and-inline {
+                text-align: left;
+                font-weight: bold;
+                    margin-top: 0px;
+                    margin-bottom: 6px;
+            }
+            
+            .no-top-border {
+                border-top: none !important;
+            }
+            
+            .no-bottom-border {
+                border-bottom: none !important;
+            }
+            
+            .developer-row td {
+                border-bottom: none !important;
+            }
+            
+            .and-row td {
+                border-top: none !important;
+                border-bottom: none !important;
+            }
+            
+            .referrer-row td {
+                border-top: none !important;
+            }
+            .entire-agreement-row {
+                font-size: 8pt;
+                padding: 6px 8px;
+                border: 1px solid #000;
+                text-align: left;
+            }
+            .def-col-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+            }
+            
+            .def-col-table td {
+                border: none;
+                vertical-align: top;
+            }
+            
+            .def-key-left {
+                width: 32%;
+                font-weight: bold;
+                padding: 4px 6px 8px 0;
+                text-align: left !important;
+            }
+            
+            .def-value-left {
+                width: 68%;
+                padding: 4px 0 8px 0;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-key-right {
+                width: 32%;
+                font-weight: bold;
+                padding: 4px 10px 8px 0;
+                text-align: left !important;
+            }
+            
+            .def-value-right {
+                width: 68%;
+                padding: 4px 0 8px 0;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-two-col {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                margin-top: 0px;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-two-col td {
+                border: none;
+                vertical-align: top;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-left-wrap {
+                width: 50%;
+                padding-right: 18px;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-right-wrap {
+                width: 50%;
+                padding-left: 10px;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .def-roman-list {
+                margin: 6px 0 0 18px;
+                padding-left: 12px;
+                list-style-type: lower-roman;
+            }
+            
+            .def-roman-list li {
+                margin: 2px 0;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .definition-page-only {
+                page-break-after: always;
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .definition-page-only .clause-body,
+            .definition-page-only li,
+            .definition-page-only div,
+            .definition-page-only span {
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .definition-page-only .main-list > li > .clause-body,
+            .definition-page-only .sub-list > li > .clause-body {
+                text-align: justify;
+                text-justify: inter-word;
+            }
+            
+            .definition-page-only .def-col-table td:first-child,
+            .definition-page-only .def-key-left,
+            .definition-page-only .def-key-right {
+                text-align: left !important;
+            }
+            
+            
+        .gtc-wrapper {
+            -webkit-column-count: 2;
+            -moz-column-count: 2;
+            column-count: 2;
+            column-gap: 24px;
+        }
+        .gtc-master-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+                    }
+                    
+                    .gtc-master-table td {
+                        width: 50%;
+                        vertical-align: top;
+                        border: none;
+                       
+                    }
+                    
+                    .gtc-left-col {
+                        padding-right: 6px;
+                    }
+                    
+                    .gtc-right-col {
+                        padding-left: 6px;
+                    }
+                    .gtc-master-table .clause-body,
+                    .gtc-master-table li,
+                    .gtc-master-table div,
+                    .gtc-master-table span,
+                    .gtc-master-table td {
+                        text-align: justify;
+                        text-justify: inter-word;
+                    }
+                    
+                    /* keep numbering cells aligned properly */
+                    .gtc-master-table ol.main-list > li:before,
+                    .gtc-master-table ol.sub-list > li:before,
+                    .gtc-master-table ol.sub-sub-list > li:before {
+                        text-align: left;
+                    }
+                    
+                    /* keep clause headings looking normal */
+                    .gtc-master-table .bold {
+                        text-align: inherit;
+                    }
+                    .gtc-master-table ol.main-list > li:before {
+                        width: 1.6em;   /* was 2.2em */
+                        text-align: left;
+                    }
+                    
+                    .gtc-master-table ol.sub-list > li:before {
+                        width: 2.3em;  
+                        text-align: left;
+                    }
+                    
+                    .gtc-master-table ol.sub-sub-list > li:before {
+                        width: 1.8em;   
+                        text-align: left;
+                    }
+                    
+                    .gtc-master-table ol.main-list,
+                    .gtc-master-table ol.sub-list,
+                    .gtc-master-table ol.sub-sub-list {
+                        margin-left: 0;
+                        padding-left: 0;
+                    }
+                            .gtc-left-col { width: 50%; padding-right: 4px; }
+                    .gtc-right-col { width: 50%; padding-left: 4px; }
+                    
+                    .gtc-master-table ol.main-list > li:before { width: 1.4em; }
+                    .gtc-master-table ol.sub-list > li:before {
+                            width: 2.0em;
+                            white-space: nowrap;
+                            font-size: 8pt;
+                            position: relative;
+                            left: -0.22em;
+                        }
+                    .gtc-master-table ol.sub-sub-list > li:before { width: 1.6em; }
+                    .gtc-subsub-continuation {
+                        display: table;
+                        width: 100%;
+                        padding-left: 0;
+                        margin: 0 0 4px 0;
+                    }
+                    .gtc-subsub-continuation:before {
+                        content: "";
+                        display: table-cell;
+                        width: 3.0em;
+                        vertical-align: top;
+                    }
+                    .gtc-subsub-continuation {
+                        text-align: justify;
+                    }
+                    .gtc-master-table ol.sub-list.gtc-continued-sublist > li:before {
+                        content: "3." counter(sub) " ";
+                        display: table-cell;
+                        width: 2.0em;
+                        vertical-align: top;
+                    }
+                     .gtc-subclause-continuation {
+                            margin-left: 1.0em;
+                        }
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist > li:before {
+                                width: 2.0em;
+                        }
+                        .gtc-c-continued {
+                            margin-left: 2.4em;
+                        }.gtc-master-table ol.sub-list.gtc-continued-sublist {
+                                margin-left: 1.4em;
+                            }
+                            .gtc-c-continuation {
+                            display: table;
+                            width: 100%;
+                            margin: 0 0 4px 0;
+                        }
+                        
+                        .gtc-c-marker {
+                            display: table-cell;
+                            width: 2.2em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-c-text {
+                            display: table-cell;
+                            vertical-align: top;
+                            text-align: justify;
+                            text-justify: inter-word;
+                        }.gtc-master-table ol.sub-list.gtc-continued-sublist-5 > li:before {
+                            content: "5." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-6 > li:before {
+                            content: "6." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-sublist-continuation {
+                            display: table;
+                            width: 100%;
+                            table-layout: fixed;
+                            margin: 0 0 4px 1.4em;
+                        }
+                        
+                        .gtc-sublist-continuation:before {
+                            content: "";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                        }
+                        
+                        .gtc-sublist-continuation .clause-body {
+                            display: table-cell;
+                            width: auto;
+                            vertical-align: top;
+                            text-align: justify;
+                            text-justify: inter-word;
+                            overflow-wrap: break-word;
+                            word-wrap: break-word;
+                        }
+                        }
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-5 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-6 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-5 > li:before {
+                            content: "5." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-6 > li:before {
+                            content: "6." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-sublist-continuation {
+                            display: table;
+                            width: 100%;
+                            margin: 0 0 4px 1.4em;
+                        }
+                        
+                        .gtc-sublist-continuation:before {
+                            content: "";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                        }
+                        
+                        .gtc-sublist-continuation .clause-body {
+                            display: table-cell;
+                            vertical-align: top;
+                            text-align: justify;
+                            text-justify: inter-word;
+                        }
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-7 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-10 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-7 > li:before {
+                            content: "7." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.0em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-10 > li:before {
+                            content: "10." counter(sub) " ";
+                            display: table-cell;
+                            vertical-align: top;
+                            text-align: left;
+                            position: relative;
+                            left: -0.45em;
+                        }.gtc-master-table ol.sub-list.gtc-continued-sublist-11 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-16 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-11 > li:before {
+                            content: "11." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                            position: relative;
+                            left: -0.45em;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-16 > li:before {
+                            content: "16." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                            position: relative;
+                            left: -0.45em;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-17 > li:before {
+                            content: "17." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                            position: relative;
+                            left: -0.45em;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-18 > li:before {
+                            content: "18." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                            position: relative;
+                            left: -0.45em;
+                        }
+                        .gtc-master-table .gtc-subclause-continuation .gtc-subsub-continuation {
+                            display: table;
+                            width: 100%;
+                            margin: 0 0 4px 0;
+                        }
+                        
+                        .gtc-master-table .gtc-subclause-continuation .gtc-subsub-continuation:before {
+                            content: "";
+                            display: table-cell;
+                            width: 1.6em;
+                            vertical-align: top;
+                        }.gtc-master-table ol.sub-list.gtc-continued-sublist-17 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-18 {
+                            margin-left: 1.4em;
+                            padding-left: 0;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-17 > li:before {
+                            content: "17." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-18 > li:before {
+                            content: "18." counter(sub) " ";
+                            display: table-cell;
+                            width: 2.3em;
+                            vertical-align: top;
+                            text-align: left;
+                        }
+                        .gtc-master-table ol.sub-list > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-5 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-6 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-7 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-10 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-11 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-16 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-17 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-18 > li:before {
+                            white-space: nowrap;
+                            font-size: 8pt;
+                            text-align: left;
+                            position: relative;
+                            left: -0.75em;
+                            padding-right: 0.45em;
+                        }
+                        .gtc-master-table ol.sub-list > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-5 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-6 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-7 > li:before {
+                            width: 2.2em;
+                        }
+                        
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-10 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-11 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-16 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-17 > li:before,
+                        .gtc-master-table ol.sub-list.gtc-continued-sublist-18 > li:before {
+                            width: 3.0em;
+                        }
+                        .definition-page-only,
+                        .gtc-master-table {
+                            font-size: 7.5pt;
+                            line-height: 1.2;
+                        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <table style="width:100%; border-collapse:collapse;">
+            <tr>
+                <td style="width:55%; font-weight:bold; font-size:12pt;">
+                    {!agency.Related_Entity__r.Name}
+                </td>
+                <td style="width:45%; text-align:left;">
+                    4th Floor, Building 7, Bay Square, Business Bay, Dubai - United Arab Emirates<br/>
+                    Email: agency@samanadevelopers.com<br/>
+                    Website: www.samanadevelopers.com
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+   <div class="footer">
+    <table class="running-footer-table">
+        <tr>
+            <td class="running-footer-left top-row">
+                Developer's Initials <span style="color: white; font-size: 1px;"><b>Samana_Sign</b></span>
+            </td>
+            <td class="running-footer-center top-row">
+                <span style="color: white; font-size: 1px;"><b>Samana_Stamp</b></span>
+            </td>
+            <td class="running-footer-right top-row">
+                Referrer's Initials <span style="color: white; font-size: 1px;"><b>Agency_Sign</b></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="running-footer-left bottom-row footer-ref">
+                <span>
+                    SGL REF:2026/01/08/T/{!IF(isIndividualInternational, 'CREF.I/2.0', 'CREF.C/2.0')}
+                </span>
+            </td>
+            <td class="running-footer-center bottom-row footer-ref">
+                Page <span class="page-num"></span> of <span class="page-total"></span>
+            </td>
+            <td class="running-footer-right bottom-row footer-ref">
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+</div>
+
+    <!-- PAGE 1 -->
+    <div class="doc-title">CLIENT REFERRAL AGREEMENT</div>
+    <div class="doc-subtitle"><u>PARTICULARS</u></div>
+
+    <table class="agreement-table">
+        <tr class="developer-row">
+            <td class="agreement-num">1</td>
+            <td class="agreement-label">Developer</td>
+            <td class="agreement-value">
+                <span class="bold">{!agency.Related_Entity__r.Name}</span>, a limited liability company duly registered in accordance with the laws of Dubai, United Arab Emirates, bearing Dubai Department of Economy Trade License No. 794387 and having its principle place of business at 4th Floor, Building 7, Bay Square, Business Bay, Emirate of Dubai, United Arab Emirates (hereinafter referred to as the <span class="italic"><b>“Developer”</b></span>).<br/><br/>
+                <span class="bold">Attention:</span> Samana Developers<br/>
+                <span class="bold">Email:</span> agency@samanadevelopers.com
+            </td>
+        </tr>
+              <tr class="and-row">
+                <td class="agreement-num no-top-border no-bottom-border"></td>
+                <td class="agreement-label no-top-border no-bottom-border"></td>
+                <td class="agreement-value no-top-border no-bottom-border">
+                    <div class="and-inline">AND</div>
+                </td>
+             </tr>
+
+            <tr class="referrer-row">
+                <td class="agreement-num no-top-border"></td>
+                <td class="agreement-label no-top-border">Referrer</td>
+                <td class="agreement-value no-top-border">
+            
+                    <!-- For Non Real Estate Company UAE + International Company -->
+                    <apex:outputPanel rendered="{!isCompanyReferrerFormat}" layout="none">
+                        M/S <span class="bold">{!agency.Agency_Full_Name__c}</span>(for the other party to insert company name as per commercial license), a <span class="bold">{!agency.Agency_SubType__c}</span> company duly incorporated under the laws of
+                        <span class="bold">{!agency.Country1__c}</span>, bearing Commercial License Number
+                        <span class="bold">{!agency.Trade_License_Number__c}</span> and having its principal place of business located at
+                        <span class="bold">{!agency.Address_With_Country__c}</span>.<br/><br/>
+                        The Authorized Signatory, being Mr./Ms.
+                        <span class="bold">{!primaryEmployee.First_Name__c} {!primaryEmployee.Last_Name__c}</span>,
+                        in his/her capacity as
+                        <span class="bold">{!primaryEmployee.Role__c}</span>
+                        and holding Passport No.
+                        <span class="bold">{!primaryEmployee.Passport__c}</span>,
+                        is duly Authorized to execute this Agreement on behalf of the <b>{!agency.Agency_Full_Name__c}</b>
+                        (hereinafter referred to as the <span class="italic"><b>“Referrer”</b></span>).<br/><br/>
+            
+                        <span class="bold">Attention:</span> {!primaryEmployee.First_Name__c} {!primaryEmployee.Last_Name__c}<br/>
+                        <span class="bold">Email:</span> {!primaryEmployee.Signatory_Email__c}<br/><br/>
+            
+                        (The Developer and the Referrer may individually be referred to as
+                        <span class="italic"><b>“Party”</b></span> or collectively as
+                        <span class="italic"><b>“Parties”</b></span> under this Agreement).
+                    </apex:outputPanel>
+            
+                    <!-- For INDIVIDUAL INTERNATIONAL -->
+                    <apex:outputPanel rendered="{!isIndividualInternational}" layout="none">
+                        <span class="bold">{!agency.Agency_Full_Name__c}</span>, a
+                        <span class="bold">{!agency.Nationality__c}</span> national holding passport
+                        <span class="bold">{!primaryEmployee.Passport__c}</span> and having an address of
+                        <span class="bold">{!agency.Address_With_Country__c}</span>.<br/><br/>
+            
+                        <span class="bold">Attention:</span> {!primaryEmployee.First_Name__c} {!primaryEmployee.Last_Name__c}<br/>
+                        <span class="bold">Email:</span> {!primaryEmployee.Signatory_Email__c}<br/><br/>
+            
+                        (The Developer and the Referrer may individually be referred to as
+                        <span class="italic">“Party”</span> or collectively as
+                        <span class="italic">“Parties”</span> under this Agreement).
+                    </apex:outputPanel>
+            
+                </td>
+            </tr>
+        <tr>
+            <td class="agreement-num">2</td>
+            <td class="agreement-label">Effective Date</td>
+            <td class="agreement-value">{!todayFormatted}</td>
+        </tr>
+
+        <tr>
+            <td class="agreement-num">3</td>
+            <td class="agreement-label">Background</td>
+<td class="agreement-value">
+    <table class="def-col-table">
+        <tr>
+            <td style="width:18px; border:none; vertical-align:top; padding:0;">A.</td>
+            <td style="border:none; vertical-align:top; padding:0;">
+                The Developer is engaged in the sale of real estate Units owned and/or developed by the Developer, its subsidiaries and/or its Affiliates.
+            </td>
+        </tr>
+        <tr>
+            <td style="width:18px; border:none; vertical-align:top; padding:0;">B.</td>
+            <td style="border:none; vertical-align:top; padding:0;">
+                The Referrer has offered to assist the Developer with marketing-related advice and Referrals in connection with the Units.
+            </td>
+        </tr>
+    </table>
+</td>
+        </tr>
+
+        <tr>
+            <td class="agreement-num">4</td>
+            <td class="agreement-label">Term</td>
+            <td class="agreement-value">1 Year(s)</td>
+        </tr>
+
+        <tr>
+            <td class="agreement-num">5</td>
+            <td class="agreement-label">Compensation</td>
+            <td class="agreement-value">As per Annexure 1</td>
+        </tr>
+
+        <tr>
+            <td class="agreement-num">6</td>
+            <td class="agreement-label">Bank Account</td>
+            <td class="agreement-value">
+                <b>Bank Name: {!agency.Bank_Name__c}</b><br/>
+                <b>Account Number: {!agency.Bank_Account_Number__c}</b><br/>
+                <b>Account Title: {!agency.Beneficiary_Name__c}</b><br/>
+                <b>Branch with address: {!agency.Bank_Branch_Name__c} {!agency.Bank_Address__c}</b><br/>
+                <b>City: {!agency.Bank_City__c}</b><br/>
+                <b>Country: {!agency.Bank_Country__c}</b><br/>
+                <b>IBAN Number: {!agency.IBAN_Number__c}</b><br/>
+                <b>Currency: {!agency.Bank_Currency__c}</b><br/>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="agreement-num">7</td>
+            <td class="agreement-label">Special Terms</td>
+            <td class="agreement-value">Not Applicable</td>
+        </tr>
+        
+
+        
+        <tr>
+              <td colspan="3" class="entire-agreement-row">
+                   The Particulars, together with the General Terms &amp; Conditions, constitute the entire agreement between the Parties.
+              </td>
+   </tr>
+    </table>
+
+    <p class="center italic small" style="margin-top:16px;">{signatures to follow on next page}</p>
+
+
+
+    <!-- PAGE 2 -->
+    <div class="page-break"></div>
+
+    <p><span class="bold">IN WITNESS WHEREOF</span> this Agreement has been executed by the duly authorised signatories of the Parties and is intended to be and is hereby delivered on the date above written.</p><br/>
+
+    <table class="signature-table">
+    <tr>
+        <td style="width:50%; position: relative;vertical-align: top;">
+            <span class="bold">Signed for and on behalf of the Developer:</span><br/><br/>
+            Name:<br/><br/>
+            Designation:<br/><br/><br/><br/>
+            Signature: <span style="color: white; font-size: 1px;"><b>Samana_Sign</b></span>
+            <br/><br/><br/><br/>
+            Stamp  : <span style="color: white; font-size: 1px;"><b>Samana_Stamp</b></span>
+        </td>
+        <td style="width:50%; position: relative; vertical-align: top;">
+
+            <span class="bold">Signed by the Referrer:</span><br/><br/>
+            Name: {!primaryEmployee.First_Name__c} {!primaryEmployee.Last_Name__c}<br/><br/>
+            Designation: {!primaryEmployee.Role__c}<br/><br/><br/><br/>
+            Signature: <span style="color: white; font-size: 1px;"><b>Agency_Sign</b></span>
+        </td>
+    </tr>
+</table>
+
+   <div class="page-break"></div>
+
+<!-- PAGE 3 -->
+<div class="doc-subtitle" style="font-size:8pt;">GENERAL TERMS &amp; CONDITIONS</div>
+
+<div class="definition-page-only">
+    
+<table class="def-two-col">
+    <tr>
+        <!-- LEFT COLUMN -->
+        <td class="def-left-wrap">
+
+            <ol class="main-list" style="margin:0; padding:0 0 4px 0;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Definitions</span>
+                        <ol class="sub-list">
+                            <li>
+                                <div class="clause-body">In this Agreement, unless the context otherwise requires, the following definitions apply:</div>
+                            </li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+
+            <table class="def-col-table">
+                <tr>
+                    <td style="width:32%; font-weight:bold; vertical-align:top; border:none; padding:4px 6px 8px 0;">AED</td>
+                    <td style="width:68%; vertical-align:top; border:none; padding:4px 0 8px 0;">Means the United Arab Emirates Dirham, the lawful currency of the UAE;</td>
+                </tr>
+                                <tr>
+                                    <td class="def-key-right">Admin Fee</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means an administrative fee of AED 4,200.00 payable against each Unit.</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Affiliate</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Any entity which directly or indirectly, through one or more intermediaries, controls, is controlled by, or is under common control with such entity;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Agreement</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means this client referral agreement, along with its General Terms and Conditions;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Applicable Law</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means all laws, regulations, orders, decrees, or other instruments enacted by the government of the UAE or of the Emirate of Dubai or by any relevant government authority, and as amended from time to time;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Compensation</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means the referral fee payable to the Referrer, for each Qualified Referral, as per Annexure 1 always subject to the Referrer not being in breach of any of its obligations.</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Confidential Information</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">
+                                        All information of a confidential nature, in whatever form, which is disclosed by either Party to the other (including by and to officers, directors, employees, consultants, agents or professional advisers of either Party) and includes:
+                                        <ol style="margin:6px 0 0 18px; padding-left:12px; list-style-type: lower-roman;">
+                                            <li>know-how, trade secrets, financial, commercial, technical, tactical, or strategic information of any kind;</li>
+                                            <li>all information agreed to be, or marked as, confidential;</li>
+                                            <li>any information the recipient knows, or could reasonably be expected to know, is confidential;</li>
+                                            <li>the terms and existence of this Agreement and any of the negotiations and discussions that preceded in its making; and</li>
+                                            <li>all information produced or developed in the performance of this Agreement.</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">DLD Fee</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means the fee equalling 4% of the unit purchase price, or any other fee the DLD may set from time to time for registering the purchaser in the interim property register (Oqood).</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">DP Law</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means DIFC Data Protection Law (Law No. 5 of 2020) and regulations and any amendments thereof;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Force Majeure</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">
+                                        Means any of the following acts, causes, circumstances or events beyond the reasonable control of the Party concerned or seeking to rely on the same:
+                                        <ol style="margin:6px 0 0 18px; padding-left:12px; list-style-type: lower-roman;">
+                                            <li>delay arising from any civil emergency, natural disaster including flooding, epidemic, pandemic, or other health emergency, enemy action, war, or civil commotion;</li>
+                                            <li>acts of God;</li>
+                                            <li>acts of government; and</li>
+                                            <li>acts of terrorism,</li>
+                                        </ol>
+                                        provided that no Party may rely on any of the above if and to the extent that that Party has caused or contributed to the act or circumstance which constitutes that event;
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <!-- RIGHT COLUMN -->
+                        <td class="def-right-wrap">
+                            <table class="def-col-table">
+                                
+                                <tr>
+                                    <td style="width:32%; font-weight:bold; vertical-align:top; border:none; padding:4px 6px 8px 0;">Parties</td>
+                                    <td style="width:68%; vertical-align:top; border:none; padding:4px 0 8px 0;">Means the persons identified in Item 1 of the Particulars;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Party</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means each of the Parties;</td>
+                                </tr>
+                                <tr>
+                                    <td style="width:68%; font-weight:bold; vertical-align:top; border:none; padding:4px 6px 8px 0;">Qualified<br/>Referral</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">
+                                        Shall mean where:
+                                        <ol style="margin:6px 0 0 18px; padding-left:12px; list-style-type: lower-roman;">
+                                            <li>the Referrer has provided all KYC documents for the referred client;</li>
+                                            <li>the referral has duly executed the Developer’s standard form SPA</li>
+                                            <li>the referral has paid the required down payment, as stated in the respective SPA, in clear fund; the DLD Fees and the Admin Fees and PDCs (where applicable).</li>
+                                            <li>The Oqood being issued in name of the Referral;{!IF(isIndividualInternational, '', IF(isCompanyReferrerFormat, 'and', ''))}</li>
+                                            <li>The Referrer has signed a Unit Closure Form.</li>
+                                        </ol>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Term</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means the term of this Agreement as set out in the Particulars;</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">UAE</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means the United Arab Emirates; and</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">Unit</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Shall mean any individual units of property (such as an apartment in a building) contained within projects that are under development by the Developer, description of which projects shall be made known to the Referrer from time to time.</td>
+                                </tr>
+                                <tr>
+                                    <td class="def-key-right">VAT</td>
+                                    <td style="vertical-align:top; border:none; padding:4px 0 8px 0;">Means value added tax as applied to the provision of goods and services in the UAE by the Federal Tax Authority.</td>
+                                </tr>
+                            </table>
+                            <ol class="main-list" style="counter-reset: main 1; margin:8px 0 0 0; padding:0;">
+                    <li>
+                    <div class="clause-body">
+                        <span class="bold">Interpretation</span>
+                        <ol class="sub-list">
+                            <li>
+                                <div class="clause-body">
+                                    Unless the context otherwise requires:
+                                    <ol class="sub-sub-list">
+                                        <li><div class="clause-body">Headings are included for convenience only and do not affect the construction of this Agreement;</div></li>
+                                        <li><div class="clause-body">The singular includes the plural and vice-versa, a gender includes all genders and a reference to a person includes an individual, a body corporate, an unincorporated body, a government, or other entity;</div></li>
+                                        <li><div class="clause-body">A reference to a right or obligation of any two or more persons confers that right, or imposes that obligation, as the case may be, jointly and severally;</div></li>
+                                        <li><div class="clause-body">A reference to conduct includes any omission and any statement or undertaking, whether or not in writing;</div></li>
+                                        <li><div class="clause-body">Any phrase introduced by the terms including, include, in particular or any similar expression will be construed as being by way of illustration or emphasis only and will not limit the generality of the preceding words but shall be read as meaning "including, without limitation"; and</div></li>
+                                        <li><div class="clause-body">A reference to any agreement or document is to that agreement or document as amended, novated, supplemented, varied, or replaced from time to time, except to the extent prohibited by this Agreement.</div></li>
+                                        <li><div class="clause-body">The particulars and schedules (if any) form part of this Agreement and words and expressions set out in the particulars and schedules are to be treated as defined terms in this Agreement.</div></li>
+                                        <li><div class="clause-body">References to clauses, paragraphs and schedules are references to clauses and paragraphs in and schedules to this Agreement.</div></li>
+                                        <li><div class="clause-body">All dates and periods shall be determined by reference to the Gregorian calendar</div></li>
+                                    </ol>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </li>
+             </ol>
+            </td>
+          </tr>
+      </table>
+    </div>
+
+<!-- PAGE 4 -->
+<table class="gtc-master-table">
+    <tr>
+        <!-- LEFT COLUMN -->
+        <td class="gtc-left-col">
+            <ol class="main-list" style="counter-reset: main 2;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Condition Precedent</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">It shall be a condition precedent to the coming into force of this Agreement, the commencement of any rights or obligations of the Parties hereunder, and the Referrer’s entitlement receive any Compensation, that the Referrer provides to the Developer all documents, information, declarations, and forms as may be required by the Developer from time to time, in a form and substance satisfactory to the Developer in its sole and absolute discretion (the <b>“Condition Precedent”</b>).</div></li>
+                            <li>
+                                <div class="clause-body">
+                                    Without limitation, such documents may include:
+                                    <ol class="sub-sub-list">
+                                        <li><div class="clause-body">Valid and current know-your-customer (KYC) documentation relating to the Referrer, including passport or Emirates ID, address verification;</div></li>
+                                        <li><div class="clause-body">Where the Referrer is a legal entity, all corporate documents including but not limited to trade license, certificate of incorporation, articles of association or equivalent constitutional documents, shareholding structure, board resolutions, authorised signatory  details, and ultimate beneficial owner (UBO) declarations;</div></li>
+                                        <li><div class="clause-body">Any additional documents, confirmations, or information requested by the Developer in connection with regulatory, compliance, audit, or internal policy requirements;</div></li> 
+                                    </ol>
+                                </div>
+                            </li>
+                             <li><div class="clause-body">The Developer shall have the right, at any time during the Term, to request updated, renewed, or additional documents, and the Referrer shall promptly comply with such request.</div></li>
+                                   <li>
+                                <div class="clause-body">
+                                    Failure to satisfy or continue to satisfy the Condition Precedent shall entitle the Developer, without prejudice to any other rights or remedies, to:
+                                    <ol class="sub-sub-list">
+                                        <li><div class="clause-body">suspend the Referrer’s participation under this Agreement;</div></li>
+                                        <li><div class="clause-body">withhold or delay payment of any Compensation; and/or</div></li>
+                                        <li><div class="clause-body">terminate this Agreement with immediate effect.</div></li>
+                                    </ol>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+            <ol class="main-list" style="counter-reset: main 3;">
+       
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Scope and Mandate</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Developer appoints the Referrer, and the Referrer accepts such appointment, on a non‑exclusive basis, to introduce potential clients or purchasers to the Developer (“Referrals”).</div></li>
+                            <li><div class="clause-body">The Referrer’s role is limited to making introductions only. The Referrer shall not negotiate terms, make representations, give assurances, or enter into any agreement on behalf of the Developer.</div></li>
+                            <li><div class="clause-body">The Referrer has no authority to bind the Developer in any manner or to incur any obligations, costs, or liabilities on the Developer’s behalf.</div></li>
+                            <li><div class="clause-body">The Developer retains full discretion over whether to engage with any Referral and whether to enter into any transaction arising from a Referral.</div></li>
+                            <li><div class="clause-body">Nothing in this Agreement creates a partnership, agency, or employment relationship between the Parties. The Referrer acts solely as an independent contractor.</div></li>
+                            <li><div class="clause-body">This mandate applies only during the term of this Agreement and solely for the purposes described herein.</div></li>
+
+                        </ol>
+                    </div>
+                </li>
+                <li>
+            <div class="clause-body">
+                <span class="bold">Compensation</span>
+                <ol class="sub-list">
+                    <li><div class="clause-body">For each Qualified Referral the Developer agrees to pay the Compensation to the Referrer, upon the Referrer invoicing the Developer, along with the {!IF(isIndividualInternational, 'Client Closure form.', IF(isCompanyReferrerFormat, 'Unit Closure Form.', ''))}</div></li>
+                    <li><div class="clause-body">The Compensation payable against each Qualified Referral shall be calculated in accordance with Annexure 1.</div></li>
+                    <li><div class="clause-body">Should any Value Added Tax (VAT) {!IF(isIndividualInternational, '', IF(isCompanyReferrerFormat, ', Corporate Tax', ''))} and/or other applicable taxes be applicable on the Compensation the same is agreed to be borne by the Referrer.</div></li>
+                    <li><div class="clause-body">The Compensation shall be payable in AED.</div></li>
+                    <li><div class="clause-body">The Referrer understands that all the Compensation shall be solely disbursed to the bank account as mentioned in item 6 of the Particulars of this Agreement. Any changes to the bank details shall only be effective upon a written request of the Referrer, which shall be always subject to approval by the Developer, in its sole and absolute discretion, in writing.</div></li>
+                    <li><div class="clause-body">The Developer may amend the Compensation amount stated in</div></li>
+                </ol>
+            </div>
+        </li>
+            </ol>
+        </td>
+
+        <!-- RIGHT COLUMN -->
+<td class="gtc-right-col">
+                <div class="gtc-sublist-continuation" style="margin-left:1.9em; width:92%;">
+                    <div class="clause-body" style="word-break:break-word; overflow-wrap:break-word;">Annexure of this Agreement with or without cause at any time during the Term of the Agreement by giving the Referrer a written notice of its intention to do so and the updated Compensation shall take immediate effect upon issuance of such notice.</div>
+                </div>
+                            <ol class="sub-list gtc-continued-sublist-5" style="counter-reset: sub 6; margin:0 0 0 1.4em; padding:0;">
+                <li><div class="clause-body">The Compensation shall be disbursed from the project escrow account linked to the sold Unit, subject to the release of funds by the Real Estate Regulatory Authority (RERA). Alternatively, the developer may, in its sole and absolute discretion, choose to make payment of the Compensation from the developer’s corporate bank account. Such Compensation shall then be paid in accordance with the developer’s standard payout timeline. Notwithstanding the generality of foregoing, the Referrer fully understands that in the event where the Developer may face any delays for release of any funds due to involvement of government authorities, the Developer shall have the right to delay the payment of the Compensation in accordance with the delay caused by the authorities</div></li>
+                <li><div class="clause-body">Furthermore, the Parties do hereby acknowledge and confirm that the Referrer shall not be entitled to any other remuneration other than Compensation in accordance with the terms and conditions of this Agreement.</div></li>
+                <li><div class="clause-body">Notwithstanding anything to the contrary in this Agreement, the Developer shall be entitled, at any time and without prior notice, to set off, withhold, deduct, or net against any Compensation payable or becoming payable to the Referrer, any amounts owed or claimed to be owed by the Referrer to the Developer, whether such amounts arise under this Agreement or otherwise, and whether such amounts are actual, contingent, present, or future.</div></li>
+                <li>
+                    <div class="clause-body">
+                        Without limitation, the Developer may exercise its rights of set-off in respect of:
+                        <ol class="sub-sub-list">
+                            <li><div class="clause-body">any Compensation paid but subsequently determined to be unearned, refundable, or clawed back under this Agreement; and/or</div></li>
+                            <li><div class="clause-body">any losses, damages, penalties, fines, costs, expenses, or liabilities suffered or incurred by the Developer arising out of or in connection with any breach of this Agreement by the Referrer;</div></li>
+                        </ol>
+                    </div>
+                </li>
+                <li><div class="clause-body">The Developer’s exercise of its rights under this clause shall not limit or prejudice any other right or remedy available to it under this Agreement or at law.</div></li>
+            </ol>
+            <ol class="main-list" style="counter-reset: main 5; margin:0;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Referrer’s Obligations</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Referrer shall be responsible for securing all permissions required, if any, from the relevant authorities and ensure compliance with all Applicable Laws.</div></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+            <ol class="sub-list gtc-continued-sublist-6" style="counter-reset: sub 1; margin:-9px 0 0 1.4em; padding:0;">
+                <li><div class="clause-body">The Referrer shall generate a list of Referrals based on their research and outreach activities. However, the Developer retains the full discretion to accept or reject any Referral on the list without obligation to provide any reason. The Referrer’s role does not extend to decision-making or representation on behalf of the Developer.</div></li>
+                <li><div class="clause-body">The Referrer shall at all times comply with all applicable laws, regulations, and legal obligations relating to the collection, use, processing, storage, disclosure, and protection of personal data and confidential information in respect of any clients, prospects, or referrals generated or introduced by him in connection with this Agreement. The Referrer shall ensure that any personal data handled, shared, or otherwise processed by him is obtained lawfully, used solely for legitimate purposes connected with this Agreement, and handled in a manner that is fair, proportionate, and secure.</div></li>
+                <li><div class="clause-body">The Referrer has no authority to commit the Developer to any legally binding agreement, nor to incur expenditure, sign any document, bring any proceedings nor make any promise on behalf of the Developer without prior written authorisation. The Referrer must not hold himself out as having authority to do any of these things unless such authorisation has been provided.</div></li>
+                <li><div class="clause-body">The Referrer will not under any circumstance use the Developer name or associate himself with the Developer or any Developer brand or logo without prior written permission from and in accordance with the instructions of the Developer.</div></li>
+                <li><div class="clause-body">The Referrer has the sole obligation in respect of payment of {!IF(isIndividualInternational, 'all and ', IF(isCompanyReferrerFormat, 'VAT, Corporate Tax,', ''))} any income or other taxes (including any VAT or similar tax levied on the Services) any fees or charges levied by any government authority applicable to the Compensation.</div></li>
+            </ol>
+          </td>
+        </tr>
+         </table>
+     
+     
+     
+     
+     <!-- PAGE 5 -->
+    <table class="gtc-master-table">
+    <tr>
+        <!-- LEFT COLUMN -->
+        <td class="gtc-left-col">
+         <ol class="main-list" style="counter-reset: main 6; margin-top:8px;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Warranties of the Referrer</span>
+                        <div class="clause-body" style="margin-top:4px;">The Referrer warrants and undertakes that:</div>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">It is not a broker registered by way of employment with any brokerage firm operating within the United Arab Emirates.</div></li>
+                            <li><div class="clause-body">The Referrer warrants that it has the requisite skills, experience, and knowledge to effectively support the Developer’s marketing and sales objectives, and to generate lists of Referrals and other advice, if required, relating to such.</div></li>
+                            <apex:outputPanel rendered="{!isCompanyReferrerFormat}" layout="none">
+                            <li><div class="clause-body">The Referrer is duly incorporated, validly existing, and in good standing under the laws of its jurisdiction of incorporation and has full corporate power and authority to enter into, perform, and comply with its obligations under this Agreement. </div></li>
+                            <li><div class="clause-body">The execution, delivery, and performance of this Agreement have been duly authorized by all necessary corporate actions, and this Agreement constitutes legal, valid, and binding obligations of the Referrer, enforceable against it in accordance with its terms.</div></li>
+                            <li><div class="clause-body">The execution and performance of this Agreement do not and will not: (i) violate any applicable law, regulation, court order, or regulatory requirement; (ii) conflict with the Referrer’s constitutional documents; or (iii) result in a breach or default under any agreement, license, or obligation binding on the Referrer.</div></li>
+                            <li><div class="clause-body">The Referrer is and shall remain in material compliance with all applicable laws and regulations in its jurisdiction(s) of operation, including (without limitation) corporate, commercial, anti-money laundering, sanctions, data protection, consumer protection, marketing, and advertising laws applicable to its activities under this Agreement.</div></li>
+                            <li><div class="clause-body">The Referrer holds, and shall maintain throughout the Term, all licenses, registrations, approvals, and permits (if any) required to lawfully perform its obligations under this Agreement in its relevant jurisdiction(s).</div></li>
+                            </apex:outputPanel>
+                            <apex:outputPanel rendered="{!isIndividualInternational}" layout="none">
+                            <li><div class="clause-body">The Referrer has full legal capacity, power, and authority to enter into this Agreement and to perform and comply with its obligations hereunder.</div></li>
+                            <li><div class="clause-body">This Agreement constitutes legal, valid, and binding obligations of the Referrer, enforceable against the Referrer in accordance with its terms.</div></li>
+                            <li><div class="clause-body">The execution and performance of this Agreement do not and will not: (i) violate any applicable law, regulation, or court order; or (ii) breach any agreement or obligation binding on the Referrer.</div></li>
+                            <li><div class="clause-body">The Referrer complies and shall continue to comply with all applicable laws and regulatory requirements in the Referrer’s jurisdiction(s), including (without limitation) laws relating to marketing activities, data protection, anti‑money laundering, sanctions, and consumer protection applicable to the Referrer’s activities under this Agreement.</div></li>
+                            <li><div class="clause-body">The Referrer is legally entitled to provide referral and introduction services as contemplated under this Agreement and does not require any license, permit, or registration to do so, or has obtained all such approvals where required by Applicable Law.</div></li>
+                            </apex:outputPanel>
+                            <li><div class="clause-body">It is not an immediate family member of any employee of the Developer or any of its affiliates as at the date of execution of this Agreement (<b>“Conflict of Interest”</b>). For the purposes of this Clause, “immediate family member” includes a spouse, parent, child, sibling, grandparent, and grandchild.</div></li>
+                            <li><div class="clause-body">In the event the Developer becomes aware of a Conflict of Interest, the Developer may, at its sole discretion, terminate this Agreement with immediate effect and/or withhold any compensation payable and/or recover any compensation previously paid to the Referrer, without prejudice to any other rights or remedies available to it under law or this Agreement.</div></li>
+                            <li><div class="clause-body">The Referrer has implemented and shall maintain appropriate and reasonable measures to safeguard such personal data against unauthorised access, loss, misuse, disclosure, or breach, taking into account the nature and sensitivity of the data and his role as an individual referrer.</div></li>
+                            <li><div class="clause-body">The Referrer shall support the Developer by leveraging their knowledge of the Referral to assist in progressing the sale of the Unit(s) up to the signing of the Sale and Purchase Agreement between the Referral and the Developer. Completion of such transactions shall constitute fulfillment of the Referrer’s duties under this Agreement. For the avoidance of doubt, this obligation of the Referrer arises solely from the knowledge and information the Referrer has acquired over time about that individual Referral.</div></li>
+                            <li><div class="clause-body">The Referrer agrees that it has no authority, under this Agreement or otherwise, to receive any funds from any Referral directly or indirectly and/or to sign or execute any documentation whatsoever on behalf of the Developer.</div></li>       
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+            <ol class="main-list" style="counter-reset: main 7; margin-top:8px;">
+                <li>
+                    <div class="clause-body">The Referrer shall not make any representation or give any representations, warranty or guarantee in respect of a Unit, in carrying out their obligations under this Agreement without the Developer’s prior written consent.</div>
+                </li>
+
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Intellectual Property</span>
+                        <div class="clause-body" style="margin-top:4px;">In consideration of the Developer paying the Compensation to the Referrer, the Referrer hereby transfers to the Developer by way of present and future assignment with full title guarantee all intellectual property rights of any kind, whether registered, vested, contingent or future and wherever existing, in the work created or developed by the Referrer in providing the Services (either alone or jointly with others).</div>
+                    </div>
+                </li>
+            </ol>
+        </td>
+
+        <!-- RIGHT COLUMN -->
+        <td class="gtc-right-col">
+                         <ol class="main-list" style="counter-reset: main 9; margin-top:8px;">
+
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Indemnity and Liability</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Referrer agrees to indemnify and hold harmless the Developer against and from all liabilities, losses, damages, costs, charges, expenses, actions, proceedings, claims and demands incurred by the Developer arising from any breach by the Referrer of any of the terms set out in this Agreement or any negligent or reckless act or omission committed in connection with it exercising its mandate under this agreement and fulfilling its obligations under the agreement.</div></li>
+                            <li><div class="clause-body">The Developer is not responsible for and will not be liable for ensuring that any licenses or work permits required by Applicable Law have been obtained and/or are up to date. As such, the Referrer agrees to indemnify and hold harmless the Developer against and from all liabilities, losses, damages, costs, charges, expenses, actions, proceedings, claims and demands incurred by the Developer as a result of or in connection with the failure to obtain or update any license or work permit required by the Referrer under Applicable Law.</div></li>
+                            <li><div class="clause-body">The Referrer shall indemnify and hold harmless the Developer, to the fullest extent permitted by law, from and against any and all losses, liabilities, damages, penalties, fines, costs, and expenses (including reasonable legal fees) arising out of or in connection with any breach of or any failure by the Referrer to comply with applicable data protection or privacy obligations contained in this Agreement .</div></li>
+                        </ol>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Term and Termination</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">This Agreement shall come into effect from the Effective Date and will continue until the expiry of the Term or the earlier termination of this Agreement in accordance with clause 10.</div></li>
+                            <li><div class="clause-body">The Developer may terminate this Agreement for convenience on seven (07) days’ written notice to the Referrer.</div></li>
+                            <li><div class="clause-body">The Referrer may terminate this Agreement for convenience on thirty (30) days’ written notice to the Developer.</div></li>
+                            <li><div class="clause-body">The Developer may terminate this Agreement with immediate effect, without the need of a court or other order, and with no obligation to make further payments to the Referrer (other than due Compensation, in accordance with the terms of this Agreement, at the effective date of termination) where the Referrer, in the opinion of the Developer, commits a material breach of the Agreement.</div></li>
+                            <li><div class="clause-body">Termination will not affect or prejudice any right to damages or other remedies which the terminating Party may have in respect of the event giving rise to the termination or any other right to damages or other remedy which any Party may have in respect of any breach of this Agreement which existed at or before that date of termination.</div></li>
+                        </ol>
+                    </div>   
+                </li>
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Confidentiality</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Referrer shall keep strictly confidential and must not, except with the written consent of the Developer (which may be granted or withheld at Developer’s sole discretion) or if required by law, divulge to any third party (other than to banks and professional advisors), any Confidential Information of the Developer nor use such Confidential Information other than for the purposes anticipated by this Agreement. The provisions of this clause will remain in full force and effect notwithstanding the termination of this Agreement. These obligations will continue in full force and effect for a period of ten (10) years from the date of expiry or termination of this Agreement.</div></li>
+                            <li><div class="clause-body">Clause 12.1 does not apply to Confidential Information to the extent that it is or becomes in the public domain other than through any breach of this Agreement or where the Confidential Information is known to the Referrer, is generally available at the time of disclosure or is lawfully obtained by the Referrer, in each case except as a result of an unauthorised disclosure.</div></li>
+                            <li><div class="clause-body">The Referrer must establish and maintain safeguards against the destruction, loss, alteration or unauthorized or negligent disclosure of the Confidential Information and any other Developer information in the Referrer’s possession.</div></li>
+                            <li><div class="clause-body">The Referrer explicitly understands and agrees that breach of this Clause 11, by it shall be deemed to be a material breach of this Agreement.</div></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+        </td>
+    </tr>
+</table>
+
+
+
+<!-- PAGE 6 -->
+<table class="gtc-master-table">
+    <tr>
+        <!-- LEFT COLUMN -->
+        <td class="gtc-left-col">
+
+            <ol class="sub-list gtc-continued-sublist-11" style="counter-reset: sub 1; margin:0 0 0 1.4em; padding:0;">
+                
+            </ol>
+
+            <ol class="main-list" style="counter-reset: main 12; margin-top:8px;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Force Majeure Event</span>
+                        <div class="clause-body" style="margin-top:4px;">Neither Party shall have any liability for any failure or delay in performance of this Agreement, other than in respect to payments due under this Agreement, to the extent the same results from Force Majeure. The Party affected by such Force Majeure shall promptly notify the other Party in writing when such Force Majeure causes a delay or failure in performance and when it ceases to do so. If such Force Majeure continues for a continuous period of more than six (6) months, the Party not affected may terminate this Agreement by written notice to the other Party.</div>
+                    </div>
+                </li>
+            </ol>
+            <ol class="main-list" style="counter-reset: main 13; margin:0;">
+                            <li>
+                    <div class="clause-body">
+                        <span class="bold">Governing Law and Jurisdiction</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">Any dispute arising out of or in connection with this Agreement, including any question regarding its existence, validity, or termination, will be subject to the exclusive jurisdiction of the Courts of the Dubai International Financial Centre. This Agreement will be governed by and construed in accordance with the laws of the Dubai International Financial Centre.</div></li>
+                        </ol>
+                    </div>
+                </li>
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Liquidated Damages</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Referrer acknowledges that the Developer’s losses arising from any breach by the Referrer of this Agreement may be difficult to quantify. Accordingly, for each breach of any provision or obligation, the Referrershall pay the Developerliquidated damages of AED 10,000 per breach per provision, which the Parties agree is a genuine and reasonable pre-estimate of loss and not a penalty.</div></li>
+                            <li><div class="clause-body">This clause 13.1 shall be binding and enforceable. If a court of competent jurisdiction determines that the liquidated damages are unenforceable or unreasonable, the Developer shall be entitled to recover such damages as are awarded by the court in accordance with applicable law.</div></li>
+                            <li><div class="clause-body">Notwithstanding anything to the contrary in this Agreement, the Developer’s rights and remedies shall be cumulative and not exclusive, and nothing in this Agreement shall limit or cap the Developer’s right to recover damages in excess of the liquidated damages amount, to the extent such additional damages are reasonably established.</div></li>
+                        </ol>
+                    </div>
+                </li>
+
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">Data Protection</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">DIFC Data Protection Law (Law No. 5 of 2020) (the “DP Law”) applies to this Agreement and any client personal data.</div></li>
+                            <li><div class="clause-body">Any capitalised terms have the meanings in the DP Law.</div></li>
+                            <li><div class="clause-body">Each Party may share personal data with the other and may act as a data exporter or importer depending on the transfer.</div></li>
+                            <li><div class="clause-body">The Parties will maintain appropriate safeguards to protect data subjects’ rights.</div></li>
+                            <li><div class="clause-body">Personal data may be used only to perform this Agreement and complete a unit sale, unless the data subject consents otherwise.</div></li>
+                            <li><div class="clause-body">Both Parties will process personal data lawfully, fairly and transparently; only for specified purposes; limited to what is necessary; kept only as long as needed;accurate and updated; and protected with appropriate technical and organisational measures (TOMs).</div></li>
+                            <li><div class="clause-body">The Data Exporter will: (i) instruct the Data Importer to process data only on its behalf and per the DP Law; and (ii) provide data subjects, on request, a summary of applicable TOMs.</div></li>
+                            <li><div class="clause-body">The Data Importer will: (i) process data only on the Data Exporter’s instructions; (ii) maintain adequate TOMs; and (iii) promptly notify the Data Exporter of any breach or unauthorised access/loss.</div></li>
+                            <li><div class="clause-body">The Data Exporter will provide a copy of this Agreement to the relevant supervisory authority if required or requested.</div></li>
+                            <li><div class="clause-body">The DIFC Data Protection Commissioner may audit either Party under the DP Law.</div></li>
+                            <li><div class="clause-body">If one Party is liable due to the other Party’s breach of the DP Law, the breaching Party will indemnify the other for resulting costs and losses (to the extent of its responsibility).</div></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+            <ol class="main-list" style="counter-reset: main 16; margin-top:8px;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">AML Compliance</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">The Referrer hereby undertakes the responsibility to ensure that the Referral is nor sanctioned neither engaged in money laundering, has no criminal record and in compliance with the international anti-money laundering laws. In the event where the Developer may receive any notice in connection to the violation of any Compliance </div></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+
+        </td>
+
+        <!-- RIGHT COLUMN -->
+        <td class="gtc-right-col">
+        <span></span><br></br>
+                        <div class="gtc-sublist-continuation" style="margin-left:2.6em; width:92%;">
+                    <div class="clause-body" style="word-break:break-word; overflow-wrap:break-word;">and/or the Anti-Money Laundering Laws by the Referral from any government, semi-government and/or international regulatory authorities at any time during or after the completion of the Project, the Developer in its sole and absolute discretion may terminate the agreement with the Referral without any prior written notice and/or surrender the funds/properties of the Referral to the concerned authorities. Furthermore, any Compensation earned/paid shall be treated unearned and null and void, and in case where there is any Compensation paid, the Referrer understands the obligation to recompense paid Compensation back to the Developer.</div>
+                </div>
+                <ol class="sub-list gtc-continued-sublist-17" style="counter-reset: sub 1; margin:0 0 0 1.0em; padding:0;">
+                <li>
+                    <div class="clause-body">
+                      The Referrer acknowledges and agrees that where any payments made by a Referral are subsequently flagged or identified as fraudulent, unauthorized, or otherwise invalid by, but not limited to, any bank, financial institution, or payment gateway:
+                        <ol class="sub-sub-list">
+                            <li><div class="clause-body">No Compensation shall be deemed earned or payable by the Referrer; or</div></li>
+                            <li><div class="clause-body">Where compensation has already been paid to the Referrer, the Developer shall be entitled to offset such compensation against any future compensation payable; or</div></li>
+                            <li><div class="clause-body">If no Qualified Referral occurs within three (3) months following the adjustment under Clause 12.2(b), the Referrer shall be required to refund the compensation to the Developer within seven (7) days of issuing a written demand.</div></li>
+                        </ol>
+                    </div>
+                </li>
+                <li><div class="clause-body">In the event that the circumstances described in Clause 16.2 arise on more than one occasion, the Developer shall be entitled to terminate this Agreement with immediate effect, without liabilities and without prejudice to any other rights or remedies available to it under law or pursuant to this Agreement.</div></li>
+            </ol>     
+            <ol class="main-list" style="counter-reset: main 17; margin-top:8px;">
+                <li>
+                    <div class="clause-body">
+                        <span class="bold">General</span>
+                        <ol class="sub-list">
+                            <li><div class="clause-body">This Agreement is the entire agreement between the Parties in relation to its subject. No other terms apply.</div></li>
+                            <li><div class="clause-body">This Agreement constitutes the entire agreement between the Parties in relation to its subject matter and supersedes and replaces all prior or contemporaneous discussions, understandings, negotiations, representations, arrangements, or agreements of any kind, whether written or oral, including (without limitation) any previous referral agreements, broker agreements, or commercial arrangements between the Parties. Notwithstanding the foregoing, any fees or compensation accrued, due, and payable under any previous agreement or arrangement prior to the Effective Date shall remain valid, enforceable, and payable in accordance with the terms of such previous agreement. From the Effective Date onwards, all rights, obligations, and liabilities of the Parties shall be governed exclusively by the terms and conditions of this Agreement.</div></li>
+                            <li><div class="clause-body">This Agreement will bind and benefit each Party’s successors and personal representatives.</div></li>
+                            <li><div class="clause-body">No delay, act, or omission by either Party in exercising any right or remedy will be deemed a waiver of that, or any other, right or remedy.</div></li>
+                            <li><div class="clause-body">This Agreement has been executed in English only. In case of any difference in meaning between the English version of this Agreement and any translation, the English text shall prevail to the fullest extent permitted under the Applicable Law.</div></li>
+                            <li><div class="clause-body">This Agreement is not enforceable by any third party.</div></li>
+                            <li><div class="clause-body">A provision of or a right under this Agreement may not be waived except in writing signed by whoever is to be bound.</div></li>
+                            <li><div class="clause-body">Variations to this Agreement will have effect only when agreed in writing.</div></li>
+                            <li><div class="clause-body">The unenforceability of any part of this Agreement will not affect the enforceability of any other part.</div></li>
+                            <li><div class="clause-body">The Parties will do all further acts and execute all further documents necessary to give effect to this Agreement. </div></li>
+                            <li><div class="clause-body">The date of termination of this Agreement does not affect the enforceability or validity of those clauses in this Agreement intended to survive termination.</div></li>
+                            <li><div class="clause-body">Order of precedence: in case of a conflict between the Particulars and the General Terms and Conditions, the Particulars shall prevail.</div></li>
+                            <li><div class="clause-body">Notice: All notices shall be given in writing in accordance with the notice details specified in item 1 of the Particulars.</div></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+            
+        </td>
+    </tr>
+</table>
+
+
+    <!-- PAGE 9 -->
+    <div class="doc-subtitle" style="font-size:8pt;">ANNEXURE 1</div>
+    <p class="center bold" style="margin-bottom:10px;">Compensation</p>
+
+    <p class="center">The Developer agrees to pay the Referrer the below for marketing and sales objectives as follows:</p>
+
+    <table class="annex-table" style="margin-top:10px;">
+        <tr>
+            <th style="width:35%;">Amount</th>
+            <th style="width:65%;">Payable Upon</th>
+        </tr>
+        <tr>
+            <td>
+                Compensation Method 1<br/><br/>
+                Compensation - {!IF(isIndividualInternational, '4%', IF(isCompanyReferrerFormat, '6%', ''))}
+            </td>
+            <td>
+                The Developer receiving down payment (15%) of the Purchase Price, DLD Fee, Admin Fees and payments that are up-to-date according to the payment schedule along with PDC’s, if applicable, from the Referral in clear funds.<br/><br/>
+                Minimum Realized Amount (excluding DLD Fee and Admin Fee) - 15%
+            </td>
+        </tr>
+    </table>
+
+    <p class="center bold" style="margin:10px 0;">OR</p>
+
+    <table class="annex-table">
+        <tr>
+            <th style="width:35%;">Amount</th>
+            <th style="width:65%;">Payable Upon</th>
+        </tr>
+        <tr>
+            <td>
+                Compensation Method 2<br/><br/>
+                Compensation - {!IF(isIndividualInternational, '4%', IF(isCompanyReferrerFormat, '6%', ''))}
+            </td>
+            <td>
+                The Developer receiving 20% down payment and above of the Purchase Price, DLD Fee, Admin Fees and payments that up-to-date according to the payment schedule, if applicable, from the Referral in clear funds.<br/><br/>
+                Minimum Realized Amount (excluding DLD Fee and Admin Fee) - 20%
+            </td>
+        </tr>
+    </table>
+
+    <p class="section-heading" style="margin-top:16px;">DISCLAIMER:</p>
+
+    <ol class="main-list" style="counter-reset: main 0; margin:0;">
+        <li><div class="clause-body" style="text-align: justify; text-justify: inter-word;">The Developer reserves the right to modify the percentage of the Downpayment with or without any cause or prior notification of any project at any time.</div></li>
+        <li><div class="clause-body" style="text-align: justify; text-justify: inter-word;">Where the Developer issues any promotional announcement in writing, the down payment thresholds, payout mechanics, and other commercial terms expressly set out in the applicable promotional Terms &amp; Conditions shall exclusively apply to the calculation and release of Compensation for Units booked during the relevant promotional period</div></li>
+    </ol>
+
+
+
+</body>
+</html>
+</apex:page>

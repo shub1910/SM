@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Request Third Party Validation">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Processing..." size="small"></lightning-spinner>
+        </template>
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                type="checkbox" 
+                label="Third Party Validation Requested" 
+                checked={validationRequested} 
+                onchange={handleCheckboxChange}>
+            </lightning-input>
+        </div>
+        <div class="slds-p-around_medium slds-text-align_center">
+            <lightning-button 
+                variant="brand" 
+                label="Submit" 
+                onclick={handleSubmit} 
+                disabled={isLoading}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

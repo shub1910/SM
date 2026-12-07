@@ -1,0 +1,70 @@
+.summary-box {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    background: #f3f3f3;
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.value {
+    font-weight: 600;
+}
+
+.payable-card {
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.payable-header {
+    background: #0176d3;
+    color: white;
+    padding: 0.75rem;
+    font-weight: 600;
+}
+
+.payable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.field-label {
+    color: #666;
+    font-size: 0.75rem;
+}
+
+.amount {
+    color: green;
+    font-weight: 700;
+}
+
+.adjustment-section {
+    border-top: 1px solid #ddd;
+    padding: 1rem;
+    background: #fafafa;
+}
+
+.adjustment-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.adjustment-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+}

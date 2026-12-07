@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget__c</fullName>
+    <label>Budget</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Less than 500k AED</fullName>
+                <default>false</default>
+                <label>Less than 500k AED</label>
+            </value>
+            <value>
+                <fullName>Between 500k to 1 Mn</fullName>
+                <default>false</default>
+                <label>Between 500k to 1 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 1 Mn to 1.5 Mn</fullName>
+                <default>false</default>
+                <label>Between 1 Mn to 1.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 1.5 Mn to 2 Mn</fullName>
+                <default>false</default>
+                <label>Between 1.5 Mn to 2 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 2 Mn to 2.5 Mn</fullName>
+                <default>false</default>
+                <label>Between 2 Mn to 2.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 2.5 Mn to 3 Mn</fullName>
+                <default>false</default>
+                <label>Between 2.5 Mn to 3 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 3 Mn to 3.5 Mn</fullName>
+                <default>false</default>
+                <label>Between 3 Mn to 3.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 3.5 Mn to 4 Mn</fullName>
+                <default>false</default>
+                <label>Between 3.5 Mn to 4 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 4 Mn to 4.5 Mn</fullName>
+                <default>false</default>
+                <label>Between 4 Mn to 4.5 Mn</label>
+            </value>
+            <value>
+                <fullName>Between 4.5 Mn to 5 Mn</fullName>
+                <default>false</default>
+                <label>Between 4.5 Mn to 5 Mn</label>
+            </value>
+            <value>
+                <fullName>More than 5 Mn</fullName>
+                <default>false</default>
+                <label>More than 5 Mn</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

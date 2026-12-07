@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calling_Number_Source__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+   ISBLANK(Lead__c),
+   &apos;Not Applicable&apos;,
+   IF(
+      ISBLANK(Calling_Number__c),
+      &apos;No Calling Number&apos;,
+      IF(
+         Calling_Number__c = Lead__r.Primary_Mobile_Number_Masked__c,
+         &apos;Primary Mobile Number&apos;,
+         IF(
+            Calling_Number__c = Lead__r.Alternate_Mobile_1_Masked__c,
+            &apos;Alternate Mobile 1&apos;,
+            IF(
+               Calling_Number__c = Lead__r.Alternate_Mobile_2_Masked__c,
+               &apos;Alternate Mobile 2&apos;,
+               IF(
+                  Calling_Number__c = Lead__r.Alternate_Mobile_3_Masked__c,
+                  &apos;Alternate Mobile 3&apos;,
+                  &apos;No Match&apos;
+               )
+            )
+         )
+      )
+   )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Calling Number Source</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

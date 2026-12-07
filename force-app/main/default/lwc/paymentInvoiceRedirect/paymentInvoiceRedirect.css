@@ -1,0 +1,17 @@
+.due-amount-label {
+    font-size: 1rem;  /* Large text */
+    font-weight: bold;  /* Bold text */
+    text-align: center; /* Center alignment */
+    margin-top: 10px;
+    color: #1a1a1a;     /* Dark color for better readability */
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;  /* Aligns button to the right */
+    margin-top: 15px;
+}
+
+.right-align-button {
+    margin-left: auto;
+}

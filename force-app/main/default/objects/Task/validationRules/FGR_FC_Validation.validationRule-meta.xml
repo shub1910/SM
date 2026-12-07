@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FGR_FC_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &quot;FGR_Fund_Confirmation&quot;,
+ISPICKVAL(Status, &quot;Completed&quot;),
+OR(
+ISBLANK(FGR_Amount_Received_in_Corporate__c),
+ISPICKVAL(FGR_Fund_Received_In__c, &quot;&quot;)
+)
+)</errorConditionFormula>
+    <errorMessage>You must fill in both &apos;FGR Amount Received in Corporate&apos; and &apos;FGR Fund Received In&apos; before completing this task</errorMessage>
+</ValidationRule>

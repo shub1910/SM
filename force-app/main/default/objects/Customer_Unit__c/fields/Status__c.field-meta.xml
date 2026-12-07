@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Unit Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pre-Reserved</fullName>
+                <default>false</default>
+                <label>Pre-Reserved</label>
+            </value>
+            <value>
+                <fullName>Reserved</fullName>
+                <default>false</default>
+                <label>Reserved</label>
+            </value>
+            <value>
+                <fullName>Under Verification</fullName>
+                <default>false</default>
+                <label>Under Verification</label>
+            </value>
+            <value>
+                <fullName>Verified</fullName>
+                <default>false</default>
+                <label>Verified</label>
+            </value>
+            <value>
+                <fullName>Rejected During Booking</fullName>
+                <default>false</default>
+                <label>Rejected During Booking</label>
+            </value>
+            <value>
+                <fullName>Timed Out</fullName>
+                <default>false</default>
+                <label>Timed Out</label>
+            </value>
+            <value>
+                <fullName>SPA Generated</fullName>
+                <default>false</default>
+                <label>SPA Generated</label>
+            </value>
+            <value>
+                <fullName>SPA Pending for Verification</fullName>
+                <default>false</default>
+                <label>SPA Pending for Verification</label>
+            </value>
+            <value>
+                <fullName>SPA Verified</fullName>
+                <default>false</default>
+                <label>SPA Verified</label>
+            </value>
+            <value>
+                <fullName>Pending for SPA Execution</fullName>
+                <default>false</default>
+                <label>Pending for SPA Execution</label>
+            </value>
+            <value>
+                <fullName>Booking Under Approval</fullName>
+                <default>false</default>
+                <label>Booking Under Approval</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>SPA Executed</fullName>
+                <default>false</default>
+                <label>SPA Executed</label>
+            </value>
+            <value>
+                <fullName>Agreement Transferred</fullName>
+                <default>false</default>
+                <label>Agreement Transferred</label>
+            </value>
+            <value>
+                <fullName>Assignment Initiated</fullName>
+                <default>false</default>
+                <label>Assignment Initiated</label>
+            </value>
+            <value>
+                <fullName>Rejected During Assignment</fullName>
+                <default>false</default>
+                <label>Rejected During Assignment</label>
+            </value>
+            <value>
+                <fullName>Terminated</fullName>
+                <default>false</default>
+                <label>Terminated</label>
+            </value>
+            <value>
+                <fullName>Sold</fullName>
+                <default>false</default>
+                <label>Sold</label>
+            </value>
+            <value>
+                <fullName>Assignment Pending with CRM</fullName>
+                <default>false</default>
+                <label>Assignment Pending with CRM</label>
+            </value>
+            <value>
+                <fullName>Assignment Pending with Legal</fullName>
+                <default>false</default>
+                <label>Assignment Pending with Legal</label>
+            </value>
+            <value>
+                <fullName>Transferred</fullName>
+                <default>false</default>
+                <label>Transferred</label>
+            </value>
+            <value>
+                <fullName>Under Customer Booking</fullName>
+                <default>false</default>
+                <label>Under Customer Booking</label>
+            </value>
+            <value>
+                <fullName>Pending Token Verification</fullName>
+                <default>false</default>
+                <label>Pending Token Verification</label>
+            </value>
+            <value>
+                <fullName>Pending Downpayment Collection</fullName>
+                <default>false</default>
+                <label>Pending Downpayment Collection</label>
+            </value>
+            <value>
+                <fullName>Pending Downpayment Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Downpayment Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending SPA Generation</fullName>
+                <default>false</default>
+                <label>Pending SPA Generation</label>
+            </value>
+            <value>
+                <fullName>Auto Rejected</fullName>
+                <default>false</default>
+                <label>Auto Rejected</label>
+            </value>
+            <value>
+                <fullName>Awaiting Downpayment Extension</fullName>
+                <default>false</default>
+                <label>Awaiting Downpayment Extension</label>
+            </value>
+            <value>
+                <fullName>Token Payment Rejected</fullName>
+                <default>false</default>
+                <label>Token Payment Rejected</label>
+            </value>
+            <value>
+                <fullName>Proof Of Payment Rejected</fullName>
+                <default>false</default>
+                <label>Proof Of Payment Rejected</label>
+            </value>
+            <value>
+                <fullName>Auto Cancelled</fullName>
+                <default>false</default>
+                <label>Auto Cancelled</label>
+            </value>
+            <value>
+                <fullName>Under Sales Admin Review</fullName>
+                <default>false</default>
+                <label>Under Sales Admin Review</label>
+            </value>
+            <value>
+                <fullName>Awaiting more information on POP</fullName>
+                <default>false</default>
+                <label>Awaiting more information on POP</label>
+            </value>
+            <value>
+                <fullName>DTN Issued</fullName>
+                <default>false</default>
+                <label>DTN Issued</label>
+            </value>
+            <value>
+                <fullName>DTN Dispatched</fullName>
+                <default>false</default>
+                <label>DTN Dispatched</label>
+            </value>
+            <value>
+                <fullName>DLDN Issued</fullName>
+                <default>false</default>
+                <label>DLDN Issued</label>
+            </value>
+            <value>
+                <fullName>DLDN Dispatched</fullName>
+                <default>false</default>
+                <label>DLDN Dispatched</label>
+            </value>
+            <value>
+                <fullName>KYC Rejected</fullName>
+                <default>false</default>
+                <label>KYC Rejected</label>
+            </value>
+            <value>
+                <fullName>Under Cancellation</fullName>
+                <default>false</default>
+                <label>Under Cancellation</label>
+            </value>
+            <value>
+                <fullName>KYC Verified</fullName>
+                <default>false</default>
+                <label>KYC Verified</label>
+            </value>
+            <value>
+                <fullName>SPA Generated - Execution in Progress</fullName>
+                <default>false</default>
+                <label>SPA Generated - Execution in Progress</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

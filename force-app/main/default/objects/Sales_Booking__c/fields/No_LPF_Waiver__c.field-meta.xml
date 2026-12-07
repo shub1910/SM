@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_LPF_Waiver__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If this is checked, This Sales Booking / Customer Unit does not qualify for an LPF Waiver. No waiver can be requested or applied.</description>
+    <inlineHelpText>If this is checked, This Sales Booking / Customer Unit does not qualify for an LPF Waiver. No waiver can be requested or applied.</inlineHelpText>
+    <label>No LPF Waiver</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

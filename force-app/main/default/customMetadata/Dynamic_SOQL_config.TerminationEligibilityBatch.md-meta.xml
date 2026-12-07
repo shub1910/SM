@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>TerminationEligibilityBatch</label>
+    <protected>false</protected>
+    <values>
+        <field>Additional_ParamValues__c</field>
+        <value xsi:type="xsd:string">OverdueAmount=&gt;10000</value>
+    </values>
+    <values>
+        <field>Bypass_process__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>FieldsAPI__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>GROUPBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Help_text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>LIMITvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>OFFSETvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ORDERBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Query__c</field>
+        <value xsi:type="xsd:string">SELECT Id,Sales_Booking__c,Booking_Date_Reservation_Date__c,Balance_to_Pay_Installment__c,Overdue_Pecentage__c,
+Paid_Amount_Excluding_VAT__c,Outstanding_Installment_Amount__c,Overdue_Percentage__c,Account__c,
+Paid_Percentage_Excluding_VAT__c,Project_Completion__c,
+Internal_Completion__c,DLD_Fee_Number__c,
+Selling_Price_Number__c,Selling_Price_Inclusive_VAT__c,
+Total_Outstanding__c,Total_Overdue_Percentage__c,
+Total_Paid_Amount_Including_Penalty__c,
+Total_Paid_Percentage__c, Termination_Status__c ,
+(Select Id, Name, Termination_Status__c, Record_Type_Name__c from Termination_Notices__r WHERE Termination_Status__c NOT IN (&apos;Default Notice Closed&apos;, &apos;Remedy Notice Closed&apos;, &apos;Terminated&apos;, &apos;Closed - NCC&apos;) order by createddate DESC LIMIT 1)
+FROM Customer_Unit__c
+WHERE Exclude_from_Termination__c = false AND
+Unit_Active__c = &apos;Yes&apos; AND
+Sales_Booking__r.Deal_Status__c = &apos;Sold&apos;
+AND Sales_Booking__r.SPA_Status__c = &apos;SPA Executed&apos;
+AND Sales_Booking__r.Oqood_Status__c IN (&apos;Completed&apos;, &apos;Submitted to DLD&apos;, &apos;Completed/pending Auditing (with DLD)&apos;)
+AND Sales_Booking__r.Booking_Type__c NOT IN (&apos;Resale&apos;, &apos;Management Deal&apos;)
+AND (
+Termination_Status__c = NULL
+OR (Termination_Status__c != NULL
+AND Termination_Status__c != &apos;Terminated&apos;)
+)
+AND Outstanding_Installment_Amount__c &gt; :OverdueAmount 
+AND Id IN (&apos;a0SVo000002z0EBMAY&apos;,&apos;a0SVo000002z0FfMAI&apos;,&apos;a0SVo000002z0SnMAI&apos;,&apos;a0SVo000002yznmMAA&apos;,&apos;a0SVo000002yzlLMAQ&apos;)</value>
+    </values>
+    <values>
+        <field>SObjectName__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Used_For__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>WHEREConditions__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

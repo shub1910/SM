@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FGR_Fund_Received_In__c</fullName>
+    <label>FGR Fund Received In</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CORPORATE</fullName>
+                <default>false</default>
+                <label>CORPORATE</label>
+            </value>
+            <value>
+                <fullName>ESCROW</fullName>
+                <default>false</default>
+                <label>ESCROW</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

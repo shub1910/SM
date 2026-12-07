@@ -1,0 +1,114 @@
+<template>
+     <lightning-card title="Add Receipt">
+    
+    <!--
+    <div class="slds-m-around_medium slds-text-align_right">
+        <lightning-button label="Show Receipt" onclick={handleAddReceipt} variant="brand" disabled={showTable}></lightning-button>
+    </div>
+-->
+    
+    <template if:true={showInput}>
+        <div class="slds-grid slds-gutters slds-m-around_small">
+            
+             <div class="slds-col">
+                <lightning-input type="text" label="Receipt Number" placeholder="Enter Receipt Number"
+                    data-field="receiptNumber" onchange={handleFilterChange} >
+                </lightning-input>
+            </div>
+          
+            <div class="slds-col">
+                <lightning-input type="text" label="Fund Transaction Number" placeholder="Enter Fund Transaction Number"
+                    data-field="fundTransfer" onchange={handleFilterChange}>
+                </lightning-input>
+            </div>
+
+            
+            <!--div class="slds-col">
+                <lightning-input type="text" label="BT Payment Reference" placeholder="Enter Payment Reference"
+                    data-field="paymentReference" onchange={handleFilterChange}>
+                </lightning-input>
+            </div-->
+        </div>
+        <div class="slds-m-around_medium slds-text-align_right">
+            <lightning-button label="Apply Filter" onclick={applyFilters} variant="brand"></lightning-button>
+        </div>
+
+        <template if:true={showTable}>
+        <div class="slds-m-around_medium">
+            <lightning-datatable key-field="Id" data={filteredReceipts} columns={columns} max-row-selection="1" onrowselection={handleRowSelection}>
+            </lightning-datatable>
+        </div>
+
+        <template if:true={isCreditCard}>
+        <template if:true={isWithinCCAutoPolicyDate}>
+    <div class="slds-box slds-m-top_medium slds-theme_shade">
+        <div class="slds-text-title_caps slds-m-bottom_small">Credit Card Adjustment</div>
+        <lightning-layout multiple-rows vertical-align="center">
+            
+            <lightning-layout-item size="4" padding="around-small">
+                <lightning-combobox
+                    name="chargesBorn"
+                    label="Charges Born By Customer"
+                    value={chargesBornValue}
+                    placeholder="Select Option"
+                    options={chargesOptions}
+                    disabled={isChargesDisabled}
+                    onchange={handleChargesChange} required>
+                </lightning-combobox>
+            </lightning-layout-item>
+
+            <template if:true={isChargesYes}>
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-input 
+                        type="number" 
+                        label="Service Charge (%)" 
+                        value={serviceChargePercent} 
+                        read-only>
+                    </lightning-input>
+                                    </lightning-layout-item>
+
+                    <!--<lightning-layout-item size="4" padding="around-small">
+                    <lightning-input 
+                        type="number" 
+                        formatter="currency" 
+                        label="Credit Card Charges" 
+                        value={creditCardAmt} 
+                        read-only>
+                    </lightning-input>
+                </lightning-layout-item>
+                
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-input 
+                        type="number" 
+                        formatter="currency" 
+                        label="Amount to Transfer" 
+                        value={effectiveUnappliedAmt} 
+                        read-only>
+                    </lightning-input>
+                </lightning-layout-item>-->
+            </template>
+        </lightning-layout>
+    </div>
+</template>
+</template>
+        <div class="slds-grid slds-gutters slds-m-top_medium">
+            <div class="slds-col slds-text-align_right">
+                <lightning-button 
+                    label="Add" 
+                    onclick={handleStoreReceipt} 
+                    variant="brand"
+                    disabled={isAddDisabled}>
+                </lightning-button>
+
+                <lightning-button 
+                    label="Cancel" 
+                    onclick={handleCancel} 
+                    variant="neutral" 
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+        </div>
+        </template>
+    </template>
+     </lightning-card>
+</template>

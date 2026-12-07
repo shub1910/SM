@@ -1,0 +1,80 @@
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.a4-container {
+    width: 820px;
+}
+
+.title-wrapper {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.custom-title {
+    display: inline-block;
+    background: #48ceefad;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.lookup-box {
+    border: 1px solid #d8dde6;
+    background: #fff;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.lookup-item {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.lookup-item:hover {
+    background: #f3f2f2;
+}
+
+.project-pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    word-break: break-word;
+}
+
+.project-pill-container lightning-pill {
+    max-width: 100%;
+}
+
+lightning-layout-item {
+    margin-bottom: 8px;
+}
+
+.upload-photo-label {
+    font-weight: 700;
+    color: #c23934; 
+}
+.custom-upload-label {
+    font-size: 0.875rem;   
+    font-weight: 700;      
+}
+
+.photo-label {
+    color: #ba0517;  
+}
+
+:host lightning-file-upload .slds-file-selector__dropzone-label {
+    font-weight: 400;
+}
+
+:host lightning-file-upload[label^="*"]
+.slds-file-selector__dropzone-label {
+    color: #c23934; 
+}
+
+:host lightning-file-upload[label^="*"]
+.slds-file-selector__dropzone-label::first-letter {
+    color: #c23934;
+}

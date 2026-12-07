@@ -1,0 +1,372 @@
+/* Button styles */
+.nextBtn {
+  margin-left: auto;
+  order: 2;
+}
+
+.myBtnBrand {
+  /* --sds-c-button-brand-color-background: #080863; */
+}
+
+/* Header and spacing */
+.header {
+  padding: 10px;
+  margin: 10px;
+}
+
+.slds-card__body_inner {
+  padding: 0 1rem;
+}
+
+/* Card and box styling */
+.slds-card {
+  background: #ffffff;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.slds-box {
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+/* Table styles */
+.units-table {
+  min-height: 100px;
+  height: auto !important;
+  margin-bottom: 1rem;
+}
+
+.units-table lightning-datatable {
+  width: 100%;
+}
+
+/* Payment plan tables */
+.slds-scrollable_y {
+  border: 1px solid #d8dde6;
+  border-radius: 4px;
+}
+
+/* Media styling for headers */
+.slds-media {
+  margin-bottom: 0.75rem;
+}
+
+.slds-media__figure {
+  margin-right: 0.5rem;
+}
+
+.slds-media h3 {
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: rgb(62, 62, 60);
+}
+
+/* Metric cards */
+.slds-tile {
+  padding: 0.75rem;
+}
+
+.slds-tile__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.slds-tile__detail {
+  font-size: 0.8125rem;
+}
+
+/* Status badges */
+.slds-badge_success {
+  background-color: #4bca81;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  font-weight: 700;
+}
+
+/* Commission and Price Details */
+.slds-dl_horizontal {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.slds-dl_horizontal__label {
+  width: 33%;
+  padding-right: 0.75rem;
+  font-weight: 700;
+}
+
+.slds-dl_horizontal__detail {
+  width: 67%;
+  padding-bottom: 0.5rem;
+}
+
+/* Icons */
+.slds-icon_container {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 48em) {
+  .slds-dl_horizontal__label,
+  .slds-dl_horizontal__detail {
+      width: 100%;
+  }
+
+  .slds-medium-size_1-of-4 {
+      margin-bottom: 1rem;
+  }
+}
+
+/* Additional Information section */
+.slds-theme_success.slds-theme_alert-texture {
+  background-color: #4bca81;
+  color: #ffffff;
+  padding: 1rem;
+}
+
+.slds-theme_success.slds-theme_alert-texture lightning-icon {
+  --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* Approval Status */
+.slds-box_x-small {
+  padding: 0.75rem;
+}
+
+.slds-text-color_weak {
+  color: #706e6b;
+}
+
+/* Table header fixed container */
+.slds-table_header-fixed_container {
+  padding: 0;
+  margin: 0;
+}
+
+/* Payment Plan Comparison section */
+.payment-plan-comparison {
+  margin-top: 1rem;
+}
+
+/* Payment Plan Summary section */
+.payment-plan-summary-box {
+  background-color: #f8f8f8;
+  border: 1px solid #d8dde6;
+  border-left: 4px solid #0070d2;
+}
+
+.payment-plan-summary-box h3 {
+  color: #0070d2;
+  font-weight: 700;
+}
+
+.payment-plan-summary-box .slds-dl_horizontal__label {
+  font-weight: 600;
+  color: #3e3e3c;
+}
+
+.payment-plan-summary-box .slds-dl_horizontal__detail {
+  font-weight: 500;
+  color: #16325c;
+}
+
+/* Error message */
+.slds-notify_alert.slds-alert_error {
+  background-color: #c23934;
+  color: #ffffff;
+}
+
+/* Loading spinner container */
+.slds-spinner_container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9050;
+  background-color: rgba(255, 255, 255, 0.75);
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+/* Ensure text contrast */
+.slds-text-heading_large {
+  color: rgb(8, 7, 7);
+}
+
+.slds-text-heading_medium {
+  color: rgb(8, 7, 7);
+}
+
+/* Remove scrollbar when not needed */
+.units-table .slds-scrollable_y {
+  overflow-y: visible;
+}
+
+/* Ensure proper alignment in all tables */
+lightning-datatable {
+  --lwc-tableColorBackgroundHeader: #f3f2f2;
+  --lwc-tableColorTextHeader: rgb(8, 7, 7);
+}
+
+/* Ensure proper spacing in grid layouts */
+.slds-gutters {
+  margin-right: -0.75rem;
+  margin-left: -0.75rem;
+}
+
+.slds-gutters .slds-col {
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+/* New styles for Approval Section */
+.slds-theme_info {
+  background-color: #eef4ff;
+  border: 1px solid #0070d2;
+}
+
+.slds-theme_info .slds-card__header {
+  border-bottom: 1px solid #0070d2;
+  background-color: rgba(0, 112, 210, 0.1);
+}
+
+.slds-theme_info .slds-card__header-title {
+  color: #0070d2;
+  font-weight: 700;
+}
+
+.slds-theme_info lightning-icon {
+  --sds-c-icon-color-foreground: #0070d2;
+}
+
+.slds-theme_info p {
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Modal styles */
+.slds-modal__container {
+  max-width: 40rem;
+}
+
+.slds-modal__content {
+  overflow: initial;
+}
+
+/* Approval buttons styling */
+.slds-button_success {
+  background-color: #4bca81;
+  border-color: #4bca81;
+  color: #ffffff;
+}
+
+.slds-button_success:hover {
+  background-color: #3ba163;
+  border-color: #3ba163;
+}
+
+.slds-button_destructive {
+  background-color: #c23934;
+  border-color: #c23934;
+  color: #ffffff;
+}
+
+.slds-button_destructive:hover {
+  background-color: #a2302b;
+  border-color: #a2302b;
+}
+.records-table {
+    width: 100%;
+    border-collapse: separate; /* allows rounded corners */
+    border-spacing: 0;         
+    background-color: #fff;
+    border: 1px solid rgb(217, 219, 221);
+    border-radius: 4px;        /* changed from 8px to 4px */
+    font-size: 13px;
+    table-layout: auto;
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+}
+.previewicon{
+    cursor: pointer;
+}
+.records-table th,
+.records-table td {
+    padding: 5px 7px;
+    text-align: left; 
+    font-size: 13px;
+    border-bottom: 1px solid rgb(217, 219, 221);
+    vertical-align: top;
+}
+
+.records-table th {
+    background-color: #f3f3f3;
+    font-weight: 600;
+    color: #000000;
+    position: sticky;  /* makes the header stick */
+    top: 0;            /* stick to the top */
+    z-index: 10;       /* ensures it stays above table rows */
+}
+
+.records-table tr:last-child td {
+    border-bottom: none;
+}
+
+.records-table tr:hover {
+    background-color: #fdfdfd;
+}
+
+/* Round table corners with 4px */
+.records-table th:first-child {
+    border-top-left-radius: 4px;
+}
+
+.records-table th:last-child {
+    border-top-right-radius: 4px;
+}
+
+.records-table tr:last-child td:first-child {
+    border-bottom-left-radius: 4px;
+}
+
+.records-table tr:last-child td:last-child {
+    border-bottom-right-radius: 4px;
+}
+
+.equal-height-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.flex-fixed {
+    flex: 0 0 auto; /* Commission takes natural height */
+}
+
+.flex-grow {
+    flex: 1; /* Price Details stretches to push bottom border */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* keeps header top + bottom aligned */
+}
+
+/*adarsh for furniture package*/
+.furniture-units-table td,
+.furniture-units-table th {
+    white-space: normal;
+    word-wrap: break-word;
+    vertical-align: middle; 
+}
+
+.furniture-units-table thead th {
+    border-right: 2px solid #b9babc;
+    font-weight: 600;
+    text-align: left;
+}

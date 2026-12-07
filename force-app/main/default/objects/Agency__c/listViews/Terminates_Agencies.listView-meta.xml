@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Terminates_Agencies</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>RECORDTYPE</columns>
+    <columns>Agency_Number__c</columns>
+    <columns>NAME</columns>
+    <columns>Status__c</columns>
+    <columns>Bank_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>TERMINATED</value>
+    </filters>
+    <label>Terminated Agencies</label>
+    <sharedTo>
+        <group>Agency_Operations_Team</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Status_with_Profile__c</fullName>
+    <label>Approval Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>In-Progress with Project HOD</fullName>
+                <default>false</default>
+                <label>In-Progress with Project HOD</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>In-Progress with Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>In-progress with Sales VP</fullName>
+                <default>false</default>
+                <label>In-progress with Sales VP</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Audit CAO</fullName>
+                <default>false</default>
+                <label>In-Progress with Audit CAO</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Group Director</fullName>
+                <default>false</default>
+                <label>In-Progress with Group Director</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Finance Director</fullName>
+                <default>false</default>
+                <label>In-Progress with Finance Director</label>
+            </value>
+            <value>
+                <fullName>In-Progress with CEO</fullName>
+                <default>false</default>
+                <label>In-Progress with CEO</label>
+            </value>
+            <value>
+                <fullName>Rejected by Project HOD</fullName>
+                <default>false</default>
+                <label>Rejected by Project HOD</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>Rejected by Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales VP</fullName>
+                <default>false</default>
+                <label>Rejected by Sales VP</label>
+            </value>
+            <value>
+                <fullName>Rejected by Audit CAO</fullName>
+                <default>false</default>
+                <label>Rejected by Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Rejected by Group Director</fullName>
+                <default>false</default>
+                <label>Rejected by Group Director</label>
+            </value>
+            <value>
+                <fullName>Rejected by Finance Director</fullName>
+                <default>false</default>
+                <label>Rejected by Finance Director</label>
+            </value>
+            <value>
+                <fullName>Rejected by CEO</fullName>
+                <default>false</default>
+                <label>Rejected by CEO</label>
+            </value>
+            <value>
+                <fullName>Approved by CEO</fullName>
+                <default>false</default>
+                <label>Approved by CEO</label>
+            </value>
+            <value>
+                <fullName>Approved by Group Director</fullName>
+                <default>false</default>
+                <label>Approved by Group Director</label>
+            </value>
+            <value>
+                <fullName>Approved by Audit CAO</fullName>
+                <default>false</default>
+                <label>Approved by Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Approved by Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>Approved by Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>In-Progress with Sales Admin</fullName>
+                <default>false</default>
+                <label>In-Progress with Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Approved by Sales Admin</fullName>
+                <default>false</default>
+                <label>Approved by Sales Admin</label>
+            </value>
+            <value>
+                <fullName>Rejected by Sales Admin</fullName>
+                <default>false</default>
+                <label>Rejected by Sales Admin</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

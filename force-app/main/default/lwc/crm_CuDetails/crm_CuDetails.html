@@ -1,0 +1,309 @@
+<template>
+    <div class="slds-grid slds-wrap slds-p-top_medium" >
+    <div class="slds-col slds-size_4-of-12"> 
+        <div class="slds-panel slds-size_medium slds-panel_docked slds-panel_docked-left slds-is-open" style="margin-left : 5px; width:94%; ">
+            
+            <div class="slds-panel__body"></div>
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium">
+                    <span class="slds-form-element__label">
+                        <b> Project Name </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.Project__r.Name}</div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Project Country </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.Project__r.Country__c}</div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Unit type </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.Unit_Type__c}</div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Bedrooms </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.No_of_Bedrooms__c}</div>
+                    </div>
+                </div>
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Usage Type </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.Inventory__r.Usage_Type__c}</div>
+                    </div>
+                </div>
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b>SPA Status </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">{cuDetails.SPA_Status__c}</div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Booking Type </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                        {cuDetails.Sales_Booking__r.Sales_Type__c}
+                    </div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Payment Plan </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                        {cuDetails.Payment_Plan__c.Name}
+                    </div>
+                    </div>
+                </div>
+
+              <!--  <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Booking Date </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                        *
+                    </div>
+                    </div>
+                </div>-->
+
+                
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Agreement Date </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                            <lightning-formatted-date-time value= {cuDetails.SPA_Execution_Date__c} if:true= {cuDetails.SPA_Execution_Date__c}
+                                               year="numeric"
+                                               month="2-digit"
+                                               day="2-digit">
+                            </lightning-formatted-date-time>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> Project Currency </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                        {cuDetails.Project__r.Project_Currency__c}
+                    </div>
+                    </div>
+                </div>
+
+                <!--<div class="slds-form-element slds-form-element_readonly slds-p-left_medium slds-p-top_small">
+                    <span class="slds-form-element__label">
+                        <b> JOPD Area </b>
+                    </span>
+                    <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                        *
+                    </div>
+                    </div>
+                </div> -->
+
+        </div>
+    </div>
+    <div class="slds-col slds-size_8-of-12">
+        <div style="background:#ebebeb; height:576px; margin-right: 2px; ">
+            
+            
+            <div class="slds-grid slds-wrap slds-p-top_large">
+
+                <div class="slds-col slds-size_1-of-3  slds-p-around_x-small">
+                    <div class="slds-box sqContainer" >
+                        <div style="text-align:center;">
+                            <b> Area </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            {cuDetails.Inventory__r.Area_sqft__c}
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                    <div class="slds-box sqContainer">
+                        <div style="text-align:center; ">
+                            <b>  Selling Price </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            <lightning-formatted-number value={cuDetails.Selling_Price_Number__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-right_xx-small slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Discount </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            
+                            <lightning-formatted-number value={cuDetails.Discount_Amount_Number__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+            <!-- </div> -->
+
+        <!--	<div class="slds-grid slds-gutters"> -->
+
+                <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                    <div class="slds-box slds-p-top_large sqContainer" >
+                        <div style="text-align:center;">
+                            <b> RERA Completion %</b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;" >
+                             {cuDetails.Building__r.Construction_Status__c}
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-around_x-small">
+                    <div class="slds-box sqContainer">
+                        <div style="text-align:center;">
+                            <b> Anticipated Completion Date </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                             <lightning-formatted-date-time value={cuDetails.Project__r.Anticipated_Completion_Date__c} if:true={cuDetails.Project__r.Anticipated_Completion_Date__c}
+                                                year="numeric"
+                                                month="2-digit"
+                                                day="2-digit">
+                                            </lightning-formatted-date-time>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Other Charges </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            
+                            <lightning-formatted-number value={cuDetails.Other_Charges_Number__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Balance To Pay  </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            
+                            <lightning-formatted-number value={cuDetails.Outstanding_Amont__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Paid Amount </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            
+                            <lightning-formatted-number value={cuDetails.Paid_Amount__c} maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Paid Percentage </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            {cuDetails.Paid_Percentage__c}
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Dispute  </b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            {cuDetails.Dispute__c}
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Mortgage</b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            {cuDetails.Mortgage__c}
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3  slds-p-top_large slds-p-right_xx-small  slds-p-around_x-small">
+                    <div class="slds-box sqContainer marginRight">
+                        <div style="text-align:center;">
+                            <b> Agency Name</b> 
+                        </div>
+                        <div style="text-align:center; margin-top: 8px;">
+                            {cuDetails.Agency_Name__c}
+                        </div>
+                    </div>
+                </div>											
+
+                </div>
+
+            <!--<div class="slds-grid slds-gutters">
+                <div class="slds-col slds-p-top_large">
+                    <template if:true={canProceed}>
+                        <lightning-button variant="success" label="Generate SOA"
+                            style="margin-left:10px; margin-top:10px;" onclick={handleGenerateSOA}
+                        >
+                        </lightning-button>
+                        <lightning-button variant="success" label="Download CRF"
+                        icon-name="utility:download" style="margin-left:10px; margin-top:10px;"
+                        onclick={handleCRFFormClick}
+                        >
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>-->
+
+
+        </div>
+    </div>
+    </div>
+<!--
+    <div  class="slds-p-around_large">
+        <div class="slds-box slds-box_small slds-p-around_large" >
+                <span><b>Outstanding Amount : </b> {cuDetails.Outstanding_Amont__c} </span>
+                <span  class="slds-p-left_x-large"> <b>Assignment Fee : </b> {cuDetails.Project__r.Assignment_Fee_Off_Plan__c} </span>
+        </div>
+    </div> -->
+</template>

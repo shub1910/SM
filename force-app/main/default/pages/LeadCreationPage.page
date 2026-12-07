@@ -1,0 +1,27 @@
+<!-- YourVisualforcePage.page -->
+<apex:page showHeader="false">
+    <apex:slds />
+    <apex:includeLightning />
+
+    <div id="loading">
+        <div role="status" class="slds-spinner slds-spinner_large slds-spinner_brand">
+            <span class="slds-assistive-text">Loading...</span>
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+        </div>
+    </div>
+
+    <div id="lightningvf" /> 
+    <script>
+        $Lightning.use("c:leadCreationApp", function() {
+            $Lightning.createComponent("c:leadCreation",
+                {},
+                "lightningvf",
+                function(cmp) {
+                    console.log("LWC Component added");
+                    document.getElementById('loading').style.display = 'none';
+                }
+            );
+        });
+    </script>
+</apex:page>

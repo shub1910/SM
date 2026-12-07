@@ -1,0 +1,54 @@
+.customers {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.customers td, .customers th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.customers tr:nth-child(even){
+    background-color: #f2f2f2;
+}
+
+.customers tr:hover {
+    background-color: #ddd;
+}
+
+.customers th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0176d3;
+    color: white;
+}
+.spinner-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5); /* optional dim effect */
+    z-index: 1000;
+}
+.slds-text-color_error {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+.slds-text-color_weak {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+.custom-error {
+    color: #d0021b; /* Salesforce red */
+    font-weight: 700; /* bold */
+    font-size: 0.95rem; /* optional */
+    display: block;
+    margin-top: 0.25rem;
+    text-align: center;  
+}

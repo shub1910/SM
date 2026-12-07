@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Complaints_Queue_Task</fullName>
+    <filterScope>Queue</filterScope>
+    <label>CRM Complaints Queue</label>
+    <queue>CRM_Complaints_Queue</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

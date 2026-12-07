@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>FollowUpTaskReminderBatch</label>
+    <protected>false</protected>
+    <values>
+        <field>Email_Template_for_Reminder_1__c</field>
+        <value xsi:type="xsd:string">Follow_up_on_task_email_1</value>
+    </values>
+    <values>
+        <field>Email_Template_for_Reminder_2__c</field>
+        <value xsi:type="xsd:string">Follow_up_on_task_email_2</value>
+    </values>
+    <values>
+        <field>Email_Template_for_Reminder_3__c</field>
+        <value xsi:type="xsd:string">Follow_up_on_task_email_3</value>
+    </values>
+    <values>
+        <field>Reminder_One__c</field>
+        <value xsi:type="xsd:double">2.0</value>
+    </values>
+    <values>
+        <field>Reminder_Three__c</field>
+        <value xsi:type="xsd:double">8.0</value>
+    </values>
+    <values>
+        <field>Reminder_Two__c</field>
+        <value xsi:type="xsd:double">5.0</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,1357 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="medium"></lightning-spinner>
+    <!-- <lightning-card>
+        <p class="slds-p-around-large"> ShowLeadCReationPage - {ShowLeadCreationPage} <br>
+            ShowLeadForm - {showLeadForm} <br>
+            ShowBuyerCreationpage - {ShowBuyerCreationpage} <br>
+            leadRadioValue - {leadRadioValue} <br>
+            showLeadLookup - {showLeadLookup}
+        </p>
+    </lightning-card> -->
+
+    <template if:true={ShowLeadCreationPage}>
+        <lightning-card>
+            <div style="height: 100%;">
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center"
+                            title="Section Title"><b>Lead Details</b></span>
+                    </h3>
+                </div>
+
+                <div class="slds-grid slds-wrap ">
+                    <div class="slds-col slds-size_3-of-12 slds-p-left_xx-large">
+                        <template if:false={disableLeadcreation}>
+                            <lightning-radio-group class=" slds-m-top_xx-small" name="radioGroup" label=""
+                                options={leadOptions} value={leadRadioValue} type="button"
+                                onchange={handleRadioChange}>
+                            </lightning-radio-group>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_2-of-12"></div>
+                    <div class="slds-col slds-size_7-of-12 slds-m-top_large slds-p-right_large ">
+                        <lightning-record-edit-form if:true={showLeadLookup} class="slds-m-top_medium"
+                            object-api-name="Sales_Booking__c" onload={handleOnLoad}>
+                            <!-- Search Accounts -->
+                            <!-- <div class="slds-col slds-size_1-of-3">
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                        <input type="text" class="slds-input" id="lookup-input" placeholder="Search Accounts..."
+                                            oninput={handleSearch} aria-autocomplete="list" aria-controls="lookup-list"/>
+                                        <lightning-icon icon-name="utility:search" alternative-text="Search"
+                                            size="x-small" class="slds-input__icon"></lightning-icon>
+                                    </div>
+                                    <template if:true={searchResults}>
+                                        <div class="slds-lookup__menu slds-show">
+                                            <ul class="slds-lookup__list" role="presentation">
+                                                <template for:each={searchResults} for:item="account">
+                                                    <li key={account.Id} class="slds-lookup__item" role="presentation"
+                                                        onclick={handleSelect} data-id={account.Id} data-name={account.Name}
+                                                    >
+                                                    <lightning-icon alternative-text="Account" size="small"
+                                                            class="slds-icon slds-icon_small slds-m-right_x-small"></lightning-icon>
+                                                        <span role="option">{account.Name}</span>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </template>
+                                </div> -->
+                            <!-- EOI Search -->
+                            <div class="slds-grid slds-wrap ">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_x-large">
+                                    <!-- <lightning-input-field lwc:ref="leadLookup" variant="label-hidden"
+                                        value={leadRecordId} field-name="Lead__c" onchange={handleLeadChange}> -->
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:document_reference" id="tradeinLookup" read-only={disableLeadcreation}
+                                            s-object-api-name="Trade_in__c" tradein-id={tradeinId} tradein-name={tradeinName} onlookupupdate={handleTradeinLookupUpdate} 
+                                            disabled={disableTradeInLkp} placeholder="Search Trade In here...">
+                                        </c-custom-lookup-l-w-c-component>
+                                    <!-- </lightning-input-field> -->
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_x-large">
+                                    <!-- <template lwc:if={showEOISearch}> -->
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:document_reference" id="eoiLookup" read-only={disableLeadcreation}
+                                            s-object-api-name="EOI__c" project-id={interestedProjectId} recordfilter={finalCondition}
+                                            onlookupupdate={handleEOIReferenceNumber} eoi-name={eoiRecordName} disabled={disableEOILkp}
+                                            placeholder="Search EOI here...">
+                                        </c-custom-lookup-l-w-c-component>
+                                    <!-- </template> -->
+                                </div>
+                                <div class="slds-col slds-size_2-of-4 slds-p-left_x-large">
+
+                                        <c-custom-lookup-l-w-c-component icon-name="standard:document_reference" id="leadLookup" recordfilter={leadLookupFilter} disabled={disableLeadLkp} read-only={disableLeadcreation}
+                                            s-object-api-name="Lead" lead-id={leadRecordId} default-record-id={leadInfo.Id} lead-name={leadRecordName} onlookupupdate={handleLeadChange} 
+                                            placeholder="Search Lead here...">
+                                        </c-custom-lookup-l-w-c-component>
+                                </div>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+                </div>
+
+                <!-- <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center"
+                            title="Section Title"><b>Lead Details</b></span>
+                    </h3>
+                </div> -->
+                <!-- <div class="slds-grid slds-wrap ">
+                    <div class="slds-col slds-size_4-of-12 slds-p-left_xx-large">
+                        <lightning-radio-group class=" slds-m-top_xx-small" name="radioGroup" label=""
+                            options={leadOptions} value={leadRadioValue} type="button"
+                            onchange={handleRadioChange}></lightning-radio-group>
+                    </div>
+                    <div class="slds-col slds-size_3-of-12"></div>
+                    <div class="slds-col slds-size_5-of-12 slds-m-top_large slds-p-right_large ">
+                        <lightning-record-edit-form if:true={showLeadLookup} class="slds-m-top_medium"
+                            object-api-name="Sales_Booking__c" onload={handleOnLoad}> -->
+                <!-- Search Accounts -->
+                <!-- <div class="slds-col slds-size_1-of-3">
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                        <input
+                                            type="text"
+                                            class="slds-input"
+                                            id="lookup-input"
+                                            placeholder="Search Accounts..."
+                                            oninput={handleSearch}
+                                            aria-autocomplete="list"
+                                            aria-controls="lookup-list"
+                                        />
+                                        <lightning-icon
+                                            icon-name="utility:search"
+                                            alternative-text="Search"
+                                            size="x-small"
+                                            class="slds-input__icon"
+                                        ></lightning-icon>
+                                    </div>
+                                    <template if:true={searchResults}>
+                                        <div class="slds-lookup__menu slds-show">
+                                            <ul class="slds-lookup__list" role="presentation">
+                                                <template for:each={searchResults} for:item="account">
+                                                    <li
+                                                        key={account.Id}
+                                                        class="slds-lookup__item"
+                                                        role="presentation"
+                                                        onclick={handleSelect}
+                                                        data-id={account.Id}
+                                                        data-name={account.Name}
+                                                    >
+                                                        <lightning-icon
+                                                            alternative-text="Account"
+                                                            size="small"
+                                                            class="slds-icon slds-icon_small slds-m-right_x-small"
+                                                        ></lightning-icon>
+                                                        <span role="option">{account.Name}</span>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </template>
+                                </div>
+                                
+                             -->
+                <!-- EOI Search -->
+                <!-- <div class="slds-grid slds-wrap ">
+                                    <div class="slds-col slds-size_1-of-2 slds-p-left_xx-large">
+                                        <template lwc:if={showEOISearch}>
+                                            <c-custom-lookup-l-w-c-component icon-name="standard:document_reference"
+                                                s-object-api-name="EOI__c" project-id={interestedProjectId}
+                                                onlookupupdate={handleEOIReferenceNumber} is-required={defaultEOICheck}
+                                                placeholder="type EOI reference here...">
+                                            </c-custom-lookup-l-w-c-component>
+                                        </template>
+                                        
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-p-left_small slds-m-top_xx-small">
+                                        <lightning-input-field lwc:ref="leadLookup" variant="label-hidden" value={leadRecordId}
+                                            field-name="Lead__c" onchange={handleLeadChange}> </lightning-input-field>
+                                    </div>
+                                </div>
+                            
+                            
+                        </lightning-record-edit-form>
+                    </div> 
+                </div> -->
+                <!-- Lead Record Form -->
+                <template if:true={showLeadForm}>
+                    <div class="slds-form slds-grid slds-wrap slds-p-top_x-large slds-p-around_medium">
+                        <div class="slds-col  slds-gutters slds-p-around_small slds-size_1-of-1  slds-col-section">
+                            <p><b>Lead Type : {LeadRecordType}</b></p>
+
+                            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                                <lightning-accordion-section name="Y" label="Lead Details" class="">
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="First Name" name="FirstName"
+                                                value={createdLeadObj.FirstName} onchange={leadDetailsChage}
+                                                required="true" 
+                                                disabled={disableFieldsForExistingLead}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Middle Name" name="MiddleName"
+                                                value={createdLeadObj.MiddleName} onchange={leadDetailsChage}
+                                                disabled={disableFieldsForExistingLead}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Last Name" name="LastName" required="true"
+                                                onchange={leadDetailsChage} value={createdLeadObj.LastName}
+                                                disabled={disableFieldsForExistingLead}></lightning-input>
+                                        </div>
+
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Arabic First Name" name="ArabicFirstName"  
+                                                value={createdLeadObj.Arabic_First_Name__c}
+                                                onchange={leadDetailsChage}></lightning-input>
+                                        </div>
+                                        
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Arabic Middle Name" name="ArabicMiddleName"
+                                                value={createdLeadObj.Middle_Name_In_Arabic__c}
+                                                onchange={leadDetailsChage}></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Arabic Last Name" name="ArabicLastName"
+                                                value={createdLeadObj.Arabic_Last_Name__c}
+                                                onchange={leadDetailsChage}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="email"
+                                                pattern="[A-Za-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}$"
+                                                message-when-pattern-mismatch="Please enter a valid email" label="Email"
+                                                name="Email" required="true" onchange={leadDetailsChage}
+                                                value={createdLeadObj.Email}
+                                                disabled={disableFieldsForExistingLead}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-combobox name="LeadCountryCode" label="Mobile Country Code"
+                                                required="true" value={createdLeadObj.Mobile_Country_Code__c}
+                                                placeholder="Select Country Code" options={countryCodeOptions}
+                                                onchange={leadDetailsChage} disabled={disableFieldsForExistingLead}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="tel" max-length="15" label="Mobile Phone"
+                                                name="MobilePhone" required="true" value={createdLeadObj.MobilePhone}
+                                                onchange={leadDetailsChage} pattern="^[1-9][0-9]{4,14}$"
+                                                disabled={disableFieldsForExistingLead}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-combobox name="nationality" label="Nationality"
+                                                value={createdLeadObj.Nationality__c} placeholder="Select Nationality"
+                                                options={NationalityPicklistValues.data.values}
+                                                onchange={handlerNationalityChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-combobox name="Chanel" label="Channel"
+                                                value={createdLeadObj.LeadSource} placeholder="Select Channel"
+                                                options={leadSourcePicklistValues.data.values}
+                                                onchange={leadDetailsChage} disabled={disableFieldsForExistingLead}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-combobox name="countryOfResidence" label="Country Of Residence"
+                                                required="true" value={createdLeadObj.Country_of_Residence__c}
+                                                placeholder="Select Country Of Residence Code"
+                                                options={CountryOfResidencePicklistValues.data.values}
+                                                onchange={leadDetailsChage}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label=Remarks name="RemarksBox"
+                                                value={createdLeadObj.Remarks_Box__c}
+                                                onchange={leadDetailsChage}></lightning-input>
+                                        </div>
+                                    </div>
+                                </lightning-accordion-section>
+                                <lightning-accordion-section name="X" label="Company Details">
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Company" name="Company"
+                                                value={createdLeadObj.Company} class="leadCompanyValueByClass"
+                                                onchange={leadCompanyValueHandler}></lightning-input>
+                                        </div>
+                                        <!-- <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                <lightning-combobox name="CompanyRegistrationType" label="Company/Trade License Registration Type1"
+                                                            required="true" disabled="true" value={companyRegistrationType.companyRegistrationType}
+                                                            data-id={createdLeadObj.companyRegistrationType} placeholder="Select registration type"
+                                                            options={companyRType.data.values}
+                                                            onchange={handleBuyerNameChange}
+                                                            class="leadCompanyValueByClass">
+                                                </lightning-combobox>
+                                        </div> -->
+
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Company Registration Place"
+                                                name="CompanyRegistrationPlace" onchange={leadDetailsChage}
+                                                value={createdLeadObj.Company_Registration_Place__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Company Registration Date"
+                                                name="CompanyRegistrationDate" onchange={leadDetailsChage}
+                                                value={createdLeadObj.Company_Registration_Date__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Trade License Number" name="TradeLicenseNumber"
+                                                onchange={leadDetailsChage}
+                                                value={createdLeadObj.Trade_License_Number__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Trade License Expiry Date"
+                                                name="TradeLicenseExpiryDate" onchange={leadDetailsChage}
+                                                value={createdLeadObj.Trade_License_Expiry_Date__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Arabic Company Name" name="ArabicCompanyName"
+                                                onchange={leadDetailsChage}
+                                                value={createdLeadObj.Arabic_Company_Name__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Authorized Person Name" name="AuthorizedPersonName"
+                                                onchange={leadDetailsChage}
+                                                value={createdLeadObj.Authorized_Person_Name__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Authorized Person Designation"
+                                                name="AuthorizedPersonDesignation" onchange={leadDetailsChage}
+                                                value={createdLeadObj.Authorized_Person_Designation__c}
+                                                disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-combobox name="countryOfRegistration"
+                                                label="Country Of Registration" disabled={showCompanyRelatedFields}
+                                                required={showCompanyRelatedMandate}
+                                                value={createdLeadObj.Country_of_Registration__c}
+                                                placeholder="Select Country Of Registration"
+                                                options={CountryOfRegistrationPicklistValues.data.values}
+                                                onchange={leadDetailsChage}>
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                </lightning-accordion-section>
+                                <lightning-accordion-section name="Z" label="KYC Details">
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="checkbox" label="UAE Resident" name="UAEResident"
+                                                class="uaeResidentCheck" value={createdLeadObj.UAE_Resident__c}
+                                                onchange={handlerUaeResidentChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Passport#" name="Passport"
+                                                value={createdLeadObj.Passport__c} required={isppRequired}
+                                                onchange={leadDetailsChage} pattern="[a-zA-Z0-9]*"></lightning-input>
+                                        </div>
+                                        <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Passport Issue Date"
+                                                name="PassportIssueDate" onchange={leadDetailsChage}
+                                                required={isppRequired}
+                                                value={createdLeadObj.Passport_Issue_Date__c}></lightning-input>
+                                        </div>
+                                        <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Passport Expiry Date"
+                                                name="PassportExpiryDate" onchange={leadDetailsChage}
+                                                required={isppRequired}
+                                                value={createdLeadObj.Passport_Expiry_Date__c}></lightning-input>
+                                        </div>
+
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input label="Emirates/GCC/National Id" name="NationalId"
+                                                onchange={leadDetailsChage} required={uaeValue}
+                                                value={createdLeadObj.National_Id__c}
+                                                pattern="[a-zA-Z0-9]*"></lightning-input>
+                                        </div>
+                                        <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Emirates/GCC/National Id Issue Date"
+                                                name="NationalIdIssueDate" onchange={leadDetailsChage}
+                                                required={uaeValue}
+                                                value={createdLeadObj.National_ID_Issue_Date__c}></lightning-input>
+                                        </div>
+                                        <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                        <div
+                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                            <lightning-input type="date" label="Emirates/GCC/National Id Expiry Date"
+                                                name="NationalIdExpiryDate" onchange={leadDetailsChage}
+                                                required={uaeValue}
+                                                value={createdLeadObj.National_Id_Expiry_Date__c}></lightning-input>
+                                        </div>
+                                    </div>
+                                </lightning-accordion-section>
+                            </lightning-accordion>
+
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-grid">
+                <div class="slds-col slds-size_2-of-2 slds-p-around_medium">
+                    <lightning-button variant="brand" type="submit" name="update" label="Save & Proceed"
+                        onclick={LeadSaveAndProceed} class="slds-float_right next">
+                    </lightning-button>
+                    <span class="slds-button slds-float_right next" style="right: 10px;">
+                        <lightning-button variant="neutral" label="Previous" class="slds-float_right next btn btn-pill"
+                            onclick={previousHandler}>
+                        </lightning-button>
+                    </span>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+    <template if:true={ShowBuyerCreationpage}>
+        <lightning-card>
+            <table class="slds-table slds-table_bordered slds-no-row-hover slds-table_cell-buffer slds-p-around_small"
+                style="padding:10px;" role="grid">
+                <tbody>
+                    <template for:each={listOfAccounts} for:item="rec">
+                        <div key={rec.index} class="slds-hint-parent">
+                            <div class="slds-form slds-grid slds-wrap slds-p-top_medium sldsCardpaddingSB">
+                                <div class="slds-col slds-gutters slds-size_1-of-1  slds-col-section slds-p-around_small"
+                                    style="margin: 0 auto;">
+                                    <div style="border: 1px solid #ececec;">
+                                        <div class="headerApproval">
+                                            <lightning-icon icon-name="utility:user" size="small"
+                                                class="custom-icon"></lightning-icon>
+                                            <h1 class="header-textSB">
+                                                Buyer <lightning-formatted-number
+                                                    value={rec.index}></lightning-formatted-number>. {rec.buyerName}
+                                            </h1>
+                                            <template if:false={rec.showDeleteButton}>
+                                                <span class="nextBtn">
+                                                    <lightning-icon icon-name="utility:delete" size="small"
+                                                        class="white-utility-icon" alternative-text="Remove"
+                                                        title="Remove" data-id={rec.Id} name={rec.index}
+                                                        onclick={removeRow}>
+                                                    </lightning-icon>
+                                                </span>
+                                            </template>
+                                        </div>
+                                        <div class="slds-grid slds-wrap slds-p-around_medium">
+                                            <div
+                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                <lightning-combobox name="buyerType" label="Buyer Type"
+                                                    required="true" value={rec.buyerType} data-id={rec.index}
+                                                    placeholder="Select Buyer Type" options={buyerTypes}
+                                                    disabled={disableBuyerType}  
+                                                    onchange={handleBuyerNameChange}>
+                                                </lightning-combobox>
+                                            </div>
+                                            <div
+                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                              <!--   <lightning-combobox name="Channel" label="Lead Source"
+                                                    disabled=true required="true" value={rec.buyerChanel}
+                                                    data-id={rec.index} placeholder="Select Channel"
+                                                    options={leadSourcePicklistValues.data.values}
+                                                    onchange={handleBuyerNameChange}>
+                                                </lightning-combobox> -->
+                                                <lightning-input type="text" label="Lead Source" required
+                                                    name="buyerChanel" value={rec.buyerChanel} data-id={rec.index}
+                                                    disabled ></lightning-input>
+                                            </div>
+
+                                            <template if:true={rec.showDeleteButton}>
+                                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                <c-campaign-combobox label = "Campaign" record-id={campaignRecordId} required={promotionalRequired} filter= "Roadshow" oncampaignchange={handleChange}></c-campaign-combobox>
+                                            </div>
+                                          </template>
+
+                                    <!--         
+                                            <template if:true={addBuyerRelationField}>
+                                                <div
+                                                    class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                    <lightning-combobox name="relationShipWithBuyer"
+                                                        label="Relationship With Buyer"
+                                                        value={rec.relationshipWithBuyer} data-id={rec.index}
+                                                        placeholder="Select relationship with buyer"
+                                                        options={RelationshipPicklistValues.data.values}
+                                                        onchange={handleBuyerNameChange}>
+                                                    </lightning-combobox>
+                                                </div>
+
+                                            </template> -->
+                                        </div>
+                                        <lightning-accordion allow-multiple-sections-open
+                                            active-section-name={rec.activeSectionsBuyer} data-id={rec.index}>
+                                            <template if:true={isCompany}>
+                                                <template if:true={rec.makeCompanyRequired}>
+                                                    <lightning-accordion-section name="B" label="Company Details">
+                                                        <div class="slds-grid slds-wrap">
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="text" label="Company"
+                                                                    data-id={rec.index}
+                                                                    disabled={rec.setWholeObjectDisabled} name="company"
+                                                                    value={rec.company} required
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+    
+                                                                <lightning-combobox name="CompanyRegistrationType"
+                                                                    label="Company/Trade License Registration Type2"
+                                                                    required="true" 
+                                                                    value={rec.companyRegistrationType} data-id={rec.index}
+                                                                    placeholder="Select registration type"
+                                                                    options={companyRType.data.values}
+                                                                    onchange={handleBuyerNameChange}
+                                                                    class="leadCompanyValueByClass">
+                                                                </lightning-combobox>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="text"
+                                                                    label="Company Registration Place" data-id={rec.index}
+                                                                    required="true" 
+                                                                    name="companyRegistrationPlace"
+                                                                    value={rec.companyRegistrationPlace}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="Date"
+                                                                    label="Company Registration Date" data-id={rec.index}
+                                                                    required="true" 
+                                                                    name="companyRegistrationDate"
+                                                                    value={rec.companyRegistrationDate}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slds-grid slds-wrap">
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="text" label="Trade License Number"
+                                                                    data-id={rec.index}
+                                                                    disabled={rec.showCompanyRelatedFields}
+                                                                    required="true" 
+                                                                    name="buyerTradeLicenseNumber"
+                                                                    value={rec.buyerTradeLicenseNumber}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="Date"
+                                                                    label="Trade License Expriy Date" data-id={rec.index}
+                                                                    disabled={rec.showCompanyRelatedFields}
+                                                                    required="true" 
+                                                                    name="buyerTradeLicenseExpiryDate"
+                                                                    value={rec.buyerTradeLicenseExpiryDate}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-combobox name="countryOfRegistration"
+                                                                    label="Country Of Registration"
+                                                                    required="true" 
+                                                                    value={rec.countryOfRegistration} data-id={rec.index}
+                                                                    placeholder="Select Country Of Registration"
+                                                                    options={CountryOfRegistrationPicklistValues.data.values}
+                                                                    onchange={handleBuyerNameChange}>
+                                                                </lightning-combobox>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slds-grid slds-wrap">
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="text" label="Authorized Person Name"
+                                                                    data-id={rec.index}
+                                                                    required="true" 
+                                                                    name="buyerAuthorizedPersonName"
+                                                                    value={rec.buyerAuthorizedPersonName}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div
+                                                                class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="text"
+                                                                    label="Authorized Person Designation"
+                                                                    data-id={rec.index}
+                                                                    required="true" 
+                                                                    name="buyerAuthorizedPersonDesignation"
+                                                                    value={rec.buyerAuthorizedPersonDesignation}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                            <div 
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                                <lightning-input type="Email" label="Company Email"
+                                                                    pattern="[A-Za-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}$"
+                                                                    message-when-pattern-mismatch="Please enter a valid email"
+                                                                    data-id={rec.index} name="Email"
+                                                                    disabled={rec.showCompanyRelatedFields}
+                                                                    required="true" 
+                                                                    value={rec.Email}
+                                                                    onchange={handleBuyerNameChange}></lightning-input>
+                                                            </div>
+                                                        </div>
+                                                    </lightning-accordion-section>
+                                                </template>
+                                            </template>
+                                            <template if:true={isSignatoryVisible}>
+                                            <lightning-accordion-section name="A"  label={buyerLabel}>
+                                                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top">
+                                                </div>
+                                                <div class="slds-grid slds-wrap slds-p-around_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="First Name" 
+                                                            data-id={rec.index} name="firstName" value={rec.firstName}
+                                                            required="true" disabled={rec.setWholeObjectDisabled}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Middle Name"
+                                                            name="middleName" data-id={rec.index} value={rec.middleName}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled={rec.setWholeObjectDisabled}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Last Name" 
+                                                            data-id={rec.index} name="lastName" value={rec.lastName} 
+                                                            required="true" disabled={rec.setWholeObjectDisabled}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic First Name" 
+                                                            data-id={rec.index} name="Arabic First Name"  data-name="ArabicFirstName" 
+                                                            placeholder="Arabic First Name" value={rec.arabicFirstName}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input label="Arabic Middle Name" data-id={rec.index}
+                                                            name="Arabic Middle Name" placeholder="Arabic Middle Name"   data-name="ArabicMiddleName" 
+                                                            value={rec.arabicMiddleName}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Last Name"
+                                                            data-id={rec.index} name="Arabic Last Name"   data-name="ArabicLastName" 
+                                                            placeholder="Arabic Last Name" value={rec.arabicLastName}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top">
+                                                </div>
+                                                <div class="slds-grid slds-wrap slds-p-around_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="nationality" label="Nationality"
+                                                            required="true" value={rec.buyerNation} data-id={rec.index}
+                                                            placeholder="Select Nationality"
+                                                            options={NationalityPicklistValues.data.values}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Nationality"
+                                                            data-id={rec.index} name="ArabicNational"
+                                                            value={rec.arabicNationality} disabled="true"
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="countryOfResidence"
+                                                            label="Country Of Residence" required="true"
+                                                            value={rec.countryOfResidence} data-id={rec.index}
+                                                            placeholder="Select Country Of Residence"
+                                                            options={CountryOfResidencePicklistValues.data.values}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox class="city-input" name="buyerCity" label="City"
+                                                            value={rec.buyerCity} data-id={rec.index}
+                                                            options={rec.cityOptions} onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <!-- Commented by Kirti <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="City" data-id={rec.index}
+                                                            name="buyerCity" required="true" value={rec.buyerCity}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>-->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Address Line 1"  data-tra ="ArabicAddressLine1" onblur={handleOutFocus}
+                                                            data-id={rec.index} name="AddressLine1" required="true"
+                                                            value={rec.buyerAddressLine1}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Address Line 2"  data-tra= "ArabicAddressLine2" onblur={handleOutFocus}
+                                                            data-id={rec.index} name="AddressLine2"
+                                                            value={rec.buyerAddressLine2}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Address Line 1"
+                                                            placeholder="Arabic Address Line 1" data-id={rec.index} data-lang="ar" data-name="ArabicAddressLine1" onblur={handleOutFocus}
+                                                            name="ArabicAddressLine1" value={rec.buyerArabicAddLine1}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Address Line 2"
+                                                            placeholder="Arabic Address Line 2" data-id={rec.index} data-lang="ar" data-name="ArabicAddressLine2" onblur={handleOutFocus}
+                                                            name="ArabicAddressLine2" value={rec.buyerArabicAddLine2}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Postal Code"
+                                                            data-id={rec.index} name="buyerPostalCode"
+                                                            value={rec.buyerPostalCode}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top">
+                                                </div>
+                                                <div class="slds-grid slds-wrap slds-p-around_medium">
+                                                <template if:false={isCorporate}>
+                                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Email" label="Email"
+                                                            pattern="[A-Za-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}$"
+                                                            message-when-pattern-mismatch="Please enter a valid email"
+                                                            data-id={rec.index} name="Email" required="true"
+                                                            disabled={rec.setWholeObjectDisabled} value={rec.Email}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </template>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="countryCode"
+                                                            label="Mobile Country Code" required="true"
+                                                            value={rec.countryCode} data-id={rec.index}
+                                                            placeholder="Select Country Code"
+                                                            options={countryCodeOptions}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled={rec.setWholeObjectDisabled}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="tel" max-length="15" label="Mobile"
+                                                            required="true" data-id={rec.index} name="mobile" data-name="mobile"
+                                                            value={rec.mobile} disabled={rec.setWholeObjectDisabled}
+                                                            onchange={handleBuyerNameChange}
+                                                            pattern="^[0-9][0-9]{4,14}$"></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-m-top_medium slds-m-bottom_medium slds-border_top">
+                                                </div>
+                                                <div class="slds-grid slds-wrap slds-p-around_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Remarks" data-id={rec.index}
+                                                            name="Remarks" value={rec.buyerRemarks}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <template if:true={rec.makeBuyerDobMandatory}>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="date" label="Date of Birth"
+                                                                data-id={rec.index} name="dateOfBirth"
+                                                                data-name="dateOfBirth"
+                                                                required={rec.makeBuyerDobMandatory}
+                                                                value={rec.buyerDob}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                    </template>
+                                                    <!-- <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Nationality" data-id={rec.index}
+                                                            name="ArabicNational" 
+                                                            value={rec.arabicNationality}
+                                                            disabled="true"
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div> -->
+                                                </div>
+                                            </lightning-accordion-section>
+                                        </template>
+                                            <lightning-accordion-section name="C" label="KYC Details">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="checkbox" checked={rec.uaeResidence}
+                                                            label="UAE Residence" data-id={rec.index}
+                                                            name="uaeResidence" onchange={handleBuyerNameChange}
+                                                            disabled></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Passport Number"
+                                                            data-id={rec.index} name="passportNumber"
+                                                            value={rec.passportNumber} required={rec.passportcheck}
+                                                            onchange={handleBuyerNameChange}
+                                                            pattern="[a-zA-Z0-9]*"></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input class="date-input" type="date" label="Passport Issue Date"
+                                                            required={rec.passportcheck} data-id={rec.index}
+                                                            name="passportIssueDate" value={rec.passportIssueDate}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input class="date-input" type="date" label="Passport Expiry Date"
+                                                            required={rec.passportcheck} data-id={rec.index}
+                                                            name="passportExpiryDate" value={rec.passportExpiryDate}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Emirates/GCC/National Id"
+                                                            pattern="[0-9]{3}-[0-9]{4}-[0-9]{7}-[0-9]{1}"
+                                                            onkeyup={formatEmiratesId}  max-length="17"
+                                                            data-id={rec.index} name="emirateID" value={rec.emirateID}
+                                                            required={rec.uaeResidence} onchange={handleBuyerNameChange}
+                                                            ></lightning-input> <!-- // K1  and name changed pattern="[a-zA-Z0-9]*"-->
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input class="date-input" type="date"
+                                                            label="Emirates/GCC/National Id Issue Date"
+                                                            data-id={rec.index} name="visaIssueDate"
+                                                            value={rec.visaIssueDate} required={rec.uaeResidence}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input class="date-input" type="date"
+                                                            label="Emirates/GCC/National Id Expiry Date"
+                                                            data-id={rec.index} name="visaExpiryDate"
+                                                            value={rec.visaExpiryDate} required={rec.uaeResidence}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="checkbox" disabled="true"
+                                                            checked={rec.primaryParty} label="Is Primary"
+                                                            data-id={rec.index} name="isPrimary"
+                                                            value={rec.primaryParty}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="number" required="true"
+                                                            label="Ownership Percentage" class="ownershipValues"
+                                                            data-id={rec.index} name="ownershipPercentage"
+                                                            value={rec.ownershipPercentage}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                        <!-- as karishma said removed "disabled={rec.setWholeObjectDisabled} " attribute on 14-3-24-->
+                                                    </div>
+                                                </div>
+                                            </lightning-accordion-section>
+                                        </lightning-accordion>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </tbody>
+            </table>
+            <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                <lightning-button class="slds-float_right slds-p-top_x-small" variant="neutral" label="Add Buyer"
+                    title="Add Buyer" icon-name="utility:add" onclick={addNewRow}></lightning-button>
+            </div>
+            <!-- Footer -->
+            <div class="slds-align_absolute-center slds-p-top_large">
+                <footer>
+                    <lightning-button variant="neutral" type="neutral" icon-name="utility:arrow_left" label="Previous"
+                        class=" slds-p-around_small next btn btn-pill" onclick={showLeadPageAgain}></lightning-button>
+                    <lightning-button icon-name="utility:save" variant="brand" class="slds-p-around_small"
+                        label="Create Buyers" title="Create Buyers" onclick={createBuyers}></lightning-button>
+                </footer>
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- DISABLED -->
+    <template if:true={isFileUploadScreen}>
+        <lightning-card class="slds-p-around_small">
+            <table class="slds-table slds-table_bordered slds-no-row-hover slds-table_cell-buffer" style="padding:10px;"
+                role="grid">
+                <tbody>
+                    <template for:each={listOfAccounts} for:item="rec">
+                        <div key={rec.index} class="slds-hint-parent">
+                            <div class="slds-form slds-grid slds-wrap slds-p-top_x-small sldsCardpaddingSB">
+                                <div class="slds-col slds-gutters slds-size_1-of-1  slds-col-section"
+                                    style="margin: 0 auto;">
+                                    <div style="border: 1px solid #ececec;">
+                                        <div class="headerApproval">
+                                            <lightning-icon icon-name="utility:user" size="small"
+                                                class="custom-icon"></lightning-icon>
+                                            <h1 class="header-textSB">
+                                                Buyer <lightning-formatted-number
+                                                    value={rec.index}></lightning-formatted-number>. {rec.buyerName}
+                                            </h1>
+                                            <template if:false={rec.showDeleteButton}>
+                                                <span class="nextBtn">
+                                                    <lightning-icon icon-name="utility:delete" size="small"
+                                                        class="white-utility-icon" alternative-text="Remove"
+                                                        title="Remove" data-id={rec.Id} name={rec.index}
+                                                        onclick={removeRow}>
+                                                    </lightning-icon>
+                                                </span>
+                                            </template>
+                                        </div>
+
+                                        <lightning-accordion allow-multiple-sections-open
+                                            active-section-name={rec.activeSectionsBuyer}>
+                                            <lightning-accordion-section name="A" label={buyerLabel}>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="buyerType" label="Buyer Type"
+                                                            required="true" disabled="true" value={rec.buyerType}
+                                                            data-id={rec.index} placeholder="Select Buyer Type"
+                                                            options={buyerTypes} onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="Chanel" label="Lead Source"
+                                                            required="true" disabled="true" value={rec.buyerChanel}
+                                                            data-id={rec.index} placeholder="Select Channel"
+                                                            options={_leadSourcePicklistValues}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Buyer Name"
+                                                            data-id={rec.index} name="buyerName" value={rec.buyerName}
+                                                            required="true" disabled="true"
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic First Name"
+                                                            data-id={rec.index} name="Arabic First Name" disabled="true"
+                                                            value={rec.arabicFirstName}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Last Name"
+                                                            data-id={rec.index} name="Arabic Last Name" disabled="true"
+                                                            value={rec.arabicLastName}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+
+                                                <div
+                                                    class="slds-grid slds-wrap slds-border_top slds-m-top_medium slds-m-bottom_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Email" label="Email"
+                                                            pattern="[A-Za-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}$"
+                                                            message-when-pattern-mismatch="Please enter a valid email"
+                                                            data-id={rec.index} name="Email" required="true"
+                                                            disabled="true" value={rec.Email}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="countryCode" label="Country Code"
+                                                            required="true" disabled="true" value={rec.countryCode}
+                                                            data-id={rec.index} placeholder="Select Country Code"
+                                                            options={countryCodeOptions}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="tel" max-length="15" label="Mobile"
+                                                            required="true" disabled="true" data-id={rec.index}
+                                                            name="mobile" value={rec.mobile}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+
+                                                <div
+                                                    class="slds-grid slds-wrap slds-border_top slds-m-top_medium slds-m-bottom_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="nationality" label="Nationality"
+                                                            required="true" disabled="true" value={rec.buyerNation}
+                                                            data-id={rec.index} placeholder="Select Nationality"
+                                                            options={_NationalityPicklistValues}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-combobox name="countryOfResidence"
+                                                            label="Country Of Residence" required="true" disabled="true"
+                                                            value={rec.countryOfResidence} data-id={rec.index}
+                                                            placeholder="Select Country Of Residence Code3"
+                                                            options={_CountryOfResidencePicklistValues}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-combobox>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="City" data-id={rec.index}
+                                                            name="buyerCity" value={rec.buyerCity}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Address Line 1"
+                                                            data-id={rec.index} name="AddressLine1" required="true"
+                                                            value={rec.buyerAddressLine1}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Address Line 2"
+                                                            data-id={rec.index} name="AddressLine2"
+                                                            value={rec.buyerAddressLine2}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Address Line 1"
+                                                            data-id={rec.index} name="ArabicAddressLine1"
+                                                            value={rec.buyerArabicAddLine1}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic Address Line 2"
+                                                            data-id={rec.index} name="ArabicAddressLine2"
+                                                            value={rec.buyerArabicAddLine2}
+                                                            onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Postal Code"
+                                                            data-id={rec.index} name="buyerPostalCode"
+                                                            value={rec.buyerPostalCode} onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <!-- <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Arabic City"
+                                                            data-id={rec.index} name="ArabicbuyerCity"
+                                                            value={rec.buyerArabicCity} onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div> -->
+                                                </div>
+                                                <div
+                                                    class="slds-grid slds-wrap slds-border_top slds-m-top_medium slds-m-bottom_medium">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="date" label="Date of Birth"
+                                                            data-id={rec.index} name="dateOfBirth"
+                                                            data-name="dateOfBirth" required={rec.makeBuyerDobMandatory}
+                                                            value={rec.buyerDob} onchange={handleBuyerNameChange}
+                                                            disabled="true"></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="Text" label="Remarks" data-id={rec.index}
+                                                            name="Remarks" disabled="true" value={rec.buyerRemarks}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                            </lightning-accordion-section>
+                                            <template if:true={rec.makeCompanyRequired}>
+                                                <lightning-accordion-section name="B" label="Company Details">
+                                                    <div class="slds-grid slds-wrap">
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="text" label="Company"
+                                                                data-id={rec.index} disabled="true" name="company"
+                                                                value={rec.company}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-combobox name="CompanyRegistrationType"
+                                                                label="Company/Trade License Registration Type3"
+                                                                value={rec.CompanyRegistrationType} placeholder="Select"
+                                                                options={_companyRType} onchange={handleBuyerNameChange}
+                                                                disabled="true" data-id={rec.index}>
+                                                            </lightning-combobox>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="text"
+                                                                label="Company Registration Place" data-id={rec.index}
+                                                                required="true" disabled="true"
+                                                                name="companyRegistrationPlace"
+                                                                value={rec.companyRegistrationPlace}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="Date"
+                                                                label="Company Registration Date" data-id={rec.index}
+                                                                required="true" disabled="true"
+                                                                name="companyRegistrationDate"
+                                                                value={rec.companyRegistrationDate}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+
+
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="text" label="Trade License Number"
+                                                                data-id={rec.index} required="true" disabled="true"
+                                                                name="buyerTradeLicenseNumber"
+                                                                value={rec.buyerTradeLicenseNumber}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="Date"
+                                                                label="Trade License Expriy Date" data-id={rec.index}
+                                                                required="true" disabled="true"
+                                                                name="buyerTradeLicenseExpiryDate"
+                                                                value={rec.buyerTradeLicenseExpiryDate}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-combobox name="countryOfRegistration"
+                                                                label="Country Of Registration" required="true"
+                                                                disabled="true" value={rec.countryOfRegistration}
+                                                                data-id={rec.index}
+                                                                placeholder="Select Country Of Registration"
+                                                                options={_CountryOfRegistrationPicklistValues}
+                                                                onchange={handleBuyerNameChange}>
+                                                            </lightning-combobox>
+                                                        </div>
+
+
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="text" label="Authorized Person Name"
+                                                                data-id={rec.index} required="true" disabled="true"
+                                                                name="buyerAuthorizedPersonName"
+                                                                value={rec.buyerAuthorizedPersonName}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                        <div
+                                                            class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                            <lightning-input type="text"
+                                                                label="Authorized Person Designation"
+                                                                data-id={rec.index} required="true" disabled="true"
+                                                                name="buyerAuthorizedPersonDesignation"
+                                                                value={rec.buyerAuthorizedPersonDesignation}
+                                                                onchange={handleBuyerNameChange}></lightning-input>
+                                                        </div>
+                                                    </div>
+                                                </lightning-accordion-section>
+                                            </template>
+                                            <lightning-accordion-section name="C" label="KYC Details">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="checkbox" checked={rec.uaeResidence}
+                                                            disabled="true" label="UAE Residence" data-id={rec.index}
+                                                            name="uaeResidence"
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                    <lightning-input type="checkbox" checked={rec.uaeBuyer}  disabled="true"
+                                                        label="UAE Residence" data-id={rec.index} name="uaeResidence"
+                                                        onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div> -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Passport Number"
+                                                            data-id={rec.index} disabled="true" name="passportNumber"
+                                                            value={rec.passportNumber} required={rec.passportcheck}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="date" label="Passport Issue Date"
+                                                            required={rec.passportcheck} disabled="true"
+                                                            data-id={rec.index} name="passportIssueDate"
+                                                            value={rec.passportIssueDate}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="date" label="Passport Expiry Date"
+                                                            required={rec.passportcheck} disabled="true"
+                                                            data-id={rec.index} name="passportExpiryDate"
+                                                            value={rec.passportExpiryDate}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="text" label="Emirates/GCC/National Id"
+                                                            data-id={rec.index} disabled="true" name="emirateID"
+                                                            value={rec.emirateID} required={rec.uaeResidence}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="date"
+                                                            label="Emirates/GCC/National Id Issue Date"
+                                                            data-id={rec.index} disabled="true" name="visaIssueDate"
+                                                            value={rec.visaIssueDate} required={rec.uaeResidence}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <!-- Changes Made by Arundhati on 16-sep-2024 for issue fixing -->
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="date"
+                                                            label="Emirates/GCC/National Id Expiry Date"
+                                                            data-id={rec.index} disabled="true" name="visaExpiryDate"
+                                                            value={rec.visaExpiryDate} required={rec.uaeResidence}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="checkbox" disabled="true"
+                                                            checked={rec.primaryParty} label="Is Primary"
+                                                            data-id={rec.index} name="isPrimary"
+                                                            value={rec.primaryParty}
+                                                            onchange={handleBuyerNameChange}></lightning-input>
+                                                    </div>
+                                                    <div
+                                                        class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_xx-small">
+                                                        <lightning-input type="number" required="true"
+                                                            label="Ownership Percentage" class="ownershipValues"
+                                                            disabled="true" data-id={rec.index}
+                                                            name="ownershipPercentage" value={rec.ownershipPercentage}
+                                                            onchange={handleBuyerNameChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+                                            </lightning-accordion-section>
+                                        </lightning-accordion>
+
+                                        <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                                            <lightning-button class="slds-float_right slds-p-top_x-small"
+                                                variant="neutral" name="addDocuments" label="Add Documents"
+                                                data-id={rec.Id} title="Add Documents" icon-name="utility:add"
+                                                onclick={handleBuyerNameChange2}></lightning-button>
+                                        </div>
+                                        <template if:true={rec.isDisplayDocs}>
+                                            <div class="slds-p-around_medium" style="padding-top: 40px;">
+                                                <c-document-uploader record-id={rec.Id} data-id={rec.index}
+                                                    document-list={rec.buyerDocsList} onfilechange={handleFileChange}
+                                                    onupdatefilesuploaded={handleEachfileUpload}>
+                                                </c-document-uploader>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </tbody>
+            </table>
+            <div class="slds-p-left_small slds-p-vertical_small slds-p-around_small">
+                <lightning-button class="slds-float_right slds-p-top_x-small" variant="neutral" label="Add Buyer"
+                    title="Add Buyer" icon-name="utility:add" onclick={addNewRow}></lightning-button>
+            </div>
+            <div class="slds-align_absolute-center slds-p-top_large">
+                <footer>
+                    <lightning-button icon-name="utility:arrow_left" variant="Neutral" type="submit" label="Previous"
+                        class=" slds-p-around_small next btn btn-pill"
+                        onclick={previousToBuyersScreen}></lightning-button>
+                    <lightning-button variant="brand" class="slds-p-around_small" label="Next" title="Next"
+                        icon-name="utility:arrow_right" icon-position="right"
+                        onclick={nextToTokenPaymentDetails}></lightning-button>
+                </footer>
+            </div>
+        </lightning-card>
+    </template>
+    <c-google-translate></c-google-translate>
+
+</template>

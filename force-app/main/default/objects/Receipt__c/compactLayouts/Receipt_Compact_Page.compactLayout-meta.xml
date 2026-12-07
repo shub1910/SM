@@ -1,0 +1,13 @@
+<?xmine l version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receipt_Compact_Page</fullName>
+    <fields>Name</fields>
+    <fields>Receipt_Date__c</fields>
+    <fields>Customer_Unit__c</fields>
+    <fields>Oracle_Receipt_Status__c</fields>
+    <fields>Mode_of_Payment__c</fields>
+    <fields>Receipt_Category__c</fields>
+    <fields>Receipt_Amount_Number__c</fields>
+    <fields>Receipt_Amount_Project_Currency__c</fields>
+    <label>Receipt Compact Page</label>
+</CompactLayout>

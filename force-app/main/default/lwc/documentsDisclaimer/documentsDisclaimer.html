@@ -1,0 +1,15 @@
+<template>
+ <div class="kyc-container">
+  <template if:true={disclaimerList}>
+  <h2>Upload the below KYC Checklist</h2>
+   <ul>
+    <template for:each={disclaimerList} for:item="item">
+     <li key={item}>{item}</li>
+    </template>
+   </ul>
+  </template>
+  <!-- <template if:false={disclaimerList}>
+   <p>No documents to display for the selected buyer type and subsection.</p>
+  </template> -->
+ </div>
+</template>

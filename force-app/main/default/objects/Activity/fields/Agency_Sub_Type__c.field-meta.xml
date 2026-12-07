@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agency_Sub_Type__c</fullName>
+    <label>Agency Sub Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agency detail update</fullName>
+                <default>false</default>
+                <label>Agency detail update</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL UAE (NATIONAL OR RESIDENT)</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL UAE (NATIONAL OR RESIDENT)</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL INTERNATIONAL</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL INTERNATIONAL</label>
+            </value>
+            <value>
+                <fullName>Real Estate Company - Dubai - (RERA Registered)</fullName>
+                <default>false</default>
+                <label>Real Estate Company - Dubai - (RERA Registered)</label>
+            </value>
+            <value>
+                <fullName>Real Estate Company - Other Emirate</fullName>
+                <default>false</default>
+                <label>Real Estate Company - Other Emirate</label>
+            </value>
+            <value>
+                <fullName>Non Real Estate Company UAE</fullName>
+                <default>false</default>
+                <label>Non Real Estate Company UAE</label>
+            </value>
+            <value>
+                <fullName>International Company</fullName>
+                <default>false</default>
+                <label>International Company</label>
+            </value>
+            <value>
+                <fullName>UAE (Local)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>UAE (Local)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

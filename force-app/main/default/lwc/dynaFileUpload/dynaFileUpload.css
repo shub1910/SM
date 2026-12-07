@@ -1,0 +1,38 @@
+.file-upload-wrapper ul {
+   list-style: none;
+   padding-left: 0;
+}
+
+.custom-spinner-container {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.5rem;
+}
+
+.custom-spinner {
+   width: 20px;
+   height: 20px;
+   border: 3px solid #d8dde6;
+   border-top: 3px solid #0070d2;
+   border-radius: 50%;
+   animation: spin 1s linear infinite;
+}
+
+/* Wrapper to match the size of lightning-button-icon (bare/small = ~20px) */
+.icon-spinner-wrapper {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 20px;
+   height: 20px;
+}
+
+@keyframes spin {
+   100% {
+       transform: rotate(360deg);
+   }
+}
+
+.file-name {
+   max-width: 250px;
+}

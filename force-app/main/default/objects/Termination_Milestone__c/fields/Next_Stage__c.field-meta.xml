@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Next_Stage__c</fullName>
+    <label>Next Stage</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Initiate DLD Procedure</fullName>
+                <default>false</default>
+                <label>Initiate DLD Procedure</label>
+            </value>
+            <value>
+                <fullName>Send DLD Notice to Customer</fullName>
+                <default>false</default>
+                <label>Send DLD Notice to Customer</label>
+            </value>
+            <value>
+                <fullName>Deliver the DLD Notice/Public Announcement</fullName>
+                <default>false</default>
+                <label>Deliver the DLD Notice/Public Announcement</label>
+            </value>
+            <value>
+                <fullName>Final Approval Submission</fullName>
+                <default>false</default>
+                <label>Final Approval Submission</label>
+            </value>
+            <value>
+                <fullName>Final Termination</fullName>
+                <default>false</default>
+                <label>Final Termination</label>
+            </value>
+            <value>
+                <fullName>Default Notice Closed</fullName>
+                <default>false</default>
+                <label>Default Notice Closed</label>
+            </value>
+            <value>
+                <fullName>Remedy Notice Closed</fullName>
+                <default>false</default>
+                <label>Remedy Notice Closed</label>
+            </value>
+            <value>
+                <fullName>Terminated</fullName>
+                <default>false</default>
+                <label>Terminated</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

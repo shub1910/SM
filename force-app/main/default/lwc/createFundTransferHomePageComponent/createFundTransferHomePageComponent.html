@@ -1,0 +1,425 @@
+<template>
+    <lightning-spinner if:true={isLoading} size="large"></lightning-spinner>
+    <lightning-card title="Fund Transfer/Receipt Multiple Allocation" icon-name="custom:custom66">
+        <div class="button-container">
+            <!-- <lightning-button label="Update Selected" variant="brand" class="slds-p-horizontal_medium"
+                onclick={handleUpdateSelected} disabled={isSaveDisabled}>
+            </lightning-button> -->
+            <!--lightning-button label="Save PDCs" 
+                              variant="brand" 
+                              onclick={handleSave} 
+                              disabled={isSaveDisabled}>
+            </lightning-button-->
+        </div>
+
+
+        <lightning-combobox
+                name="transactionType"
+                label="Select Transaction Type"
+                value={selectedOptionType}
+                options={optionsType}
+                onchange={handleChangeForMainType}>
+        </lightning-combobox>
+
+        <template if:true={showRMA}>
+                <c-receipt-multi-allocation-component></c-receipt-multi-allocation-component>
+        </template>
+
+        <template if:true={showFundTransfer}>
+            <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox name="requestType" label="Request Type" value={requestType}
+                        placeholder="Select Status" options={pickListOptions} onchange={handleStatusFilterChange}>
+                    </lightning-combobox>
+                </div>
+                
+                <template if:true={isRequestypeSelected}>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-record-picker label="Source Sales Booking" placeholder="Search Sales Booking..."
+                            object-api-name="Sales_Booking__c" matching-info={matchingInfo} display-info={displayInfo}
+                            onchange={handleFilterChanged} name="cuId" value={selectedCU}>
+                        </lightning-record-picker>
+
+                    </div>
+                </template>
+
+                <template if:true={isRequestypeSelected}>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-record-picker label="Target Sales Booking" placeholder="Search Sales Booking..."
+                            object-api-name="Sales_Booking__c" matching-info={matchingInfo} display-info={displayInfo}
+                            onchange={handleFilterChanged} name="targetcuId" value={targetCustomerUnit}>
+                        </lightning-record-picker>
+
+                    </div>
+                </template>
+
+                <!-- <div class="slds-col slds-size_2-of-12">
+                    <lightning-input type="text" label="Customer Name" name="custName" onchange={handleFilterChanged}
+                        value={filterObj.custName}></lightning-input>
+                </div> -->
+                <div class="slds-col slds-size_3-of-12">
+                    <div style="margin-top:20px;" class="botton">
+                        <lightning-button variant="brand" label="Search" icon-name="utility:search" onclick={applyFilter}
+                            disabled={disableButtons} class="slds-p-horizontal_small">
+                        </lightning-button>
+                        <lightning-button variant="brand-outline" label="Clear Filter" icon-name="utility:clear"
+                            disabled={disableButtons} onclick={clearFilter} class="slds-p-horizontal_small">
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </div>
+        </template>
+
+        <template if:true={SourceSBSelected}>
+            <template if:true={isRequestypeSelected}>
+                <template if:true={receiptList.length}>
+                    <div class="slds-box slds-theme_default">
+
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                            <thead>
+                                <tr>
+                                    <!--<th class="" scope="col">
+                                <div class="slds-truncate" title="Select Rows">Select</div>
+                            </th> -->
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate">
+                                            <lightning-input checked={isAllSelected} onchange={handleSelectAll}
+                                                type="checkbox"></lightning-input>
+                                        </div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Name">Name</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Receipt Amount">Receipt Amount</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Unapplied Amount">Unapplied Amount</div>
+                                    </th>
+
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Customer Unit">Customer Unit</div>
+                                    </th>
+
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Receipt Date">Receipt Date</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Fund available for FT/Refund">Fund available for
+                                            FT/Refund</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Amount To Transfer">Amount To Transfer</div>
+                                    </th>
+                                    <!-- <th scope="col">
+                                        <div class="slds-truncate" title="Validation Message"></div>
+                                    </th> -->
+
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <template for:each={receiptList} for:item="pdc">
+                                    <tr key={pdc.Id}>
+                                        <td data-id={pdc.Id}>
+                                            <lightning-input type="checkbox" checked={pdc.isSelected} data-id={pdc.Id}
+                                                class="checkbox" onchange={handleRowSelection}></lightning-input>
+                                        </td>
+                                        <td data-id={pdc.Id}>
+                                            <a href={pdc.recordLink} class="row-link" target="_blank">{pdc.Name}</a>
+                                        </td>
+                                        <td data-id={pdc.Id}>
+                                            <template if:true={pdc.Receipt_Amount_Number__c}> {pdc.Receipt_Amount_Number__c}
+                                            </template>
+                                            <template if:false={pdc.Receipt_Amount_Number__c}>
+                                                <template if:true={pdc.Credit_Amount_Number__c}>
+                                                    {pdc.Credit_Amount_Number__c} </template>
+                                            </template>
+                                        </td>
+                                        <td data-id={pdc.Id}>
+                                            {pdc.Unapplied_Amount__c}
+                                        </td>
+
+                                        <td data-id={pdc.Id}>
+                                            <a href={pdc.customerUnitLink} class="row-link"
+                                                target="_blank">{pdc.customerUnitName}</a>
+                                        </td>
+
+                                        <td data-id={pdc.Id}>
+                                            <template if:true={pdc.Receipt_Date__c}> {pdc.Receipt_Date__c} </template>
+                                            <template if:false={pdc.Receipt_Date__c}>
+                                                <template if:true={pdc.Credit_Memo_Date__c}> {pdc.Credit_Memo_Date__c}
+                                                </template>
+                                            </template>
+
+                                        </td>
+                                        <td data-id={pdc.Id}>
+                                            <template
+                                                if:true={pdc.Fund_available_for_FT_Refund__c}>{pdc.Fund_available_for_FT_Refund__c}</template>
+                                            <template if:false={pdc.Fund_available_for_FT_Refund__c}>0</template>
+                                        </td>
+                                        <td>
+                                            <lightning-input data-id={pdc.Id} type="number" value={pdc.amountToTransfer}
+                                                onchange={handleAmountTransfer} disabled={pdc.isDisabled} 
+                                                onkeypress={handleKeyPress}></lightning-input>
+                                            <template if:true={pdc.isError}>
+                                                <span class="slds-text-color_error">{pdc.message}</span>
+                                            </template>
+                                        </td>
+                                        <!-- <td data-id={pdc.Id}>
+                                            <template if:true={pdc.isError}>
+                                                <span class="slds-text-color_error">{pdc.message}</span>
+                                            </template>
+                                        </td> -->
+
+                                        <!-- <td data-id={pdc.Id}>
+                                        <lightning-input type="Number" data-id={pdc.Id} value={pdc.Remarks__c}
+                                            onchange={handleRowRemarkChange} disabled="true"></lightning-input>
+                                    </td> -->
+                                    </tr>
+                                </template>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td><Strong>Total Selected Receipts Tansfer Amount</Strong></td>
+                                    <td>
+                                        <lightning-input type="number" value={transferedAmount} disabled
+                                            onchange={totaltransferAmountHandler}></lightning-input>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="slds-col slds-size_2-of-3 slds-p-left_large slds-p-top_large">
+                            <lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA}
+                                onchange={handleCustomerPOAChange}></lightning-input>
+                        </div>
+
+                        <div class="slds-m-top_medium slds-grid">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="text" label="Comment" value={comment} onchange={handleCommentChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2"></div>
+                        </div>
+
+                        <div class="slds-col slds-size_2-of-8" style="margin-top: 3.5%;margin-left: 25%;">
+                            <lightning-button variant="success" label="Download CRF" icon-name="utility:download"
+                                style="margin-left: 25%;" onclick={handleCRFFormClick}>
+                            </lightning-button>
+                        </div>
+
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters">
+                                <lightning-card title="Documents">
+                                    <c-crm_-upload-docs parent="" document-list={documentList} class="CustomerPOA"
+                                        onaddtomap={handleAddToMap} onupdatetomap={handleUpdateToMap}
+                                        ondelete={addToDeleteList}>
+                                    </c-crm_-upload-docs>
+
+                                </lightning-card>
+                            </div>
+                        </div>
+                    </div>
+
+                    <lightning-spinner if:true={isLoading} size="large"></lightning-spinner>
+
+                    <template if:true={SourceSBSelected}>
+                        <div class="slds-m-top_large slds-grid slds-grid_align-center">
+                            <div class="slds-col slds-align-middle">
+                                <lightning-button label="Cancel" variant="neutral" onclick={handleCancel}>
+                                </lightning-button>
+                            </div>
+                            <div class="slds-col slds-align-middle slds-m-left_small">
+                                <lightning-button label="Submit" variant="brand" onclick={handleSubmit}
+                                    disabled={disableSubmit}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </template>
+
+        <div class="slds-p-around_medium">
+            <template if:true={showNoReceipts}>
+                <template if:false={receiptList.length}>
+                    <center>
+                        <p class="description-text">No Receipts to display.</p>
+                    </center>
+                </template>
+            </template>
+        </div>
+
+        <template if:true={showFGRFundTransfer}>
+            <div class="slds-grid slds-gutters slds-p-vertical_large slds-p-horizontal_medium">
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-combobox name="requestType" label="Request Type" value={requestType}
+                        placeholder="Select Status" options={fgrpickListOptions} onchange={handleStatusFilterChange}>
+                    </lightning-combobox>
+                </div>
+                <template if:true={isRequestypeSelected}>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-record-picker label="Source Sales Booking" placeholder="Search Sales Booking..."
+                            object-api-name="Sales_Booking__c" matching-info={matchingInfo} display-info={displayInfo}
+                            onchange={handleFilterChanged} name="cuId" value={selectedCU}>
+                        </lightning-record-picker>
+
+                    </div>
+                </template>
+
+                <template if:true={isRequestypeSelected}>
+                    <div class="slds-col slds-size_2-of-12">
+                        <lightning-record-picker label="Target Sales Booking" placeholder="Search Sales Booking..."
+                            object-api-name="Sales_Booking__c" matching-info={matchingInfo} display-info={displayInfo}
+                            onchange={handleFilterChanged} name="targetcuId" value={targetCustomerUnit}>
+                        </lightning-record-picker>
+
+                    </div>
+                </template>
+
+                <div class="slds-col slds-size_3-of-12">
+                    <div style="margin-top:20px;" class="botton">
+                        <lightning-button variant="brand" label="Search" icon-name="utility:search" onclick={applyFilter}
+                            disabled={disableButtons} class="slds-p-horizontal_small">
+                        </lightning-button>
+                        <lightning-button variant="brand-outline" label="Clear Filter" icon-name="utility:clear"
+                            disabled={disableButtons} onclick={clearFilter} class="slds-p-horizontal_small">
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </div>
+
+            <template if:true={SourceSBSelected}>
+                <template if:true={apInvoiceList.length}>
+                    <div class="slds-box slds-theme_default">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate">
+                                            <lightning-input checked={isAllSelected} onchange={handleSelectAll}
+                                                type="checkbox"></lightning-input>
+                                        </div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Name">Name</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Amount Paid">Amount Paid</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Due Amount">Due Amount</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Customer Unit">Customer Unit</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Invoice Date">Invoice Date</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Fund available for FT/Refund">Fund available for
+                                            FT/Refund</div>
+                                    </th>
+                                    <th class="" scope="col">
+                                        <div class="slds-truncate" title="Amount To Transfer">Amount To Transfer</div>
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <template for:each={apInvoiceList} for:item="pdc">
+                                    <tr key={pdc.Id}>
+                                        <td data-id={pdc.Id}>
+                                            <lightning-input type="checkbox" checked={pdc.isSelected} data-id={pdc.Id}
+                                                class="checkbox" onchange={handleAPInvoiceRowSelection}></lightning-input>
+                                        </td>
+                                        <td data-id={pdc.Id}>
+                                            <a href={pdc.recordLink} class="row-link" target="_blank">{pdc.Name}</a>
+                                        </td>
+                                        <td data-id={pdc.Id}> {pdc.Amount_Paid__c} </td>
+                                        <td data-id={pdc.Id}> {pdc.Due_Amount__c} </td>
+                                        <td data-id={pdc.Id}>
+                                            <a href={pdc.customerUnitLink} class="row-link" target="_blank">{pdc.customerUnitName}</a>
+                                        </td>
+
+                                        <td data-id={pdc.Id}>{pdc.Invoice_Date__c}</td>
+                                        <td data-id={pdc.Id}> {pdc.availableFund} </td>
+                                        <td>
+                                            <lightning-input data-id={pdc.Id} type="number" value={pdc.amountToTransfer}
+                                                onchange={handleAmountTransfer} disabled={pdc.isDisabled} 
+                                                onkeypress={handleKeyPress}></lightning-input>
+                                            <template if:true={pdc.isError}>
+                                                <span class="slds-text-color_error">{pdc.message}</span>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td><Strong>Total Selected Invoices Tansfer Amount</Strong></td>
+                                    <td>
+                                        <lightning-input type="number" value={transferedAmount} disabled
+                                            onchange={totaltransferAmountHandler}></lightning-input>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="slds-col slds-size_2-of-3 slds-p-left_large slds-p-top_large">
+                            <lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA}
+                                onchange={handleCustomerPOAChange}></lightning-input>
+                        </div>
+
+                        <div class="slds-m-top_medium slds-grid">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input type="text" label="Comment" value={comment} onchange={handleCommentChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2"></div>
+                        </div>
+
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters">
+                                <lightning-card title="Documents">
+                                    <c-crm_-upload-docs parent="" document-list={fgrDocumentList} class="CustomerPOA"
+                                        onaddtomap={handleAddToMap} onupdatetomap={handleUpdateToMap}
+                                        ondelete={addToDeleteList}>
+                                    </c-crm_-upload-docs>
+
+                                </lightning-card>
+                            </div>
+                        </div>
+
+                        <template if:true={SourceSBSelected}>
+                            <div class="slds-m-top_large slds-grid slds-grid_align-center">
+                                <div class="slds-col slds-align-middle">
+                                    <lightning-button label="Cancel" variant="neutral" onclick={handleCancel}>
+                                    </lightning-button>
+                                </div>
+                                <div class="slds-col slds-align-middle slds-m-left_small">
+                                    <lightning-button label="Submit" variant="brand" onclick={handleSubmit}
+                                        disabled={disableSubmit}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+                </template>
+            </template>
+
+        </template>
+    </lightning-card>
+
+</template>

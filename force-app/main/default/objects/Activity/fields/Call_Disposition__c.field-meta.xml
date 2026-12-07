@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Disposition__c</fullName>
+    <label>Call Disposition</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>User Busy</fullName>
+                <default>false</default>
+                <label>User Busy</label>
+            </value>
+            <value>
+                <fullName>Answered</fullName>
+                <default>false</default>
+                <label>Answered</label>
+            </value>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Disconnected / Invalid Number</fullName>
+                <default>false</default>
+                <label>Disconnected / Invalid Number</label>
+            </value>
+            <value>
+                <fullName>Payment Already Done</fullName>
+                <default>false</default>
+                <label>Payment Already Done</label>
+            </value>
+            <value>
+                <fullName>Advance Payment/Promotional Enquiry</fullName>
+                <default>false</default>
+                <label>Advance Payment/Promotional Enquiry</label>
+            </value>
+            <value>
+                <fullName>Callback Request</fullName>
+                <default>false</default>
+                <label>Callback Request</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VAT_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( 
+	AND(
+		OR(
+			ISPICKVAL(Transaction_Category__c , &apos;Invoice&apos;),
+			ISPICKVAL(Transaction_Category__c , &apos;Credit Note&apos;) 
+		),
+		OR( 
+
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Admin fee Invoice&apos;),
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Furniture Pack Invoice&apos;),
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Hand Over Invoice&apos;),
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;KYC Invoice&apos;),
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;NOC for resale&apos;),
+			CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Other Charges Invoice (If any)&apos;)
+		)
+	)
+	, &apos;Standard Vat&apos;, 
+
+	if(
+		AND(
+			ISPICKVAL(Transaction_Category__c , &apos;Credit Note&apos;),
+			OR(
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Broker deal credit note&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;FGR Units Credit Note&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Investor deal credit note&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;NOC for Pre-title deed Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;NOC for Title Deed Invoice&apos;)
+			)
+			
+		)		
+		,&apos;Zero Rated&apos;,
+		
+		if(OR(
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;NOC for Pre-title deed Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;NOC for Title Deed Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Oqood Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Penalty Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Service Charges&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Oqood Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Penalty Invoice&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Service Charges&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Transfer from Other Unit CN&apos;),
+				CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Transfer to Other Unit DN&apos;)
+				)
+				,&apos;Out of Scope&apos;,
+				if(
+					OR(
+						CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Payment plan Invoices&apos;),
+						CONTAINS(Oracle_Transaction_Type_Name__c,&apos;Early settlement Discount JV&apos;)
+					)
+				
+					,&apos;Depends of unit type&apos;,&apos;N/A&apos;
+				)
+			
+		)
+		
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>VAT Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

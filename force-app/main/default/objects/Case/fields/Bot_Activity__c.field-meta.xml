@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bot_Activity__c</fullName>
+    <label>Bot Activity</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>POP Closed</fullName>
+                <default>false</default>
+                <label>POP Closed</label>
+            </value>
+            <value>
+                <fullName>POP Suggested</fullName>
+                <default>false</default>
+                <label>POP Suggested</label>
+            </value>
+            <value>
+                <fullName>POP Receipt Updated</fullName>
+                <default>false</default>
+                <label>POP Receipt Updated</label>
+            </value>
+            <value>
+                <fullName>Updated POP details</fullName>
+                <default>false</default>
+                <label>Updated POP details</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

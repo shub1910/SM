@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Status__c</fullName>
+    <label>Approval Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submitted for Approval</fullName>
+                <default>false</default>
+                <label>Submitted for Approval</label>
+            </value>
+            <value>
+                <fullName>Active</fullName>
+                <default>false</default>
+                <label>Active</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+            <value>
+                <fullName>Under Approval - Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>Under Approval - Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - Sales Admin HOD</fullName>
+                <default>false</default>
+                <label>Discount Rejected - Sales Admin HOD</label>
+            </value>
+            <value>
+                <fullName>Under Approval - Sales VP</fullName>
+                <default>false</default>
+                <label>Under Approval - Sales VP</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - Sales VP</fullName>
+                <default>false</default>
+                <label>Discount Rejected - Sales VP</label>
+            </value>
+            <value>
+                <fullName>Under Approval - Finance Director</fullName>
+                <default>false</default>
+                <label>Under Approval - Finance Director</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - Finance Director</fullName>
+                <default>false</default>
+                <label>Discount Rejected - Finance Director</label>
+            </value>
+            <value>
+                <fullName>Under Approval - Audit CAO</fullName>
+                <default>false</default>
+                <label>Under Approval - Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - Audit CAO</fullName>
+                <default>false</default>
+                <label>Discount Rejected - Audit CAO</label>
+            </value>
+            <value>
+                <fullName>Under Approval - Group Director</fullName>
+                <default>false</default>
+                <label>Under Approval - Group Director</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - Group Director</fullName>
+                <default>false</default>
+                <label>Discount Rejected - Group Director</label>
+            </value>
+            <value>
+                <fullName>Under Approval - CEO</fullName>
+                <default>false</default>
+                <label>Under Approval - CEO</label>
+            </value>
+            <value>
+                <fullName>Discount Rejected - CEO</fullName>
+                <default>false</default>
+                <label>Discount Rejected - CEO</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

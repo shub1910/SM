@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SAMANA_Hills</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Project__c</columns>
+    <columns>Building__c</columns>
+    <columns>Token_Amount_Number__c</columns>
+    <columns>Unit_Price_Number__c</columns>
+    <columns>Unit_Type__c</columns>
+    <columns>Inventory_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Project__c</field>
+        <operation>equals</operation>
+        <value>Samana Hills</value>
+    </filters>
+    <filters>
+        <field>Building__c</field>
+        <operation>contains</operation>
+        <value>Samana Hills - Building</value>
+    </filters>
+    <label>SAMANA Hills</label>
+</ListView>

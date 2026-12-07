@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DLD_KYC_Update__c</fullName>
+    <label>DLD KYC Update</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ok</fullName>
+                <default>false</default>
+                <label>Ok</label>
+            </value>
+            <value>
+                <fullName>Not Ok</fullName>
+                <default>false</default>
+                <label>Not Ok</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

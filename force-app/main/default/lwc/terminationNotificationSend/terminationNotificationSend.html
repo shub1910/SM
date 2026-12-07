@@ -1,0 +1,99 @@
+<template>
+    <lightning-card title="">
+
+        <div class="custom-title slds-p-around_medium">
+            Termination Notification
+        </div>
+        
+        <div class="slds-p-around_small">
+            <b>Total Selected: { totalselected }</b>
+        </div>
+        
+        <div class="slds-grid slds-gutters slds-align_absolute-center slds-p-around_medium">         
+            <div class="slds-col slds-size_8-of-12">
+                <lightning-input
+                    type="search"
+                    label="Search Units"
+                    placeholder="Search by Notice, Unit, Account or Sales Booking"
+                    onchange={handleSearch}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12 slds-text-align_right slds-m-top_large">
+                <template if:true={showBulkSend}>
+                    <lightning-button
+                        label="Send Bulk Email"
+                        variant="brand"
+                        onclick={handleBulkSend}>
+                    </lightning-button>
+                </template>
+            </div>
+        </div>
+
+        <lightning-datatable
+            key-field="Id"
+            data={customerUnits}
+            columns={columns}
+            onrowselection={handleRowSelection}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+        <lightning-file-upload
+            label="Upload Developer Notice"
+            name="DeveloperNotice"
+            accept=".pdf"
+            record-id=""
+            file-field-name="ContentVersion"
+            multiple
+            class="slds-hide">
+        </lightning-file-upload>
+
+        <div class="slds-m-top_medium slds-grid slds-grid_align-center">
+           <template if:true={showBulkSend}>
+                <lightning-button
+                    label="Send Bulk Email"
+                    variant="brand"
+                    onclick={handleBulkSend}>
+                </lightning-button>
+            </template>
+        </div>
+
+    </lightning-card>
+
+    <template if:true={isUploadModalOpen}>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">
+                    Upload Signed Developer Notice
+                </h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-input
+                    type="file"
+                      label={dynamicLabel}
+                    onchange={handleFileChange}>
+                </lightning-input>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={closeModal}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Upload"
+                    variant="brand"
+                    class="slds-m-left_small"
+                    onclick={handleUpload}>
+                </lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+</template>

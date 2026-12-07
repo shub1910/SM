@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DP_CL_Created__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set to true once a DP Call Calling List record has been created for this booking (mirrors WLCL_Created__c for the Welcome Call process).</description>
+    <label>DP Calling List Created</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

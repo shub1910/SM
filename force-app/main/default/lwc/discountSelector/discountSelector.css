@@ -1,0 +1,98 @@
+/* Modal Container */
+.modal-container {
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    width: 70vw;
+    max-width: 75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+}
+
+/* Modal Overlay */
+.slds-backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9000;
+}
+
+/* Table Styles */
+.customers {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--lwc-fontFamily);
+}
+
+.customers th,
+.customers td {
+    padding: 0.75rem;
+    border: 1px solid var(--lwc-colorBorder);
+}
+
+.customers th {
+    background-color: var(--lwc-brandAccessible);
+    color: var(--lwc-colorTextInverse);
+    font-weight: var(--lwc-fontWeightBold);
+}
+
+.customers tr:nth-child(even) {
+    background-color: var(--lwc-colorBackground);
+}
+
+.customers tr:hover {
+    background-color: var(--lwc-colorBackgroundRowHover);
+}
+
+/* Card Styles */
+.sldsCardpaddingSB {
+    margin-top: 1.25rem;
+    background-color: var(--lwc-colorBackground);
+    border: 1px solid var(--lwc-colorBorder);
+    border-radius: var(--lwc-borderRadiusMedium);
+}
+
+/* Header Styles */
+.headerSB {
+    display: flex;
+    align-items: center;
+    background-color: var(--lwc-colorBackgroundAlt);
+    padding: 0.75rem;
+    border-radius: var(--lwc-borderRadiusMedium) var(--lwc-borderRadiusMedium) 0 0;
+}
+
+.header-textSB {
+    margin-left: 0.625rem;
+    font-size: 1.1rem;
+    font-weight: var(--lwc-fontWeightBold);
+    color: var(--lwc-colorTextDefault);
+}
+
+/* Form Element Styles */
+.labelHeader {
+    font-weight: var(--lwc-fontWeightBold);
+    margin-bottom: 0.3125rem;
+}
+
+/* Button Styles */
+.nextBtn {
+    margin-left: auto;
+}
+
+.myBtnBrand {
+    --slds-c-icon-color-foreground-default: var(--lwc-brandAccessible);
+    cursor: pointer;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .modal-container {
+        width: 90vw;
+        padding: 1rem;
+    }
+
+    .customers {
+        font-size: 0.875rem;
+    }
+
+    .customers th,
+    .customers td {
+        padding: 0.5rem;
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Generate_SPA</fullName>
+    <availability>online</availability>
+    <displayType>link</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Generate SPA</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/apex/loop__looplus?&amp;eid={!Customer_Unit__c.Id}&amp;retURL=%2FCustomer_Unit__c&amp;autorun=true&amp;attach=true&amp;ddpIds=a1b26000005uPsEAAU&amp;deploy=a1Z260000033bHuEAI</url>
+</WebLink>

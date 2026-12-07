@@ -1,0 +1,55 @@
+<template>
+    <lightning-card title="Update Keys">
+        <template if:true={customerUnit}>
+            <div class="slds-p-around_medium slds-form slds-form_horizontal">
+
+                <lightning-input type="number"
+                    label="Main Door Keys"
+                    value={mainDoorKeys}
+                    onchange={handleMainDoorKeys}>
+                </lightning-input>
+
+                <lightning-input type="number"
+                    label="Access Cards"
+                    value={accessCards}
+                    onchange={handleAccessCards}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Owner's Manual"
+                    value={ownersManual}
+                    options={ownersManualOptions}
+                    onchange={handleOwnersManual}>
+                </lightning-combobox>
+
+                <lightning-combobox
+                    label="HandOver Pack"
+                    value={handOverPack}
+                    options={handOverPackOptions}
+                    onchange={handleHandOverPack}>
+                </lightning-combobox>
+
+                <lightning-combobox
+                    label="Kitchen Appliance Warranty"
+                    value={kitchenWarranty}
+                    options={kitchenWarrantyOptions}
+                    onchange={handleKitchenWarranty}>
+                </lightning-combobox>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button variant="brand"
+                        label="Save"
+                        onclick={handleSave}>
+                    </lightning-button>
+                </div>
+
+            </div>
+        </template>
+
+        <template if:false={customerUnit}>
+            <div class="slds-p-around_medium">
+                No Customer Unit linked to this Case.
+            </div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Bank_Name__c</fullName>
+    <label>Customer Bank Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ADCB</fullName>
+                <default>false</default>
+                <label>ADCB</label>
+            </value>
+            <value>
+                <fullName>DIB</fullName>
+                <default>false</default>
+                <label>DIB</label>
+            </value>
+            <value>
+                <fullName>Emirates NBD</fullName>
+                <default>false</default>
+                <label>Emirates NBD</label>
+            </value>
+            <value>
+                <fullName>Intesa Sanpaolo S.p.A</fullName>
+                <default>false</default>
+                <label>Intesa Sanpaolo S.p.A</label>
+            </value>
+            <value>
+                <fullName>Abu Dhabi Commercial Bank (ADCB)</fullName>
+                <default>false</default>
+                <label>Abu Dhabi Commercial Bank (ADCB)</label>
+            </value>
+            <value>
+                <fullName>Abu Dhabi Islamic Bank (ADIB)</fullName>
+                <default>false</default>
+                <label>Abu Dhabi Islamic Bank (ADIB)</label>
+            </value>
+            <value>
+                <fullName>Ajman Bank</fullName>
+                <default>false</default>
+                <label>Ajman Bank</label>
+            </value>
+            <value>
+                <fullName>Al Hilal Bank</fullName>
+                <default>false</default>
+                <label>Al Hilal Bank</label>
+            </value>
+            <value>
+                <fullName>Al Maryah Community Bank</fullName>
+                <default>false</default>
+                <label>Al Maryah Community Bank</label>
+            </value>
+            <value>
+                <fullName>Bank of Sharjah</fullName>
+                <default>false</default>
+                <label>Bank of Sharjah</label>
+            </value>
+            <value>
+                <fullName>Commercial Bank International (CBI)</fullName>
+                <default>false</default>
+                <label>Commercial Bank International (CBI)</label>
+            </value>
+            <value>
+                <fullName>Commercial Bank of Dubai (CBD)</fullName>
+                <default>false</default>
+                <label>Commercial Bank of Dubai (CBD)</label>
+            </value>
+            <value>
+                <fullName>Dubai Islamic Bank (DIB)</fullName>
+                <default>false</default>
+                <label>Dubai Islamic Bank (DIB)</label>
+            </value>
+            <value>
+                <fullName>Emirates Investment Bank</fullName>
+                <default>false</default>
+                <label>Emirates Investment Bank</label>
+            </value>
+            <value>
+                <fullName>Emirates Islamic Bank</fullName>
+                <default>false</default>
+                <label>Emirates Islamic Bank</label>
+            </value>
+            <value>
+                <fullName>First Abu Dhabi Bank (FAB)</fullName>
+                <default>false</default>
+                <label>First Abu Dhabi Bank (FAB)</label>
+            </value>
+            <value>
+                <fullName>Invest Bank</fullName>
+                <default>false</default>
+                <label>Invest Bank</label>
+            </value>
+            <value>
+                <fullName>Mashreq Bank</fullName>
+                <default>false</default>
+                <label>Mashreq Bank</label>
+            </value>
+            <value>
+                <fullName>National Bank of Fujairah (NBF)</fullName>
+                <default>false</default>
+                <label>National Bank of Fujairah (NBF)</label>
+            </value>
+            <value>
+                <fullName>National Bank of Ras Al Khaimah (RAKBANK)</fullName>
+                <default>false</default>
+                <label>National Bank of Ras Al Khaimah (RAKBANK)</label>
+            </value>
+            <value>
+                <fullName>National Bank of Umm Al Quwain</fullName>
+                <default>false</default>
+                <label>National Bank of Umm Al Quwain</label>
+            </value>
+            <value>
+                <fullName>Sharjah Islamic Bank</fullName>
+                <default>false</default>
+                <label>Sharjah Islamic Bank</label>
+            </value>
+            <value>
+                <fullName>United Arab Bank</fullName>
+                <default>false</default>
+                <label>United Arab Bank</label>
+            </value>
+            <value>
+                <fullName>Wio Bank</fullName>
+                <default>false</default>
+                <label>Wio Bank</label>
+            </value>
+            <value>
+                <fullName>Zand Bank</fullName>
+                <default>false</default>
+                <label>Zand Bank</label>
+            </value>
+            <value>
+                <fullName>National Bank of Bahrain</fullName>
+                <default>false</default>
+                <label>National Bank of Bahrain</label>
+            </value>
+            <value>
+                <fullName>Rafidain Bank</fullName>
+                <default>false</default>
+                <label>Rafidain Bank</label>
+            </value>
+            <value>
+                <fullName>Arab Bank</fullName>
+                <default>false</default>
+                <label>Arab Bank</label>
+            </value>
+            <value>
+                <fullName>Banque Misr</fullName>
+                <default>false</default>
+                <label>Banque Misr</label>
+            </value>
+            <value>
+                <fullName>El Nilein Bank</fullName>
+                <default>false</default>
+                <label>El Nilein Bank</label>
+            </value>
+            <value>
+                <fullName>National Bank of Oman</fullName>
+                <default>false</default>
+                <label>National Bank of Oman</label>
+            </value>
+            <value>
+                <fullName>Credit Agricole</fullName>
+                <default>false</default>
+                <label>Credit Agricole</label>
+            </value>
+            <value>
+                <fullName>Bank of Baroda</fullName>
+                <default>false</default>
+                <label>Bank of Baroda</label>
+            </value>
+            <value>
+                <fullName>BNP Paribas</fullName>
+                <default>false</default>
+                <label>BNP Paribas</label>
+            </value>
+            <value>
+                <fullName>Janata Bank Limited</fullName>
+                <default>false</default>
+                <label>Janata Bank Limited</label>
+            </value>
+            <value>
+                <fullName>HSBC Bank Middle East Limited</fullName>
+                <default>false</default>
+                <label>HSBC Bank Middle East Limited</label>
+            </value>
+            <value>
+                <fullName>Arab African International Bank</fullName>
+                <default>false</default>
+                <label>Arab African International Bank</label>
+            </value>
+            <value>
+                <fullName>Al Khaliji France</fullName>
+                <default>false</default>
+                <label>Al Khaliji France</label>
+            </value>
+            <value>
+                <fullName>Al Ahli Bank of Kuwait</fullName>
+                <default>false</default>
+                <label>Al Ahli Bank of Kuwait</label>
+            </value>
+            <value>
+                <fullName>Habib Bank Ltd.</fullName>
+                <default>false</default>
+                <label>Habib Bank Ltd.</label>
+            </value>
+            <value>
+                <fullName>Habib Bank AG Zurich</fullName>
+                <default>false</default>
+                <label>Habib Bank AG Zurich</label>
+            </value>
+            <value>
+                <fullName>Standard Chartered Bank</fullName>
+                <default>false</default>
+                <label>Standard Chartered Bank</label>
+            </value>
+            <value>
+                <fullName>Citibank N.A.</fullName>
+                <default>false</default>
+                <label>Citibank N.A.</label>
+            </value>
+            <value>
+                <fullName>Bank Saderat Iran</fullName>
+                <default>false</default>
+                <label>Bank Saderat Iran</label>
+            </value>
+            <value>
+                <fullName>Bank Melli Iran</fullName>
+                <default>false</default>
+                <label>Bank Melli Iran</label>
+            </value>
+            <value>
+                <fullName>Banque Banorient France</fullName>
+                <default>false</default>
+                <label>Banque Banorient France</label>
+            </value>
+            <value>
+                <fullName>NatWest Markets Plc</fullName>
+                <default>false</default>
+                <label>NatWest Markets Plc</label>
+            </value>
+            <value>
+                <fullName>United Bank Ltd.</fullName>
+                <default>false</default>
+                <label>United Bank Ltd.</label>
+            </value>
+            <value>
+                <fullName>Doha Bank</fullName>
+                <default>false</default>
+                <label>Doha Bank</label>
+            </value>
+            <value>
+                <fullName>Saudi National Bank</fullName>
+                <default>false</default>
+                <label>Saudi National Bank</label>
+            </value>
+            <value>
+                <fullName>National Bank of Kuwait</fullName>
+                <default>false</default>
+                <label>National Bank of Kuwait</label>
+            </value>
+            <value>
+                <fullName>BOK International Bank</fullName>
+                <default>false</default>
+                <label>BOK International Bank</label>
+            </value>
+            <value>
+                <fullName>American Express Bank</fullName>
+                <default>false</default>
+                <label>American Express Bank</label>
+            </value>
+            <value>
+                <fullName>Deutsche Bank AG</fullName>
+                <default>false</default>
+                <label>Deutsche Bank AG</label>
+            </value>
+            <value>
+                <fullName>KEB Hana Bank</fullName>
+                <default>false</default>
+                <label>KEB Hana Bank</label>
+            </value>
+            <value>
+                <fullName>Barclays Bank PLC</fullName>
+                <default>false</default>
+                <label>Barclays Bank PLC</label>
+            </value>
+            <value>
+                <fullName>Bank of China Limited</fullName>
+                <default>false</default>
+                <label>Bank of China Limited</label>
+            </value>
+            <value>
+                <fullName>Gulf International Bank</fullName>
+                <default>false</default>
+                <label>Gulf International Bank</label>
+            </value>
+            <value>
+                <fullName>MCB Bank Limited</fullName>
+                <default>false</default>
+                <label>MCB Bank Limited</label>
+            </value>
+            <value>
+                <fullName>Intesa Sanpaolo S.p.A.</fullName>
+                <default>false</default>
+                <label>Intesa Sanpaolo S.p.A.</label>
+            </value>
+            <value>
+                <fullName>Agricultural Bank of China Ltd.</fullName>
+                <default>false</default>
+                <label>Agricultural Bank of China Ltd.</label>
+            </value>
+            <value>
+                <fullName>Bank Alfalah Limited</fullName>
+                <default>false</default>
+                <label>Bank Alfalah Limited</label>
+            </value>
+            <value>
+                <fullName>HBL</fullName>
+                <default>false</default>
+                <label>HBL</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

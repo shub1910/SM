@@ -1,0 +1,12 @@
+<template>
+    <lightning-card>
+        <p><b class="slds-var-p-around_medium"> Resource Avalbility Dashboard</b></p>
+        <template if:true={isAvailable}>
+            <button class="not-available-button" onclick={handleNotAvailable}>Not Available</button>
+        </template>
+        <template if:false={isAvailable}>
+            <button class="available-button" onclick={handleAvailable}>Available</button>
+        </template>
+    </lightning-card>
+   
+</template>

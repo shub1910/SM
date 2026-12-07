@@ -1,0 +1,73 @@
+<apex:page showHeader="false"
+    sidebar="false"
+    standardStylesheets="false"
+    applyBodyTag="false"
+    docType="html-5.0"
+    contentType="text/html"
+    cache="false"
+>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <title>Document Upload – Samana Group</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #f0ece4; font-family: 'Segoe UI', Arial, sans-serif; }
+        #portal-root { min-height: 100vh; }
+        #portal-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f0ece4;
+        }
+        .init-spinner {
+            width: 48px; height: 48px;
+            border: 4px solid #e2d9c8;
+            border-top-color: #c9a228;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .init-text { color: #888; font-size: 14px; margin-top: 16px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div id="portal-loader">
+        <div class="init-spinner"></div>
+        <p class="init-text">Loading…</p>
+    </div>
+    <div id="portal-root" style="display:none;"></div>
+
+    <apex:includeLightning />
+
+    <script>
+        (function() {
+            // Read token from URL query string
+            function getQueryParam(name) {
+                var search = window.location.search;
+                var params = new URLSearchParams(search);
+                return params.get(name) || '';
+            }
+
+            var tokenId = getQueryParam('token');
+
+            $Lightning.use('c:agencyDocUploadApp', function() {
+                $Lightning.createComponent(
+                    'c:agencyDocUpload',
+                    { tokenId: tokenId },
+                    'portal-root',
+                    function(component) {
+                        document.getElementById('portal-loader').style.display = 'none';
+                        document.getElementById('portal-root').style.display   = 'block';
+                    }
+                );
+            });
+        })();
+    </script>
+</body>
+</html>
+</apex:page>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Installment_For_SPA__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( AND(ISPICKVAL(Selected_Payment_Plan__r.Sales_Booking__r.Booking_Type__c , &quot;Resale&quot;), ISPICKVAL(Installment__c, &quot;DP&quot;)), &quot;DP/ Carry forward&quot;, TEXT(Installment__c)
+)</formula>
+    <label>Installment For SPA</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,8 @@
+<apex:page standardController="Receipt__c" extensions="PrintReceiptButtonController" action="{!generatePDF}">
+    <apex:outputPanel >
+        <script>
+            window.open('/apex/PrintReceipt?id={!Receipt__c.Id}', '_blank');
+            window.history.back();
+        </script>
+    </apex:outputPanel>
+</apex:page>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retrigger_Reason__c</fullName>
+    <description>External commission CR (FR1): the approved scenario that justified a commission retrigger. For External retriggers this is ENFORCED by CommissionRetriggerAction - the action refuses to run without one of these values (Rejected Commission is defaulted when the latest external CD is Rejected). Values must stay in sync with CommissionRetriggerAction.APPROVED_RETRIGGER_REASONS.</description>
+    <inlineHelpText>Which approved scenario justified this retrigger. Set automatically by the Retrigger Commission action.</inlineHelpText>
+    <label>Retrigger Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Rejected Commission</fullName>
+                <default>false</default>
+                <label>Rejected Commission</label>
+            </value>
+            <value>
+                <fullName>System Missed Eligible Unit</fullName>
+                <default>false</default>
+                <label>System Missed Eligible Unit</label>
+            </value>
+            <value>
+                <fullName>Management Approved Exception</fullName>
+                <default>false</default>
+                <label>Management Approved Exception</label>
+            </value>
+            <value>
+                <fullName>Unique Payment Plan</fullName>
+                <default>false</default>
+                <label>Unique Payment Plan</label>
+            </value>
+            <value>
+                <fullName>Bonus Commission</fullName>
+                <default>false</default>
+                <label>Bonus Commission</label>
+            </value>
+            <value>
+                <fullName>Additional or Special Commission</fullName>
+                <default>false</default>
+                <label>Additional or Special Commission</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

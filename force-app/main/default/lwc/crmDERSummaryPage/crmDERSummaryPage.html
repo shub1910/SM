@@ -1,0 +1,760 @@
+<template>
+    <div class="slds-p-around_medium">
+        <!-- Loading Spinner -->
+        <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+
+        <!-- Error Display -->
+        <template if:true={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span class="slds-assistive-text">error</span>
+                <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small">
+                    <lightning-icon icon-name="utility:error" size="small" variant="inverse"></lightning-icon>
+                </span>
+                <h2>{error}</h2>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={error}>
+            <template if:true={hasData}>
+                <article class="slds-card">
+                    <!-- Header Section -->
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title slds-p-vertical_medium">
+                                    <span class="slds-text-heading_large">{dealExceptionRequest.Name}</span>
+                                    <span class="nextBtn">
+                                        <lightning-button icon-position="left" icon-name="utility:arrow_left"
+                                            label="Back" class="myBtnBrand" variant="brand" slot="actions"
+                                            onclick={handleReturn}></lightning-button>
+                                    </span>
+                                </h2>
+
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col">
+                                        <p class="slds-text-body_small">
+                                            <lightning-icon icon-name="standard:account" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            {accountName}
+                                        </p>
+                                    </div>
+                                    <div class="slds-col">
+                                        <p class="slds-text-body_small">
+                                            <lightning-icon icon-name="standard:opportunity" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            Status: <span class="slds-badge slds-badge_success">{dealStatus}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+                    </div>
+
+                    <!-- Primary Metrics Section -->
+                    <div class="slds-card__body slds-card__body_inner">
+                        <!-- Approval Action Section - Only visible to current approver -->
+
+
+                        <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+                            <!-- Total Value Card -->
+                            <div class={sldcolumns}>
+                                <article class="slds-tile slds-media slds-box slds-theme_shade">
+                                    <div class="slds-media__body">
+                                        <h3 class="slds-tile__title slds-truncate">
+                                            <lightning-icon icon-name="utility:moneybag" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            Total List Value
+                                        </h3>
+                                        <div class="slds-tile__detail">
+                                            <p class="slds-text-heading_medium">{formattedMetrics.totalListPrice}</p>
+                                            <p class="slds-text-body_small">Before Discounts</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Total Requested Value Card -->
+                            <div class={sldcolumns}>
+                                <article class="slds-tile slds-media slds-box slds-theme_shade">
+                                    <div class="slds-media__body">
+                                        <h3 class="slds-tile__title slds-truncate">
+                                            <lightning-icon icon-name="utility:price_book_entries" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            Requested Price
+                                        </h3>
+                                        <div class="slds-tile__detail">
+                                            <p class="slds-text-heading_medium">{formattedMetrics.totalRequestedPrice}
+                                            </p>
+                                            <p class="slds-text-body_small">After Initial Discount</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Commission Details Card - Only show if agency is involved -->
+                            <template if:true={hasAgencyInvolved}>
+                                <div class={sldcolumns}>
+                                    <article class="slds-tile slds-media slds-box slds-theme_shade">
+                                        <div class="slds-media__body">
+                                            <h3 class="slds-tile__title slds-truncate">
+                                                <lightning-icon icon-name="utility:opportunity" size="small"
+                                                    class="slds-m-right_x-small"></lightning-icon>
+                                                Total Agency Commission
+                                            </h3>
+                                            <div class="slds-tile__detail">
+                                                <p class="slds-text-heading_medium">{formattedMetrics.totalCommission}
+                                                </p>
+                                                 <p class="slds-text-body_small" style="color: white;" >Commission Rate:</p>
+                                               <!--  <p class="slds-text-body_small">
+                                                    Commission Rate:
+                                                    <lightning-formatted-number
+                                                        value={dealExceptionRequest.Agent_Commission_Percentage__c}
+                                                        minimum-fraction-digits="2" maximum-fraction-digits="2">
+                                                    </lightning-formatted-number>%
+                                                </p> -->
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </template>
+
+                            <!-- Final Price Card -->
+                            <div class={sldcolumns}>
+                                <article class="slds-tile slds-media slds-box slds-theme_success">
+                                    <div class="slds-media__body">
+                                        <h3 class="slds-tile__title slds-truncate">
+                                            <lightning-icon icon-name="utility:checkout" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            Final Price
+                                        </h3>
+                                        <div class="slds-tile__detail">
+                                            <p class="slds-text-heading_medium">{formattedMetrics.totalFinalPrice}</p>
+                                            <p class="slds-text-body_small" style="color: black;">Including All Adjustments</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    <div class="slds-grid slds-gutters slds-wrap">
+
+    <!-- DER Summary -->
+    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_x-small">
+        <article class="slds-box equal-height-box">
+            <h3 class="slds-text-heading_small slds-m-bottom_small">
+                <lightning-icon icon-name="utility:form" size="small" class="slds-m-right_x-small"></lightning-icon>
+                DER Summary
+            </h3>
+            <c-der-sub-summery is-summary="true" record-id={recordId} modi-payment-plan={formattedModifiedPaymentPlanSummary}></c-der-sub-summery>
+        </article>
+    </div>
+
+    <!-- Right Column -->
+    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_x-small">
+        <div class="equal-height-box">
+
+            <!-- Price Details on top -->
+            <article class="slds-box flex-fixed slds-m-bottom_small">
+                <h3 class="slds-text-heading_small">
+                    <lightning-icon icon-name="utility:multi_select_checkbox" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    Price Details
+                </h3>
+                <dl class="slds-dl_horizontal">
+
+                    <dt class="slds-dl_horizontal__label"></dt>
+                    <dd class="slds-dl_horizontal__detail"></dd>
+
+                    <dt class="slds-dl_horizontal__label">Total Unit Discount:</dt>
+                    <dd class="slds-dl_horizontal__detail">AED {formattedMetrics.totalDiscount}</dd>
+
+                    <dt class="slds-dl_horizontal__label">Average Unit Discount:</dt>
+                    <dd class="slds-dl_horizontal__detail">{formattedMetrics.averageDiscount}</dd>
+
+                    <dt class="slds-dl_horizontal__label">Furniture Package Total:</dt>
+                    <dd class="slds-dl_horizontal__detail">AED {formattedMetrics.totalFurniturePrice}</dd>
+
+                    <dt class="slds-dl_horizontal__label">Furniture Package Discount %:</dt>
+                    <dd class="slds-dl_horizontal__detail">{formattedMetrics.totalFurnitureDiscount}</dd>
+
+                    <dt class="slds-dl_horizontal__label">Furniture Package After Discount:</dt>
+                    <dd class="slds-dl_horizontal__detail">AED {formattedMetrics.totalFurniturePriceAfterDiscount}</dd>
+
+                </dl>
+            </article>
+
+            <!-- Commission Details at bottom -->
+            <template if:true={hasAgencyInvolved}>
+                <article class="slds-box flex-grow">
+                    <h3 class="slds-text-heading_small">
+                        <lightning-icon icon-name="utility:record" size="small" class="slds-m-right_x-small"></lightning-icon>
+                        Commission Details
+                    </h3>
+                    <dl class="slds-dl_horizontal">
+                        <dt class="slds-dl_horizontal__label"></dt>
+                        <dd class="slds-dl_horizontal__detail"></dd> 
+                        
+                            <dt class="slds-dl_horizontal__label">Agency Name:</dt>
+                            <dd class="slds-dl_horizontal__detail">{agencyName}</dd> 
+                            
+                       
+                        <dt class="slds-dl_horizontal__label">Agency Standard Commission:</dt>
+                        <dd class="slds-dl_horizontal__detail">
+                            <lightning-formatted-number value={standardAgencyComm}
+                                minimum-fraction-digits="2" maximum-fraction-digits="2">
+                            </lightning-formatted-number>%
+                        </dd>
+
+                     
+                        <template if:true={showReqAgencyComm}>
+                        <dt class="slds-dl_horizontal__label">Agency Requested Commission:</dt>
+                        <dd class="slds-dl_horizontal__detail">
+                            <lightning-formatted-number value={dealExceptionRequest.Agent_Commission_Percentage__c}
+                                minimum-fraction-digits="2" maximum-fraction-digits="2">
+                            </lightning-formatted-number>%
+                        </dd>
+                       </template>
+                        <dt class="slds-dl_horizontal__label">Agency Commission as Discount:</dt>
+                        <dd class="slds-dl_horizontal__detail">
+                        <template if:true={dealExceptionRequest.Commission_as_Discount_Percentage__c}>
+                            <lightning-formatted-number value={dealExceptionRequest.Commission_as_Discount_Percentage__c}
+                                minimum-fraction-digits="2" maximum-fraction-digits="2">
+                            </lightning-formatted-number>%
+                
+                    </template>
+                    <template if:false={dealExceptionRequest.Commission_as_Discount_Percentage__c}>0.00%</template>
+                </dd>
+
+                        <dt class="slds-dl_horizontal__label">Agency Commission Amount:</dt>
+                        <dd class="slds-dl_horizontal__detail">{formattedMetrics.totalCommission}</dd>
+
+                        <dt class="slds-dl_horizontal__label">Commission Payout Amount:</dt>
+                        <dd class="slds-dl_horizontal__detail">{formattedMetrics.commissionPayoutAmount}</dd>
+
+                
+                        <dt class="slds-dl_horizontal__label">Commission as Discount Offered:</dt>
+                        <dd class="slds-dl_horizontal__detail">{formattedMetrics.totalCommissionDiscount}</dd>
+
+
+                           
+
+
+                    </dl>
+                </article>
+            </template>
+
+        </div>
+    </div>
+</div>
+
+
+
+                        <!-- Units Table -->
+                        <div class="slds-m-top_medium">
+                            <article class="slds-card">
+                                <div class="slds-card__header">
+                                    <h2 class="slds-card__header-title">Unit Details</h2>
+                                </div>
+                                <div class="slds-card__body">
+                                    <template if:true={hasUnits}>
+                                        <div class="units-table">
+                                            <lightning-datatable key-field="Id" data={derUnits} columns={columns}
+                                                hide-checkbox-column>
+                                            </lightning-datatable>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasUnits}>
+                                        <div class="slds-box slds-theme_shade slds-text-align_center">
+                                            No units available
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- Furniture Details Summary | Adarsh-->
+                                 <template if:true={isFurniturePPToShown}>
+                                    <div class="slds-card__header">
+                                        <h2 class="slds-card__header-title">Furniture Package Details</h2>
+                                    </div>
+                                    <div class="slds-card__body">
+                                        <div class="furniture-units-table">
+                                            <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <th>Unit Number</th>
+                                                        <th>Unit Type</th>
+                                                        <th>Furniture Package Name</th>
+                                                        <th>Price</th>
+                                                        <th>Discount %</th>
+                                                        <th>Price After Discount</th>
+                                                        <th>VAT Amount</th>
+                                                        <th>Total Amount inc VAT</th>
+                                                        <th>Furniture Payment Plan Details</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={getFurniturePackageYesList} for:item="fPack">
+                                                        <tr key={fPack.id}>
+                                                            <td><a href={fPack.inventoryUrl}>{fPack.unitCode}</a></td>
+                                                            <td>{fPack.unitType}</td>
+                                                            <td>{fPack.furniturePackageName}</td>
+                                                            <td>
+                                                                <lightning-formatted-number 
+                                                                    value={fPack.furniturePrice}
+                                                                    format-style="currency"
+                                                                    currency-code="AED">
+                                                                </lightning-formatted-number>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-formatted-number 
+                                                                    value={fPack.furnitureDiscount}
+                                                                    format-style="percent-fixed"
+                                                                    minimum-fraction-digits="2">
+                                                                </lightning-formatted-number>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-formatted-number 
+                                                                    value={fPack.furniturePriceAfterDiscount}
+                                                                    format-style="currency"
+                                                                    currency-code="AED">
+                                                                </lightning-formatted-number>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-formatted-number 
+                                                                    value={fPack.furnitureVATRate}
+                                                                    format-style="currency"
+                                                                    currency-code="AED">
+                                                                </lightning-formatted-number>
+                                                            </td>
+                                                            <td>
+                                                                <span style="color: green; font-weight:700;">
+                                                                    <lightning-formatted-number 
+                                                                        value={fPack.furTotAftDiscTotIncVAT}
+                                                                        format-style="currency"
+                                                                        currency-code="AED">
+                                                                    </lightning-formatted-number>
+                                                                </span>
+                                                            </td>
+                                                            <td class="accordion-compact">
+                                                                <template if:true={fPack.furnitureJSON}>
+                                                                    <lightning-accordion allow-multiple-sections-open>
+                                                                        <lightning-accordion-section name="A" label="Show Details">
+                                                                            <table class="customers slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                                                                                <thead>
+                                                                                    <tr class="slds-line-height_reset">
+                                                                                        <th>Installment</th>
+                                                                                        <th>Milestone</th>
+                                                                                        <th>Percent</th>
+                                                                                        <!--th>DueDate</th-->
+                                                                                        <th>Amount</th>
+                                                                                        <th>Amount Inc VAT</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <template for:each={fPack.furnitureJSON} for:item="fPackPP">
+                                                                                        <tr key={fPackPP.id}>
+                                                                                            <td>{fPackPP.instal}</td>
+                                                                                            <td>{fPackPP.milName}</td>
+                                                                                            <td>
+                                                                                                <lightning-formatted-number
+                                                                                                    value={fPackPP.percentage}
+                                                                                                    format-style="percent-fixed"
+                                                                                                    minimum-fraction-digits="2">
+                                                                                                </lightning-formatted-number>
+                                                                                            </td>
+                                                                                            <!--td>
+                                                                                                {fPackPP.dueDate}
+                                                                                            </td-->
+                                                                                            <td>
+                                                                                                <lightning-formatted-number
+                                                                                                    value={fPackPP.amount}
+                                                                                                    format-style="currency"
+                                                                                                    currency-code="AED">
+                                                                                                </lightning-formatted-number>
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <span style="color: green; font-weight:700;">
+                                                                                                    <lightning-formatted-number
+                                                                                                        value={fPackPP.amountIncVAT}
+                                                                                                        format-style="currency"
+                                                                                                        currency-code="AED">
+                                                                                                    </lightning-formatted-number>
+                                                                                                </span>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </template>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </lightning-accordion-section>
+                                                                    </lightning-accordion>
+                                                                </template>    
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </template>
+                                 <!-- End of Furniture Details Summary | Adarsh-->
+                            </article>
+                        </div>
+
+                        <!-- Payment Plan Section - Modified to show original plan even if modified plan doesn't exist -->
+
+                        <div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+                            <div class="slds-col slds-size_1-of-1">
+                                <article class="slds-card">
+                                    <div class="slds-card__header">
+                                        <h2 class="slds-card__header-title">Payment Plan Summery</h2>
+                                    </div>
+
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <div class="slds-grid slds-gutters slds-wrap">
+                                            <!-- Original Payment Plan - Always show if available -->
+                                            <div class={sldcolumnPayment}>
+                                                <article class="slds-box">
+                                                    <div class="slds-media">
+                                                        <div class="slds-media__figure">
+                                                            <lightning-icon icon-name="utility:contract"
+                                                                size="small"></lightning-icon>
+                                                        </div>
+                                                        <div class="slds-media__body">
+                                                            <h3>Original Payment Plan</h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-scrollable_y" style="height: 310px;">
+                                                        <lightning-datatable key-field="installment"
+                                                            data={originalPaymentPlan}
+                                                            columns={originalPaymentPlanColumns} hide-checkbox-column>
+                                                        </lightning-datatable>
+                                                    </div>
+                                                </article>
+                                            </div>
+
+                                            <!-- Modified Payment Plan - Only show if available -->
+                                            <template if:true={hasModifiedPaymentPlan}>
+                                                <div class={sldcolumnPayment}>
+                                                    <article class="slds-box">
+                                                        <div class="slds-media">
+                                                            <div class="slds-media__figure">
+                                                                <lightning-icon icon-name="utility:change_record_type"
+                                                                    size="small"></lightning-icon>
+                                                            </div>
+                                                            <div class="slds-media__body">
+                                                                <h3>Modified Payment Plan</h3>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slds-scrollable_y" style="height: 310px;">
+                                                            <lightning-datatable key-field="installment"
+                                                                data={modifiedPaymentPlan}
+                                                                columns={modifiedPaymentPlanColumns}
+                                                                hide-checkbox-column>
+                                                            </lightning-datatable>
+                                                        </div>
+                                                    </article>
+                                                </div>
+                                            </template>
+
+                                            <div class={sldcolumnPayment}>
+                                                <article class="slds-box">
+                                                    <div class="slds-media">
+                                                        <div class="slds-media__figure">
+                                                            <lightning-icon icon-name="utility:crossfilter"
+                                                                size="small"></lightning-icon>
+                                                        </div>
+                                                        <div class="slds-media__body">
+                                                            <h3>Payment Plan Comparison</h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-scrollable_y" style="height: 310px;">
+                                                        <table class="records-table">
+                                                            <thead>
+                                                                <tr class="slds-text-title">
+                                                                    <th></th>
+                                                                    <th>Original %</th>
+                                                                    <template if:true={hasModifiedPaymentPlan}>
+                                                                        <th>Modified %</th>
+                                                                    </template>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <template for:each={paymentPlanComparison}
+                                                                    for:item="row">
+                                                                    <tr key={row.label}>
+                                                                        <td><b>{row.label}:</b></td>
+                                                                        <td class={row.originalClass}>{row.original}
+                                                                        </td>
+                                                                        <template
+                                                                            if:true={hasModifiedPaymentPlan}>
+                                                                            <td class={row.modifiedClass}>{row.modified}
+                                                                            </td>
+                                                                        </template>
+                                                                    </tr>
+                                                                </template>
+
+                                                                <tr>
+                                                                    <td><b>Total Duration:</b></td>
+                                                                    <td>{formattedOriginalPaymentPlanSummary.totalTerms}
+                                                                    </td>
+                                                                    <template if:true={hasModifiedPaymentPlan}>
+                                                                        <td>{formattedModifiedPaymentPlanSummary.totalTerms}
+                                                                        </td>
+                                                                    </template>
+                                                                </tr>
+
+                                                               <!--  <tr>
+                                                                    <td><b>FGR Deal ?</b></td>
+                                                                    <td>
+                                                                        <lightning-input type="checkbox" disabled
+                                                                            checked={formattedOriginalPaymentPlanSummary.isFGR}></lightning-input>
+                                                                    </td> <template
+                                                                        if:true={hasModifiedPaymentPlanSummary}>
+                                                                        <td>
+                                                                            <lightning-input type="checkbox" disabled
+                                                                                checked={formattedModifiedPaymentPlanSummary.isFGR}></lightning-input>
+                                                                        </td>
+                                                                    </template>
+                                                                </tr> -->
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                </article>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+
+                        <div class="slds-grid slds-gutters slds-wrap">
+
+                            <!-- Payment Plan Summary Section -->
+
+
+                            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-around_x-small">
+                                <article class="slds-box">
+                                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                                        <lightning-icon icon-name="utility:file" size="small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        Attached Documents
+                                    </h3>
+                                    <c-document-preview-cmp record-id={recordId}></c-document-preview-cmp>
+                                </article>
+                            </div>
+
+                        </div>
+
+                        <!-- Approval Status -->
+                        <!-- Approval Status -->
+                        <div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+                            <div class="slds-col slds-size_1-of-1">
+                                <article class="slds-card">
+                                    <!--  <div class="slds-card__header">
+                                        <h2 class="slds-card__header-title">Approval Status</h2>
+                                    </div>-->
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <!-- Approval Summary -->
+                                        <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                                            <!-- CEO Approval 
+                                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                                <div class="slds-box slds-box_x-small">
+                                                    <p class="slds-text-title">CEO Approval</p>
+                                                    <template if:true={hasCEOApproval}>
+                                                        <lightning-formatted-date-time 
+                                                            value={dealExceptionRequest.CEO_Approval_Date__c}
+                                                            year="numeric"
+                                                            month="long"
+                                                            day="2-digit">
+                                                        </lightning-formatted-date-time>
+                                                    </template>
+                                                    <template if:false={hasCEOApproval}>
+                                                        <p class="slds-text-color_weak">Pending</p>
+                                                    </template>
+                                                </div>
+                                            </div>-->
+                                            <!-- COO Approval 
+                                            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                                                <div class="slds-box slds-box_x-small">
+                                                    <p class="slds-text-title">COO Approval</p>
+                                                    <template if:true={hasCOOApproval}>
+                                                        <lightning-formatted-date-time 
+                                                            value={dealExceptionRequest.COO_approval_Date__c}
+                                                            year="numeric"
+                                                            month="long"
+                                                            day="2-digit">
+                                                        </lightning-formatted-date-time>
+                                                    </template>
+                                                    <template if:false={hasCOOApproval}>
+                                                        <p class="slds-text-color_weak">Pending</p>
+                                                    </template>
+                                                </div>
+                                            </div> -->
+                                        </div>
+
+                                        <!-- Approval History Table -->
+                                        <div class="slds-m-top_medium">
+                                            <h3 class="slds-text-heading_small slds-m-bottom_small">
+                                                <lightning-icon icon-name="utility:trail" size="small"
+                                                    class="slds-m-right_x-small"></lightning-icon>
+                                                Approval History
+                                            </h3>
+                                            <template if:true={hasApprovalHistory}>
+                                                <div class="approval-history-table">
+                                                    <lightning-datatable key-field="id" data={approvalHistory}
+                                                        columns={approvalHistoryColumns} hide-checkbox-column>
+                                                    </lightning-datatable>
+                                                </div>
+                                            </template>
+                                            <template if:false={hasApprovalHistory}>
+                                                <div class="slds-box slds-theme_shade slds-text-align_center">
+                                                    No approval history available
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+                        <template if:true={showApprovalSection}>
+                            <div class="slds-m-bottom_medium">
+                                <article class="slds-card slds-theme_alert-texture slds-theme_info">
+                                    <div class="slds-card__header">
+                                        <header class="slds-media slds-media_center">
+                                            <div class="slds-media__figure">
+                                                <lightning-icon icon-name="utility:approval" size="small"
+                                                    class="slds-m-right_x-small"></lightning-icon>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <h2 class="slds-card__header-title">
+                                                    Approval Actions ({approverRoleDisplay})
+                                                </h2>
+                                            </div>
+                                        </header>
+                                    </div>
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <p class="slds-p-bottom_medium">
+                                            You are requested to approve or reject this Deal Exception Request. Please
+                                            review the details below and take an action.
+                                        </p>
+                                        <div class="slds-grid slds-grid_align-end">
+                                            <lightning-button label="Reject" icon-name="utility:close"
+                                                icon-position="left" variant="destructive" class="slds-m-right_small"
+                                                data-action="Reject" onclick={handleApprovalAction}>
+                                            </lightning-button>
+                                            <lightning-button label="Approve" icon-name="utility:check"
+                                                icon-position="left" variant="success" data-action="Approve"
+                                                onclick={handleApprovalAction}>
+                                            </lightning-button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </template>
+
+                        <!-- Additional Information -->
+                        <div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+                            <template if:true={hasProofOfPayment}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-around_x-small">
+                                    <article class="slds-box slds-theme_success slds-theme_alert-texture">
+                                        <lightning-icon icon-name="utility:success" size="small"
+                                            class="slds-m-right_x-small"></lightning-icon>
+                                        Proof of Payment: {dealExceptionRequest.Proof_of_Payment__c}
+                                    </article>
+                                </div>
+                            </template>
+
+                        <!--     <template if:true={hasRMRemarks}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-around_x-small">
+                                    <article class="slds-box">
+                                        <h3 class="slds-text-heading_small">
+                                            <lightning-icon icon-name="utility:comments" size="small"
+                                                class="slds-m-right_x-small"></lightning-icon>
+                                            RM Remarks
+                                        </h3>
+                                        <p class="slds-m-top_x-small">{dealExceptionRequest.RM_Remarks__c}</p>
+                                    </article>
+                                </div>
+                            </template> -->
+                        </div>
+                    </div>
+
+                    <!-- Footer Section -->
+                    <div class="header">
+                        <h2 class="slds-card__header-title">
+                            <span class="nextBtn">
+                                <lightning-button icon-position="left" icon-name="utility:arrow_left" label="Back"
+                                    class="myBtnBrand" variant="brand" slot="actions"
+                                    onclick={handleReturn}></lightning-button>
+                            </span>
+                        </h2>
+                    </div>
+                </article>
+            </template>
+        </template>
+    </div>
+
+    <!-- Approval Modal -->
+    <template if:true={showApprovalModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleCloseModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">{modalHeaderText}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <lightning-textarea label="Comments" value={approvalComments} onchange={handleCommentsChange}
+                        placeholder="Enter your comments here..." required>
+                    </lightning-textarea>
+                    <template if:true={isCurrentUserInDERTeam}>
+                        <lightning-combobox name="derTeamInput" label="Next Approver" value={selectedNextApprover}
+                            placeholder="Select an option" options={nextApproverOptions}
+                            onchange={nextApproverOptionChange}>
+                        </lightning-combobox>
+                    </template>
+                    <template if:true={showDPSplitSection}>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox
+                                label="DP Split?"
+                                required
+                                options={DualValueOptions}
+                                value={dPSplitValue}
+                                onchange={handleDPChange}>
+                            </lightning-combobox>
+                        </div>
+                        
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="Actual DP %"
+                                    field-level-help ="DP if it was not split"
+                                    type="number"
+                                    max="100"
+                                    min="1"
+                                    required={isDPSplitYes}
+                                    step="0.01"
+                                    value={dealExceptionRequest.DP_Split_Percentage__c}
+                                    onchange={handleDPSPercentageChange}>
+                                </lightning-input>
+                            </div>
+                    </div>    
+                </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCloseModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand"
+                        onclick={handleSubmitApproval}>{approvalAction}</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

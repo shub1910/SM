@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(cancelled__c= true, &apos;Cancelled&apos;,
+IF(Credit_Memo_Amount_Project_Currency__c &gt;0 &amp;&amp; Unapplied_Amount__c = Credit_Memo_Amount_Project_Currency__c , &apos;Open&apos;,
+IF(Unapplied_Amount__c&lt;=0 &amp;&amp; Credit_Memo_Amount_Project_Currency__c &gt;0, &apos;Applied&apos;,
+IF(Unapplied_Amount__c&gt;0 &amp;&amp; Credit_Memo_Amount_Project_Currency__c &gt;0, &apos;Partially Applied&apos;,&apos;NA&apos;
+)
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

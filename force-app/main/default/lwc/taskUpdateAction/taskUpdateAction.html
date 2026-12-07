@@ -1,0 +1,143 @@
+<template>
+    <section class="task-update-shell">
+        <header class="task-update-header">
+            <h2 class="slds-text-heading_medium">Update Task</h2>
+        </header>
+
+        <div class="task-update-body">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading task details" size="medium"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="task-update-content">
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <template if:false={canUpdate}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_medium" role="alert">
+                    <span>You do not have permission to update this task.</span>
+                </div>
+            </template>
+
+            <lightning-combobox
+                name="status"
+                label="Status"
+                value={status}
+                options={statusOptions}
+                onchange={handleStatusChange}
+                required
+                disabled={isSaving}>
+            </lightning-combobox>
+
+            <lightning-textarea
+                class="slds-m-top_small"
+                name="comments"
+                label="Comments"
+                value={comments}
+                onchange={handleCommentsChange}
+                required
+                disabled={isSaving}>
+            </lightning-textarea>
+
+            <template if:true={showReasonToReject}>
+                <lightning-combobox
+                    class="slds-m-top_small"
+                    name="reasonToReject"
+                    label="Reason to Reject"
+                    value={reasonToReject}
+                    options={reasonToRejectOptions}
+                    onchange={handleReasonChange}
+                    required
+                    disabled={isSaving}>
+                </lightning-combobox>
+            </template>
+
+            <template if:true={showThirdPartySection}>
+                <lightning-combobox
+                    class="slds-m-top_medium"
+                    name="thirdParty"
+                    label="Third Party"
+                    value={thirdPartyValue}
+                    options={thirdPartyOptions}
+                    onchange={handleThirdPartyChange}
+                    required
+                    disabled={isSaving}>
+                </lightning-combobox>
+
+                <template if:true={isThirdPartyYes}>
+                    <lightning-input
+                        class="slds-m-top_small"
+                        type="text"
+                        name="thirdPartyName"
+                        label="Third Party Name"
+                        value={thirdPartyName}
+                        onchange={handleThirdPartyNameChange}
+                        maxlength="100"
+                        required
+                        disabled={isSaving}>
+                    </lightning-input>
+                </template>
+            </template>
+
+            <template if:true={showAmlRiskOutcome}>
+                <lightning-combobox
+                    class="slds-m-top_medium"
+                    name="amlRiskOutcome"
+                    label="AML Risk Outcome"
+                    value={amlRiskOutcome}
+                    options={amlRiskOutcomeOptions}
+                    onchange={handleAmlRiskOutcomeChange}
+                    required
+                    disabled={isSaving}>
+                </lightning-combobox>
+            </template>
+
+            <template if:true={showEddDocuments}>
+                <lightning-combobox
+                    class="slds-m-top_medium"
+                    name="eddDocuments"
+                    label="EDD Documents"
+                    value={eddDocuments}
+                    options={eddDocumentsOptions}
+                    onchange={handleEddDocumentsChange}
+                    required
+                    disabled={isSaving}>
+                </lightning-combobox>
+            </template>
+
+            <template if:true={showEddSufficiency}>
+                <lightning-combobox
+                    class="slds-m-top_medium"
+                    name="eddSufficiency"
+                    label="EDD Sufficiency"
+                    value={eddSufficiency}
+                    options={eddSufficiencyOptions}
+                    onchange={handleEddSufficiencyChange}
+                    required
+                    disabled={isSaving}>
+                </lightning-combobox>
+            </template>
+            </div>
+        </template>
+        </div>
+
+        <footer class="task-update-footer">
+            <lightning-button
+                label="Cancel"
+                onclick={handleCancel}
+                disabled={isSaving}>
+            </lightning-button>
+            <lightning-button
+                class="slds-m-left_x-small"
+                variant="brand"
+                label="Save"
+                onclick={handleSave}
+                disabled={disableSave}>
+            </lightning-button>
+        </footer>
+    </section>
+</template>

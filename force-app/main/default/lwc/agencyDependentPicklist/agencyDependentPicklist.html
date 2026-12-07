@@ -1,0 +1,23 @@
+<template>
+ <lightning-spinner if:true={isLoading} alternative-text="Loading"></lightning-spinner>
+ <!-- <lightning-card icon-name="standard:product_item" class="custom-card"> -->
+
+  <div class="slds-p-around_medium custom-card">
+   <lightning-combobox name="operatingUnit" label="Select Operating Unit" placeholder="Select an Operating Unit"
+    options={operatingUnits} onchange={handleOperatingUnitChange} class="slds-m-bottom_medium"></lightning-combobox>
+
+   <template if:true={selectedOperatingUnit}>
+    <div class="slds-m-bottom_medium">
+
+     <lightning-datatable data={projects} columns={columns} key-field="Id">
+     </lightning-datatable>
+
+    </div>
+
+    <div class="slds-text-align_center slds-m-top_medium">
+     <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+    </div>
+   </template>
+  </div>
+ <!-- </lightning-card> -->
+</template>

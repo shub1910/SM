@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>This Platform Event enables Boomi to trigger SOA and Receipts document generation and email sending in Salesforce. Boomi publishes events which are processed asynchronously by Salesforce.</description>
+    <eventType>HighVolume</eventType>
+    <label>CTI Notification</label>
+    <pluralLabel>CTI Notifications</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

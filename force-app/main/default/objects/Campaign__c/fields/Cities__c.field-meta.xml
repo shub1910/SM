@@ -1,0 +1,3104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cities__c</fullName>
+    <label>City</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Country__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>City</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Italy	(ITA)</controllingFieldValue>
+            <valueName>Milan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Italy	(ITA)</controllingFieldValue>
+            <valueName>Naples</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Italy	(ITA)</controllingFieldValue>
+            <valueName>Palermo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Italy	(ITA)</controllingFieldValue>
+            <valueName>Rome</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Italy	(ITA)</controllingFieldValue>
+            <valueName>Turin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkmenistan	(TKM)</controllingFieldValue>
+            <valueName>Ashgabat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkmenistan	(TKM)</controllingFieldValue>
+            <valueName>Mary</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkmenistan	(TKM)</controllingFieldValue>
+            <valueName>Turkmenabat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jamaica	(JAM)</controllingFieldValue>
+            <valueName>Kingston</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jamaica	(JAM)</controllingFieldValue>
+            <valueName>Montego Bay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jamaica	(JAM)</controllingFieldValue>
+            <valueName>Portmore</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jamaica	(JAM)</controllingFieldValue>
+            <valueName>Spanish Town</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Japan	(JPN)</controllingFieldValue>
+            <valueName>Nagoya</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Japan	(JPN)</controllingFieldValue>
+            <valueName>Osaka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Japan	(JPN)</controllingFieldValue>
+            <valueName>Sapporo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Japan	(JPN)</controllingFieldValue>
+            <valueName>Tokyo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Japan	(JPN)</controllingFieldValue>
+            <valueName>Yokohama</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tuvalu	(TUV)</controllingFieldValue>
+            <valueName>Funafuti</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tuvalu	(TUV)</controllingFieldValue>
+            <valueName>Nukufetau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uganda	(UGA)</controllingFieldValue>
+            <valueName>Entebbe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uganda	(UGA)</controllingFieldValue>
+            <valueName>Jinja</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uganda	(UGA)</controllingFieldValue>
+            <valueName>Kampala</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jordan	(JOR)</controllingFieldValue>
+            <valueName>Ajloun</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jordan	(JOR)</controllingFieldValue>
+            <valueName>Amman</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jordan	(JOR)</controllingFieldValue>
+            <valueName>Irbid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Jordan	(JOR)</controllingFieldValue>
+            <valueName>Zarqa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ukraine	(UKR)</controllingFieldValue>
+            <valueName>Kharkiv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ukraine	(UKR)</controllingFieldValue>
+            <valueName>Kyiv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ukraine	(UKR)</controllingFieldValue>
+            <valueName>Lviv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ukraine	(UKR)</controllingFieldValue>
+            <valueName>Odesa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kazakstan	(KAZ)</controllingFieldValue>
+            <valueName>Aktobe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kazakstan	(KAZ)</controllingFieldValue>
+            <valueName>Almaty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kazakstan	(KAZ)</controllingFieldValue>
+            <valueName>Nur-Sultan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kazakstan	(KAZ)</controllingFieldValue>
+            <valueName>Shymkent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Abu Dhabi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Ajman</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Al Ain</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Dubai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Fujairah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Ras Al Khaimah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Sharjah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Arab Emirates	(ARE)</controllingFieldValue>
+            <valueName>Umm Al Quwain</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kenya	(KEN)</controllingFieldValue>
+            <valueName>Kisumu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kenya	(KEN)</controllingFieldValue>
+            <valueName>Mombasa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kenya	(KEN)</controllingFieldValue>
+            <valueName>Nairobi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kenya	(KEN)</controllingFieldValue>
+            <valueName>Nakuru</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Kingdom	(GBR)</controllingFieldValue>
+            <valueName>Birmingham</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Kingdom	(GBR)</controllingFieldValue>
+            <valueName>Glasgow</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Kingdom	(GBR)</controllingFieldValue>
+            <valueName>London</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United Kingdom	(GBR)</controllingFieldValue>
+            <valueName>Manchester</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kiribati	(KIR)</controllingFieldValue>
+            <valueName>Bairiki</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kiribati	(KIR)</controllingFieldValue>
+            <valueName>Betio</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kiribati	(KIR)</controllingFieldValue>
+            <valueName>Tarawa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United States	(USA)</controllingFieldValue>
+            <valueName>Chicago</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United States	(USA)</controllingFieldValue>
+            <valueName>Houston</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United States	(USA)</controllingFieldValue>
+            <valueName>Los Angeles</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United States	(USA)</controllingFieldValue>
+            <valueName>New York City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>United States	(USA)</controllingFieldValue>
+            <valueName>Philadelphia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Democratic People&apos;s Republic of	(PRK)</controllingFieldValue>
+            <valueName>Chongjin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Democratic People&apos;s Republic of	(PRK)</controllingFieldValue>
+            <valueName>Hamhung</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Democratic People&apos;s Republic of	(PRK)</controllingFieldValue>
+            <valueName>Pyongyang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Republic of	(KOR)</controllingFieldValue>
+            <valueName>Busan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Republic of	(KOR)</controllingFieldValue>
+            <valueName>Daegu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Republic of	(KOR)</controllingFieldValue>
+            <valueName>Incheon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Korea, Republic of	(KOR)</controllingFieldValue>
+            <valueName>Seoul</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Antigua and Barbuda	(ATG)</controllingFieldValue>
+            <valueName>All Saints</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Antigua and Barbuda	(ATG)</controllingFieldValue>
+            <valueName>Bolans</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Antigua and Barbuda	(ATG)</controllingFieldValue>
+            <controllingFieldValue>Sierra Leone	(SLE)</controllingFieldValue>
+            <valueName>Freetown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Antigua and Barbuda	(ATG)</controllingFieldValue>
+            <valueName>Liberta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Antigua and Barbuda	(ATG)</controllingFieldValue>
+            <valueName>St. John&apos;s</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>Buenos Aires</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>Córdoba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>La Plata</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>Mendoza</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>Rosario</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Argentina	(ARG)</controllingFieldValue>
+            <valueName>Tucumán</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Artashat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Gyumri</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Hrazdan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Kapan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Vanadzor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Armenia	(ARM)</controllingFieldValue>
+            <valueName>Yerevan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Adelaide</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Brisbane</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Hobart</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Melbourne</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Perth</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Australia	(AUS)</controllingFieldValue>
+            <valueName>Sydney</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Austria	(AUT)</controllingFieldValue>
+            <valueName>Graz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Austria	(AUT)</controllingFieldValue>
+            <valueName>Innsbruck</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Austria	(AUT)</controllingFieldValue>
+            <valueName>Linz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Austria	(AUT)</controllingFieldValue>
+            <valueName>Salzburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Austria	(AUT)</controllingFieldValue>
+            <valueName>Vienna</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Baku</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Ganja</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Lankaran</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Mingachevir</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Shaki</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Azerbaijan	(AZE)</controllingFieldValue>
+            <valueName>Sumqayit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahamas	(BHS)</controllingFieldValue>
+            <valueName>Coopers Town</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahamas	(BHS)</controllingFieldValue>
+            <valueName>Freeport</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahamas	(BHS)</controllingFieldValue>
+            <valueName>Nassau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahamas	(BHS)</controllingFieldValue>
+            <valueName>West End</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahrain	(BHR)</controllingFieldValue>
+            <valueName>Hamad Town</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahrain	(BHR)</controllingFieldValue>
+            <valueName>Manama</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahrain	(BHR)</controllingFieldValue>
+            <valueName>Muharraq</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahrain	(BHR)</controllingFieldValue>
+            <valueName>Riffa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bahrain	(BHR)</controllingFieldValue>
+            <valueName>Sitra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Barisal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Chittagong</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Dhaka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Khulna</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Rajshahi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bangladesh	(BGD)</controllingFieldValue>
+            <valueName>Sylhet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uruguay	(URY)</controllingFieldValue>
+            <valueName>Montevideo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uruguay	(URY)</controllingFieldValue>
+            <valueName>Paysandú</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uruguay	(URY)</controllingFieldValue>
+            <valueName>Salto</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kosovo 	(XKX)</controllingFieldValue>
+            <valueName>Ferizaj</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kosovo 	(XKX)</controllingFieldValue>
+            <valueName>Gjakova</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kosovo 	(XKX)</controllingFieldValue>
+            <valueName>Mitrovica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kosovo 	(XKX)</controllingFieldValue>
+            <valueName>Pristina</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uzbekistan	(UZB)</controllingFieldValue>
+            <valueName>Bukhara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uzbekistan	(UZB)</controllingFieldValue>
+            <valueName>Samarkand</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Uzbekistan	(UZB)</controllingFieldValue>
+            <valueName>Tashkent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kuwait	(KWT)</controllingFieldValue>
+            <valueName>Hawalli</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kuwait	(KWT)</controllingFieldValue>
+            <valueName>Jahra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kuwait	(KWT)</controllingFieldValue>
+            <valueName>Kuwait City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kuwait	(KWT)</controllingFieldValue>
+            <valueName>Salmiya</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vanuatu	(VUT)</controllingFieldValue>
+            <valueName>Luganville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vanuatu	(VUT)</controllingFieldValue>
+            <valueName>Port Vila</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Gardez</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Herat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Jalalabad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Kabul</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Kandahar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Afghanistan	(AFG)</controllingFieldValue>
+            <valueName>Mazar-i-Sharif</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kyrgyzstan	(KGZ)</controllingFieldValue>
+            <valueName>Bishkek</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kyrgyzstan	(KGZ)</controllingFieldValue>
+            <valueName>Jalal-Abad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kyrgyzstan	(KGZ)</controllingFieldValue>
+            <valueName>Karakol</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Kyrgyzstan	(KGZ)</controllingFieldValue>
+            <valueName>Osh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venezuela	(VEN)</controllingFieldValue>
+            <valueName>Caracas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venezuela	(VEN)</controllingFieldValue>
+            <valueName>Maracaibo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Venezuela	(VEN)</controllingFieldValue>
+            <controllingFieldValue>Spain	(ESP)</controllingFieldValue>
+            <valueName>Valencia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lao, People&apos;s Democratic Republic	(LAO)</controllingFieldValue>
+            <valueName>Luang Prabang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lao, People&apos;s Democratic Republic	(LAO)</controllingFieldValue>
+            <valueName>Pakse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lao, People&apos;s Democratic Republic	(LAO)</controllingFieldValue>
+            <valueName>Savannakhet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lao, People&apos;s Democratic Republic	(LAO)</controllingFieldValue>
+            <valueName>Vientiane</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vietnam	(VNM)</controllingFieldValue>
+            <valueName>Da Nang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vietnam	(VNM)</controllingFieldValue>
+            <valueName>Hanoi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vietnam	(VNM)</controllingFieldValue>
+            <valueName>Ho Chi Minh City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Berat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Durrës</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Shkodër</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Shkodra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Tirana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Albania	(ALB)</controllingFieldValue>
+            <valueName>Vlorë</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Latvia	(LVA)</controllingFieldValue>
+            <valueName>Daugavpils</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Latvia	(LVA)</controllingFieldValue>
+            <valueName>Jelgava</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Latvia	(LVA)</controllingFieldValue>
+            <valueName>Liepaja</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Latvia	(LVA)</controllingFieldValue>
+            <valueName>Riga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Algiers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Annaba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Bejaia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Constantine</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Oran</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Algeria	(DZA)</controllingFieldValue>
+            <valueName>Tlemcen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lebanon	(LBN)</controllingFieldValue>
+            <valueName>Beirut</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lebanon	(LBN)</controllingFieldValue>
+            <valueName>Sidon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lebanon	(LBN)</controllingFieldValue>
+            <controllingFieldValue>Libyan Arab Jamahiriya	(LBY)</controllingFieldValue>
+            <valueName>Tripoli</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lebanon	(LBN)</controllingFieldValue>
+            <valueName>Tyre</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lesotho	(LSO)</controllingFieldValue>
+            <valueName>Maputsoe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lesotho	(LSO)</controllingFieldValue>
+            <valueName>Maseru</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lesotho	(LSO)</controllingFieldValue>
+            <valueName>Qacha&apos;s Nek</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lesotho	(LSO)</controllingFieldValue>
+            <valueName>Teyateyaneng</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Andorra	(AND)</controllingFieldValue>
+            <valueName>Andorra la Vella</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Andorra	(AND)</controllingFieldValue>
+            <valueName>Encamp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Andorra	(AND)</controllingFieldValue>
+            <valueName>Escaldes-Engordany</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Andorra	(AND)</controllingFieldValue>
+            <valueName>La Massana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liberia	(LBR)</controllingFieldValue>
+            <valueName>Buchanan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liberia	(LBR)</controllingFieldValue>
+            <valueName>Gbarnga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liberia	(LBR)</controllingFieldValue>
+            <valueName>Kakata</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liberia	(LBR)</controllingFieldValue>
+            <valueName>Monrovia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Benguela</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Cabinda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Huambo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Lobito</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Luanda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Angola	(AGO)</controllingFieldValue>
+            <valueName>Namibe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Libyan Arab Jamahiriya	(LBY)</controllingFieldValue>
+            <valueName>Bayda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Libyan Arab Jamahiriya	(LBY)</controllingFieldValue>
+            <valueName>Benghazi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Libyan Arab Jamahiriya	(LBY)</controllingFieldValue>
+            <valueName>Misrata</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yemen	(YEM)</controllingFieldValue>
+            <valueName>Aden</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yemen	(YEM)</controllingFieldValue>
+            <valueName>Sana&apos;a</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yemen	(YEM)</controllingFieldValue>
+            <valueName>Ta&apos;izz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liechtenstein	(LIE)</controllingFieldValue>
+            <valueName>Balzers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liechtenstein	(LIE)</controllingFieldValue>
+            <valueName>Schaan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Liechtenstein	(LIE)</controllingFieldValue>
+            <valueName>Vaduz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Barbados	(BRB)</controllingFieldValue>
+            <valueName>Bridgetown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Barbados	(BRB)</controllingFieldValue>
+            <valueName>Holetown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Barbados	(BRB)</controllingFieldValue>
+            <valueName>Oistins</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Barbados	(BRB)</controllingFieldValue>
+            <valueName>Speightstown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Brest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Gomel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Grodno</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Minsk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Mogilev</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belarus	(BLR)</controllingFieldValue>
+            <valueName>Vitebsk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Antwerp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Bruges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Brussels</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Charleroi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Ghent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belgium	(BEL)</controllingFieldValue>
+            <valueName>Leuven</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belize	(BLZ)</controllingFieldValue>
+            <valueName>Belize City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belize	(BLZ)</controllingFieldValue>
+            <valueName>Belmopan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belize	(BLZ)</controllingFieldValue>
+            <valueName>Corozal Town</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belize	(BLZ)</controllingFieldValue>
+            <valueName>Orange Walk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Belize	(BLZ)</controllingFieldValue>
+            <valueName>San Ignacio</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Benin	(BEN)</controllingFieldValue>
+            <valueName>Cotonou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Benin	(BEN)</controllingFieldValue>
+            <valueName>Djougou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Benin	(BEN)</controllingFieldValue>
+            <valueName>Parakou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Benin	(BEN)</controllingFieldValue>
+            <valueName>Porto-Novo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bhutan	(BTN)</controllingFieldValue>
+            <valueName>Jakar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bhutan	(BTN)</controllingFieldValue>
+            <valueName>Paro</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bhutan	(BTN)</controllingFieldValue>
+            <valueName>Phuentsholing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bhutan	(BTN)</controllingFieldValue>
+            <valueName>Punakha</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bhutan	(BTN)</controllingFieldValue>
+            <valueName>Thimphu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bolivia	(BOL)</controllingFieldValue>
+            <valueName>Cochabamba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bolivia	(BOL)</controllingFieldValue>
+            <valueName>La Paz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bolivia	(BOL)</controllingFieldValue>
+            <valueName>Potosí</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bolivia	(BOL)</controllingFieldValue>
+            <valueName>Santa Cruz</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bolivia	(BOL)</controllingFieldValue>
+            <valueName>Sucre</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bosnia and Herzegovina	(BIH)</controllingFieldValue>
+            <valueName>Banja Luka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bosnia and Herzegovina	(BIH)</controllingFieldValue>
+            <valueName>Mostar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bosnia and Herzegovina	(BIH)</controllingFieldValue>
+            <valueName>Sarajevo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bosnia and Herzegovina	(BIH)</controllingFieldValue>
+            <valueName>Tuzla</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bosnia and Herzegovina	(BIH)</controllingFieldValue>
+            <valueName>Zenica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zambia	(ZMB)</controllingFieldValue>
+            <valueName>Kitwe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zambia	(ZMB)</controllingFieldValue>
+            <valueName>Lusaka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zambia	(ZMB)</controllingFieldValue>
+            <valueName>Ndola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lithuania	(LTU)</controllingFieldValue>
+            <valueName>Kaunas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lithuania	(LTU)</controllingFieldValue>
+            <valueName>Klaipėda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lithuania	(LTU)</controllingFieldValue>
+            <valueName>Šiauliai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lithuania	(LTU)</controllingFieldValue>
+            <valueName>Vilnius</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zimbabwe	(ZWE)</controllingFieldValue>
+            <valueName>Bulawayo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zimbabwe	(ZWE)</controllingFieldValue>
+            <valueName>Gweru</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Zimbabwe	(ZWE)</controllingFieldValue>
+            <valueName>Harare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Luxembourg	(LUX)</controllingFieldValue>
+            <valueName>Differdange</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Luxembourg	(LUX)</controllingFieldValue>
+            <valueName>Esch-sur-Alzette</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Luxembourg	(LUX)</controllingFieldValue>
+            <valueName>Luxembourg City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vatican City(VAT)</controllingFieldValue>
+            <valueName>Belgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vatican City(VAT)</controllingFieldValue>
+            <valueName>Kragujevac</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vatican City(VAT)</controllingFieldValue>
+            <valueName>Niš</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vatican City(VAT)</controllingFieldValue>
+            <valueName>Novi Sad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Vatican City(VAT)</controllingFieldValue>
+            <valueName>Vatican City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>North Macedonia(MKD)</controllingFieldValue>
+            <valueName>Bitola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>North Macedonia(MKD)</controllingFieldValue>
+            <valueName>Kumanovo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>North Macedonia(MKD)</controllingFieldValue>
+            <valueName>Ohrid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>North Macedonia(MKD)</controllingFieldValue>
+            <valueName>Skopje</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Madagascar	(MDG)</controllingFieldValue>
+            <valueName>Antananarivo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Madagascar	(MDG)</controllingFieldValue>
+            <valueName>Antsirabe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Madagascar	(MDG)</controllingFieldValue>
+            <valueName>Mahajanga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Madagascar	(MDG)</controllingFieldValue>
+            <valueName>Toamasina</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eswatini(SWZ)</controllingFieldValue>
+            <valueName>Big Bend</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eswatini(SWZ)</controllingFieldValue>
+            <valueName>Manzini</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eswatini(SWZ)</controllingFieldValue>
+            <valueName>Mbabane</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eswatini(SWZ)</controllingFieldValue>
+            <valueName>Mhlume</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malawi	(MWI)</controllingFieldValue>
+            <valueName>Blantyre</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malawi	(MWI)</controllingFieldValue>
+            <valueName>Karonga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malawi	(MWI)</controllingFieldValue>
+            <valueName>Lilongwe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malawi	(MWI)</controllingFieldValue>
+            <valueName>Mzuzu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malaysia	(MYS)</controllingFieldValue>
+            <valueName>Johor Bahru</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malaysia	(MYS)</controllingFieldValue>
+            <valueName>Kuala Lumpur</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malaysia	(MYS)</controllingFieldValue>
+            <valueName>Malacca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malaysia	(MYS)</controllingFieldValue>
+            <valueName>Penang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Maldives	(MDV)</controllingFieldValue>
+            <valueName>Addu City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Maldives	(MDV)</controllingFieldValue>
+            <valueName>Fuvahmulah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Maldives	(MDV)</controllingFieldValue>
+            <valueName>Malé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mali	(MLI)</controllingFieldValue>
+            <valueName>Bamako</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mali	(MLI)</controllingFieldValue>
+            <valueName>Kayes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mali	(MLI)</controllingFieldValue>
+            <valueName>Mopti</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mali	(MLI)</controllingFieldValue>
+            <valueName>Sikasso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malta	(MLT)</controllingFieldValue>
+            <valueName>Birkirkara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malta	(MLT)</controllingFieldValue>
+            <valueName>Qormi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malta	(MLT)</controllingFieldValue>
+            <valueName>Sliema</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Malta	(MLT)</controllingFieldValue>
+            <valueName>Valletta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Francistown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Gaborone</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Ghanzi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Lobatse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Molepolole</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Botswana	(BWA)</controllingFieldValue>
+            <valueName>Serowe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>Belo Horizonte</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>Brasília</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>Fortaleza</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>Rio de Janeiro</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>Salvador</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brazil	(BRA)</controllingFieldValue>
+            <valueName>São Paulo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brunei Darussalam	(BRN)</controllingFieldValue>
+            <valueName>Bandar Seri Begawan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brunei Darussalam	(BRN)</controllingFieldValue>
+            <valueName>Kuala Belait</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brunei Darussalam	(BRN)</controllingFieldValue>
+            <valueName>Seria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Brunei Darussalam	(BRN)</controllingFieldValue>
+            <valueName>Tutong</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Burgas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Plovdiv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Ruse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Sofia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Stara Zagora</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Bulgaria	(BGR)</controllingFieldValue>
+            <valueName>Varna</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burkina Faso	(BFA)</controllingFieldValue>
+            <valueName>Banfora</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burkina Faso	(BFA)</controllingFieldValue>
+            <valueName>Bobo-Dioulasso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burkina Faso	(BFA)</controllingFieldValue>
+            <valueName>Koudougou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burkina Faso	(BFA)</controllingFieldValue>
+            <valueName>Ouagadougou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burundi	(BDI)</controllingFieldValue>
+            <valueName>Bujumbura</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burundi	(BDI)</controllingFieldValue>
+            <valueName>Gitega</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burundi	(BDI)</controllingFieldValue>
+            <valueName>Ngozi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Burundi	(BDI)</controllingFieldValue>
+            <valueName>Rumonge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cambodia	(KHM)</controllingFieldValue>
+            <valueName>Battambang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cambodia	(KHM)</controllingFieldValue>
+            <valueName>Phnom Penh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cambodia	(KHM)</controllingFieldValue>
+            <valueName>Siem Reap</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cambodia	(KHM)</controllingFieldValue>
+            <valueName>Sihanoukville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cameroon	(CMR)</controllingFieldValue>
+            <valueName>Bafoussam</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cameroon	(CMR)</controllingFieldValue>
+            <valueName>Bamenda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cameroon	(CMR)</controllingFieldValue>
+            <valueName>Douala</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cameroon	(CMR)</controllingFieldValue>
+            <valueName>Garoua</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cameroon	(CMR)</controllingFieldValue>
+            <valueName>Yaoundé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Marshall Islands	(MHL)</controllingFieldValue>
+            <valueName>Ebeye</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Marshall Islands	(MHL)</controllingFieldValue>
+            <valueName>Majuro</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritania	(MRT)</controllingFieldValue>
+            <valueName>Nouadhibou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritania	(MRT)</controllingFieldValue>
+            <valueName>Nouakchott</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritania	(MRT)</controllingFieldValue>
+            <valueName>Rosso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritius	(MUS)</controllingFieldValue>
+            <valueName>Beau Bassin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritius	(MUS)</controllingFieldValue>
+            <valueName>Port Louis</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mauritius	(MUS)</controllingFieldValue>
+            <valueName>Vacoas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico	(MEX)</controllingFieldValue>
+            <valueName>Cancún</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico	(MEX)</controllingFieldValue>
+            <valueName>Guadalajara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico	(MEX)</controllingFieldValue>
+            <valueName>Mexico City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mexico	(MEX)</controllingFieldValue>
+            <valueName>Monterrey</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Micronesia, Federated States of	(FSM)</controllingFieldValue>
+            <valueName>Kolonia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Micronesia, Federated States of	(FSM)</controllingFieldValue>
+            <valueName>Palikir</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Micronesia, Federated States of	(FSM)</controllingFieldValue>
+            <valueName>Weno</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Moldova, Republic of	(MDA)</controllingFieldValue>
+            <valueName>Bălți</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Moldova, Republic of	(MDA)</controllingFieldValue>
+            <valueName>Bender</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Moldova, Republic of	(MDA)</controllingFieldValue>
+            <valueName>Chișinău</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Moldova, Republic of	(MDA)</controllingFieldValue>
+            <valueName>Tighina</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Monaco	(MCO)</controllingFieldValue>
+            <valueName>Monaco</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Monaco	(MCO)</controllingFieldValue>
+            <valueName>Monte Carlo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mongolia	(MNG)</controllingFieldValue>
+            <valueName>Darkhan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mongolia	(MNG)</controllingFieldValue>
+            <valueName>Erdenet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mongolia	(MNG)</controllingFieldValue>
+            <valueName>Ulaanbaatar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Calgary</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Halifax</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Montreal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Ottawa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Toronto</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Canada	(CAN)</controllingFieldValue>
+            <valueName>Vancouver</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cape Verde	(CPV)</controllingFieldValue>
+            <valueName>Assomada</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cape Verde	(CPV)</controllingFieldValue>
+            <valueName>Mindelo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cape Verde	(CPV)</controllingFieldValue>
+            <valueName>Praia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cape Verde	(CPV)</controllingFieldValue>
+            <valueName>Santa Maria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Central African Republic	(CAF)</controllingFieldValue>
+            <valueName>Bambari</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Central African Republic	(CAF)</controllingFieldValue>
+            <valueName>Bangui</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Central African Republic	(CAF)</controllingFieldValue>
+            <valueName>Berbérati</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Central African Republic	(CAF)</controllingFieldValue>
+            <valueName>Bouar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>Abeche</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>Abéché</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>Doba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>Moundou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>N&apos;Djamena</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chad	(TCD)</controllingFieldValue>
+            <valueName>Sarh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <valueName>Antofagasta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <valueName>Concepción</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <valueName>Iquique</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <valueName>La Serena</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <controllingFieldValue>Dominican Republic	(DOM)</controllingFieldValue>
+            <valueName>Santiago</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Chile	(CHL)</controllingFieldValue>
+            <valueName>Valparaíso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Beijing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Guangzhou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Hangzhou</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Shanghai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Shenzhen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>China	(CHN)</controllingFieldValue>
+            <valueName>Wuhan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Barranquilla</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Bogotá</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Bucaramanga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Cali</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Cartagena</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Colombia	(COL)</controllingFieldValue>
+            <valueName>Medellín</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Montenegro	(MNE)</controllingFieldValue>
+            <valueName>Herceg Novi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Montenegro	(MNE)</controllingFieldValue>
+            <valueName>Nikšić</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Montenegro	(MNE)</controllingFieldValue>
+            <valueName>Podgorica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Morocco	(MAR)</controllingFieldValue>
+            <valueName>Casablanca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Morocco	(MAR)</controllingFieldValue>
+            <valueName>Fes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Morocco	(MAR)</controllingFieldValue>
+            <valueName>Marrakesh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Morocco	(MAR)</controllingFieldValue>
+            <valueName>Rabat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mozambique	(MOZ)</controllingFieldValue>
+            <valueName>Beira</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mozambique	(MOZ)</controllingFieldValue>
+            <valueName>Maputo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mozambique	(MOZ)</controllingFieldValue>
+            <valueName>Matola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mozambique	(MOZ)</controllingFieldValue>
+            <valueName>Nampula</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Myanmar	(MMR)</controllingFieldValue>
+            <valueName>Bagan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Myanmar	(MMR)</controllingFieldValue>
+            <valueName>Mandalay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Myanmar	(MMR)</controllingFieldValue>
+            <valueName>Naypyidaw</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Myanmar	(MMR)</controllingFieldValue>
+            <valueName>Yangon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Namibia	(NAM)</controllingFieldValue>
+            <valueName>Swakopmund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Namibia	(NAM)</controllingFieldValue>
+            <valueName>Walvis Bay</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Namibia	(NAM)</controllingFieldValue>
+            <valueName>Windhoek</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nauru	(NRU)</controllingFieldValue>
+            <valueName>Aiwo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nauru	(NRU)</controllingFieldValue>
+            <valueName>Buada</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nauru	(NRU)</controllingFieldValue>
+            <valueName>Yaren</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nepal	(NPL)</controllingFieldValue>
+            <valueName>Bhaktapur</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nepal	(NPL)</controllingFieldValue>
+            <valueName>Kathmandu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nepal	(NPL)</controllingFieldValue>
+            <valueName>Lalitpur</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nepal	(NPL)</controllingFieldValue>
+            <valueName>Pokhara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Netherlands	(NLD)</controllingFieldValue>
+            <valueName>Amsterdam</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Netherlands	(NLD)</controllingFieldValue>
+            <valueName>Rotterdam</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Netherlands	(NLD)</controllingFieldValue>
+            <valueName>The Hague</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Netherlands	(NLD)</controllingFieldValue>
+            <valueName>Utrecht</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Comoros	(COM)</controllingFieldValue>
+            <valueName>Domoni</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Comoros	(COM)</controllingFieldValue>
+            <valueName>Fomboni</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Comoros	(COM)</controllingFieldValue>
+            <valueName>Moroni</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Comoros	(COM)</controllingFieldValue>
+            <valueName>Mutsamudu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Congo, The Democratic Republic of 	(COD)</controllingFieldValue>
+            <valueName>Kinshasa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Congo, The Democratic Republic of 	(COD)</controllingFieldValue>
+            <valueName>Kisangani</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Congo, The Democratic Republic of 	(COD)</controllingFieldValue>
+            <valueName>Lubumbashi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Congo, The Democratic Republic of 	(COD)</controllingFieldValue>
+            <valueName>Mbuji-Mayi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Costa Rica	(CRI)</controllingFieldValue>
+            <valueName>Alajuela</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Costa Rica	(CRI)</controllingFieldValue>
+            <valueName>Cartago</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Costa Rica	(CRI)</controllingFieldValue>
+            <valueName>Heredia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Costa Rica	(CRI)</controllingFieldValue>
+            <valueName>San José</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cote d&apos;Ivoire	(CIV)</controllingFieldValue>
+            <valueName>Abidjan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cote d&apos;Ivoire	(CIV)</controllingFieldValue>
+            <valueName>Bouaké</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cote d&apos;Ivoire	(CIV)</controllingFieldValue>
+            <valueName>Daloa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cote d&apos;Ivoire	(CIV)</controllingFieldValue>
+            <valueName>Yamoussoukro</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Dubrovnik</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Osijek</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Rijeka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Split</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Zagreb</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Zadar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Pula</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Šibenik</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Karlovac</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Varaždin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Slavonski Brod</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Sisak</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Velika Gorica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Vinkovci</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Croatia	(HRV)</controllingFieldValue>
+            <valueName>Bjelovar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cuba	(CUB)</controllingFieldValue>
+            <valueName>Camagüey</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cuba	(CUB)</controllingFieldValue>
+            <valueName>Havana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cuba	(CUB)</controllingFieldValue>
+            <valueName>Holguín</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cuba	(CUB)</controllingFieldValue>
+            <valueName>Santiago de Cuba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyprus	(CYP)</controllingFieldValue>
+            <valueName>Famagusta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyprus	(CYP)</controllingFieldValue>
+            <valueName>Larnaca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyprus	(CYP)</controllingFieldValue>
+            <valueName>Limassol</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cyprus	(CYP)</controllingFieldValue>
+            <valueName>Nicosia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Zealand	(NZL)</controllingFieldValue>
+            <valueName>Auckland</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Zealand	(NZL)</controllingFieldValue>
+            <valueName>Christchurch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Zealand	(NZL)</controllingFieldValue>
+            <valueName>Hamilton</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Zealand	(NZL)</controllingFieldValue>
+            <valueName>Wellington</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nicaragua	(NIC)</controllingFieldValue>
+            <valueName>Estelí</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nicaragua	(NIC)</controllingFieldValue>
+            <valueName>Granada</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nicaragua	(NIC)</controllingFieldValue>
+            <valueName>León</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nicaragua	(NIC)</controllingFieldValue>
+            <valueName>Managua</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Niger	(NER)</controllingFieldValue>
+            <valueName>Dosso</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Niger	(NER)</controllingFieldValue>
+            <valueName>Maradi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Niger	(NER)</controllingFieldValue>
+            <valueName>Niamey</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Niger	(NER)</controllingFieldValue>
+            <valueName>Zinder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nigeria	(NGA)</controllingFieldValue>
+            <valueName>Abuja</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nigeria	(NGA)</controllingFieldValue>
+            <valueName>Kano</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nigeria	(NGA)</controllingFieldValue>
+            <valueName>Lagos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nigeria	(NGA)</controllingFieldValue>
+            <valueName>Port Harcourt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Norway	(NOR)</controllingFieldValue>
+            <valueName>Bergen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Norway	(NOR)</controllingFieldValue>
+            <valueName>Oslo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Norway	(NOR)</controllingFieldValue>
+            <valueName>Stavanger</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Norway	(NOR)</controllingFieldValue>
+            <valueName>Tromsø</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Oman	(OMN)</controllingFieldValue>
+            <valueName>Muscat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Oman	(OMN)</controllingFieldValue>
+            <valueName>Salalah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Oman	(OMN)</controllingFieldValue>
+            <valueName>Sohar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pakistan	(PAK)</controllingFieldValue>
+            <valueName>Faisalabad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pakistan	(PAK)</controllingFieldValue>
+            <valueName>Islamabad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pakistan	(PAK)</controllingFieldValue>
+            <valueName>Karachi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pakistan	(PAK)</controllingFieldValue>
+            <valueName>Lahore</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Czechia	(CZE)</controllingFieldValue>
+            <valueName>Brno</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Czechia	(CZE)</controllingFieldValue>
+            <valueName>Ostrava</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Czechia	(CZE)</controllingFieldValue>
+            <valueName>Plzeň</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Czechia	(CZE)</controllingFieldValue>
+            <valueName>Prague</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denmark	(DNK)</controllingFieldValue>
+            <valueName>Aalborg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denmark	(DNK)</controllingFieldValue>
+            <valueName>Aarhus</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denmark	(DNK)</controllingFieldValue>
+            <valueName>Copenhagen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denmark	(DNK)</controllingFieldValue>
+            <valueName>Odense</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Djibouti	(DJI)</controllingFieldValue>
+            <valueName>Ali Sabieh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Djibouti	(DJI)</controllingFieldValue>
+            <valueName>Dikhil</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Djibouti	(DJI)</controllingFieldValue>
+            <valueName>Djibouti City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Djibouti	(DJI)</controllingFieldValue>
+            <valueName>Tadjoura</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominica	(DMA)</controllingFieldValue>
+            <valueName>Berekua</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominica	(DMA)</controllingFieldValue>
+            <valueName>Marigot</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominica	(DMA)</controllingFieldValue>
+            <valueName>Portsmouth</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominica	(DMA)</controllingFieldValue>
+            <valueName>Roseau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominican Republic	(DOM)</controllingFieldValue>
+            <valueName>La Romana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dominican Republic	(DOM)</controllingFieldValue>
+            <valueName>San Pedro de Macorís</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ecuador	(ECU)</controllingFieldValue>
+            <valueName>Cuenca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ecuador	(ECU)</controllingFieldValue>
+            <valueName>Guayaquil</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ecuador	(ECU)</controllingFieldValue>
+            <valueName>Quito</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ecuador	(ECU)</controllingFieldValue>
+            <valueName>Santo Domingo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Egypt	(EGY)</controllingFieldValue>
+            <valueName>Alexandria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Egypt	(EGY)</controllingFieldValue>
+            <valueName>Cairo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Egypt	(EGY)</controllingFieldValue>
+            <valueName>Giza</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Egypt	(EGY)</controllingFieldValue>
+            <valueName>Shubra El Kheima</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>El Salvador	(SLV)</controllingFieldValue>
+            <valueName>Mejicanos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>El Salvador	(SLV)</controllingFieldValue>
+            <valueName>San Miguel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>El Salvador	(SLV)</controllingFieldValue>
+            <valueName>San Salvador</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>El Salvador	(SLV)</controllingFieldValue>
+            <valueName>Santa Ana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Equatorial Guinea	(GNQ)</controllingFieldValue>
+            <valueName>Aconibe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Equatorial Guinea	(GNQ)</controllingFieldValue>
+            <valueName>Bata</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Equatorial Guinea	(GNQ)</controllingFieldValue>
+            <valueName>Ebebiyin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Equatorial Guinea	(GNQ)</controllingFieldValue>
+            <valueName>Malabo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eritrea	(ERI)</controllingFieldValue>
+            <valueName>Asmara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eritrea	(ERI)</controllingFieldValue>
+            <valueName>Assab</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eritrea	(ERI)</controllingFieldValue>
+            <valueName>Keren</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Eritrea	(ERI)</controllingFieldValue>
+            <valueName>Massawa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Palau	(PLW)</controllingFieldValue>
+            <valueName>Koror</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Palau	(PLW)</controllingFieldValue>
+            <valueName>Ngerulmud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Panama	(PAN)</controllingFieldValue>
+            <valueName>Colón</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Panama	(PAN)</controllingFieldValue>
+            <valueName>David</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Panama	(PAN)</controllingFieldValue>
+            <valueName>Panama City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Papua New Guinea	(PNG)</controllingFieldValue>
+            <valueName>Lae</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Papua New Guinea	(PNG)</controllingFieldValue>
+            <valueName>Mount Hagen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Papua New Guinea	(PNG)</controllingFieldValue>
+            <valueName>Port Moresby</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Paraguay	(PRY)</controllingFieldValue>
+            <valueName>Asunción</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Paraguay	(PRY)</controllingFieldValue>
+            <valueName>Ciudad del Este</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Paraguay	(PRY)</controllingFieldValue>
+            <valueName>Encarnación</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Peru	(PER)</controllingFieldValue>
+            <valueName>Arequipa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Peru	(PER)</controllingFieldValue>
+            <valueName>Cusco</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Peru	(PER)</controllingFieldValue>
+            <valueName>Lima</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Peru	(PER)</controllingFieldValue>
+            <valueName>Trujillo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Philippines	(PHL)</controllingFieldValue>
+            <valueName>Cebu City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Philippines	(PHL)</controllingFieldValue>
+            <valueName>Davao City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Philippines	(PHL)</controllingFieldValue>
+            <valueName>Manila</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Philippines	(PHL)</controllingFieldValue>
+            <valueName>Quezon City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Poland	(POL)</controllingFieldValue>
+            <valueName>Kraków</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Poland	(POL)</controllingFieldValue>
+            <valueName>Warsaw</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Poland	(POL)</controllingFieldValue>
+            <valueName>Wrocław</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Poland	(POL)</controllingFieldValue>
+            <valueName>Łódź</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Portugal	(PRT)</controllingFieldValue>
+            <valueName>Braga</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Portugal	(PRT)</controllingFieldValue>
+            <valueName>Coimbra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Portugal	(PRT)</controllingFieldValue>
+            <valueName>Lisbon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Portugal	(PRT)</controllingFieldValue>
+            <valueName>Porto</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Estonia	(EST)</controllingFieldValue>
+            <valueName>Narva</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Estonia	(EST)</controllingFieldValue>
+            <valueName>Pärnu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Estonia	(EST)</controllingFieldValue>
+            <valueName>Tallinn</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Estonia	(EST)</controllingFieldValue>
+            <valueName>Tartu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ethiopia	(ETH)</controllingFieldValue>
+            <valueName>Addis Ababa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ethiopia	(ETH)</controllingFieldValue>
+            <valueName>Dire Dawa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ethiopia	(ETH)</controllingFieldValue>
+            <valueName>Gondar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ethiopia	(ETH)</controllingFieldValue>
+            <valueName>Mekelle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fiji	(FJI)</controllingFieldValue>
+            <valueName>Labasa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fiji	(FJI)</controllingFieldValue>
+            <valueName>Lautoka</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fiji	(FJI)</controllingFieldValue>
+            <valueName>Nadi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fiji	(FJI)</controllingFieldValue>
+            <valueName>Suva</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finland	(FIN)</controllingFieldValue>
+            <valueName>Espoo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finland	(FIN)</controllingFieldValue>
+            <valueName>Helsinki</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finland	(FIN)</controllingFieldValue>
+            <valueName>Tampere</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finland	(FIN)</controllingFieldValue>
+            <valueName>Vantaa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>France	(FRA)</controllingFieldValue>
+            <valueName>Lyon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>France	(FRA)</controllingFieldValue>
+            <valueName>Marseille</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>France	(FRA)</controllingFieldValue>
+            <valueName>Nice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>France	(FRA)</controllingFieldValue>
+            <valueName>Paris</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>France	(FRA)</controllingFieldValue>
+            <valueName>Toulouse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qatar	(QAT)</controllingFieldValue>
+            <valueName>Al Khor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qatar	(QAT)</controllingFieldValue>
+            <valueName>Al Rayyan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qatar	(QAT)</controllingFieldValue>
+            <valueName>Doha</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Romania	(ROU)</controllingFieldValue>
+            <valueName>Bucharest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Romania	(ROU)</controllingFieldValue>
+            <valueName>Cluj-Napoca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Romania	(ROU)</controllingFieldValue>
+            <valueName>Iași</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Romania	(ROU)</controllingFieldValue>
+            <valueName>Timișoara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Russia Federation	(RUS)</controllingFieldValue>
+            <valueName>Moscow</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Russia Federation	(RUS)</controllingFieldValue>
+            <valueName>Novosibirsk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Russia Federation	(RUS)</controllingFieldValue>
+            <valueName>Saint Petersburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Russia Federation	(RUS)</controllingFieldValue>
+            <valueName>Yekaterinburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Rwanda	(RWA)</controllingFieldValue>
+            <valueName>Butare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Rwanda	(RWA)</controllingFieldValue>
+            <valueName>Huye</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Rwanda	(RWA)</controllingFieldValue>
+            <valueName>Kigali</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Rwanda	(RWA)</controllingFieldValue>
+            <valueName>Musanze</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Kitts &amp; Nevis	(KNA)</controllingFieldValue>
+            <valueName>Basseterre</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Kitts &amp; Nevis	(KNA)</controllingFieldValue>
+            <valueName>Sandy Point</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gabon	(GAB)</controllingFieldValue>
+            <valueName>Franceville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gabon	(GAB)</controllingFieldValue>
+            <valueName>Libreville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gabon	(GAB)</controllingFieldValue>
+            <valueName>Oyem</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gabon	(GAB)</controllingFieldValue>
+            <valueName>Port-Gentil</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gambia	(GMB)</controllingFieldValue>
+            <valueName>Bakau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gambia	(GMB)</controllingFieldValue>
+            <valueName>Banjul</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gambia	(GMB)</controllingFieldValue>
+            <valueName>Brikama</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Gambia	(GMB)</controllingFieldValue>
+            <valueName>Serekunda</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Georgia	(GEO)</controllingFieldValue>
+            <valueName>Batumi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Georgia	(GEO)</controllingFieldValue>
+            <valueName>Kutaisi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Georgia	(GEO)</controllingFieldValue>
+            <valueName>Rustavi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Georgia	(GEO)</controllingFieldValue>
+            <valueName>Tbilisi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Germany	(DEU)</controllingFieldValue>
+            <valueName>Berlin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Germany	(DEU)</controllingFieldValue>
+            <valueName>Cologne</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Germany	(DEU)</controllingFieldValue>
+            <valueName>Frankfurt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Germany	(DEU)</controllingFieldValue>
+            <valueName>Hamburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Germany	(DEU)</controllingFieldValue>
+            <valueName>Munich</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ghana	(GHA)</controllingFieldValue>
+            <valueName>Accra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ghana	(GHA)</controllingFieldValue>
+            <valueName>Kumasi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ghana	(GHA)</controllingFieldValue>
+            <valueName>Takoradi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ghana	(GHA)</controllingFieldValue>
+            <valueName>Tamale</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Greece	(GRC)</controllingFieldValue>
+            <valueName>Athens</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Greece	(GRC)</controllingFieldValue>
+            <valueName>Heraklion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Greece	(GRC)</controllingFieldValue>
+            <valueName>Patras</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Greece	(GRC)</controllingFieldValue>
+            <valueName>Thessaloniki</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Grenada	(GRD)</controllingFieldValue>
+            <valueName>Gouyave</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Grenada	(GRD)</controllingFieldValue>
+            <valueName>Grenville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Grenada	(GRD)</controllingFieldValue>
+            <valueName>St. George&apos;s</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Grenada	(GRD)</controllingFieldValue>
+            <controllingFieldValue>Seychelles	(SYC)</controllingFieldValue>
+            <valueName>Victoria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Lucia	(LCA)</controllingFieldValue>
+            <valueName>Castries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Lucia	(LCA)</controllingFieldValue>
+            <valueName>Gros Islet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Vincent and the Grenadines	(VCT)</controllingFieldValue>
+            <controllingFieldValue>Guyana	(GUY)</controllingFieldValue>
+            <valueName>Georgetown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saint Vincent and the Grenadines	(VCT)</controllingFieldValue>
+            <valueName>Kingstown</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Samoa	(WSM)</controllingFieldValue>
+            <valueName>Apia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Samoa	(WSM)</controllingFieldValue>
+            <valueName>Salelologa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>San Marino	(SMR)</controllingFieldValue>
+            <valueName>San Marino</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>San Marino	(SMR)</controllingFieldValue>
+            <valueName>Serravalle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sao Tome and Principe	(STP)</controllingFieldValue>
+            <valueName>Príncipe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sao Tome and Principe	(STP)</controllingFieldValue>
+            <valueName>São Tomé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saudi Arabia	(SAU)</controllingFieldValue>
+            <valueName>Jeddah</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saudi Arabia	(SAU)</controllingFieldValue>
+            <valueName>Mecca</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saudi Arabia	(SAU)</controllingFieldValue>
+            <valueName>Medina</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Saudi Arabia	(SAU)</controllingFieldValue>
+            <valueName>Riyadh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Senegal	(SEN)</controllingFieldValue>
+            <valueName>Dakar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Senegal	(SEN)</controllingFieldValue>
+            <valueName>Kaolack</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Senegal	(SEN)</controllingFieldValue>
+            <valueName>Thiès</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Senegal	(SEN)</controllingFieldValue>
+            <valueName>Touba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Seychelles	(SYC)</controllingFieldValue>
+            <valueName>Anse Royale</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Seychelles	(SYC)</controllingFieldValue>
+            <valueName>Beau Vallon</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guatemala	(GTM)</controllingFieldValue>
+            <valueName>Guatemala City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guatemala	(GTM)</controllingFieldValue>
+            <valueName>Mixco</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guatemala	(GTM)</controllingFieldValue>
+            <valueName>Quetzaltenango</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guatemala	(GTM)</controllingFieldValue>
+            <valueName>Villa Nueva</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea	(GIN)</controllingFieldValue>
+            <valueName>Conakry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea	(GIN)</controllingFieldValue>
+            <valueName>Kankan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea	(GIN)</controllingFieldValue>
+            <valueName>Kindia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea	(GIN)</controllingFieldValue>
+            <valueName>Labé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea-Bissau	(GNB)</controllingFieldValue>
+            <valueName>Bafatá</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea-Bissau	(GNB)</controllingFieldValue>
+            <valueName>Bissau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea-Bissau	(GNB)</controllingFieldValue>
+            <valueName>Cacheu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guinea-Bissau	(GNB)</controllingFieldValue>
+            <valueName>Gabú</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guyana	(GUY)</controllingFieldValue>
+            <valueName>Anna Regina</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guyana	(GUY)</controllingFieldValue>
+            <valueName>Linden</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Guyana	(GUY)</controllingFieldValue>
+            <valueName>New Amsterdam</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Haiti	(HTI)</controllingFieldValue>
+            <valueName>Cap-Haïtien</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Haiti	(HTI)</controllingFieldValue>
+            <valueName>Gonaïves</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Haiti	(HTI)</controllingFieldValue>
+            <valueName>Les Cayes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Haiti	(HTI)</controllingFieldValue>
+            <valueName>Port-au-Prince</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Honduras	(HND)</controllingFieldValue>
+            <valueName>Choloma</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Honduras	(HND)</controllingFieldValue>
+            <valueName>La Ceiba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Honduras	(HND)</controllingFieldValue>
+            <valueName>San Pedro Sula</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Honduras	(HND)</controllingFieldValue>
+            <valueName>Tegucigalpa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sierra Leone	(SLE)</controllingFieldValue>
+            <valueName>Bo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sierra Leone	(SLE)</controllingFieldValue>
+            <valueName>Kenema</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Singapore	(SGP)</controllingFieldValue>
+            <valueName>Bedok</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Singapore	(SGP)</controllingFieldValue>
+            <valueName>Jurong East</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Singapore	(SGP)</controllingFieldValue>
+            <valueName>Singapore City</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovakia	(SVK)</controllingFieldValue>
+            <valueName>Bratislava</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovakia	(SVK)</controllingFieldValue>
+            <valueName>Košice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovakia	(SVK)</controllingFieldValue>
+            <valueName>Nitra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovenia	(SVN)</controllingFieldValue>
+            <valueName>Celje</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovenia	(SVN)</controllingFieldValue>
+            <valueName>Ljubljana</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Slovenia	(SVN)</controllingFieldValue>
+            <valueName>Maribor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Solomon Islands	(SLB)</controllingFieldValue>
+            <valueName>Auki</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Solomon Islands	(SLB)</controllingFieldValue>
+            <valueName>Gizo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Solomon Islands	(SLB)</controllingFieldValue>
+            <valueName>Honiara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Somalia	(SOM)</controllingFieldValue>
+            <valueName>Hargeisa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Somalia	(SOM)</controllingFieldValue>
+            <valueName>Kismayo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Somalia	(SOM)</controllingFieldValue>
+            <valueName>Mogadishu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Africa	(ZAF)</controllingFieldValue>
+            <valueName>Cape Town</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Africa	(ZAF)</controllingFieldValue>
+            <valueName>Durban</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Africa	(ZAF)</controllingFieldValue>
+            <valueName>Johannesburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Africa	(ZAF)</controllingFieldValue>
+            <valueName>Pretoria</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Sudan	(SSD)</controllingFieldValue>
+            <valueName>Juba</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Sudan	(SSD)</controllingFieldValue>
+            <valueName>Malakal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>South Sudan	(SSD)</controllingFieldValue>
+            <valueName>Wau</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Spain	(ESP)</controllingFieldValue>
+            <valueName>Barcelona</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Spain	(ESP)</controllingFieldValue>
+            <valueName>Bilbao</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Spain	(ESP)</controllingFieldValue>
+            <valueName>Madrid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Spain	(ESP)</controllingFieldValue>
+            <valueName>Seville</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sri Lanka	(LKA)</controllingFieldValue>
+            <valueName>Colombo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sri Lanka	(LKA)</controllingFieldValue>
+            <valueName>Galle</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sri Lanka	(LKA)</controllingFieldValue>
+            <valueName>Jaffna</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sri Lanka	(LKA)</controllingFieldValue>
+            <valueName>Kandy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sudan	(SDN)</controllingFieldValue>
+            <valueName>Khartoum</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sudan	(SDN)</controllingFieldValue>
+            <valueName>Omdurman</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sudan	(SDN)</controllingFieldValue>
+            <valueName>Port Sudan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suriname	(SUR)</controllingFieldValue>
+            <valueName>Moengo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suriname	(SUR)</controllingFieldValue>
+            <valueName>Nieuw Nickerie</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Suriname	(SUR)</controllingFieldValue>
+            <valueName>Paramaribo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sweden	(SWE)</controllingFieldValue>
+            <valueName>Gothenburg</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sweden	(SWE)</controllingFieldValue>
+            <valueName>Malmö</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sweden	(SWE)</controllingFieldValue>
+            <valueName>Stockholm</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switzerland	(CHE)</controllingFieldValue>
+            <valueName>Basel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switzerland	(CHE)</controllingFieldValue>
+            <valueName>Bern</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switzerland	(CHE)</controllingFieldValue>
+            <valueName>Geneva</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Switzerland	(CHE)</controllingFieldValue>
+            <valueName>Zurich</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Syrian Arab Republic	(SYR)</controllingFieldValue>
+            <valueName>Aleppo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Syrian Arab Republic	(SYR)</controllingFieldValue>
+            <valueName>Damascus</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Syrian Arab Republic	(SYR)</controllingFieldValue>
+            <valueName>Homs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Syrian Arab Republic	(SYR)</controllingFieldValue>
+            <valueName>Latakia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Taiwan, Province of China	(TWN)</controllingFieldValue>
+            <valueName>Kaohsiung</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Taiwan, Province of China	(TWN)</controllingFieldValue>
+            <valueName>Taichung</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Taiwan, Province of China	(TWN)</controllingFieldValue>
+            <valueName>Taipei</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tajikistan	(TJK)</controllingFieldValue>
+            <valueName>Dushanbe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tajikistan	(TJK)</controllingFieldValue>
+            <valueName>Khorugh</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tajikistan	(TJK)</controllingFieldValue>
+            <valueName>Khujand</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tanzania, United Republic of	(TZA)</controllingFieldValue>
+            <valueName>Arusha</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tanzania, United Republic of	(TZA)</controllingFieldValue>
+            <valueName>Dar es Salaam</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tanzania, United Republic of	(TZA)</controllingFieldValue>
+            <valueName>Dodoma</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tanzania, United Republic of	(TZA)</controllingFieldValue>
+            <valueName>Mwanza</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hungary	(HUN)</controllingFieldValue>
+            <valueName>Budapest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hungary	(HUN)</controllingFieldValue>
+            <valueName>Debrecen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hungary	(HUN)</controllingFieldValue>
+            <valueName>Miskolc</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hungary	(HUN)</controllingFieldValue>
+            <valueName>Szeged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Thailand	(THA)</controllingFieldValue>
+            <valueName>Bangkok</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Thailand	(THA)</controllingFieldValue>
+            <valueName>Chiang Mai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Thailand	(THA)</controllingFieldValue>
+            <valueName>Nakhon Ratchasima</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Thailand	(THA)</controllingFieldValue>
+            <valueName>Phuket</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iceland	(ISL)</controllingFieldValue>
+            <valueName>Akureyri</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iceland	(ISL)</controllingFieldValue>
+            <valueName>Hafnarfjörður</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iceland	(ISL)</controllingFieldValue>
+            <valueName>Kópavogur</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iceland	(ISL)</controllingFieldValue>
+            <valueName>Reykjavik</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Bangalore</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Chennai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Delhi</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Hyderabad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Kolkata</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Mumbai</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>India	(IND)</controllingFieldValue>
+            <valueName>Pune</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Togo	(TGO)</controllingFieldValue>
+            <valueName>Kara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Togo	(TGO)</controllingFieldValue>
+            <valueName>Lomé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Togo	(TGO)</controllingFieldValue>
+            <valueName>Sokodé</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indonesia	(IDN)</controllingFieldValue>
+            <valueName>Bandung</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indonesia	(IDN)</controllingFieldValue>
+            <valueName>Jakarta</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indonesia	(IDN)</controllingFieldValue>
+            <valueName>Medan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indonesia	(IDN)</controllingFieldValue>
+            <valueName>Semarang</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Indonesia	(IDN)</controllingFieldValue>
+            <valueName>Surabaya</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iran, Islamic Republic of	(IRN)</controllingFieldValue>
+            <valueName>Isfahan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iran, Islamic Republic of	(IRN)</controllingFieldValue>
+            <valueName>Karaj</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iran, Islamic Republic of	(IRN)</controllingFieldValue>
+            <valueName>Mashhad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iran, Islamic Republic of	(IRN)</controllingFieldValue>
+            <valueName>Tehran</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tonga	(TON)</controllingFieldValue>
+            <valueName>Neiafu</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tonga	(TON)</controllingFieldValue>
+            <valueName>Nuku&apos;alofa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iraq	(IRQ)</controllingFieldValue>
+            <valueName>Baghdad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iraq	(IRQ)</controllingFieldValue>
+            <valueName>Basra</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iraq	(IRQ)</controllingFieldValue>
+            <valueName>Erbil</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Iraq	(IRQ)</controllingFieldValue>
+            <valueName>Mosul</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Trinidad and Tobago	(TTO)</controllingFieldValue>
+            <valueName>Port of Spain</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Trinidad and Tobago	(TTO)</controllingFieldValue>
+            <valueName>San Fernando</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Trinidad and Tobago	(TTO)</controllingFieldValue>
+            <valueName>Scarborough</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ireland	(IRL)</controllingFieldValue>
+            <valueName>Cork</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ireland	(IRL)</controllingFieldValue>
+            <valueName>Dublin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ireland	(IRL)</controllingFieldValue>
+            <valueName>Galway</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ireland	(IRL)</controllingFieldValue>
+            <valueName>Limerick</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tunisia	(TUN)</controllingFieldValue>
+            <valueName>Kairouan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tunisia	(TUN)</controllingFieldValue>
+            <valueName>Sfax</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tunisia	(TUN)</controllingFieldValue>
+            <valueName>Tunis</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkey	(TUR)</controllingFieldValue>
+            <valueName>Ankara</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkey	(TUR)</controllingFieldValue>
+            <valueName>Bursa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkey	(TUR)</controllingFieldValue>
+            <valueName>Istanbul</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Turkey	(TUR)</controllingFieldValue>
+            <valueName>Izmir</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel	(ISR)</controllingFieldValue>
+            <valueName>Haifa</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel	(ISR)</controllingFieldValue>
+            <valueName>Jerusalem</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel	(ISR)</controllingFieldValue>
+            <valueName>Rishon LeZion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Israel	(ISR)</controllingFieldValue>
+            <valueName>Tel Aviv</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

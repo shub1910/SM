@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LitigationCaseTaskClosure</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(Task_Type__c, &apos;Litigation&apos;),
+CONTAINS(Subject, &apos;Pending with Legal Team for litigation&apos;),
+ISPICKVAL(Status, &apos;Completed&apos;),
+OR(
+ISPICKVAL(Dispute__c, &apos;Settled&apos;),
+ISPICKVAL(Dispute__c, &apos;&apos;),
+ISBLANK(Description)
+)
+)</errorConditionFormula>
+    <errorMessage>Please enter Correct Dispute Value and Comments before closing this task.</errorMessage>
+</ValidationRule>

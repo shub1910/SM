@@ -1,0 +1,54 @@
+<template>
+    <template if:false={cancel}>
+        <div class="spinner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+                </lightning-spinner>
+            </template>
+        </div>
+        <div class="slds-p-horizontal_small">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_7-of-12" >
+                        <lightning-textarea
+                            label="Description"
+                            placeholder="Add your Description"
+                            value={textAreaValue}
+                            required="true"
+                            onchange={handleDescription}>
+                        </lightning-textarea>
+                </div>
+            </div>
+            <br/>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_3-of-12" >
+                </div>
+                <div class="slds-col slds-size_3-of-12" >
+                        <h4><lightning-input type="checkbox" label="is Customer POA?" value={isCustomerPOA} onchange={isCustomerPOAHandler} ></lightning-input></h4>
+                    </div>
+            </div><br/>
+
+            <div class="slds-p-around_x-small">
+                <div class="slds-grid slds-gutters">
+                    <lightning-card title="Delay in Unit Handover Documents">
+                        <c-crm_-upload-docs parent="COCD" document-list={doclistCocd} class="CustomerPOA"
+                        onupdatetomap={handleUpdateToMap} onaddtomap={handleAddToMap} onloading={spinnerHandler}>
+                        </c-crm_-upload-docs>
+                    </lightning-card>
+                </div>
+            </div>
+
+            <br/><br/><br/><br/>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_3-of-12" >
+                </div>
+                <div class="slds-col slds-size_6-of-12" >
+                    <lightning-button-group>
+                <!--<lightning-button variant="brand" disabled={enableSubmit} label="Save as Draft" name ="SaveAsDraft" class="slds-float_left" onclick={saveCase}></lightning-button>&nbsp;&nbsp; -->
+                <lightning-button variant="brand" disabled={enableSubmit} label="Cancel" name ="cancel" class="slds-float_left" onclick={handleCancel}></lightning-button>&nbsp;&nbsp;
+                <lightning-button variant="brand" disabled={enableSubmit} label="Submit" name ="Submit" title="Submit" class="slds-float_left" onclick={saveCase}></lightning-button> 
+                    </lightning-button-group> 
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

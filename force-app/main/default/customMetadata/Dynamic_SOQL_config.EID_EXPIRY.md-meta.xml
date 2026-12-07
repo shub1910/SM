@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>EID_EXPIRY</label>
+    <protected>false</protected>
+    <values>
+        <field>Additional_ParamValues__c</field>
+        <value xsi:type="xsd:string">30</value>
+    </values>
+    <values>
+        <field>Bypass_process__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>FieldsAPI__c</field>
+        <value xsi:type="xsd:string">EID_Expiry_Date__c,EID_Number__c</value>
+    </values>
+    <values>
+        <field>GROUPBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Help_text__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>LIMITvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>OFFSETvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>ORDERBYvalue__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Query__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SObjectName__c</field>
+        <value xsi:type="xsd:string">Account</value>
+    </values>
+    <values>
+        <field>Used_For__c</field>
+        <value xsi:type="xsd:string">DOC_EXPIRY</value>
+    </values>
+    <values>
+        <field>WHEREConditions__c</field>
+        <value xsi:type="xsd:string">EID_Expiry_Date__c = :targetDate AND EID_Number__c != null</value>
+    </values>
+</CustomMetadata>

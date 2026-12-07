@@ -1,0 +1,44 @@
+.slds-card {
+    background: white;
+    border: 1px solid #d8dde6;
+    border-radius: .25rem;
+    padding: 1rem;
+}
+
+.slds-table_fixed-layout {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.slds-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Add styling for comparison view */
+.slds-box {
+    border: 1px solid #d8dde6;
+    border-radius: .25rem;
+    padding: 1rem;
+    background-color: #ffffff;
+}
+
+/* Highlight differences between original and modified plans */
+.highlight-changed {
+    background-color: rgba(253, 247, 199, 0.5);
+}
+
+.highlight-new {
+    background-color: rgba(213, 244, 218, 0.5);
+}
+
+.highlight-removed {
+    background-color: rgba(250, 216, 214, 0.5);
+    text-decoration: line-through;
+}
+
+.slds-text-heading_small {
+    font-weight: 700;
+    font-size: 1rem;
+}

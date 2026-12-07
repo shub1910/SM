@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Role__c</fullName>
+    <label>Designation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Owner</fullName>
+                <default>true</default>
+                <label>Owner</label>
+            </value>
+            <value>
+                <fullName>Authorized Signatory</fullName>
+                <default>false</default>
+                <label>Authorized Signatory</label>
+            </value>
+            <value>
+                <fullName>Share Holder / Partner</fullName>
+                <default>false</default>
+                <label>Share Holder / Partner</label>
+            </value>
+            <value>
+                <fullName>PARTNER</fullName>
+                <default>false</default>
+                <label>PARTNER</label>
+            </value>
+            <value>
+                <fullName>ACCOUNTANT</fullName>
+                <default>false</default>
+                <label>ACCOUNTANT</label>
+            </value>
+            <value>
+                <fullName>ADMIN</fullName>
+                <default>false</default>
+                <label>ADMIN</label>
+            </value>
+            <value>
+                <fullName>ADMIN MANAGER</fullName>
+                <default>false</default>
+                <label>ADMIN MANAGER</label>
+            </value>
+            <value>
+                <fullName>ADMIN MANAGER / CEO</fullName>
+                <default>false</default>
+                <label>ADMIN MANAGER / CEO</label>
+            </value>
+            <value>
+                <fullName>ADMIN OFFICER</fullName>
+                <default>false</default>
+                <label>ADMIN OFFICER</label>
+            </value>
+            <value>
+                <fullName>Administrative Assistant</fullName>
+                <default>false</default>
+                <label>Administrative Assistant</label>
+            </value>
+            <value>
+                <fullName>ADMINISTRATOR</fullName>
+                <default>false</default>
+                <label>ADMINISTRATOR</label>
+            </value>
+            <value>
+                <fullName>ADMINISTRATOR DIRECTOR</fullName>
+                <default>false</default>
+                <label>ADMINISTRATOR DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>ADMINISTRATOR MANAGER</fullName>
+                <default>false</default>
+                <label>ADMINISTRATOR MANAGER</label>
+            </value>
+            <value>
+                <fullName>AGENT</fullName>
+                <default>false</default>
+                <label>AGENT</label>
+            </value>
+            <value>
+                <fullName>AREA MANAGER</fullName>
+                <default>false</default>
+                <label>AREA MANAGER</label>
+            </value>
+            <value>
+                <fullName>ASSISTANT ACCOUNTANT</fullName>
+                <default>false</default>
+                <label>ASSISTANT ACCOUNTANT</label>
+            </value>
+            <value>
+                <fullName>assistant Professor</fullName>
+                <default>false</default>
+                <label>assistant Professor</label>
+            </value>
+            <value>
+                <fullName>ASSOCIATE DIRECTOR - FINANCIAL CONTROLLERSHIP</fullName>
+                <default>false</default>
+                <label>ASSOCIATE DIRECTOR - FINANCIAL CONTROLLERSHIP</label>
+            </value>
+            <value>
+                <fullName>BEAUTICIAN</fullName>
+                <default>false</default>
+                <label>BEAUTICIAN</label>
+            </value>
+            <value>
+                <fullName>Brand representative</fullName>
+                <default>false</default>
+                <label>Brand representative</label>
+            </value>
+            <value>
+                <fullName>BROKER</fullName>
+                <default>false</default>
+                <label>BROKER</label>
+            </value>
+            <value>
+                <fullName>BUSINESS DEVELOPER</fullName>
+                <default>false</default>
+                <label>BUSINESS DEVELOPER</label>
+            </value>
+            <value>
+                <fullName>BUSINESS OWNER</fullName>
+                <default>false</default>
+                <label>BUSINESS OWNER</label>
+            </value>
+            <value>
+                <fullName>BUSINESS PARTNER</fullName>
+                <default>false</default>
+                <label>BUSINESS PARTNER</label>
+            </value>
+            <value>
+                <fullName>BUSINESSMAN</fullName>
+                <default>false</default>
+                <label>BUSINESSMAN</label>
+            </value>
+            <value>
+                <fullName>CEO</fullName>
+                <default>false</default>
+                <label>CEO</label>
+            </value>
+            <value>
+                <fullName>CEO &amp; CO-FOUNDER</fullName>
+                <default>false</default>
+                <label>CEO &amp; CO-FOUNDER</label>
+            </value>
+            <value>
+                <fullName>CEO &amp; FOUNDER</fullName>
+                <default>false</default>
+                <label>CEO &amp; FOUNDER</label>
+            </value>
+            <value>
+                <fullName>CEO &amp; OWNER</fullName>
+                <default>false</default>
+                <label>CEO &amp; OWNER</label>
+            </value>
+            <value>
+                <fullName>CEO &amp; PARTNER</fullName>
+                <default>false</default>
+                <label>CEO &amp; PARTNER</label>
+            </value>
+            <value>
+                <fullName>CEO / HEAD BROKER</fullName>
+                <default>false</default>
+                <label>CEO / HEAD BROKER</label>
+            </value>
+            <value>
+                <fullName>CEO / OWNER</fullName>
+                <default>false</default>
+                <label>CEO / OWNER</label>
+            </value>
+            <value>
+                <fullName>CEO MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>CEO MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>CEO/DIRECTOR</fullName>
+                <default>false</default>
+                <label>CEO/DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>CEO/FOUNDER</fullName>
+                <default>false</default>
+                <label>CEO/FOUNDER</label>
+            </value>
+            <value>
+                <fullName>CEO/MANAGER</fullName>
+                <default>false</default>
+                <label>CEO/MANAGER</label>
+            </value>
+            <value>
+                <fullName>CEO/PARTNER</fullName>
+                <default>false</default>
+                <label>CEO/PARTNER</label>
+            </value>
+            <value>
+                <fullName>CHAIRMAN</fullName>
+                <default>false</default>
+                <label>CHAIRMAN</label>
+            </value>
+            <value>
+                <fullName>CHIEF EXECUTIVE</fullName>
+                <default>false</default>
+                <label>CHIEF EXECUTIVE</label>
+            </value>
+            <value>
+                <fullName>CHIEF MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>CHIEF MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>CMO</fullName>
+                <default>false</default>
+                <label>CMO</label>
+            </value>
+            <value>
+                <fullName>CO-CEO</fullName>
+                <default>false</default>
+                <label>CO-CEO</label>
+            </value>
+            <value>
+                <fullName>CO-FOUNDER &amp; MANAGER</fullName>
+                <default>false</default>
+                <label>CO-FOUNDER &amp; MANAGER</label>
+            </value>
+            <value>
+                <fullName>CO-FOUNDER &amp; MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>CO-FOUNDER &amp; MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>CO-FOUNDER/ CEO</fullName>
+                <default>false</default>
+                <label>CO-FOUNDER/ CEO</label>
+            </value>
+            <value>
+                <fullName>COMPANY OWNER</fullName>
+                <default>false</default>
+                <label>COMPANY OWNER</label>
+            </value>
+            <value>
+                <fullName>CONSULTANT</fullName>
+                <default>false</default>
+                <label>CONSULTANT</label>
+            </value>
+            <value>
+                <fullName>COO</fullName>
+                <default>false</default>
+                <label>COO</label>
+            </value>
+            <value>
+                <fullName>COO/MANAGER</fullName>
+                <default>false</default>
+                <label>COO/MANAGER</label>
+            </value>
+            <value>
+                <fullName>CUSTOMER SERVICE REPRESENTATIVE</fullName>
+                <default>false</default>
+                <label>CUSTOMER SERVICE REPRESENTATIVE</label>
+            </value>
+            <value>
+                <fullName>DENTIST</fullName>
+                <default>false</default>
+                <label>DENTIST</label>
+            </value>
+            <value>
+                <fullName>DESIGNATION / POSITION</fullName>
+                <default>false</default>
+                <label>DESIGNATION / POSITION</label>
+            </value>
+            <value>
+                <fullName>DEVELOPMENT MANAGER</fullName>
+                <default>false</default>
+                <label>DEVELOPMENT MANAGER</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR</fullName>
+                <default>false</default>
+                <label>DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR / OWNER</fullName>
+                <default>false</default>
+                <label>DIRECTOR / OWNER</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR OF SALES</fullName>
+                <default>false</default>
+                <label>DIRECTOR OF SALES</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR OF SALES/MANAGER</fullName>
+                <default>false</default>
+                <label>DIRECTOR OF SALES/MANAGER</label>
+            </value>
+            <value>
+                <fullName>DIRECTOR/ CO-FOUNDER</fullName>
+                <default>false</default>
+                <label>DIRECTOR/ CO-FOUNDER</label>
+            </value>
+            <value>
+                <fullName>DOCTOR</fullName>
+                <default>false</default>
+                <label>DOCTOR</label>
+            </value>
+            <value>
+                <fullName>DRIVER</fullName>
+                <default>false</default>
+                <label>DRIVER</label>
+            </value>
+            <value>
+                <fullName>EGYPT</fullName>
+                <default>false</default>
+                <label>EGYPT</label>
+            </value>
+            <value>
+                <fullName>EMPLOYEE</fullName>
+                <default>false</default>
+                <label>EMPLOYEE</label>
+            </value>
+            <value>
+                <fullName>ENGINEER</fullName>
+                <default>false</default>
+                <label>ENGINEER</label>
+            </value>
+            <value>
+                <fullName>EST. OWNER</fullName>
+                <default>false</default>
+                <label>EST. OWNER</label>
+            </value>
+            <value>
+                <fullName>EXECUTIVE DIRECTOR</fullName>
+                <default>false</default>
+                <label>EXECUTIVE DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>FINANCE MANAGER</fullName>
+                <default>false</default>
+                <label>FINANCE MANAGER</label>
+            </value>
+            <value>
+                <fullName>FOUNDER/CEO</fullName>
+                <default>false</default>
+                <label>FOUNDER/CEO</label>
+            </value>
+            <value>
+                <fullName>FOUNDER</fullName>
+                <default>false</default>
+                <label>FOUNDER</label>
+            </value>
+            <value>
+                <fullName>FOUNDER &amp; MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>FOUNDER &amp; MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>FOUNDER &amp; MANAGING PARTNER</fullName>
+                <default>false</default>
+                <label>FOUNDER &amp; MANAGING PARTNER</label>
+            </value>
+            <value>
+                <fullName>FOUNDER/COO</fullName>
+                <default>false</default>
+                <label>FOUNDER/COO</label>
+            </value>
+            <value>
+                <fullName>FOUNDER/MANAGER</fullName>
+                <default>false</default>
+                <label>FOUNDER/MANAGER</label>
+            </value>
+            <value>
+                <fullName>FOUNDING PARTNER</fullName>
+                <default>false</default>
+                <label>FOUNDING PARTNER</label>
+            </value>
+            <value>
+                <fullName>FRANCE</fullName>
+                <default>false</default>
+                <label>FRANCE</label>
+            </value>
+            <value>
+                <fullName>FREELANCER</fullName>
+                <default>false</default>
+                <label>FREELANCER</label>
+            </value>
+            <value>
+                <fullName>GENERAL MANAGER</fullName>
+                <default>false</default>
+                <label>GENERAL MANAGER</label>
+            </value>
+            <value>
+                <fullName>GENERAL MANAGER/ SHARE HOLDER</fullName>
+                <default>false</default>
+                <label>GENERAL MANAGER/ SHARE HOLDER</label>
+            </value>
+            <value>
+                <fullName>GM &amp; PARTNER</fullName>
+                <default>false</default>
+                <label>GM &amp; PARTNER</label>
+            </value>
+            <value>
+                <fullName>GROUP CEO &amp; MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>GROUP CEO &amp; MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>GROUP CHAIRMAN</fullName>
+                <default>false</default>
+                <label>GROUP CHAIRMAN</label>
+            </value>
+            <value>
+                <fullName>Group Managing Director</fullName>
+                <default>false</default>
+                <label>Group Managing Director</label>
+            </value>
+            <value>
+                <fullName>HEAD INTERNATIONAL SALES</fullName>
+                <default>false</default>
+                <label>HEAD INTERNATIONAL SALES</label>
+            </value>
+            <value>
+                <fullName>HEAD OF INTERNAL OPERATIONS</fullName>
+                <default>false</default>
+                <label>HEAD OF INTERNAL OPERATIONS</label>
+            </value>
+            <value>
+                <fullName>HEAD OF SALES</fullName>
+                <default>false</default>
+                <label>HEAD OF SALES</label>
+            </value>
+            <value>
+                <fullName>HEAD OF SALES/ CO-OWNER</fullName>
+                <default>false</default>
+                <label>HEAD OF SALES/ CO-OWNER</label>
+            </value>
+            <value>
+                <fullName>HOUSEWIFE</fullName>
+                <default>false</default>
+                <label>HOUSEWIFE</label>
+            </value>
+            <value>
+                <fullName>HR MANAGER</fullName>
+                <default>false</default>
+                <label>HR MANAGER</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL AGENT</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL AGENT</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL AGENY</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL AGENY</label>
+            </value>
+            <value>
+                <fullName>INDIVIDUAL REAL ESTATE AGENT</fullName>
+                <default>false</default>
+                <label>INDIVIDUAL REAL ESTATE AGENT</label>
+            </value>
+            <value>
+                <fullName>INSURANCE MANAGER</fullName>
+                <default>false</default>
+                <label>INSURANCE MANAGER</label>
+            </value>
+            <value>
+                <fullName>INTERNATIONAL DIRECTOR</fullName>
+                <default>false</default>
+                <label>INTERNATIONAL DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>INVESTOR</fullName>
+                <default>false</default>
+                <label>INVESTOR</label>
+            </value>
+            <value>
+                <fullName>IT ENGINEER</fullName>
+                <default>false</default>
+                <label>IT ENGINEER</label>
+            </value>
+            <value>
+                <fullName>LEGAL CONSULTANT</fullName>
+                <default>false</default>
+                <label>LEGAL CONSULTANT</label>
+            </value>
+            <value>
+                <fullName>LEGAL COUNSEL</fullName>
+                <default>false</default>
+                <label>LEGAL COUNSEL</label>
+            </value>
+            <value>
+                <fullName>MACHINE OPERATOR</fullName>
+                <default>false</default>
+                <label>MACHINE OPERATOR</label>
+            </value>
+            <value>
+                <fullName>MANAGER</fullName>
+                <default>false</default>
+                <label>MANAGER</label>
+            </value>
+            <value>
+                <fullName>MANAGER &amp; OWNER</fullName>
+                <default>false</default>
+                <label>MANAGER &amp; OWNER</label>
+            </value>
+            <value>
+                <fullName>MANAGER &amp; PARTNER</fullName>
+                <default>false</default>
+                <label>MANAGER &amp; PARTNER</label>
+            </value>
+            <value>
+                <fullName>MANAGER / PARTNER</fullName>
+                <default>false</default>
+                <label>MANAGER / PARTNER</label>
+            </value>
+            <value>
+                <fullName>MANAGER / SALES MANAGER</fullName>
+                <default>false</default>
+                <label>MANAGER / SALES MANAGER</label>
+            </value>
+            <value>
+                <fullName>MANAGER/OWNER</fullName>
+                <default>false</default>
+                <label>MANAGER/OWNER</label>
+            </value>
+            <value>
+                <fullName>MANAGERQ</fullName>
+                <default>false</default>
+                <label>MANAGERQ</label>
+            </value>
+            <value>
+                <fullName>MANAGING DIRECTOR</fullName>
+                <default>false</default>
+                <label>MANAGING DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>MANAGING DIRECTOR /OWNER</fullName>
+                <default>false</default>
+                <label>MANAGING DIRECTOR /OWNER</label>
+            </value>
+            <value>
+                <fullName>MANAGING DIRECTTOR</fullName>
+                <default>false</default>
+                <label>MANAGING DIRECTTOR</label>
+            </value>
+            <value>
+                <fullName>MANAGING PARTNER</fullName>
+                <default>false</default>
+                <label>MANAGING PARTNER</label>
+            </value>
+            <value>
+                <fullName>MARKETING MANAGER</fullName>
+                <default>false</default>
+                <label>MARKETING MANAGER</label>
+            </value>
+            <value>
+                <fullName>MARKETING SPECIALIST</fullName>
+                <default>false</default>
+                <label>MARKETING SPECIALIST</label>
+            </value>
+            <value>
+                <fullName>MEDIA MANAGER</fullName>
+                <default>false</default>
+                <label>MEDIA MANAGER</label>
+            </value>
+            <value>
+                <fullName>MEDICAL AUDITOR</fullName>
+                <default>false</default>
+                <label>MEDICAL AUDITOR</label>
+            </value>
+            <value>
+                <fullName>OFFICE EXECUTIVE</fullName>
+                <default>false</default>
+                <label>OFFICE EXECUTIVE</label>
+            </value>
+            <value>
+                <fullName>OFFICE MANAGER</fullName>
+                <default>false</default>
+                <label>OFFICE MANAGER</label>
+            </value>
+            <value>
+                <fullName>OPERATION DIRECTOR</fullName>
+                <default>false</default>
+                <label>OPERATION DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>OPERATION MANAGER</fullName>
+                <default>false</default>
+                <label>OPERATION MANAGER</label>
+            </value>
+            <value>
+                <fullName>OPERATIONS ANALYST</fullName>
+                <default>false</default>
+                <label>OPERATIONS ANALYST</label>
+            </value>
+            <value>
+                <fullName>OPERATIONS MANAGER</fullName>
+                <default>false</default>
+                <label>OPERATIONS MANAGER</label>
+            </value>
+            <value>
+                <fullName>OWNER / PARTNER</fullName>
+                <default>false</default>
+                <label>OWNER / PARTNER</label>
+            </value>
+            <value>
+                <fullName>OWNER/CHAIRMAN</fullName>
+                <default>false</default>
+                <label>OWNER/CHAIRMAN</label>
+            </value>
+            <value>
+                <fullName>OWNER/DIRECTOR</fullName>
+                <default>false</default>
+                <label>OWNER/DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>Owner/Manager/Agent/Admin</fullName>
+                <default>false</default>
+                <label>Owner/Manager/Agent/Admin</label>
+            </value>
+            <value>
+                <fullName>Partner &amp; General Manager</fullName>
+                <default>false</default>
+                <label>Partner &amp; General Manager</label>
+            </value>
+            <value>
+                <fullName>POA</fullName>
+                <default>false</default>
+                <label>POA</label>
+            </value>
+            <value>
+                <fullName>PRESIDENT</fullName>
+                <default>false</default>
+                <label>PRESIDENT</label>
+            </value>
+            <value>
+                <fullName>PROFESSIONAL PROPERTY PRACTITIONER</fullName>
+                <default>false</default>
+                <label>PROFESSIONAL PROPERTY PRACTITIONER</label>
+            </value>
+            <value>
+                <fullName>PROJECT MANAGER</fullName>
+                <default>false</default>
+                <label>PROJECT MANAGER</label>
+            </value>
+            <value>
+                <fullName>PROPERTY BROKER</fullName>
+                <default>false</default>
+                <label>PROPERTY BROKER</label>
+            </value>
+            <value>
+                <fullName>PROPERTY CONSULTANT</fullName>
+                <default>false</default>
+                <label>PROPERTY CONSULTANT</label>
+            </value>
+            <value>
+                <fullName>PROPRIETOR</fullName>
+                <default>false</default>
+                <label>PROPRIETOR</label>
+            </value>
+            <value>
+                <fullName>QUALITY CONTROLLER</fullName>
+                <default>false</default>
+                <label>QUALITY CONTROLLER</label>
+            </value>
+            <value>
+                <fullName>REAL ESTATE AGENT</fullName>
+                <default>false</default>
+                <label>REAL ESTATE AGENT</label>
+            </value>
+            <value>
+                <fullName>REALTOR</fullName>
+                <default>false</default>
+                <label>REALTOR</label>
+            </value>
+            <value>
+                <fullName>REASEARCH AND STUDIES MANAGER</fullName>
+                <default>false</default>
+                <label>REASEARCH AND STUDIES MANAGER</label>
+            </value>
+            <value>
+                <fullName>RELATIONSHIP MANAGER</fullName>
+                <default>false</default>
+                <label>RELATIONSHIP MANAGER</label>
+            </value>
+            <value>
+                <fullName>SALES</fullName>
+                <default>false</default>
+                <label>SALES</label>
+            </value>
+            <value>
+                <fullName>SALES AGENT</fullName>
+                <default>false</default>
+                <label>SALES AGENT</label>
+            </value>
+            <value>
+                <fullName>SALES DIRECTOR</fullName>
+                <default>false</default>
+                <label>SALES DIRECTOR</label>
+            </value>
+            <value>
+                <fullName>SALES EXECUTIVE</fullName>
+                <default>false</default>
+                <label>SALES EXECUTIVE</label>
+            </value>
+            <value>
+                <fullName>SALES MANAGER</fullName>
+                <default>false</default>
+                <label>SALES MANAGER</label>
+            </value>
+            <value>
+                <fullName>SALES MARKETING</fullName>
+                <default>false</default>
+                <label>SALES MARKETING</label>
+            </value>
+            <value>
+                <fullName>SALES OFFICER</fullName>
+                <default>false</default>
+                <label>SALES OFFICER</label>
+            </value>
+            <value>
+                <fullName>SALES REPRESENTATIVE</fullName>
+                <default>false</default>
+                <label>SALES REPRESENTATIVE</label>
+            </value>
+            <value>
+                <fullName>SELF-EMPLOYED</fullName>
+                <default>false</default>
+                <label>SELF-EMPLOYED</label>
+            </value>
+            <value>
+                <fullName>Senior Finance Director</fullName>
+                <default>false</default>
+                <label>Senior Finance Director</label>
+            </value>
+            <value>
+                <fullName>SENIOR SALES CONSULTANT</fullName>
+                <default>false</default>
+                <label>SENIOR SALES CONSULTANT</label>
+            </value>
+            <value>
+                <fullName>SHARE OWNER</fullName>
+                <default>false</default>
+                <label>SHARE OWNER</label>
+            </value>
+            <value>
+                <fullName>SHAREHOLDER</fullName>
+                <default>false</default>
+                <label>SHAREHOLDER</label>
+            </value>
+            <value>
+                <fullName>SHARES OWNER &amp; MANAGER</fullName>
+                <default>false</default>
+                <label>SHARES OWNER &amp; MANAGER</label>
+            </value>
+            <value>
+                <fullName>Shresholder</fullName>
+                <default>false</default>
+                <label>Shresholder</label>
+            </value>
+            <value>
+                <fullName>SIGNATORY</fullName>
+                <default>false</default>
+                <label>SIGNATORY</label>
+            </value>
+            <value>
+                <fullName>SR. ACCT MANAGER</fullName>
+                <default>false</default>
+                <label>SR. ACCT MANAGER</label>
+            </value>
+            <value>
+                <fullName>SR. INSURANCE &amp; CLAIMS SPECIALIST</fullName>
+                <default>false</default>
+                <label>SR. INSURANCE &amp; CLAIMS SPECIALIST</label>
+            </value>
+            <value>
+                <fullName>STUDENT</fullName>
+                <default>false</default>
+                <label>STUDENT</label>
+            </value>
+            <value>
+                <fullName>SUPERVISOR</fullName>
+                <default>false</default>
+                <label>SUPERVISOR</label>
+            </value>
+            <value>
+                <fullName>Teacher</fullName>
+                <default>false</default>
+                <label>Teacher</label>
+            </value>
+            <value>
+                <fullName>Team Admin</fullName>
+                <default>false</default>
+                <label>Team Admin</label>
+            </value>
+            <value>
+                <fullName>TELECOM ASSISTANT</fullName>
+                <default>false</default>
+                <label>TELECOM ASSISTANT</label>
+            </value>
+            <value>
+                <fullName>TELECOMMUNICATION ASSISTANT</fullName>
+                <default>false</default>
+                <label>TELECOMMUNICATION ASSISTANT</label>
+            </value>
+            <value>
+                <fullName>TRAINER</fullName>
+                <default>false</default>
+                <label>TRAINER</label>
+            </value>
+            <value>
+                <fullName>UNEMPLOYED</fullName>
+                <default>false</default>
+                <label>UNEMPLOYED</label>
+            </value>
+            <value>
+                <fullName>VICE PRESIDENT</fullName>
+                <default>false</default>
+                <label>VICE PRESIDENT</label>
+            </value>
+            <value>
+                <fullName>WAREHOUSE MANAGER</fullName>
+                <default>false</default>
+                <label>WAREHOUSE MANAGER</label>
+            </value>
+            <value>
+                <fullName>WEB DEVELOPER</fullName>
+                <default>false</default>
+                <label>WEB DEVELOPER</label>
+            </value>
+            <value>
+                <fullName>OTHER</fullName>
+                <default>false</default>
+                <label>OTHER</label>
+            </value>
+            <value>
+                <fullName>GROUP OPERATION</fullName>
+                <default>false</default>
+                <label>GROUP OPERATION</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

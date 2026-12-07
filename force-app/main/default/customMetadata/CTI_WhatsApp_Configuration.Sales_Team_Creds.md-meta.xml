@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Sales Team Creds</label>
+    <protected>false</protected>
+    <values>
+        <field>CTI_Flow_Id__c</field>
+        <value xsi:type="xsd:string">7f23eda2-0849-4597-896c-6d13de34e8f8</value>
+    </values>
+    <values>
+        <field>Department_Division__c</field>
+        <value xsi:type="xsd:string">Sales Team</value>
+    </values>
+    <values>
+        <field>From_Address__c</field>
+        <value xsi:type="xsd:string">971547150580</value>
+    </values>
+</CustomMetadata>

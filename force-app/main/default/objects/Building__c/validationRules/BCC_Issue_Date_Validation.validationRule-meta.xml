@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BCC_Issue_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>BCC_Issue_Date__c &lt;  ADDMONTHS( TODAY() ,-6)</errorConditionFormula>
+    <errorDisplayField>BCC_Issue_Date__c</errorDisplayField>
+    <errorMessage>The Issue Date cannot be earlier than 6 months from today.</errorMessage>
+</ValidationRule>

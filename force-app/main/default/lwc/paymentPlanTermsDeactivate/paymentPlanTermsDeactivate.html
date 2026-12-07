@@ -1,0 +1,14 @@
+<template>
+    <lightning-quick-action-panel title="Deactivate Payment Term">
+        <div if:true={isLoading} class="slds-is-relative">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+        <div class="slds-m-around_medium">
+            <p>Are you sure you want to deactivate this Payment Term?</p>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={closeAction} class="slds-m-right_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Confirm" onclick={handleConfirm}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

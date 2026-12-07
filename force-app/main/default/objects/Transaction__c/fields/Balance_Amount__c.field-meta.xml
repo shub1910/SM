@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Balance_Amount__c</fullName>
+    <description>Created this field for SOA template
+
+IF( NOT(ISBLANK(Invoie__c)), Invoice_Item__r.Invoice__r.Due_Amount__c  - Amount_Number__c, 
+ Debit_Memo__r.Debit_Amount_Number__c - Amount_Number__c
+
+)</description>
+    <externalId>false</externalId>
+    <formula>IF( NOT(ISBLANK(Invoie__c)), Invoice_Item__r.Invoice__r.Due_Amount_Inclusive_VAT__c  - Amount_Number__c, 
+ Debit_Memo__r.Debit_Amount_Number__c - Amount_Number__c
+
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Balance Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

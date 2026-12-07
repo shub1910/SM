@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_SOA_invocable</name>
+        <label>Send SOA invocable</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>SOAEmailService</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customBody</name>
+            <value>
+                <elementReference>customerBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>customerUnitId</name>
+            <value>
+                <elementReference>$Record.Existing_Customer_Unit__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>customSubject</name>
+            <value>
+                <elementReference>customSubject</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SOAEmailService</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Case_Status_check</name>
+        <label>Case Status check</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Closed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_SOA_invocable</targetReference>
+            </connector>
+            <label>Closed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>customerBody</name>
+        <dataType>String</dataType>
+        <expression>&apos;Please find your statement of account for unit &apos;+{!$Record.Existing_Customer_Unit__r.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>customSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Statement of Account : &apos;+{!$Record.Existing_Customer_Unit__r.Name}</expression>
+    </formulas>
+    <interviewLabel>Modification of SR - Bounce Cheque {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Modification of SR - Bounce Cheque</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Case_Status_check</targetReference>
+        </connector>
+        <filterFormula>IF({!$Record.RecordType.DeveloperName} = &apos;Bounce_Cheque&apos;, true, false)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

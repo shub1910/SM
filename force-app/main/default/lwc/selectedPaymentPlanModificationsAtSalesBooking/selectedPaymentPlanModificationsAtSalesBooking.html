@@ -1,0 +1,255 @@
+<template>
+    <lightning-quick-action-panel header="Amend/Change Plan" class="custom-modal">
+        <template if:true={isLoading}>
+            <lightning-spinner size="medium"></lightning-spinner>
+        </template>
+        
+        <!-- iterating list of payment line items here -->
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+            <div class="slds-col slds-size_2-of-12 slds-m-top_small slds-m-bottom_medium">
+                <div>
+                    <input type="radio" data-id="AmendPlan" name="fav_language" value="HTML" onchange={radioChangeHandler} checked={amendChecked}>
+                    <label class="slds-m-left_medium custom-font" >Amend Plan</label>
+                </div>
+                <div>
+                    <input type="radio" data-id="ChangePlan" name="fav_language" value="HTML" class="slds-m-top_small" onchange={radioChangeHandler} checked={changePlanChecked} disabled={invoiceGeneratedFound}/>
+                    <label class="slds-m-left_medium custom-font">Change Plan</label>
+                </div>
+            </div>
+            <template if:true={invoiceGeneratedFound}>
+                <div class="slds-col slds-size_4-of-12 slds-m-top_small slds-m-bottom_large">
+                    <span style="font-weight: bold;"> Note : You cannot change the payment plan if an invoice is generated for any of the following payment terms.</span>
+                </div>
+            </template>
+            <template if:true={changePlanChecked}>
+                <div class="slds-col slds-size_3-of-12 slds-m-top_small slds-m-bottom_large">
+                    <lightning-combobox
+                        placeholder="Select Payment Plan"
+                        options={listOfPaymentPlans}
+                        onchange={paymentPlanChangeHanler}>
+                    </lightning-combobox>
+                </div>
+            </template>
+        </div>
+        <template if:false={noRecordsFound}>
+            <!-- adding radio button to change amend plan and new plans -->
+            <template if:true={isDisplayPPLITable}>
+                <div class="header">
+                    <lightning-icon icon-name="standard:price_adjustment_matrix" size="medium"
+                        ></lightning-icon><!-- class="custom-icon" -->
+                    <h1 class="header-text">Amend payment plan</h1>
+                </div>
+            
+                <div>
+                    <lightning-button class="slds-float_right slds-p-top_x-small slds-m-bottom_x-small" variant="brand" label="Add"
+                    icon-name="utility:add" onclick={addNewScheduleItem}></lightning-button>
+                    <table
+                        class="customers slds-m-top_xx-large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <template for:each={scheduledPPHeaderLevelHeaders} for:item="header">
+                                    <th key={header}>
+                                        {header}
+                                    </th>
+                                </template>
+                                <th>Edit</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={scheduledPP} for:item="spp">
+                                <tr key={spp.index}>
+                                    <td>
+                                        {spp.SPName}
+                                    </td>
+                                     <td>
+                                        <lightning-combobox name='DueType' value={spp.DueType} 
+                                        data-id={spp.index} options={spp.listOfDueTypes} class="spDueType"
+                                        onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                    </td>
+                                    <td>
+                                        <lightning-input type="date" data-id={spp.index} name='date' class="spDateClass" value={spp.SPDate} disabled={spp.isDisabled} onchange={schedulePPLineItemsChangeHandler} ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input type="number" data-id={spp.index} name='percentage'  value={spp.SPPercent} disabled={spp.isDisabled} onchange={schedulePPLineItemsChangeHandler} step="0.01"></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-combobox name='milestone' value={spp.SPPayment_Milestone} 
+                                        data-id={spp.index} options={spp.listOfMileStones} class="spMilestone"
+                                        onchange={schedulePPLineItemsChangeHandler} disabled={spp.isDisabled}></lightning-combobox>
+                                    </td>
+                                    <td><lightning-formatted-text value={spp.MilestoneArabicName}></lightning-formatted-text></td>
+                                    <td>
+                                        <lightning-button-icon variant="bare" data-id={spp.index} icon-name="utility:edit"
+                                            alternative-text="edit" size="large"
+                                            onclick={editscheduledPlanHandler} disabled={spp.isInvoiceGenerated}></lightning-button-icon>
+                                    </td>
+                                    <td>
+                                        <lightning-button-icon variant="bare" data-id={spp.index} icon-name="utility:delete"
+                                            alternative-text="Remove" size="large"
+                                            onclick={removescheduledPlanHandler} disabled={spp.isInvoiceGenerated}></lightning-button-icon>
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td style="font-weight: bold;">Total percentage {percentSum}%</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </template>
+        <template if:true={noRecordsFound}>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-p-around_medium" role="alert">
+                    <h2>
+                        <b> No Records Found</b>
+                    </h2>
+                </div>
+            </div>
+        </template>
+        <!-- display final inventory table start here -->
+         <!-- CODE BLOCK COMMENTED BY DEEPAK DONOT DELETE -->
+        <!-- <div if:true={displayPreview}>
+            
+            <div class="header" style="margin-top: 30px;">
+                <lightning-icon icon-name="standard:manual_discounts" size="medium"
+                    ></lightning-icon>
+                <h1 class="header-text">Amend discounts and tokens</h1>
+                
+            </div>
+            <table class="customers slds-m-top_large slds-table_cell-buffer slds-no-row-hover slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                       
+                        <th>Name</th>
+                        <th style="text-align: right;">Unit Price</th>
+                        <th style="text-align: right;">Other Charges</th>
+                        <th style="text-align: right;">Reg Fee</th>
+                        <th style="text-align: right;">Discount Amount</th>
+                        <th style="text-align: right;">Selling Price</th>
+                        <th style="text-align: right;">Net Amount</th>
+                        <th>Project Name</th>
+                        <th>Token Amount</th>
+                        <th>Apply Discount in %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={bookedUnitList} for:item="inv">
+                        <tr key={inv.selectedUnit.Id}>
+                            <td>
+                                <span data-id={inv.selectedUnit.Id} onclick={redirectToUnitHandler}
+                                    style="color:#014486;cursor: pointer;">
+                                    {inv.selectedUnit.Name}
+                                </span>
+                                
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.selectedUnit.Unit_Price_Number__c} minimum-fraction-digits="2"></lightning-formatted-number>
+
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.otherCharges} minimum-fraction-digits="2"></lightning-formatted-number>
+
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.regisFees} minimum-fraction-digits="2"></lightning-formatted-number>
+
+                            </td>
+                           
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.discountAmount} minimum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.sellingPrice} minimum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                            <td style="text-align: right;">
+                                <lightning-formatted-number
+                                    value={inv.netAmount} minimum-fraction-digits="2"></lightning-formatted-number>
+                            </td>
+                            <td>
+                                {inv.selectedUnit.Project__r.Name}
+                            </td>
+                            <td>
+                                <lightning-input type="number" class="newTokenClass" data-id={inv.selectedUnit.Id}
+                                    value={inv.newTokenAmount}
+                                    onchange={handleTokenAmountChange} step="0.01"></lightning-input>
+                            </td>
+                            <td>
+                                <div style="display: flex;">
+                                    <lightning-combobox
+                                        name="disctype"
+                                        value={inv.discountTypeDefaultValue}
+                                        data-id={inv.selectedUnit.Id} 
+                                        options={inv.discountType}
+                                        onchange={handleApplyDiscountTypeChangeHandler} 
+                                        disabled={inv.isApplicableForDiscount}>
+                                    </lightning-combobox>
+                                    <lightning-input type="number" data-id={inv.selectedUnit.Id}
+                                        disabled={inv.isApplicableForDiscount} class="discountClass" onchange={handleApplyDiscountChange} step="0.001">
+                                    </lightning-input>
+                                    <lightning-button data-id={inv.selectedUnit.Id} style="margin-top: 14px;" variant="brand" class="slds-m-left_x-small" label="Apply" disabled={inv.isApplyBtnDisabled} onclick={discountApplyHandler}></lightning-button>
+                                </div>
+                                
+                            </td>
+                            
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            
+        </div> -->
+        <!-- CODE BLOCK COMMENTED BY DEEPAK DONOT DELETE -->
+        <!-- display final inventory table ends here -->
+        <div slot="footer">
+            <lightning-button
+                variant="neutral"
+                label="Cancel"
+                onclick={closeHandler}
+            ></lightning-button>
+            <lightning-button
+                variant="brand"
+                label="Save"
+                class="slds-m-left_x-small"
+                onclick={proceedScheduledPlan}
+            ></lightning-button>
+            <template if:true={isRequestForCorrection}>
+                <lightning-button icon-position="right" class="slds-m-left_x-small" label="Resubmit for approval" variant="brand" slot="actions"
+                    onclick={resubmitForApproval}></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+    <template if:true={remarksModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_small">
+            
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-03" class="slds-modal__title slds-hyphenate">Remarks</h1>
+                </div>
+                
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <lightning-textarea label="Remarks" class="correction" placeholder="type here..."  value={correctionValue} onchange={correctionRemarksHandler}></lightning-textarea>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button class="slds-m-right_medium correctionBtn" label="Submit"  style="border:none;"  icon-name="utility:record_update" variant="brand" icon-position="right" onclick={finalCorrectionHandler}></lightning-button>
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close"
+                        onclick={remarkCloseHandler}>Close</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

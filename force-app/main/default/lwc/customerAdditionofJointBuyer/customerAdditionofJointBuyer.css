@@ -1,0 +1,26 @@
+.dummy{
+	color : blue;
+}
+.custom-header {
+    background-color: #1589ee; /* Salesforce blue */
+    color: white;
+}
+
+ 
+.slds-table_bordered th {
+    border: 1px solid #d8dde6; /* Light gray border */
+}
+
+.ownership-percentage-cell {
+    display: flex;
+    align-items: center;
+}
+
+.small-input {
+    width: 70px; /* Adjust width as needed */
+    margin-right: 10px;
+}
+
+.edit-button, .save-button {
+    margin-left: 10px;
+}

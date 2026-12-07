@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Balance_Due_Collection_Property__c</fullName>
+    <label>Balance Due Collection(Property)</label>
+    <summarizedField>Payment_Line_Item__c.Balance_to_Pay__c</summarizedField>
+    <summaryFilterItems>
+        <field>Payment_Line_Item__c.Invoice_Generated__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Payment_Line_Item__c.Selected_Payment_Plan__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

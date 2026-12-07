@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Term_List__c</fullName>
+    <label>Payment Term</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>420 Days</fullName>
+                <default>false</default>
+                <label>420 Days</label>
+            </value>
+            <value>
+                <fullName>30 Days</fullName>
+                <default>false</default>
+                <label>30 Days</label>
+            </value>
+            <value>
+                <fullName>360 Days</fullName>
+                <default>false</default>
+                <label>360 Days</label>
+            </value>
+            <value>
+                <fullName>30 NET</fullName>
+                <default>false</default>
+                <label>30 NET</label>
+            </value>
+            <value>
+                <fullName>300 Days</fullName>
+                <default>false</default>
+                <label>300 Days</label>
+            </value>
+            <value>
+                <fullName>270 Days</fullName>
+                <default>false</default>
+                <label>270 Days</label>
+            </value>
+            <value>
+                <fullName>240 Days</fullName>
+                <default>false</default>
+                <label>240 Days</label>
+            </value>
+            <value>
+                <fullName>780 Days</fullName>
+                <default>false</default>
+                <label>780 Days</label>
+            </value>
+            <value>
+                <fullName>210 Days</fullName>
+                <default>false</default>
+                <label>210 Days</label>
+            </value>
+            <value>
+                <fullName>180 Days</fullName>
+                <default>false</default>
+                <label>180 Days</label>
+            </value>
+            <value>
+                <fullName>690 Days</fullName>
+                <default>false</default>
+                <label>690 Days</label>
+            </value>
+            <value>
+                <fullName>150 Days</fullName>
+                <default>false</default>
+                <label>150 Days</label>
+            </value>
+            <value>
+                <fullName>120 Days</fullName>
+                <default>false</default>
+                <label>120 Days</label>
+            </value>
+            <value>
+                <fullName>600 Days</fullName>
+                <default>false</default>
+                <label>600 Days</label>
+            </value>
+            <value>
+                <fullName>90 Days</fullName>
+                <default>false</default>
+                <label>90 Days</label>
+            </value>
+            <value>
+                <fullName>60 Days</fullName>
+                <default>false</default>
+                <label>60 Days</label>
+            </value>
+            <value>
+                <fullName>510 Days</fullName>
+                <default>false</default>
+                <label>510 Days</label>
+            </value>
+            <value>
+                <fullName>450 Days</fullName>
+                <default>false</default>
+                <label>450 Days</label>
+            </value>
+            <value>
+                <fullName>Immediate</fullName>
+                <default>false</default>
+                <label>Immediate</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
