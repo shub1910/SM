@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>AppSetting.Commission_Admin_Min_Paid_Percent</members>
+        <members>AppSetting.Commission_Oqood_Min_Paid_Percent</members>
+        <members>AppSetting.Commission_DP_Min_Paid_Percent</members>
+        <members>AppSetting.Commission_Down_Payment_Rate_Cutoff</members>
+        <name>CustomMetadata</name>
+    </types>
+    <version>67.0</version>
+</Package>

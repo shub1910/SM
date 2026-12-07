@@ -4,6 +4,17 @@
     <active>true</active>
     <label>Applicable</label>
     <picklistValues>
+        <picklist>Cancellation_OraclePaymentStatus__c</picklist>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Success</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Credit_Memo_Type__c</picklist>
         <values>
             <fullName>Broker deal credit note</fullName>
@@ -11,10 +22,6 @@
         </values>
         <values>
             <fullName>Early settlement Discount JV</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>FGR Fund Transfer</fullName>
             <default>false</default>
         </values>
         <values>
@@ -69,6 +76,82 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>E_Invoice_Exchange_Status__c</picklist>
+        <values>
+            <fullName>delivered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>not_required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>processing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>E_Invoice_Flick_Status__c</picklist>
+        <values>
+            <fullName>failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>sucess</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>under_processing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>E_Invoice_Overall_Status__c</picklist>
+        <values>
+            <fullName>completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>processing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>E_Invoice_Reporting_Status__c</picklist>
+        <values>
+            <fullName>cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>not_required</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>processing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>reported</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>OraclePaymentStatus__c</picklist>
         <values>
             <fullName>PAID</fullName>
@@ -87,6 +170,17 @@
         </values>
         <values>
             <fullName>Received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sync_OraclePaymentStatus__c</picklist>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Success</fullName>
             <default>false</default>
         </values>
     </picklistValues>

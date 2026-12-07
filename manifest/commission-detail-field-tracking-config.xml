@@ -1,0 +1,525 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<FieldTrackingConfigurations>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Chief_Sales_Officer__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>CSO_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>CSO_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>CSO_Commission__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>CSO_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_1_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_1_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_1_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_1_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_2_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_2_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_2_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_2_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_3_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_3_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_3_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_3_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PC_Commission__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Property_Consultant__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Prop_Consultant__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PVA_Manager_Bonus_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PVA_Manager_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PVA_Manager_Commission_Percent__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PVA_Manager_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PVA_Manager_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_Agent_Bonus_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_Agent_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_Agent_Commission_Percent__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_Agent_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_Agent_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_HOD_Bonus_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_HOD_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_HOD_Commission_Percent__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_HOD_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>PV_HOD_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_1_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_1_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_1_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_1_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_2_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_2_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_2_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_2_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_3_Bonus_Amount_1_c__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_3_Bonus_Amount_2_c__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_3_Bonus_Amount_3_c__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_3_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_VP__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TSA_Manager_Bonus_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TSA_Manager_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TSA_Manager_Commission_Percent__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TSA_Manager_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TSA_Manager_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TS_Agent_Bonus_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TS_Agent_Commission_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TS_Agent_Commission_Percent__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TS_Agent_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>TS_Agent_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>VP_of_Sales2_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>VP_of_Sales3_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>VP_of_Sales_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>VP_of_Sales_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>VP_of_Sales__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Property_Consultant_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Property_Consultant_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Property_Consultant_2_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Property_Consultant_3_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_User__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_1_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_1_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_1_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_1_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_2_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3_Bonus_Amount_1__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3_Bonus_Amount_2__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3_Bonus_Amount_3__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+  <Field_Tracking_Config__c>
+    <Object_API__c>Commission_Detail__c</Object_API__c>
+    <Object_Name__c>Commission Detail</Object_Name__c>
+    <Field_API__c>Sales_Director_3_Deduction_Amount__c</Field_API__c>
+    <Is_Active__c>true</Is_Active__c>
+  </Field_Tracking_Config__c>
+</FieldTrackingConfigurations>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__Tab</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__HomePage,lightning__RecordPage">
+            <property name="showFileUploadButton" type="Boolean" default="false" label="Show File Upload Button" />
+            <property name="sfUpload" type="Boolean" default="false" label="SF Upload?" description="When checked, uploads files to Salesforce (Files) instead of S3." />
+            <property name="maxFileSizeMB" type="Integer" default="4" label="Maximum File Size (MB)" />
+            <property name="showFileReplaceButton" type="Boolean" default="false" label="Show File Replace Button" />
+            <property name="showEOIDocumentsUpload" type="Boolean" default="false" label="Is EOI Documents Upload" />
+            <property name="showLastModifiedInfo" type="Boolean" default="false" label="Show Last Modified Info" />
+            <property name="folderPath"  type="String"  label="Folder Path"  description="Leave blank to auto-use the parent record type (e.g. 'EOI', 'Account')" />
+            <property name="showDeleteButton" type="Boolean" default="false" label="Show Delete Button" />
+        </targetConfig>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="Record Id" />
+            <property name="showFileUploadButton" type="Boolean" default="false" label="Show File Upload Button" />
+            <property name="sfUpload" type="Boolean" default="false" label="SF Upload?" description="When checked, uploads files to Salesforce (Files) instead of S3." />
+            <property name="maxFileSizeMB" type="Integer" default="4" label="Maximum File Size (MB)" />
+            <property name="showFileReplaceButton" type="Boolean" default="false" label="Show File Replace Button" />
+            <property name="showEOIDocumentsUpload" type="Boolean" default="false" label="Is EOI Documents Upload" />
+            <property name="showLastModifiedInfo" type="Boolean" default="false" label="Show Last Modified Info" />
+            <property name="folderPath"  type="String"  label="Folder Path"  description="Leave blank to auto-use the parent record type (e.g. 'EOI', 'Account')" />
+            <property name="showDeleteButton" type="Boolean" default="false" label="Show Delete Button" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

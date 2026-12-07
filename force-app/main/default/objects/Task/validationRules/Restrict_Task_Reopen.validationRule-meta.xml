@@ -3,38 +3,47 @@
     <fullName>Restrict_Task_Reopen</fullName>
     <active>true</active>
     <errorConditionFormula>AND(
-  ISCHANGED(Status),
-  NOT(
-    OR(
-      OR(
-        $Profile.Name = &quot;Sales Operations&quot;,
-        $Profile.Name = &quot;Finance&quot;,
-        $Profile.Name = &quot;System Administrator&quot;,
-        $Profile.Name = &quot;Agency Operation Team&quot;,
-        $Profile.Name = &quot;Sales Admin&quot;,
+ISCHANGED(Status),
+NOT(
+OR(
+OR(
+$Profile.Name = &quot;Sales Operations&quot;,
+$Profile.Name = &quot;Finance&quot;,
+$Profile.Name = &quot;System Administrator&quot;,
+$Profile.Name = &quot;Agency Operation Team&quot;,
+$Profile.Name = &quot;Sales Admin&quot;,
 $Profile.Name = &quot;Head of Agency&quot;
-
-      ),
-      ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
-      AND(
-        $Profile.Name = &quot;Finance&quot;,
-        ISPICKVAL(Task_Type__c, &quot;POP&quot;),
-        ISPICKVAL(PRIORVALUE(Status), &quot;Not Yet Realised in Bank&quot;)
-      ),
-      AND(
-        ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
-        ISPICKVAL(Status, &quot;Auto Rejected&quot;)
-      ),
-      AND(
-        ISPICKVAL(PRIORVALUE(Status), &quot;Auto Rejected&quot;),
-        ISPICKVAL(Status, &quot;Open&quot;)
-      ),
-      AND(
-        ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
-        ISPICKVAL(Status, &quot;Completed&quot;)
-      )
-    )
-  )
+),
+TEXT($User.UserType) = &quot;AutomatedProcess&quot;,
+ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
+AND(
+$Profile.Name = &quot;Finance&quot;,
+ISPICKVAL(Task_Type__c, &quot;POP&quot;),
+ISPICKVAL(PRIORVALUE(Status), &quot;Not Yet Realised in Bank&quot;)
+),
+AND(
+ISPICKVAL(PRIORVALUE(Status), &quot;Open&quot;),
+ISPICKVAL(Status, &quot;Auto Rejected&quot;)
+),
+AND(
+ISPICKVAL(PRIORVALUE(Status), &quot;Auto Rejected&quot;),
+ISPICKVAL(Status, &quot;Open&quot;)
+),
+AND(
+ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
+ISPICKVAL(Status, &quot;Completed&quot;)
+),
+AND(
+RecordType.DeveloperName = &quot;Receipt_Allocation&quot;,
+Subject = &quot;3rd Party Documents Arrangement&quot;,
+ISPICKVAL(PRIORVALUE(Status), &quot;On Hold&quot;),
+OR(
+$Profile.Name = &quot;Collection Executive&quot;,
+$Profile.Name = &quot;Collection Executive Manager&quot;
+)
+)
+)
+)
 )</errorConditionFormula>
     <errorMessage>Only Admins can reopen tasks.</errorMessage>
 </ValidationRule>

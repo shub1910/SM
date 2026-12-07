@@ -1,28 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
     <available>true</available>
-    <description>Customer Unit invoice email, based on the Send Receipt HTML Email Template.</description>
+    <description>Customer Unit tax invoice email with customer, project and unit details.</description>
     <encodingKey>UTF-8</encodingKey>
     <name>Send Invoice HTML Email Template</name>
     <style>none</style>
-    <subject>Invoice Email - {!Customer_Unit__c.Sales_Booking__c} - {!Customer_Unit__c.Name} - {!Customer_Unit__c.Project_Name__c}</subject>
+    <subject>Samana Tax Invoice-{!Customer_Unit__c.Project_Name__c}-{!Customer_Unit__c.Name}</subject>
     <textOnly>Dear Valued Client,
-
 Greetings of the day!!
+As requested, please find attached the Tax Invoice for {!Customer_Unit__c.Project_Name__c}- {!Customer_Unit__c.Name}.
 
-As requested, please find attached invoices for your kind reference for {!Customer_Unit__c.Sales_Booking__c} – {!Customer_Unit__c.Name} - {!Customer_Unit__c.Project_Name__c}.
-
-Kindly refer to the attached invoices for the payment details and due dates.
-
-If you have any questions or require further assistance, feel free to contact us at:
-Email: collections@samanadevelopers.com
-Contact: 800726262
-
-Thank you for choosing SAMANA.
-
-Best regards,
-SAMANA Developers
-Level 4, Building 7, Bay Square, Business Bay
-P O Box 44026, United Arab Emirates</textOnly>
+Regards,
+Samana Developers</textOnly>
     <type>custom</type>
+    <uiType>Aloha</uiType>
 </EmailTemplate>

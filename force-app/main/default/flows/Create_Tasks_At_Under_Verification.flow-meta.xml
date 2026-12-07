@@ -4,7 +4,7 @@
         <name>Trigger_KYC_OCR</name>
         <label>Trigger KYC OCR</label>
         <locationX>1634</locationX>
-        <locationY>1703</locationY>
+        <locationY>2411</locationY>
         <actionName>KYCOCRService</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>Automatic</flowTransactionModel>
@@ -25,7 +25,7 @@
         <name>Update_Open_tasks</name>
         <label>Update Open tasks</label>
         <locationX>3834</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <actionName>SalesBookingCancelledTasksUpdate</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -44,7 +44,7 @@
         <name>add_inventory_ids1</name>
         <label>add inventory ids</label>
         <locationX>2338</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <assignmentItems>
             <assignToReference>InventoryIds</assignToReference>
             <operator>Add</operator>
@@ -60,7 +60,7 @@
         <name>Copy_1_of_Add_inventory_To_List</name>
         <label>Add inventory To List</label>
         <locationX>2470</locationX>
-        <locationY>2087</locationY>
+        <locationY>2795</locationY>
         <assignmentItems>
             <assignToReference>InventoriesToUpdate</assignToReference>
             <operator>Add</operator>
@@ -76,7 +76,7 @@
         <name>Update_Inventory_At_DP_Short</name>
         <label>Update Inventory At DP Short</label>
         <locationX>2338</locationX>
-        <locationY>1895</locationY>
+        <locationY>2603</locationY>
         <assignmentItems>
             <assignToReference>Iterate_on_Inventories1.Inventory_Status__c</assignToReference>
             <operator>Assign</operator>
@@ -106,7 +106,7 @@
         <name>Update_Inventory_To_Available1</name>
         <label>Update Inventory To Available</label>
         <locationX>2602</locationX>
-        <locationY>1895</locationY>
+        <locationY>2603</locationY>
         <assignmentItems>
             <assignToReference>Iterate_on_Inventories1.Inventory_Status__c</assignToReference>
             <operator>Assign</operator>
@@ -136,7 +136,7 @@
         <name>check_booking_type</name>
         <label>check booking type</label>
         <locationX>1502</locationX>
-        <locationY>1487</locationY>
+        <locationY>2195</locationY>
         <defaultConnector>
             <targetReference>Create_Task_Verify_the_KYC_Details</targetReference>
         </defaultConnector>
@@ -158,7 +158,7 @@
         <name>check_booking_type_for_AML</name>
         <label>check booking type for AML</label>
         <locationX>380</locationX>
-        <locationY>1595</locationY>
+        <locationY>2303</locationY>
         <defaultConnector>
             <targetReference>Copy_1_of_Create_Task_Verify_the_AML_details</targetReference>
         </defaultConnector>
@@ -183,7 +183,7 @@
         <name>check_deal_Status</name>
         <label>check deal Status</label>
         <locationX>2387</locationX>
-        <locationY>1055</locationY>
+        <locationY>1763</locationY>
         <defaultConnector>
             <targetReference>Update_Customer_Units_4</targetReference>
         </defaultConnector>
@@ -363,7 +363,7 @@
         <name>check_deal_Status_0_0</name>
         <label>Check Deal &amp; Oqood Status</label>
         <locationX>2387</locationX>
-        <locationY>431</locationY>
+        <locationY>947</locationY>
         <defaultConnector>
             <targetReference>check_deal_Status</targetReference>
         </defaultConnector>
@@ -386,7 +386,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Customer_Units3_0_0</targetReference>
+                <targetReference>Get_Finance_Approval_Queue</targetReference>
             </connector>
             <label>Deal Sold</label>
         </rules>
@@ -410,7 +410,7 @@
         <name>Check_No_POP</name>
         <label>Check No POP</label>
         <locationX>677</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <defaultConnector>
             <targetReference>Copy_1_of_check_booking_type</targetReference>
         </defaultConnector>
@@ -435,7 +435,7 @@
         <name>Copy_1_of_check_booking_type</name>
         <label>Copy 1 of check booking type</label>
         <locationX>974</locationX>
-        <locationY>1487</locationY>
+        <locationY>2195</locationY>
         <defaultConnector>
             <targetReference>Create_Upload_POP_Task</targetReference>
         </defaultConnector>
@@ -460,7 +460,7 @@
         <name>has_origin_case</name>
         <label>has origin case</label>
         <locationX>182</locationX>
-        <locationY>1811</locationY>
+        <locationY>2519</locationY>
         <defaultConnector>
             <targetReference>Create_Task_Verify_the_AML_details</targetReference>
         </defaultConnector>
@@ -485,7 +485,7 @@
         <name>How_SB_is_Auto_Rejected</name>
         <label>How SB is Auto Rejected ?</label>
         <locationX>2470</locationX>
-        <locationY>1787</locationY>
+        <locationY>2495</locationY>
         <defaultConnector>
             <targetReference>Update_Inventory_To_Available1</targetReference>
         </defaultConnector>
@@ -509,8 +509,8 @@
     <decisions>
         <name>Is_Oqood_Completed</name>
         <label>Oqood Completed or Submitted to DLD</label>
-        <locationX>2387</locationX>
-        <locationY>647</locationY>
+        <locationX>2431</locationX>
+        <locationY>1055</locationY>
         <defaultConnector>
             <targetReference>Update_CU_Oqood_Status</targetReference>
         </defaultConnector>
@@ -556,7 +556,7 @@
         <name>iterate_on_customer_units1</name>
         <label>iterate on customer units</label>
         <locationX>2250</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <collectionReference>get_customer_units1</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -570,7 +570,7 @@
         <name>Iterate_on_Inventories1</name>
         <label>Iterate on Inventories</label>
         <locationX>2250</locationX>
-        <locationY>1679</locationY>
+        <locationY>2387</locationY>
         <collectionReference>Get_Inventories1</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -603,7 +603,7 @@
         <name>Copy_1_of_Create_Task_Verify_the_AML_details</name>
         <label>Copy 1 of Create Task  (Verify the AML details)</label>
         <locationX>578</locationX>
-        <locationY>1703</locationY>
+        <locationY>2411</locationY>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
@@ -659,7 +659,7 @@
         <name>Copy_1_of_Create_Upload_POP_Task</name>
         <label>Copy 1 of Create Upload POP Task</label>
         <locationX>842</locationX>
-        <locationY>1595</locationY>
+        <locationY>2303</locationY>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
@@ -718,10 +718,57 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>Create_Finance_Approval_Task</name>
+        <label>Create Finance Approval Task</label>
+        <locationX>3242</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Update_Customer_Units3_0_0</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Assigned_Department__c</field>
+            <value>
+                <stringValue>Finance</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Finance_Approval_Queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>recordtype.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Finance Approval</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Task_Type__c</field>
+            <value>
+                <stringValue>Sales Booking</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Resale_AML_Task_Completed</name>
         <label>Create Resale AML Task (Completed)</label>
         <locationX>50</locationX>
-        <locationY>2243</locationY>
+        <locationY>2951</locationY>
         <connector>
             <targetReference>Create_Resale_KYC_Task_Completed</targetReference>
         </connector>
@@ -798,7 +845,7 @@
         <name>Create_Resale_KYC_Task_Completed</name>
         <label>Create Resale KYC Task (Completed)</label>
         <locationX>50</locationX>
-        <locationY>2351</locationY>
+        <locationY>3059</locationY>
         <connector>
             <targetReference>Update_SB_AML_Checked_Resale</targetReference>
         </connector>
@@ -875,7 +922,7 @@
         <name>Create_Task_Verify_the_AML_details</name>
         <label>Create Task  (Verify the AML details)</label>
         <locationX>314</locationX>
-        <locationY>1919</locationY>
+        <locationY>2627</locationY>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
@@ -931,7 +978,7 @@
         <name>Create_Task_Verify_the_KYC_Details</name>
         <label>Create Task  (Verify the KYC Details)</label>
         <locationX>1634</locationX>
-        <locationY>1595</locationY>
+        <locationY>2303</locationY>
         <connector>
             <targetReference>Trigger_KYC_OCR</targetReference>
         </connector>
@@ -990,7 +1037,7 @@
         <name>Create_Upload_POP_Task</name>
         <label>Create Upload POP Task</label>
         <locationX>1106</locationX>
-        <locationY>1595</locationY>
+        <locationY>2303</locationY>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
@@ -1052,7 +1099,7 @@
         <name>Get_Assignment_RecType</name>
         <label>Get Assignment RecType</label>
         <locationX>1502</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_SB_Mid_Office_Department</targetReference>
@@ -1080,7 +1127,7 @@
         <name>Get_Assignment_RecType_for_AML</name>
         <label>Get Assignment RecType for AML</label>
         <locationX>677</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Check_No_POP</targetReference>
@@ -1108,7 +1155,7 @@
         <name>Get_Case_AML_Task</name>
         <label>Get Case AML Task</label>
         <locationX>50</locationX>
-        <locationY>1919</locationY>
+        <locationY>2627</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_Case_KYC_Task</targetReference>
@@ -1145,7 +1192,7 @@
         <name>Get_Case_KYC_Task</name>
         <label>Get Case KYC Task</label>
         <locationX>50</locationX>
-        <locationY>2027</locationY>
+        <locationY>2735</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Get_MidOffice_Queue_Resale</targetReference>
@@ -1182,7 +1229,7 @@
         <name>get_customer_units1</name>
         <label>get customer units</label>
         <locationX>2250</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>iterate_on_customer_units1</targetReference>
@@ -1200,10 +1247,38 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Get_Finance_Approval_Queue</name>
+        <label>Get Finance Approval Queue</label>
+        <locationX>3242</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Finance_Approval_Task</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Finance_Queue_ES</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Inventories1</name>
         <label>Get Inventories</label>
         <locationX>2250</locationX>
-        <locationY>1571</locationY>
+        <locationY>2279</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Iterate_on_Inventories1</targetReference>
@@ -1224,7 +1299,7 @@
         <name>Get_MidOffice_Queue_Resale</name>
         <label>Get MidOffice Queue Resale</label>
         <locationX>50</locationX>
-        <locationY>2135</locationY>
+        <locationY>2843</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Create_Resale_AML_Task_Completed</targetReference>
@@ -1252,7 +1327,7 @@
         <name>Get_Origin_Case</name>
         <label>Get Origin Case</label>
         <locationX>182</locationX>
-        <locationY>1703</locationY>
+        <locationY>2411</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>has_origin_case</targetReference>
@@ -1273,7 +1348,7 @@
         <name>Get_SB_AML_Verification_Queue</name>
         <label>Get SB AML Verification Queue</label>
         <locationX>380</locationX>
-        <locationY>1487</locationY>
+        <locationY>2195</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>check_booking_type_for_AML</targetReference>
@@ -1301,7 +1376,7 @@
         <name>Get_SB_Mid_Office_Department</name>
         <label>Get SB_Mid_Office_Department</label>
         <locationX>1502</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>check_booking_type</targetReference>
@@ -1329,7 +1404,7 @@
         <name>Get_System_User2</name>
         <label>Get System User2</label>
         <locationX>2514</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User1</targetReference>
@@ -1350,7 +1425,7 @@
         <name>Get_System_User3</name>
         <label>Get System User3</label>
         <locationX>3042</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User2</targetReference>
@@ -1371,7 +1446,7 @@
         <name>Get_System_User4</name>
         <label>Get System User4</label>
         <locationX>3306</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User3</targetReference>
@@ -1392,7 +1467,7 @@
         <name>Get_System_User5</name>
         <label>Get System User5</label>
         <locationX>2778</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User5</targetReference>
@@ -1413,7 +1488,7 @@
         <name>Get_System_User6</name>
         <label>Get System User6</label>
         <locationX>3570</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User6</targetReference>
@@ -1433,8 +1508,8 @@
     <recordLookups>
         <name>Get_System_User_7</name>
         <label>Get System User 7</label>
-        <locationX>2387</locationX>
-        <locationY>539</locationY>
+        <locationX>2299</locationX>
+        <locationY>1163</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Assign_to_System_User_7</targetReference>
@@ -1454,7 +1529,7 @@
     <recordLookups>
         <name>recordtype</name>
         <label>recordtype</label>
-        <locationX>2387</locationX>
+        <locationX>3374</locationX>
         <locationY>323</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1483,7 +1558,7 @@
         <name>Assign_to_System_User1</name>
         <label>Assign to System User</label>
         <locationX>2514</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <connector>
             <targetReference>Close_Generate_SPA_task</targetReference>
         </connector>
@@ -1528,7 +1603,7 @@
         <name>Assign_to_System_User2</name>
         <label>Assign to System User</label>
         <locationX>3042</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <connector>
             <targetReference>Close_SPA_Under_Execution_Verification_by_Sales_Admin</targetReference>
         </connector>
@@ -1573,7 +1648,7 @@
         <name>Assign_to_System_User3</name>
         <label>Assign to System User</label>
         <locationX>3306</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <connector>
             <targetReference>update_SPA_Verification_by_Document_Control</targetReference>
         </connector>
@@ -1618,7 +1693,7 @@
         <name>Assign_to_System_User5</name>
         <label>Assign to System User</label>
         <locationX>2778</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <connector>
             <targetReference>Close_Send_SPA_For_Buyers_Signature</targetReference>
         </connector>
@@ -1663,7 +1738,7 @@
         <name>Assign_to_System_User6</name>
         <label>Assign to System User</label>
         <locationX>3570</locationX>
-        <locationY>1271</locationY>
+        <locationY>1979</locationY>
         <connector>
             <targetReference>Close_Execute_SPA</targetReference>
         </connector>
@@ -1707,8 +1782,8 @@
     <recordUpdates>
         <name>Assign_to_System_User_7</name>
         <label>Assign to System User 7</label>
-        <locationX>2387</locationX>
-        <locationY>647</locationY>
+        <locationX>2299</locationX>
+        <locationY>1271</locationY>
         <connector>
             <targetReference>Close_Oqood_Clearance_Task</targetReference>
         </connector>
@@ -1753,7 +1828,7 @@
         <name>Close_Execute_SPA</name>
         <label>Close Execute SPA</label>
         <locationX>3570</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <connector>
             <targetReference>Update_Customer_Units3_0</targetReference>
         </connector>
@@ -1798,7 +1873,7 @@
         <name>Close_Generate_SPA_task</name>
         <label>Close Generate SPA task</label>
         <locationX>2514</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Subject</field>
@@ -1839,8 +1914,8 @@
     <recordUpdates>
         <name>Close_Oqood_Clearance_Task</name>
         <label>Close Oqood Clearance Task</label>
-        <locationX>2387</locationX>
-        <locationY>755</locationY>
+        <locationX>2299</locationX>
+        <locationY>1379</locationY>
         <connector>
             <targetReference>Update_CU_Oqood_Status</targetReference>
         </connector>
@@ -1885,7 +1960,7 @@
         <name>Close_Send_SPA_For_Buyers_Signature</name>
         <label>Close Send SPA For Buyers Signature</label>
         <locationX>2778</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Subject</field>
@@ -1927,7 +2002,7 @@
         <name>Close_SPA_Under_Execution_Verification_by_Sales_Admin</name>
         <label>Close SPA Under Execution - Verification by Sales Admin</label>
         <locationX>3042</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Subject</field>
@@ -1969,14 +2044,14 @@
         <name>Copy_1_of_Update_Inventories</name>
         <label>Update Inventories</label>
         <locationX>2250</locationX>
-        <locationY>2279</locationY>
+        <locationY>2987</locationY>
         <inputReference>InventoriesToUpdate</inputReference>
     </recordUpdates>
     <recordUpdates>
         <name>Update_CU_Oqood_Status</name>
         <label>Update CU Oqood Status</label>
-        <locationX>2387</locationX>
-        <locationY>863</locationY>
+        <locationX>2431</locationX>
+        <locationY>1571</locationY>
         <connector>
             <targetReference>check_deal_Status</targetReference>
         </connector>
@@ -2000,7 +2075,7 @@
         <name>Update_Customer_Units</name>
         <label>Update Customer Units</label>
         <locationX>1502</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <connector>
             <targetReference>Get_Assignment_RecType</targetReference>
         </connector>
@@ -2030,7 +2105,7 @@
         <name>Update_Customer_Units3_0</name>
         <label>Update Customer Units3</label>
         <locationX>3570</locationX>
-        <locationY>1487</locationY>
+        <locationY>2195</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Sales_Booking__c</field>
@@ -2050,8 +2125,8 @@
     <recordUpdates>
         <name>Update_Customer_Units3_0_0</name>
         <label>Update Customer Units3</label>
-        <locationX>2123</locationX>
-        <locationY>539</locationY>
+        <locationX>2035</locationX>
+        <locationY>1055</locationY>
         <connector>
             <targetReference>check_deal_Status</targetReference>
         </connector>
@@ -2087,7 +2162,7 @@
         <name>Update_Customer_Units_4</name>
         <label>Update Customer Units 4</label>
         <locationX>4098</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Sales_Booking__c</field>
@@ -2114,7 +2189,7 @@
         <name>Update_Customer_Units_to_AML</name>
         <label>Update Customer Units to AML</label>
         <locationX>677</locationX>
-        <locationY>1163</locationY>
+        <locationY>1871</locationY>
         <connector>
             <targetReference>Get_Assignment_RecType_for_AML</targetReference>
         </connector>
@@ -2144,7 +2219,7 @@
         <name>Update_SB_AML_Checked_Resale</name>
         <label>Update SB AML Checked (Resale)</label>
         <locationX>50</locationX>
-        <locationY>2459</locationY>
+        <locationY>3167</locationY>
         <inputAssignments>
             <field>AML_Checked_DateTime__c</field>
             <value>
@@ -2163,7 +2238,7 @@
         <name>update_SPA_Verification_by_Document_Control</name>
         <label>update SPA Verification by Document Control</label>
         <locationX>3306</locationX>
-        <locationY>1379</locationY>
+        <locationY>2087</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Subject</field>
@@ -2202,7 +2277,7 @@
         <object>Task</object>
     </recordUpdates>
     <start>
-        <locationX>2261</locationX>
+        <locationX>3248</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>recordtype</targetReference>

@@ -322,6 +322,22 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Customer_Unit__c.Send_Invoices</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.ProfileName__c}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Collection</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.ProfileName__c}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>PT1</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Customer_Unit__c.Create_Commission_Detail</value>
                         </valueListItems>
                     </valueList>

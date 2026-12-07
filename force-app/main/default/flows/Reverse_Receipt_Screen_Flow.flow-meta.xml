@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>61.0</apiVersion>
+    <actionCalls>
+        <name>Refresh_Receipt_Page</name>
+        <label>Refresh Receipt Page</label>
+        <locationX>836</locationX>
+        <locationY>484</locationY>
+        <actionName>c:refreshReceiptFlowAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:refreshReceiptFlowAction</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>67.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <choices>
         <name>Full</name>
@@ -226,6 +243,13 @@
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
+                    <leftValueReference>Get_Receipt.Parent_Receipt__c</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
                     <leftValueReference>Get_Receipt.Bank_Transaction__c</leftValueReference>
                     <operator>IsNull</operator>
                     <rightValue>
@@ -250,9 +274,12 @@
         <label>Success Toast Message</label>
         <locationX>836</locationX>
         <locationY>340</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Refresh_Receipt_Page</targetReference>
+        </connector>
         <fields>
             <name>Success_Toast</name>
             <fieldText>&lt;p&gt;Receipt Reversal Done&lt;/p&gt;</fieldText>
@@ -266,7 +293,8 @@
                 </width>
             </styleProperties>
         </fields>
-        <showFooter>false</showFooter>
+        <nextOrFinishButtonLabel>Finish</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>

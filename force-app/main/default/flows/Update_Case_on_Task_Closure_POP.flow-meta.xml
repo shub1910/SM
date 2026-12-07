@@ -19,6 +19,22 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_Receipt_Allocation_Status</name>
+        <label>Assign Receipt Allocation Status</label>
+        <locationX>5330</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>CaseToUpdate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Status</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Case_Record</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Pending_for_CCO_Approval</name>
         <label>Assign Pending for CCO Approval</label>
         <locationX>3746</locationX>
@@ -264,6 +280,16 @@
         </connector>
     </assignments>
     <customErrors>
+        <name>Receipt_Required_For_Allocation_Error</name>
+        <label>Receipt Required For Allocation Error</label>
+        <locationX>5594</locationX>
+        <locationY>911</locationY>
+        <customErrorMessages>
+            <errorMessage>Please tag receipt on case.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
         <name>Case_Receipt_Error</name>
         <label>Case Receipt Error</label>
         <locationX>2162</locationX>
@@ -330,6 +356,31 @@
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
+    <decisions>
+        <name>Check_Case_Receipt_For_Allocation_Status</name>
+        <label>Check Case Receipt For Allocation Status</label>
+        <locationX>5462</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Receipt_Allocation_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Receipt Present</defaultConnectorLabel>
+        <rules>
+            <name>Receipt_Is_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Case_Record.Receipt__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Receipt_Required_For_Allocation_Error</targetReference>
+            </connector>
+            <label>Receipt Is Blank</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Check_if_Amount_is_fine_for_allocation</name>
         <label>Check if Amount is fine for allocation</label>
@@ -812,6 +863,28 @@
         <locationX>4010</locationX>
         <locationY>587</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Receipt_Allocation_Status</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Allocated</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Receipt Allocation in Progress</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Case_Receipt_For_Allocation_Status</targetReference>
+            </connector>
+            <label>Receipt Allocation Status</label>
+        </rules>
         <rules>
             <name>Completed</name>
             <conditionLogic>and</conditionLogic>

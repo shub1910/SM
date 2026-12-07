@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>CreateCreditMemoFromInvoiceController</members>
+        <members>CreateCreditMemoFromInvoiceCtrlTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Credit_Memo__c.Parking_Revenue_VAT_Amount__c</members>
+        <members>Credit_Memo__c.VAT_Amount__c</members>
+        <name>CustomField</name>
+    </types>
+    <version>67.0</version>
+</Package>

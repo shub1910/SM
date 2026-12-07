@@ -8,9 +8,16 @@
         <actionName>customerUnitTriggerHandler</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Is_CD_Created</targetReference>
+            <targetReference>Redirect_to_Commission_Detail1</targetReference>
         </connector>
         <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>commissionReleasePercent</name>
+            <value>
+                <elementReference>Enter_Commission_Percent</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
         <inputParameters>
             <name>cu</name>
             <value>
@@ -82,26 +89,26 @@
         </value>
     </customProperties>
     <decisions>
-        <name>Is_CD_Created</name>
-        <label>Is CD Created?</label>
+        <name>Existing_Internal_CD_Found</name>
+        <label>Existing Internal CD Found?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Show_error</targetReference>
+            <targetReference>Create_Commission_Detail</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>No Existing Internal CD</defaultConnectorLabel>
         <rules>
-            <name>Yes3</name>
+            <name>Existing_Internal_CD</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Create_Commission_Detail</leftValueReference>
+                <leftValueReference>Get_Existing_Internal_CD.Id</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Redirect_to_Commission_Detail1</targetReference>
+                <targetReference>Show_error</targetReference>
             </connector>
             <label>Yes</label>
         </rules>
@@ -160,7 +167,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Create_Commission_Detail</targetReference>
+            <targetReference>Get_Existing_Internal_CD</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -172,6 +179,48 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Customer_Unit__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Existing_Internal_CD</name>
+        <label>Get Existing Internal CD</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Existing_Internal_CD_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Customer_Unit__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Customer_Unit.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Commission_Category__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Internal Commission</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Paid</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Rejected</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Commission_Detail__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <screens>
@@ -202,6 +251,32 @@
                 </width>
             </styleProperties>
         </fields>
+        <fields>
+            <name>Enter_Commission_Percent</name>
+            <dataType>Number</dataType>
+            <fieldText>Enter Commission Percent</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>2</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 23, 23);&quot;&gt;Enter Valid Input&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>AND(
+  NOT(ISBLANK({!Enter_Commission_Percent})),
+  {!Enter_Commission_Percent} &gt;= 0,
+  {!Enter_Commission_Percent} &lt;= 100,
+  ROUND({!Enter_Commission_Percent}, 2) = {!Enter_Commission_Percent}
+)</formulaExpression>
+            </validationRule>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -215,7 +290,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>Not_Eligible</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(231, 0, 0);&quot;&gt;Customer Unit is not eligible for Commission Detail record creation&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(231, 0, 0);&quot;&gt;An Internal Commission Detail already exists for this Customer Unit with a status other than Paid or Rejected. A new Commission Detail can be created only when all existing Internal Commission Details are Paid or Rejected.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>

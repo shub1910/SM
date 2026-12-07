@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Approval_For_List_Price_Change</fullName>
+        <description>Whenever List Price change field will update with List price change approval</description>
+        <field>Approval_Process_For__c</field>
+        <literalValue>Car Parking Pricing Upload</literalValue>
+        <name>Approval For List Price Change</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approved_by_Audit_HOD</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved by Audit CAO</literalValue>
+        <name>Approved by Audit HOD</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>In_Progress_With_Sales_Admin_HOD</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>In-Progress with Sales Admin HOD</literalValue>
+        <name>In Progress With Sales Admin HOD</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>In_Progress_with_Audit_CAO</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>In-Progress with Audit CAO</literalValue>
+        <name>In Progress with Audit CAO</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Record_Marked_Under_Approval</fullName>
+        <field>Under_Approval__c</field>
+        <literalValue>1</literalValue>
+        <name>Record Marked Under Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejected_By_Sales_Admin_HOD</fullName>
+        <description>Rejected By Sales Admin HOD, assigned back to Sales Admin</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected by Sales Admin HOD</literalValue>
+        <name>Rejected By Sales Admin HOD</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejected_by_Audit_CAO</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected by Audit CAO</literalValue>
+        <name>Rejected by Audit CAO</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejection_Event</fullName>
+        <field>Is_Rejection_Event__c</field>
+        <literalValue>1</literalValue>
+        <name>Rejection Event</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejection_Update_on_Parent</fullName>
+        <description>Logic to Update a field on Parent record to fire trigger for manipulative changes</description>
+        <field>Approval_Check__c</field>
+        <literalValue>1</literalValue>
+        <name>Rejection Update on Parent</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approval_Status_Approved</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved by Sales Admin HOD</literalValue>
+        <name>Set Approval Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approval_Status_Pending</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>Set Approval Status Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approved_by_Project_HOD</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved by Project HOD</literalValue>
+        <name>Set Approved by Project HOD</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Parking_Status_Available</fullName>
+        <field>Parking_Status__c</field>
+        <literalValue>Available</literalValue>
+        <name>Set Parking Status Available</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Status_Available</fullName>
+        <field>Parking_Status__c</field>
+        <literalValue>Available</literalValue>
+        <name>Set Status Available</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Status_Rejected</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Set Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_List_Price_Update</fullName>
+        <field>List_Price__c</field>
+        <formula>Old_List_Price__c</formula>
+        <name>Update List Price Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Minimum_Selling_Price</fullName>
+        <field>Minimum_Selling_Price__c</field>
+        <formula>Old_Minimum_Selling_Price__c</formula>
+        <name>Update Minimum Selling Price</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Under_Approval_Check</fullName>
+        <field>Under_Approval__c</field>
+        <literalValue>0</literalValue>
+        <name>Update Under Approval Check</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Under_Approval_Check1</fullName>
+        <field>Under_Approval__c</field>
+        <literalValue>0</literalValue>
+        <name>Update Under Approval Check</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

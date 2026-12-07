@@ -1490,6 +1490,10 @@
             <fullName>Wrong Payment Method</fullName>
             <default>false</default>
         </values>
+        <values>
+            <fullName>Wrong Tagging</fullName>
+            <default>false</default>
+        </values>
     </picklistValues>
     <picklistValues>
         <picklist>Recreate_Task__c</picklist>
